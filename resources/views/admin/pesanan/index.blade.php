@@ -766,10 +766,7 @@
             <i class="fa-solid fa-clipboard-check"></i>
         </div>
 
-        <a href="{{ route('admin.pesanan.create') }}" class="btn-add">
-            <i class="fa-solid fa-plus"></i>
-            Tambah Pesanan
-        </a>
+        
     </section>
 
     {{-- NOTIFIKASI --}}
