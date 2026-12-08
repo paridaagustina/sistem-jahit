@@ -1,4 +1,3 @@
-
 @extends('layouts.pelanggan')
 
 @section('title', 'Galeri ' . $jenis . ' - Jaitin')

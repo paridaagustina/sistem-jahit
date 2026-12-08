@@ -1,515 +1,311 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+@extends('layouts.admin')
 
-    <title>Tambah Pelanggan - Jaitin</title>
+@section('title', 'Tambah Pelanggan')
+@section('page-title', 'Tambah Pelanggan')
+@section('page-description', 'Tambahkan data pelanggan baru ke dalam sistem.')
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
+@section('styles')
+<style>
+    .customer-create-wrapper {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .customer-create-card {
+        background: #fffaf5;
+        border: 1px solid #eadbd6;
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: 0 5px 20px rgba(100, 65, 65, 0.05);
+    }
+
+    .customer-create-heading {
+        margin-bottom: 25px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid #eadbd6;
+    }
+
+    .customer-create-heading h3 {
+        color: #5e4548;
+        font-size: 20px;
+        font-weight: 700;
+        margin: 0 0 7px;
+    }
+
+    .customer-create-heading p {
+        color: #927d7e;
+        font-size: 13px;
+        margin: 0;
+    }
+
+    .customer-form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+    }
+
+    .customer-form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .customer-form-group.full-width {
+        grid-column: 1 / -1;
+    }
+
+    .customer-form-group label {
+        color: #634c4e;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .customer-form-group label span {
+        color: #c45e68;
+    }
+
+    .customer-form-group input {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 12px 14px;
+        border: 1px solid #e3ceca;
+        border-radius: 9px;
+        background: #fff;
+        color: #5e4548;
+        font-size: 14px;
+        outline: none;
+        transition: 0.2s;
+    }
+
+    .customer-form-group input:focus {
+        border-color: #b8898d;
+        box-shadow: 0 0 0 3px rgba(184, 137, 141, 0.15);
+    }
+
+    .customer-form-group input::placeholder {
+        color: #b7a5a3;
+    }
+
+    .customer-form-group input.is-invalid {
+        border-color: #dc6b73;
+    }
+
+    .customer-error {
+        color: #d3545d;
+        font-size: 12px;
+        margin-top: -3px;
+    }
+
+    .customer-form-note {
+        color: #927d7e;
+        font-size: 12px;
+        margin-top: 2px;
+    }
+
+    .customer-form-actions {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 12px;
+        margin-top: 30px;
+        padding-top: 22px;
+        border-top: 1px solid #eadbd6;
+    }
+
+    .customer-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 11px 20px;
+        border-radius: 9px;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .customer-btn-back {
+        background: #f1e5e1;
+        color: #765b5e;
+    }
+
+    .customer-btn-back:hover {
+        background: #e8d7d2;
+        color: #63494c;
+    }
+
+    .customer-btn-save {
+        background: #96696e;
+        color: #fff;
+    }
+
+    .customer-btn-save:hover {
+        background: #80565b;
+        color: #fff;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 10px rgba(128, 86, 91, 0.2);
+    }
+
+    .customer-alert {
+        background: #fff0f0;
+        color: #bd454d;
+        border: 1px solid #f2cccc;
+        border-radius: 9px;
+        padding: 13px 16px;
+        margin-bottom: 20px;
+        font-size: 13px;
+    }
+
+    @media (max-width: 650px) {
+        .customer-create-card {
+            padding: 20px;
         }
 
-        body {
-            background: #f8f1eb;
-            color: #4b3832;
+        .customer-form-grid {
+            grid-template-columns: 1fr;
         }
 
-        .layout {
-            display: flex;
-            min-height: 100vh;
+        .customer-form-group.full-width {
+            grid-column: auto;
         }
 
-        .sidebar {
-            width: 250px;
-            background: #b8898d;
-            color: white;
-            padding: 25px 18px;
-            flex-shrink: 0;
+        .customer-form-actions {
+            flex-direction: column-reverse;
         }
 
-        .logo-area {
-            text-align: center;
-            margin-bottom: 35px;
-        }
-
-        .logo-circle {
-            width: 75px;
-            height: 75px;
-            margin: auto;
-            border-radius: 50%;
-            background: #fffaf5;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-        }
-
-        .logo-circle img {
-            width: 65px;
-            height: 65px;
-            object-fit: contain;
-        }
-
-        .brand {
-            margin-top: 10px;
-            font-size: 22px;
-            font-weight: bold;
-        }
-
-        .menu {
-            list-style: none;
-        }
-
-        .menu li {
-            margin-bottom: 8px;
-        }
-
-        .menu a {
-            display: block;
-            padding: 13px 15px;
-            color: white;
-            text-decoration: none;
-            border-radius: 10px;
-        }
-
-        .menu a:hover,
-        .menu a.active {
-            background: #9f7378;
-        }
-
-        .logout {
-            margin-top: 30px;
-        }
-
-        .logout button {
+        .customer-btn {
             width: 100%;
-            border: none;
-            background: #8f666b;
-            color: white;
-            padding: 12px;
-            border-radius: 10px;
-            cursor: pointer;
         }
+    }
+</style>
+@endsection
 
-        .main {
-            flex: 1;
-            padding: 30px 35px;
-        }
+@section('content')
+<div class="customer-create-wrapper">
 
-        .topbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 25px;
-        }
+    @if ($errors->any())
+        <div class="customer-alert">
+            <strong>Terjadi kesalahan!</strong>
+            <ul style="margin: 8px 0 0 18px; padding: 0;">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
 
-        .topbar h1 {
-            font-size: 28px;
-        }
+    <div class="customer-create-card">
 
-        .topbar p {
-            margin-top: 6px;
-            color: #806e69;
-        }
-
-        .admin-info {
-            background: #fffaf5;
-            padding: 10px 18px;
-            border-radius: 20px;
-            color: #8e6268;
-        }
-
-        .form-box {
-            max-width: 700px;
-            background: #fffaf5;
-            border: 1px solid #ead6ca;
-            border-radius: 15px;
-            padding: 30px;
-            box-shadow: 0 4px 12px rgba(120, 90, 80, 0.06);
-        }
-
-        .form-box h2 {
-            margin-bottom: 25px;
-            font-size: 21px;
-        }
-
-        .form-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-        }
-
-        .form-group {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .form-group.full {
-            grid-column: 1 / -1;
-        }
-
-        label {
-            margin-bottom: 8px;
-            font-size: 14px;
-            font-weight: bold;
-            color: #5d4843;
-        }
-
-        input,
-        select {
-            padding: 12px 13px;
-            border: 1px solid #d9c1b7;
-            border-radius: 9px;
-            background: white;
-            color: #4b3832;
-            outline: none;
-        }
-
-        input:focus,
-        select:focus {
-            border-color: #b8898d;
-        }
-
-        .button-area {
-            display: flex;
-            justify-content: flex-end;
-            gap: 10px;
-            margin-top: 25px;
-        }
-
-        .btn {
-            padding: 11px 20px;
-            border-radius: 9px;
-            text-decoration: none;
-            border: none;
-            cursor: pointer;
-            font-size: 14px;
-        }
-
-        .btn-kembali {
-            background: #ead6ca;
-            color: #5d4843;
-        }
-
-        .btn-simpan {
-            background: #b8898d;
-            color: white;
-        }
-
-        .btn-simpan:hover {
-            background: #9f7378;
-        }
-
-        .error {
-            margin-bottom: 20px;
-            padding: 12px 15px;
-            background: #f5dede;
-            color: #8f4f55;
-            border-radius: 9px;
-        }
-
-        @media (max-width: 800px) {
-            .sidebar {
-                width: 210px;
-            }
-
-            .form-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .form-group.full {
-                grid-column: auto;
-            }
-        }
-    </style>
-</head>
-
-<body>
-
-<div class="layout">
-
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
-
-        <div class="logo-area">
-
-            <div class="logo-circle">
-                <img src="{{ asset('images/logo-jaitin.png') }}"
-                     alt="Logo Jaitin">
-            </div>
-
-            <div class="brand">
-                Jaitin
-            </div>
-
+        <div class="customer-create-heading">
+            <h3>Form Tambah Pelanggan</h3>
+            <p>Lengkapi informasi pelanggan di bawah ini.</p>
         </div>
 
-        <ul class="menu">
+        <form action="{{ route('admin.pelanggan.store') }}" method="POST">
+            @csrf
 
-            <li>
-                <a href="{{ route('admin.dashboard') }}">
-                    Dashboard
+            <div class="customer-form-grid">
+
+                {{-- Nama Pelanggan --}}
+                <div class="customer-form-group full-width">
+                    <label for="nama">Nama Pelanggan <span>*</span></label>
+                    <input
+                        type="text"
+                        id="nama"
+                        name="nama"
+                        value="{{ old('nama') }}"
+                        placeholder="Masukkan nama lengkap pelanggan"
+                        class="@error('nama') is-invalid @enderror"
+                        required
+                    >
+                    @error('nama')
+                        <small class="customer-error">{{ $message }}</small>
+                    @enderror
+                </div>
+
+                {{-- Email --}}
+                <div class="customer-form-group">
+                    <label for="email">Email <span>*</span></label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        value="{{ old('email') }}"
+                        placeholder="contoh@email.com"
+                        class="@error('email') is-invalid @enderror"
+                        required
+                    >
+                    @error('email')
+                        <small class="customer-error">{{ $message }}</small>
+                    @enderror
+                </div>
+
+                {{-- Nomor HP --}}
+                <div class="customer-form-group">
+                    <label for="no_hp">Nomor HP <span>*</span></label>
+                    <input
+                        type="text"
+                        id="no_hp"
+                        name="no_hp"
+                        value="{{ old('no_hp') }}"
+                        placeholder="Masukkan nomor HP"
+                        class="@error('no_hp') is-invalid @enderror"
+                        required
+                    >
+                    @error('no_hp')
+                        <small class="customer-error">{{ $message }}</small>
+                    @enderror
+                </div>
+
+                {{-- Password --}}
+                <div class="customer-form-group">
+                    <label for="password">Password <span>*</span></label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Minimal 8 karakter"
+                        class="@error('password') is-invalid @enderror"
+                        required
+                    >
+                    @error('password')
+                        <small class="customer-error">{{ $message }}</small>
+                    @enderror
+                    <small class="customer-form-note">
+                        Password digunakan pelanggan untuk login.
+                    </small>
+                </div>
+
+                {{-- Konfirmasi Password --}}
+                <div class="customer-form-group">
+                    <label for="password_confirmation">Konfirmasi Password <span>*</span></label>
+                    <input
+                        type="password"
+                        id="password_confirmation"
+                        name="password_confirmation"
+                        placeholder="Ulangi password"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            <div class="customer-form-actions">
+                <a href="{{ route('admin.pelanggan.index') }}" class="customer-btn customer-btn-back">
+                    <i class="fas fa-arrow-left"></i>
+                    Kembali
                 </a>
-            </li>
 
-            <li>
-                <a href="{{ route('admin.pelanggan.index') }}"
-                   class="active">
-                    Data Pelanggan
-                </a>
-            </li>
-
-            <li>
-                <a href="{{ route('admin.pesanan.index') }}">
-                    Data Pesanan
-                </a>
-            </li>
-
-            <li>
-                <a href="#">
-                    Data Ukuran
-                </a>
-            </li>
-
-            <li>
-                <a href="#">
-                    Referensi Model
-                </a>
-            </li>
-
-            <li>
-                <a href="#">
-                    Pembayaran
-                </a>
-            </li>
-
-            <li>
-                <a href="#">
-                    Status Pengerjaan
-                </a>
-            </li>
-
-            <li>
-                <a href="#">
-                    Revisi
-                </a>
-            </li>
-
-        </ul>
-
-        <div class="logout">
-
-            <form action="{{ route('logout') }}" method="POST">
-                @csrf
-
-                <button type="submit">
-                    Logout
+                <button type="submit" class="customer-btn customer-btn-save">
+                    <i class="fas fa-save"></i>
+                    Simpan Pelanggan
                 </button>
-
-            </form>
-
-        </div>
-
-    </aside>
-
-
-    <!-- MAIN -->
-    <main class="main">
-
-        <div class="topbar">
-
-            <div>
-
-                <h1>
-                    Tambah Pelanggan
-                </h1>
-
-                <p>
-                    Tambahkan data pelanggan baru ke dalam sistem Jaitin.
-                </p>
-
             </div>
 
-            <div class="admin-info">
-                {{ Auth::user()->nama ?? 'Admin' }}
-            </div>
-
-        </div>
-
-
-        <div class="form-box">
-
-            <h2>
-                Informasi Pelanggan
-            </h2>
-
-
-            @if ($errors->any())
-
-                <div class="error">
-
-                    <strong>
-                        Periksa kembali data berikut:
-                    </strong>
-
-                    <ul style="margin-top: 8px; padding-left: 20px;">
-
-                        @foreach ($errors->all() as $error)
-
-                            <li>
-                                {{ $error }}
-                            </li>
-
-                        @endforeach
-
-                    </ul>
-
-                </div>
-
-            @endif
-
-
-            <form
-                action="{{ route('admin.pelanggan.store') }}"
-                method="POST"
-            >
-
-                @csrf
-
-
-                <div class="form-grid">
-
-
-                    <!-- NAMA -->
-
-                    <div class="form-group full">
-
-                        <label for="nama">
-                            Nama Pelanggan
-                        </label>
-
-                        <input
-                            type="text"
-                            name="nama"
-                            id="nama"
-                            value="{{ old('nama') }}"
-                            placeholder="Masukkan nama pelanggan"
-                            required
-                        >
-
-                    </div>
-
-
-                    <!-- EMAIL -->
-
-                    <div class="form-group">
-
-                        <label for="email">
-                            Email
-                        </label>
-
-                        <input
-                            type="email"
-                            name="email"
-                            id="email"
-                            value="{{ old('email') }}"
-                            placeholder="contoh@email.com"
-                            required
-                        >
-
-                    </div>
-
-
-                    <!-- NO HP -->
-
-                    <div class="form-group">
-
-                        <label for="no_hp">
-                            No. HP
-                        </label>
-
-                        <input
-                            type="text"
-                            name="no_hp"
-                            id="no_hp"
-                            value="{{ old('no_hp') }}"
-                            placeholder="08xxxxxxxxxx"
-                        >
-
-                    </div>
-
-
-                    <!-- PASSWORD -->
-
-                    <div class="form-group">
-
-                        <label for="password">
-                            Password
-                        </label>
-
-                        <input
-                            type="password"
-                            name="password"
-                            id="password"
-                            placeholder="Masukkan password"
-                            required
-                        >
-
-                    </div>
-
-
-                    <!-- KONFIRMASI PASSWORD -->
-
-                    <div class="form-group">
-
-                        <label for="password_confirmation">
-                            Konfirmasi Password
-                        </label>
-
-                        <input
-                            type="password"
-                            name="password_confirmation"
-                            id="password_confirmation"
-                            placeholder="Ulangi password"
-                            required
-                        >
-
-                    </div>
-
-
-                </div>
-
-
-                <div class="button-area">
-
-                    <a
-                        href="{{ route('admin.pelanggan.index') }}"
-                        class="btn btn-kembali"
-                    >
-                        Kembali
-                    </a>
-
-                    <button
-                        type="submit"
-                        class="btn btn-simpan"
-                    >
-                        Simpan Pelanggan
-                    </button>
-
-                </div>
-
-            </form>
-
-        </div>
-
-    </main>
-
+        </form>
+    </div>
 </div>
-
-</body>
-</html>
+@endsection

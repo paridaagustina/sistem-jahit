@@ -245,168 +245,138 @@ class PesananController extends Controller
     |--------------------------------------------------------------------------
     */
 
-    public function storePelanggan(
-        Request $request,
-        FonnteService $fonnte
-    ) {
-        if (!Auth::check()) {
-            return redirect()->route('login');
-        }
-
-        if (Auth::user()->role !== 'pelanggan') {
-            abort(403, 'Hanya pelanggan yang dapat membuat pesanan.');
-        }
-
-        $validated = $request->validate([
-            'jenis_pakaian' => [
-                'required',
-                'string',
-                'max:100',
-            ],
-            'model_pakaian' => [
-                'nullable',
-                'string',
-                'max:255',
-            ],
-            'kategori_pilihan' => [
-                'nullable',
-                'in:kebaya,dress,perbaikan',
-            ],
-            'referensi_pilihan' => [
-                'nullable',
-                'integer',
-                'exists:referensi_models,id',
-            ],
-            'model_katalog_id' => [
-                'nullable',
-                'integer',
-                'exists:referensi_models,id',
-            ],
-            'referensi_model' => [
-                'nullable',
-                'string',
-                'max:255',
-            ],
-            'referensi_upload' => [
-                'nullable',
-                'image',
-                'mimes:jpg,jpeg,png,webp',
-                'max:2048',
-            ],
-            'ukuran' => [
-                'required',
-                'string',
-            ],
-            'catatan' => [
-                'nullable',
-                'string',
-            ],
-            'jumlah' => [
-                'required',
-                'integer',
-                'min:1',
-            ],
-            'tanggal_harapan' => [
-                'required',
-                'date',
-                'after_or_equal:today',
-            ],
-        ]);
-
-        // Ambil ID model yang dipilih pelanggan.
-        $idModel = $request->input('model_katalog_id')
-            ?: $request->input('referensi_pilihan');
-
-        $modelTerpilih = null;
-
-        if ($idModel) {
-            $modelTerpilih = ReferensiModel::query()
-                ->where('id', $idModel)
-                ->where('aktif', true)
-                ->first();
-
-            if (!$modelTerpilih) {
-                return back()
-                    ->withInput()
-                    ->withErrors([
-                        'model_katalog_id' =>
-                            'Model tidak tersedia atau sudah tidak aktif. Silakan pilih model lain.',
-                    ]);
-            }
-
-            $kategoriPilihan = $request->input('kategori_pilihan');
-
-            if (
-                $kategoriPilihan &&
-                $modelTerpilih->kategori !== $kategoriPilihan
-            ) {
-                return back()
-                    ->withInput()
-                    ->withErrors([
-                        'model_katalog_id' =>
-                            'Model tidak sesuai dengan kategori yang dipilih.',
-                    ]);
-            }
-        }
-
-        // Simpan foto referensi jika pelanggan mengunggahnya.
-        if ($request->hasFile('referensi_upload')) {
-            $pathFoto = $request->file('referensi_upload')
-                ->store('referensi-model', 'public');
-
-            $validated['referensi_model'] = $pathFoto;
-        } elseif ($modelTerpilih) {
-            $validated['referensi_model'] = $modelTerpilih->nama_model;
-            $validated['model_pakaian'] = $modelTerpilih->nama_model;
-        } else {
-            $validated['referensi_model'] = null;
-        }
-
-        // Hapus field bantu yang bukan kolom tabel pesanan.
-        unset(
-            $validated['referensi_upload'],
-            $validated['referensi_pilihan'],
-            $validated['model_katalog_id'],
-            $validated['kategori_pilihan']
-        );
-
-        // Isi data pesanan secara otomatis.
-        $validated['id_user'] = Auth::user()->id_user;
-        $validated['id_karyawan'] = null;
-        $validated['tanggal_pesan'] = now();
-        $validated['estimasi_selesai'] = null;
-        $validated['total_harga'] = 0;
-        $validated['besaran_dp'] = 0;
-        $validated['status'] = 'Menunggu Diproses';
-        $validated['status_pembayaran'] = 'Belum Dibayar';
-        $validated['status_pengerjaan'] = 'Menunggu Produksi';
-
-        $pesanan = Pesanan::create($validated);
-        $pesanan->load('user');
-
-        // Notifikasi konfirmasi kepada pelanggan.
-        if ($pesanan->user && $pesanan->user->no_hp) {
-            $nama = $pesanan->user->name
-                ?? $pesanan->user->nama
-                ?? 'Pelanggan';
-
-            $pesan = "Halo {$nama},\n\n"
-                . "Pesanan jahit kamu berhasil dikirim ke JAITIN.\n\n"
-                . "Nomor pesanan: #{$pesanan->id_pesanan}\n"
-                . "Jenis pakaian: {$pesanan->jenis_pakaian}\n"
-                . "Jumlah: {$pesanan->jumlah}\n"
-                . "Status: Menunggu Produksi\n\n"
-                . "Admin akan mengonfirmasi pesanan dan harga kamu. "
-                . "Terima kasih telah menggunakan JAITIN.";
-
-            $fonnte->send($pesanan->user->no_hp, $pesan);
-        }
-
-        return redirect()
-            ->route('dashboard')
-            ->with(
-                'success',
-                'Pesanan berhasil dikirim. Silakan menunggu konfirmasi dari admin.'
-            );
+    
+public function storePelanggan(
+    Request $request,
+    FonnteService $fonnte
+) {
+    if (!Auth::check()) {
+        return redirect()->route('login');
     }
+
+    if (Auth::user()->role !== 'pelanggan') {
+        abort(403, 'Hanya pelanggan yang dapat membuat pesanan.');
+    }
+
+    $validated = $request->validate([
+        'jenis_pakaian' => [
+            'required',
+            'string',
+            'max:100',
+        ],
+        'model_pakaian' => [
+            'nullable',
+            'string',
+            'max:255',
+        ],
+        'model_katalog_id' => [
+            'nullable',
+            'integer',
+            'exists:referensi_models,id',
+        ],
+        'ukuran' => [
+            'required',
+            'string',
+        ],
+        'catatan' => [
+            'nullable',
+            'string',
+        ],
+        'jumlah' => [
+            'required',
+            'integer',
+            'min:1',
+        ],
+        'tanggal_harapan' => [
+            'required',
+            'date',
+            'after_or_equal:today',
+        ],
+    ]);
+
+    // Ambil model yang dipilih dari katalog admin.
+    $modelTerpilih = null;
+
+    if (!empty($validated['model_katalog_id'])) {
+        $modelTerpilih = ReferensiModel::query()
+            ->where('id', $validated['model_katalog_id'])
+            ->where('aktif', true)
+            ->first();
+
+        if (!$modelTerpilih) {
+            return back()
+                ->withInput()
+                ->withErrors([
+                    'model_katalog_id' =>
+                        'Model tidak tersedia atau sudah tidak aktif. Silakan pilih model lain.',
+                ]);
+        }
+
+        // Simpan nama model katalog sebagai referensi pesanan.
+        $validated['referensi_model'] = $modelTerpilih->nama_model;
+        $validated['model_pakaian'] = $modelTerpilih->nama_model;
+
+        // Sesuaikan jenis pakaian dengan kategori katalog.
+        $kategori = strtolower(trim($modelTerpilih->kategori));
+
+        if ($kategori === 'kebaya') {
+            $validated['jenis_pakaian'] = 'Kebaya';
+        } elseif ($kategori === 'dress') {
+            $validated['jenis_pakaian'] = 'Dress';
+        } elseif (in_array($kategori, [
+            'perbaikan',
+            'perbaikan pakaian',
+            'permak',
+        ])) {
+            $validated['jenis_pakaian'] = 'Perbaikan Pakaian';
+        }
+    } else {
+        $validated['referensi_model'] = null;
+    }
+
+    // Field ini hanya digunakan untuk memilih katalog,
+    // bukan kolom pada tabel pesanan.
+    unset($validated['model_katalog_id']);
+
+    // Data otomatis pesanan pelanggan.
+    $validated['id_user'] = Auth::user()->id_user;
+    $validated['id_karyawan'] = null;
+    $validated['tanggal_pesan'] = now();
+    $validated['estimasi_selesai'] = null;
+    $validated['total_harga'] = 0;
+    $validated['besaran_dp'] = 0;
+    $validated['status'] = 'Menunggu Diproses';
+    $validated['status_pembayaran'] = 'Belum Dibayar';
+    $validated['status_pengerjaan'] = 'Menunggu Produksi';
+
+    $pesanan = Pesanan::create($validated);
+    $pesanan->load('user');
+
+    // Kirim notifikasi WhatsApp.
+    if ($pesanan->user && $pesanan->user->no_hp) {
+        $nama = $pesanan->user->name
+            ?? $pesanan->user->nama
+            ?? 'Pelanggan';
+
+        $pesan = "Halo {$nama},\n\n"
+            . "Pesanan jahit kamu berhasil dikirim ke JAITIN.\n\n"
+            . "Nomor pesanan: #{$pesanan->id_pesanan}\n"
+            . "Jenis pakaian: {$pesanan->jenis_pakaian}\n"
+            . "Model pakaian: " . ($pesanan->model_pakaian ?: '-') . "\n"
+            . "Jumlah: {$pesanan->jumlah}\n"
+            . "Status: Menunggu Produksi\n\n"
+            . "Admin akan mengonfirmasi pesanan dan harga kamu. "
+            . "Terima kasih telah menggunakan JAITIN.";
+
+        $fonnte->send($pesanan->user->no_hp, $pesan);
+    }
+
+    return redirect()
+        ->route('dashboard')
+        ->with(
+            'success',
+            'Pesanan berhasil dikirim. Silakan menunggu konfirmasi dari admin.'
+        );
+}
+
 }

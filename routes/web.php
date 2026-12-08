@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -74,7 +75,7 @@ Route::post('/logout', [
 |--------------------------------------------------------------------------
 | MIDTRANS WEBHOOK
 |--------------------------------------------------------------------------
-| Endpoint ini harus dapat diakses Midtrans tanpa login.
+| Endpoint ini dapat diakses Midtrans tanpa login.
 */
 
 Route::post('/midtrans/webhook', [
@@ -118,8 +119,6 @@ Route::middleware('auth')->group(function () {
     |--------------------------------------------------------------------------
     | TES KIRIM ULANG WHATSAPP
     |--------------------------------------------------------------------------
-    | Hanya untuk pengujian sementara.
-    | Wajib login dan pembayaran harus sudah Berhasil.
     */
 
     Route::get('/test-whatsapp/{orderId}', [
@@ -186,6 +185,36 @@ Route::middleware('auth')->group(function () {
 
     /*
     |--------------------------------------------------------------------------
+    | REFERENSI MODEL PELANGGAN
+    |--------------------------------------------------------------------------
+    | Alur: kategori -> jenis -> galeri model.
+    */
+
+    Route::get('/referensi-model-pelanggan', [
+        PesananController::class,
+        'indexReferensiPelanggan',
+    ])->name('pelanggan.referensi-model.index');
+
+    Route::get('/referensi-model-pelanggan/{kategori}', [
+        PesananController::class,
+        'kategoriReferensiPelanggan',
+    ])->whereIn('kategori', [
+        'kebaya',
+        'dress',
+        'perbaikan',
+    ])->name('pelanggan.referensi-model.kategori');
+
+    Route::get('/referensi-model-pelanggan/{kategori}/{jenis}', [
+        PesananController::class,
+        'galeriReferensiPelanggan',
+    ])->whereIn('kategori', [
+        'kebaya',
+        'dress',
+        'perbaikan',
+    ])->name('pelanggan.referensi-model.galeri');
+
+    /*
+    |--------------------------------------------------------------------------
     | PESAN JASA JAHIT PELANGGAN
     |--------------------------------------------------------------------------
     */
@@ -229,6 +258,10 @@ Route::middleware('auth')->group(function () {
             'pay',
         ])->name('pelanggan.pembayaran.pay');
 
+        /*
+        | UKURAN PELANGGAN
+        */
+
         Route::get('/ukuran-saya', [
             PelangganUkuranController::class,
             'index',
@@ -248,6 +281,10 @@ Route::middleware('auth')->group(function () {
             PelangganUkuranController::class,
             'destroy',
         ])->name('pelanggan.ukuran.destroy');
+
+        /*
+        | REVISI PELANGGAN
+        */
 
         Route::get('/revisi-saya', [
             RevisiController::class,
@@ -333,10 +370,17 @@ Route::middleware('auth')->group(function () {
     |--------------------------------------------------------------------------
     */
 
+    // Halaman laporan dan filter pesanan
     Route::get('/admin/laporan', [
         LaporanController::class,
         'index',
     ])->name('admin.laporan.index');
+
+    // Export laporan pesanan ke PDF
+    Route::get('/admin/laporan/pdf', [
+        LaporanController::class,
+        'exportPdf',
+    ])->name('admin.laporan.pdf');
 
     /*
     |--------------------------------------------------------------------------
@@ -357,7 +401,9 @@ Route::middleware('auth')->group(function () {
 
     Route::middleware('role:karyawan')->group(function () {
 
-        // UKURAN
+        /*
+        | UKURAN KARYAWAN
+        */
 
         Route::get('/karyawan/ukuran', [
             UkuranController::class,
@@ -384,7 +430,9 @@ Route::middleware('auth')->group(function () {
             'update',
         ])->name('karyawan.ukuran.update');
 
-        // REVISI KARYAWAN
+        /*
+        | REVISI KARYAWAN
+        */
 
         Route::get('/karyawan/revisi', [
             KaryawanRevisiController::class,
@@ -416,7 +464,9 @@ Route::middleware('auth')->group(function () {
             'destroy',
         ])->name('karyawan.revisi.destroy');
 
-        // STATUS PENGERJAAN KARYAWAN
+        /*
+        | STATUS PENGERJAAN KARYAWAN
+        */
 
         Route::get('/karyawan/pengerjaan', [
             KaryawanStatusPengerjaanController::class,

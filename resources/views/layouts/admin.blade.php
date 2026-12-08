@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -52,9 +53,7 @@
             min-height: 100vh;
         }
 
-        /* =========================
-           SIDEBAR
-        ========================= */
+        /* SIDEBAR */
         .sidebar {
             position: fixed;
             inset: 0 auto 0 0;
@@ -239,9 +238,7 @@
             color: white;
         }
 
-        /* =========================
-           KONTEN UTAMA
-        ========================= */
+        /* KONTEN UTAMA */
         .main {
             min-width: 0;
             min-height: 100vh;
@@ -309,9 +306,7 @@
             display: none;
         }
 
-        /* =========================
-           RESPONSIVE TABLET
-        ========================= */
+        /* RESPONSIVE TABLET */
         @media (max-width: 1000px) {
             :root {
                 --sidebar-width: 245px;
@@ -326,9 +321,7 @@
             }
         }
 
-        /* =========================
-           RESPONSIVE MOBILE
-        ========================= */
+        /* RESPONSIVE MOBILE */
         @media (max-width: 800px) {
             .sidebar {
                 width: 265px;
@@ -421,7 +414,7 @@
             }
         }
 
-        /* Tempatkan CSS halaman turunan setelah CSS layout */
+        /* CSS HALAMAN TURUNAN */
         @yield('styles')
     </style>
 </head>
@@ -445,6 +438,8 @@
         <div class="menu-heading">Menu Utama</div>
 
         <ul class="menu">
+
+            {{-- DASHBOARD --}}
             <li>
                 <a href="{{ route('admin.dashboard') }}"
                    class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
@@ -453,6 +448,7 @@
                 </a>
             </li>
 
+            {{-- DATA PELANGGAN --}}
             <li>
                 <a href="{{ route('admin.pelanggan.index') }}"
                    class="{{ request()->routeIs('admin.pelanggan.*') ? 'active' : '' }}">
@@ -461,6 +457,7 @@
                 </a>
             </li>
 
+            {{-- DATA PESANAN --}}
             <li>
                 <a href="{{ route('admin.pesanan.index') }}"
                    class="{{ request()->routeIs('admin.pesanan.*') ? 'active' : '' }}">
@@ -469,6 +466,7 @@
                 </a>
             </li>
 
+            {{-- DATA UKURAN --}}
             <li>
                 <a href="{{ url('/admin/ukuran') }}"
                    class="{{ request()->is('admin/ukuran*') ? 'active' : '' }}">
@@ -477,6 +475,7 @@
                 </a>
             </li>
 
+            {{-- REFERENSI MODEL --}}
             <li>
                 <a href="{{ url('/admin/referensi-model') }}"
                    class="{{ request()->is('admin/referensi-model*') ? 'active' : '' }}">
@@ -485,6 +484,7 @@
                 </a>
             </li>
 
+            {{-- PEMBAYARAN --}}
             <li>
                 <a href="{{ route('admin.pembayaran.index') }}"
                    class="{{ request()->routeIs('admin.pembayaran.*') ? 'active' : '' }}">
@@ -493,6 +493,7 @@
                 </a>
             </li>
 
+            {{-- STATUS PENGERJAAN --}}
             <li>
                 <a href="{{ url('/admin/status-pengerjaan') }}"
                    class="{{ request()->is('admin/status-pengerjaan*') ? 'active' : '' }}">
@@ -500,6 +501,16 @@
                     <span>Status Pengerjaan</span>
                 </a>
             </li>
+
+            {{-- LAPORAN PESANAN --}}
+            <li>
+                <a href="{{ route('admin.laporan.index') }}"
+                   class="{{ request()->routeIs('admin.laporan.*') ? 'active' : '' }}">
+                    <i class="fa-solid fa-file-lines"></i>
+                    <span>Laporan Pesanan</span>
+                </a>
+            </li>
+
         </ul>
 
         <div class="menu-divider"></div>
@@ -556,8 +567,6 @@
         </header>
 
         @yield('content')
-        {{-- Script dari masing-masing halaman --}}
-    @yield('scripts')
 
     </main>
 </div>
@@ -597,8 +606,10 @@
             closeAdminSidebar();
         }
     });
-
-    @yield('scripts')
 </script>
+
+{{-- Script halaman turunan --}}
+@yield('scripts')
+
 </body>
 </html>

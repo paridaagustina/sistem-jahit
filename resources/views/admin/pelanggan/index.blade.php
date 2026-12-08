@@ -139,13 +139,13 @@
         position: relative;
         z-index: 2;
         flex-shrink: 0;
-        background: #fffaf7;
+        background: #8d5f65;
         color: var(--customer-primary-dark);
         box-shadow: 0 5px 15px rgba(76, 43, 43, .09);
     }
 
     .btn-add:hover {
-        background: #fff;
+        background: #89595f;
         transform: translateY(-2px);
         box-shadow: 0 8px 20px rgba(76, 43, 43, .14);
     }

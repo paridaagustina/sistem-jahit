@@ -1,4 +1,5 @@
- @extends('layouts.pelanggan')
+
+@extends('layouts.pelanggan')
 
 @section('title', 'Ukuran Saya - JAITIN')
 @section('page-title', 'Ukuran Saya')
@@ -122,6 +123,7 @@
         display: block;
         width: 100%;
         min-width: 0;
+        box-sizing: border-box;
         padding: 11px 12px;
         border: 1px solid #e8d9d3;
         border-radius: 10px;
@@ -142,6 +144,10 @@
         color: #b5a39d;
     }
 
+    .ukuran-field input.is-invalid {
+        border-color: #dc6b73;
+    }
+
     .ukuran-field small {
         display: block;
         margin-top: 5px;
@@ -149,8 +155,13 @@
         font-size: 11px;
     }
 
+    .ukuran-error {
+        color: #c44d56 !important;
+    }
+
     .ukuran-actions {
         display: flex;
+        flex-wrap: wrap;
         gap: 9px;
         margin-top: 22px;
     }
@@ -283,10 +294,14 @@
         background: #fffaf7;
     }
 
-    .ukuran-table .aksi-cell {
+    .aksi-cell {
         display: flex;
         gap: 6px;
         align-items: center;
+    }
+
+    .aksi-cell form {
+        margin: 0;
     }
 
     .ukuran-table .btn-ukuran {
@@ -379,6 +394,7 @@
 
 @section('content')
 <div class="ukuran-page">
+
     <div class="ukuran-hero">
         <h2>Ukuran tubuh, jahitan lebih pas ✨</h2>
         <p>
@@ -411,7 +427,10 @@
     @endif
 
     <div class="ukuran-layout">
+
+        {{-- FORM UKURAN --}}
         <section class="ukuran-card">
+
             <div class="ukuran-card-header">
                 <div class="ukuran-icon">📏</div>
                 <div>
@@ -420,10 +439,15 @@
                 </div>
             </div>
 
-            <form id="form-ukuran" action="{{ route('pelanggan.ukuran.store') }}" method="POST">
+            <form
+                id="form-ukuran"
+                action="{{ route('pelanggan.ukuran.store') }}"
+                method="POST"
+            >
                 @csrf
 
                 <div class="ukuran-form-grid">
+
                     <div class="ukuran-field full">
                         <label for="tanggal">Tanggal pencatatan *</label>
                         <input
@@ -432,51 +456,101 @@
                             id="tanggal"
                             value="{{ old('tanggal', now()->format('Y-m-d')) }}"
                             required
+                            class="@error('tanggal') is-invalid @enderror"
                         >
+                        @error('tanggal')
+                            <small class="ukuran-error">{{ $message }}</small>
+                        @enderror
                     </div>
 
                     <div class="ukuran-field">
                         <label for="panjang_baju">Panjang baju (cm)</label>
-                        <input type="number" step="0.1" min="0.1" max="500"
-                            name="panjang_baju" id="panjang_baju"
-                            value="{{ old('panjang_baju') }}" placeholder="Contoh: 70">
+                        <input
+                            type="number"
+                            step="0.01"
+                            min="0.01"
+                            max="500"
+                            name="panjang_baju"
+                            id="panjang_baju"
+                            value="{{ old('panjang_baju') }}"
+                            placeholder="Contoh: 70"
+                        >
                     </div>
 
                     <div class="ukuran-field">
                         <label for="lebar_bahu">Lebar bahu (cm)</label>
-                        <input type="number" step="0.1" min="0.1" max="200"
-                            name="lebar_bahu" id="lebar_bahu"
-                            value="{{ old('lebar_bahu') }}" placeholder="Contoh: 42">
+                        <input
+                            type="number"
+                            step="0.01"
+                            min="0.01"
+                            max="200"
+                            name="lebar_bahu"
+                            id="lebar_bahu"
+                            value="{{ old('lebar_bahu') }}"
+                            placeholder="Contoh: 42"
+                        >
                     </div>
 
                     <div class="ukuran-field">
                         <label for="lingkar_dada">Lingkar dada (cm)</label>
-                        <input type="number" step="0.1" min="0.1" max="300"
-                            name="lingkar_dada" id="lingkar_dada"
-                            value="{{ old('lingkar_dada') }}" placeholder="Contoh: 92">
+                        <input
+                            type="number"
+                            step="0.01"
+                            min="0.01"
+                            max="300"
+                            name="lingkar_dada"
+                            id="lingkar_dada"
+                            value="{{ old('lingkar_dada') }}"
+                            placeholder="Contoh: 92"
+                        >
                     </div>
 
                     <div class="ukuran-field">
                         <label for="lingkar_pinggang">Lingkar pinggang (cm)</label>
-                        <input type="number" step="0.1" min="0.1" max="300"
-                            name="lingkar_pinggang" id="lingkar_pinggang"
-                            value="{{ old('lingkar_pinggang') }}" placeholder="Contoh: 78">
+                        <input
+                            type="number"
+                            step="0.01"
+                            min="0.01"
+                            max="300"
+                            name="lingkar_pinggang"
+                            id="lingkar_pinggang"
+                            value="{{ old('lingkar_pinggang') }}"
+                            placeholder="Contoh: 78"
+                        >
                     </div>
 
                     <div class="ukuran-field full">
                         <label for="lingkar_lengan">Lingkar lengan (cm)</label>
-                        <input type="number" step="0.1" min="0.1" max="200"
-                            name="lingkar_lengan" id="lingkar_lengan"
-                            value="{{ old('lingkar_lengan') }}" placeholder="Contoh: 32">
+                        <input
+                            type="number"
+                            step="0.01"
+                            min="0.01"
+                            max="200"
+                            name="lingkar_lengan"
+                            id="lingkar_lengan"
+                            value="{{ old('lingkar_lengan') }}"
+                            placeholder="Contoh: 32"
+                        >
                     </div>
+
                 </div>
 
                 <div class="ukuran-actions">
-                    <button type="submit" class="btn-ukuran btn-primary-ukuran" id="btn-submit">
-                        <span>＋</span> Simpan Ukuran
+                    <button
+                        type="submit"
+                        class="btn-ukuran btn-primary-ukuran"
+                        id="btn-submit"
+                    >
+                        ＋ Simpan Ukuran
                     </button>
-                    <button type="button" class="btn-ukuran btn-secondary-ukuran"
-                        id="btn-reset" onclick="resetFormUkuran()" style="display:none">
+
+                    <button
+                        type="button"
+                        class="btn-ukuran btn-secondary-ukuran"
+                        id="btn-reset"
+                        onclick="resetFormUkuran()"
+                        style="display: none;"
+                    >
                         Batal Edit
                     </button>
                 </div>
@@ -486,18 +560,25 @@
                 💡 <strong>Tips:</strong> Ukur tubuh menggunakan pita ukur dan pastikan
                 pita tidak terlalu ketat. Isi setidaknya satu ukuran tubuh.
             </div>
+
         </section>
 
+        {{-- RIWAYAT UKURAN --}}
         <section class="ukuran-card">
+
             <div class="ukuran-history-top">
                 <div>
                     <h3>Riwayat Ukuran</h3>
                     <p>Catatan ukuran tubuh yang sudah kamu simpan.</p>
                 </div>
-                <span class="ukuran-count">{{ $ukuran->count() }} catatan</span>
+
+                <span class="ukuran-count">
+                    {{ $ukuran->count() }} catatan
+                </span>
             </div>
 
             @if($ukuran->isNotEmpty())
+
                 <div class="ukuran-table-wrap">
                     <table class="ukuran-table">
                         <thead>
@@ -511,19 +592,23 @@
                                 <th>Aksi</th>
                             </tr>
                         </thead>
+
                         <tbody>
                             @foreach($ukuran as $item)
                                 <tr>
                                     <td>
                                         {{ \Illuminate\Support\Carbon::parse($item->tanggal)->format('d M Y') }}
                                     </td>
+
                                     <td>{{ $item->panjang_baju ?? '—' }} cm</td>
                                     <td>{{ $item->lebar_bahu ?? '—' }} cm</td>
                                     <td>{{ $item->lingkar_dada ?? '—' }} cm</td>
                                     <td>{{ $item->lingkar_pinggang ?? '—' }} cm</td>
                                     <td>{{ $item->lingkar_lengan ?? '—' }} cm</td>
+
                                     <td>
                                         <div class="aksi-cell">
+
                                             <button
                                                 type="button"
                                                 class="btn-ukuran btn-edit-ukuran"
@@ -535,17 +620,26 @@
                                                 data-lingkar_dada="{{ $item->lingkar_dada }}"
                                                 data-lingkar_pinggang="{{ $item->lingkar_pinggang }}"
                                                 data-lingkar_lengan="{{ $item->lingkar_lengan }}"
-                                            >Edit</button>
+                                            >
+                                                Edit
+                                            </button>
 
-                                            <form action="{{ route('pelanggan.ukuran.destroy', $item->id_ukuran) }}"
+                                            <form
+                                                action="{{ route('pelanggan.ukuran.destroy', $item->id_ukuran) }}"
                                                 method="POST"
-                                                onsubmit="return confirm('Yakin ingin menghapus catatan ukuran ini?')">
+                                                onsubmit="return confirm('Yakin ingin menghapus catatan ukuran ini?')"
+                                            >
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit" class="btn-ukuran btn-delete-ukuran">
+
+                                                <button
+                                                    type="submit"
+                                                    class="btn-ukuran btn-delete-ukuran"
+                                                >
                                                     Hapus
                                                 </button>
                                             </form>
+
                                         </div>
                                     </td>
                                 </tr>
@@ -553,7 +647,9 @@
                         </tbody>
                     </table>
                 </div>
+
             @else
+
                 <div class="ukuran-empty">
                     <div class="empty-icon">📐</div>
                     <h4>Belum ada ukuran tersimpan</h4>
@@ -562,8 +658,11 @@
                         Catatan yang kamu simpan akan tampil di bagian ini.
                     </p>
                 </div>
+
             @endif
+
         </section>
+
     </div>
 </div>
 @endsection
@@ -571,13 +670,21 @@
 @section('scripts')
 <script>
     const formUkuran = document.getElementById('form-ukuran');
+
     const formUkuranDefaultAction = @json(route('pelanggan.ukuran.store'));
+    const formUkuranUpdateBase = @json(url('/ukuran-saya'));
+
+    const formTitle = document.getElementById('form-title');
+    const submitButton = document.getElementById('btn-submit');
+    const resetButton = document.getElementById('btn-reset');
 
     function editUkuran(button) {
         const data = button.dataset;
 
-        formUkuran.action = @json(url('/ukuran-saya')) + '/' + encodeURIComponent(data.id);
+        // Ubah action form menjadi URL update
+        formUkuran.action = formUkuranUpdateBase + '/' + encodeURIComponent(data.id);
 
+        // Tambahkan method PUT
         let methodInput = formUkuran.querySelector('input[name="_method"]');
 
         if (!methodInput) {
@@ -589,36 +696,56 @@
 
         methodInput.value = 'PUT';
 
-        document.getElementById('form-title').textContent = 'Edit Ukuran';
-        document.getElementById('btn-submit').innerHTML = '✓ Perbarui Ukuran';
-        document.getElementById('btn-reset').style.display = 'inline-flex';
-
-        ['tanggal', 'panjang_baju', 'lebar_bahu', 'lingkar_dada',
-         'lingkar_pinggang', 'lingkar_lengan'].forEach(function(field) {
+        // Isi form berdasarkan data yang dipilih
+        [
+            'tanggal',
+            'panjang_baju',
+            'lebar_bahu',
+            'lingkar_dada',
+            'lingkar_pinggang',
+            'lingkar_lengan'
+        ].forEach(function(field) {
             document.getElementById(field).value = data[field] || '';
         });
 
-        document.getElementById('form-title').scrollIntoView({
+        // Ubah tampilan tombol dan judul
+        formTitle.textContent = 'Edit Ukuran';
+        submitButton.innerHTML = '✓ Perbarui Ukuran';
+        resetButton.style.display = 'inline-flex';
+
+        // Gulir ke formulir
+        formTitle.scrollIntoView({
             behavior: 'smooth',
             block: 'center'
         });
     }
 
     function resetFormUkuran() {
-        formUkuran.reset();
+        // Kembalikan action ke route store
         formUkuran.action = formUkuranDefaultAction;
 
+        // Hapus method PUT
         const methodInput = formUkuran.querySelector('input[name="_method"]');
+
         if (methodInput) {
             methodInput.remove();
         }
 
-        document.getElementById('tanggal').value =
-            new Date().toLocaleDateString('en-CA');
+        // Kosongkan formulir
+        formUkuran.reset();
 
-        document.getElementById('form-title').textContent = 'Tambah Ukuran';
-        document.getElementById('btn-submit').innerHTML = '<span>＋</span> Simpan Ukuran';
-        document.getElementById('btn-reset').style.display = 'none';
+        // Kembalikan tanggal ke hari ini
+        const today = new Date();
+        const localDate = new Date(
+            today.getTime() - today.getTimezoneOffset() * 60000
+        ).toISOString().slice(0, 10);
+
+        document.getElementById('tanggal').value = localDate;
+
+        // Kembalikan tampilan awal
+        formTitle.textContent = 'Tambah Ukuran';
+        submitButton.innerHTML = '＋ Simpan Ukuran';
+        resetButton.style.display = 'none';
     }
 </script>
 @endsection

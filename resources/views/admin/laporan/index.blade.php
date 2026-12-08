@@ -1,944 +1,483 @@
-<!DOCTYPE html>
-<html lang="id">
 
-<head>
-    <meta charset="UTF-8">
+@extends('layouts.admin')
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+@section('title', 'Laporan Pesanan - JAITIN')
+@section('page-title', 'Laporan Pesanan')
+@section('page-description', 'Melihat dan memfilter laporan pesanan JAITIN.')
 
-    <title>Laporan - Jaitin</title>
+@section('styles')
+<style>
+    .report-page {
+        color: #4b3832;
+    }
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
+    .report-page * {
+        box-sizing: border-box;
+    }
+
+    /* RINGKASAN */
+    .report-stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+        margin-bottom: 25px;
+    }
+
+    .report-stat-card {
+        padding: 22px;
+        border: 1px solid #eadbd2;
+        border-radius: 16px;
+        background: #fffaf6;
+        box-shadow: 0 4px 12px rgba(120, 90, 80, .05);
+    }
+
+    .report-stat-card p {
+        margin-bottom: 8px;
+        color: #927f7b;
+        font-size: 13px;
+    }
+
+    .report-stat-card h2 {
+        color: #4b3832;
+        font-size: 24px;
+        font-weight: 700;
+    }
+
+    /* FILTER */
+    .report-filter {
+        padding: 23px;
+        margin-bottom: 25px;
+        border: 1px solid #eadbd2;
+        border-radius: 16px;
+        background: #fffaf6;
+        box-shadow: 0 4px 12px rgba(120, 90, 80, .05);
+    }
+
+    .report-filter h2 {
+        margin-bottom: 18px;
+        color: #4b3832;
+        font-size: 18px;
+    }
+
+    .report-filter-form {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr auto auto;
+        gap: 12px;
+        align-items: end;
+    }
+
+    .report-form-group label {
+        display: block;
+        margin-bottom: 7px;
+        color: #806e69;
+        font-size: 13px;
+    }
+
+    .report-form-group input,
+    .report-form-group select {
+        width: 100%;
+        min-height: 41px;
+        padding: 10px 12px;
+        border: 1px solid #decac0;
+        border-radius: 8px;
+        outline: none;
+        background: white;
+        color: #4b3832;
+        font-family: inherit;
+        font-size: 13px;
+    }
+
+    .report-form-group input:focus,
+    .report-form-group select:focus {
+        border-color: #b8898d;
+    }
+
+    .report-btn-filter,
+    .report-btn-reset,
+    .report-btn-pdf {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 41px;
+        padding: 10px 18px;
+        border: none;
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 13px;
+        text-decoration: none;
+        cursor: pointer;
+        transition: .2s ease;
+        white-space: nowrap;
+    }
+
+    .report-btn-filter {
+        background: #b8898d;
+        color: white;
+    }
+
+    .report-btn-filter:hover {
+        background: #9f7378;
+        color: white;
+    }
+
+    .report-btn-reset {
+        background: #ead6ca;
+        color: #5d4843;
+    }
+
+    .report-btn-reset:hover {
+        background: #dfc8ba;
+        color: #5d4843;
+    }
+
+    .report-btn-pdf {
+        background: #b8898d;
+        color: white;
+    }
+
+    .report-btn-pdf:hover {
+        background: #9f7378;
+        color: white;
+    }
+
+    /* TABEL LAPORAN */
+    .report-table-box {
+        padding: 24px;
+        overflow: hidden;
+        border: 1px solid #eadbd2;
+        border-radius: 16px;
+        background: #fffaf6;
+        box-shadow: 0 4px 12px rgba(120, 90, 80, .05);
+    }
+
+    .report-table-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .report-table-header h2 {
+        color: #4b3832;
+        font-size: 19px;
+    }
+
+    .report-table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .report-table {
+        width: 100%;
+        min-width: 1000px;
+        border-collapse: collapse;
+    }
+
+    .report-table th {
+        padding: 13px;
+        background: #ead6ca;
+        color: #5d4843;
+        text-align: left;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+
+    .report-table td {
+        padding: 13px;
+        border-bottom: 1px solid #eee0d8;
+        color: #5d4843;
+        font-size: 13px;
+        vertical-align: middle;
+    }
+
+    .report-table tbody tr:hover {
+        background: #fcf5f0;
+    }
+
+    /* STATUS */
+    .report-status {
+        display: inline-block;
+        padding: 6px 10px;
+        border-radius: 20px;
+        font-size: 11px;
+        white-space: nowrap;
+    }
+
+    .report-status-menunggu {
+        background: #f5e8d8;
+        color: #8a6845;
+    }
+
+    .report-status-proses {
+        background: #eee0e2;
+        color: #8f5d64;
+    }
+
+    .report-status-selesai {
+        background: #e5f1e5;
+        color: #557558;
+    }
+
+    .report-status-diambil {
+        background: #e1e9f1;
+        color: #536b80;
+    }
+
+    .report-empty {
+        padding: 30px !important;
+        color: #927477 !important;
+        text-align: center;
+    }
+
+    .report-empty i {
+        display: block;
+        margin-bottom: 10px;
+        font-size: 25px;
+    }
+
+    .report-empty p {
+        margin: 0;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1100px) {
+        .report-filter-form {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
-        body {
-            background: #f8f1eb;
-            color: #4b3832;
+        .report-stats {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 600px) {
+        .report-stats {
+            grid-template-columns: 1fr;
         }
 
-        .layout {
-            display: flex;
-            min-height: 100vh;
+        .report-filter-form {
+            grid-template-columns: 1fr;
         }
 
-        /* =========================
-           SIDEBAR
-        ========================= */
-
-        .sidebar {
-            width: 250px;
-            background: #b8898d;
-            color: white;
-            padding: 25px 18px;
-            flex-shrink: 0;
+        .report-table-box {
+            padding: 16px;
         }
 
-        .logo-area {
-            text-align: center;
-            margin-bottom: 35px;
+        .report-filter {
+            padding: 17px;
         }
 
-        .logo-circle {
-            width: 75px;
-            height: 75px;
-            margin: auto;
-            border-radius: 50%;
-            background: #fffaf5;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            overflow: hidden;
+        .report-table-header {
+            align-items: flex-start;
+            flex-direction: column;
         }
 
-        .logo-circle img {
-            width: 65px;
-            height: 65px;
-            object-fit: contain;
-        }
-
-        .brand {
-            margin-top: 10px;
-            font-size: 22px;
-            font-weight: bold;
-        }
-
-        .menu {
-            list-style: none;
-        }
-
-        .menu li {
-            margin-bottom: 8px;
-        }
-
-        .menu a {
-            display: block;
-
-            padding: 13px 15px;
-
-            color: white;
-            text-decoration: none;
-
-            border-radius: 10px;
-
-            transition: 0.2s;
-        }
-
-        .menu a:hover,
-        .menu a.active {
-            background: #9f7378;
-        }
-
-        /* =========================
-           LOGOUT
-        ========================= */
-
-        .logout {
-            margin-top: 30px;
-        }
-
-        .logout button {
+        .report-btn-pdf {
             width: 100%;
-
-            border: none;
-
-            background: #8f666b;
-            color: white;
-
-            padding: 12px;
-
-            border-radius: 10px;
-
-            cursor: pointer;
-
-            font-size: 14px;
         }
+    }
+</style>
+@endsection
 
-        .logout button:hover {
-            background: #79545a;
-        }
+@section('content')
 
-        /* =========================
-           MAIN
-        ========================= */
+<div class="report-page">
 
-        .main {
-            flex: 1;
+    {{-- RINGKASAN LAPORAN --}}
+    <section class="report-stats">
 
-            padding: 30px 35px;
-
-            min-width: 0;
-        }
-
-        .topbar {
-            display: flex;
-
-            justify-content: space-between;
-            align-items: center;
-
-            margin-bottom: 25px;
-        }
-
-        .topbar h1 {
-            font-size: 28px;
-
-            color: #4b3832;
-        }
-
-        .topbar p {
-            margin-top: 6px;
-
-            color: #806e69;
-        }
-
-        .admin-info {
-            background: #fffaf5;
-
-            padding: 10px 18px;
-
-            border-radius: 20px;
-
-            color: #8e6268;
-
-            border: 1px solid #ead6ca;
-        }
-
-        /* =========================
-           STATISTIK
-        ========================= */
-
-        .stats {
-            display: grid;
-
-            grid-template-columns:
-                repeat(3, 1fr);
-
-            gap: 18px;
-
-            margin-bottom: 25px;
-        }
-
-        .stat-card {
-            background: #fffaf5;
-
-            border: 1px solid #ead6ca;
-
-            border-radius: 15px;
-
-            padding: 20px;
-
-            box-shadow:
-                0 4px 12px
-                rgba(120, 90, 80, 0.06);
-        }
-
-        .stat-card p {
-            color: #806e69;
-
-            font-size: 14px;
-
-            margin-bottom: 8px;
-        }
-
-        .stat-card h2 {
-            color: #4b3832;
-
-            font-size: 24px;
-        }
-
-        /* =========================
-           FILTER
-        ========================= */
-
-        .filter-box {
-            background: #fffaf5;
-
-            border: 1px solid #ead6ca;
-
-            border-radius: 15px;
-
-            padding: 22px;
-
-            margin-bottom: 25px;
-
-            box-shadow:
-                0 4px 12px
-                rgba(120, 90, 80, 0.06);
-        }
-
-        .filter-box h2 {
-            font-size: 19px;
-
-            margin-bottom: 18px;
-        }
-
-        .filter-form {
-            display: grid;
-
-            grid-template-columns:
-                1fr 1fr 1fr auto auto;
-
-            gap: 12px;
-
-            align-items: end;
-        }
-
-        .form-group label {
-            display: block;
-
-            font-size: 13px;
-
-            margin-bottom: 7px;
-
-            color: #806e69;
-        }
-
-        .form-group input,
-        .form-group select {
-            width: 100%;
-
-            padding: 10px 12px;
-
-            border: 1px solid #decac0;
-
-            border-radius: 8px;
-
-            background: white;
-
-            color: #4b3832;
-
-            outline: none;
-        }
-
-        .form-group input:focus,
-        .form-group select:focus {
-            border-color: #b8898d;
-        }
-
-        .btn-filter {
-            border: none;
-
-            background: #b8898d;
-
-            color: white;
-
-            padding: 10px 18px;
-
-            border-radius: 8px;
-
-            cursor: pointer;
-        }
-
-        .btn-filter:hover {
-            background: #9f7378;
-        }
-
-        .btn-reset {
-            background: #ead6ca;
-
-            color: #5d4843;
-
-            padding: 10px 18px;
-
-            border-radius: 8px;
-
-            text-decoration: none;
-
-            display: inline-block;
-        }
-
-        .btn-reset:hover {
-            background: #dfc8ba;
-        }
-
-        /* =========================
-           TABLE
-        ========================= */
-
-        .table-box {
-            background: #fffaf5;
-
-            border: 1px solid #ead6ca;
-
-            border-radius: 15px;
-
-            padding: 25px;
-
-            box-shadow:
-                0 4px 12px
-                rgba(120, 90, 80, 0.06);
-
-            overflow-x: auto;
-        }
-
-        .table-header {
-            display: flex;
-
-            justify-content: space-between;
-            align-items: center;
-
-            margin-bottom: 20px;
-        }
-
-        .table-header h2 {
-            font-size: 20px;
-        }
-
-        table {
-            width: 100%;
-
-            border-collapse: collapse;
-
-            min-width: 1000px;
-        }
-
-        th {
-            background: #ead6ca;
-
-            color: #5d4843;
-
-            padding: 13px;
-
-            text-align: left;
-
-            font-size: 14px;
-
-            white-space: nowrap;
-        }
-
-        td {
-            padding: 13px;
-
-            border-bottom:
-                1px solid #eee0d8;
-
-            font-size: 14px;
-
-            vertical-align: middle;
-        }
-
-        tr:hover {
-            background: #fcf5f0;
-        }
-
-        /* =========================
-           STATUS
-        ========================= */
-
-        .status {
-            display: inline-block;
-
-            padding: 6px 10px;
-
-            border-radius: 20px;
-
-            font-size: 12px;
-
-            white-space: nowrap;
-        }
-
-        .status-menunggu {
-            background: #f5e8d8;
-
-            color: #8a6845;
-        }
-
-        .status-proses {
-            background: #eee0e2;
-
-            color: #8f5d64;
-        }
-
-        .status-selesai {
-            background: #e5f1e5;
-
-            color: #557558;
-        }
-
-        .status-diambil {
-            background: #e1e9f1;
-
-            color: #536b80;
-        }
-
-        .empty {
-            text-align: center;
-
-            padding: 30px;
-
-            color: #927477;
-        }
-
-        /* =========================
-           RESPONSIVE
-        ========================= */
-
-        @media (max-width: 1000px) {
-
-            .filter-form {
-                grid-template-columns: 1fr 1fr;
-            }
-
-            .stats {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 768px) {
-
-            .layout {
-                display: block;
-            }
-
-            .sidebar {
-                width: 100%;
-            }
-
-            .main {
-                padding: 20px;
-            }
-
-            .topbar {
-                flex-direction: column;
-
-                align-items: flex-start;
-
-                gap: 15px;
-            }
-
-            .filter-form {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
-</head>
-
-
-<body>
-
-<div class="layout">
-
-    <!-- =========================
-         SIDEBAR
-    ========================= -->
-
-    <aside class="sidebar">
-
-        <div class="logo-area">
-
-            <div class="logo-circle">
-
-                <img
-                    src="{{ asset('images/logo-jaitin.png') }}"
-                    alt="Logo Jaitin"
-                >
-
-            </div>
-
-            <div class="brand">
-                Jaitin
-            </div>
-
+        <div class="report-stat-card">
+            <p>Jumlah Pesanan</p>
+            <h2>{{ $jumlahPesanan ?? 0 }}</h2>
         </div>
 
+        <div class="report-stat-card">
+            <p>Total Harga</p>
+            <h2>
+                Rp {{ number_format($totalHarga ?? 0, 0, ',', '.') }}
+            </h2>
+        </div>
 
-        <ul class="menu">
+        <div class="report-stat-card">
+            <p>Total DP</p>
+            <h2>
+                Rp {{ number_format($totalDp ?? 0, 0, ',', '.') }}
+            </h2>
+        </div>
 
-            <li>
-                <a href="{{ route('admin.dashboard') }}">
-                    Dashboard
-                </a>
-            </li>
+    </section>
 
-            <li>
-                <a href="{{ route('admin.pelanggan.index') }}">
-                    Data Pelanggan
-                </a>
-            </li>
+    {{-- FILTER LAPORAN --}}
+    <section class="report-filter">
 
-            <li>
-                <a href="{{ route('admin.pesanan.index') }}">
-                    Data Pesanan
-                </a>
-            </li>
+        <h2>Filter Laporan</h2>
 
-            <li>
-                <a href="#">
-                    Data Ukuran
-                </a>
-            </li>
+        <form
+            action="{{ route('admin.laporan.index') }}"
+            method="GET"
+            class="report-filter-form"
+        >
 
-            <li>
-                <a href="#">
-                    Referensi Model
-                </a>
-            </li>
+            <div class="report-form-group">
+                <label for="tanggal_mulai">Tanggal Mulai</label>
 
-            <li>
-                <a href="#">
-                    Pembayaran
-                </a>
-            </li>
-
-            <li>
-                <a href="#">
-                    Status Pengerjaan
-                </a>
-            </li>
-
-            <li>
-                <a
-                    href="{{ route('admin.laporan.index') }}"
-                    class="active"
+                <input
+                    type="date"
+                    id="tanggal_mulai"
+                    name="tanggal_mulai"
+                    value="{{ $tanggalMulai ?? '' }}"
                 >
-                    Laporan
-                </a>
-            </li>
+            </div>
 
-        </ul>
+            <div class="report-form-group">
+                <label for="tanggal_selesai">Tanggal Selesai</label>
 
+                <input
+                    type="date"
+                    id="tanggal_selesai"
+                    name="tanggal_selesai"
+                    value="{{ $tanggalSelesai ?? '' }}"
+                >
+            </div>
 
-        <!-- LOGOUT -->
+            <div class="report-form-group">
+                <label for="status">Status Pesanan</label>
 
-        <div class="logout">
+                <select name="status" id="status">
 
-            <form
-                action="{{ route('logout') }}"
-                method="POST"
+                    <option value="">Semua Status</option>
+
+                    <option value="Menunggu"
+                        {{ ($status ?? '') == 'Menunggu' ? 'selected' : '' }}>
+                        Menunggu
+                    </option>
+
+                    <option value="Diproses"
+                        {{ ($status ?? '') == 'Diproses' ? 'selected' : '' }}>
+                        Diproses
+                    </option>
+
+                    <option value="Selesai"
+                        {{ ($status ?? '') == 'Selesai' ? 'selected' : '' }}>
+                        Selesai
+                    </option>
+
+                    <option value="Diambil"
+                        {{ ($status ?? '') == 'Diambil' ? 'selected' : '' }}>
+                        Diambil
+                    </option>
+
+                </select>
+            </div>
+
+            <button type="submit" class="report-btn-filter">
+                <i class="fa-solid fa-filter"></i>
+                &nbsp; Filter
+            </button>
+
+            <a
+                href="{{ route('admin.laporan.index') }}"
+                class="report-btn-reset"
             >
+                <i class="fa-solid fa-rotate-left"></i>
+                &nbsp; Reset
+            </a>
 
-                @csrf
+        </form>
 
-                <button type="submit">
-                    Logout
-                </button>
+    </section>
 
-            </form>
+    {{-- TABEL LAPORAN --}}
+    <section class="report-table-box">
 
-        </div>
-
-    </aside>
-
-
-    <!-- =========================
-         MAIN
-    ========================= -->
-
-    <main class="main">
-
-        <!-- TOPBAR -->
-
-        <div class="topbar">
-
-            <div>
-
-                <h1>
-                    Laporan
-                </h1>
-
-                <p>
-                    Melihat dan memfilter laporan pesanan Jaitin.
-                </p>
-
-            </div>
-
-
-            <div class="admin-info">
-
-                {{ Auth::user()->nama ?? 'Admin' }}
-
-            </div>
-
-        </div>
-
-
-        <!-- =========================
-             STATISTIK
-        ========================= -->
-
-        <div class="stats">
-
-            <div class="stat-card">
-
-                <p>
-                    Jumlah Pesanan
-                </p>
-
-                <h2>
-                    {{ $jumlahPesanan }}
-                </h2>
-
-            </div>
-
-
-            <div class="stat-card">
-
-                <p>
-                    Total Harga
-                </p>
-
-                <h2>
-                    Rp {{ number_format(
-                        $totalHarga ?? 0,
-                        0,
-                        ',',
-                        '.'
-                    ) }}
-                </h2>
-
-            </div>
-
-
-            <div class="stat-card">
-
-                <p>
-                    Total DP
-                </p>
-
-                <h2>
-                    Rp {{ number_format(
-                        $totalDp ?? 0,
-                        0,
-                        ',',
-                        '.'
-                    ) }}
-                </h2>
-
-            </div>
-
-        </div>
-
-
-        <!-- =========================
-             FILTER
-        ========================= -->
-
-        <div class="filter-box">
+        <div class="report-table-header">
 
             <h2>
-                Filter Laporan
+                <i class="fa-solid fa-file-lines"></i>
+                Laporan Pesanan
             </h2>
 
-
-            <form
-                action="{{ route('admin.laporan.index') }}"
-                method="GET"
-                class="filter-form"
+            {{-- TOMBOL EXPORT PDF --}}
+            <a
+                href="{{ route('admin.laporan.pdf', request()->query()) }}"
+                class="report-btn-pdf"
             >
-
-                <!-- TANGGAL MULAI -->
-
-                <div class="form-group">
-
-                    <label>
-                        Tanggal Mulai
-                    </label>
-
-                    <input
-                        type="date"
-                        name="tanggal_mulai"
-                        value="{{ $tanggalMulai }}"
-                    >
-
-                </div>
-
-
-                <!-- TANGGAL SELESAI -->
-
-                <div class="form-group">
-
-                    <label>
-                        Tanggal Selesai
-                    </label>
-
-                    <input
-                        type="date"
-                        name="tanggal_selesai"
-                        value="{{ $tanggalSelesai }}"
-                    >
-
-                </div>
-
-
-                <!-- STATUS -->
-
-                <div class="form-group">
-
-                    <label>
-                        Status Pesanan
-                    </label>
-
-                    <select name="status">
-
-                        <option value="">
-                            Semua Status
-                        </option>
-
-                        <option
-                            value="Menunggu"
-                            {{ $status == 'Menunggu' ? 'selected' : '' }}
-                        >
-                            Menunggu
-                        </option>
-
-                        <option
-                            value="Diproses"
-                            {{ $status == 'Diproses' ? 'selected' : '' }}
-                        >
-                            Diproses
-                        </option>
-
-                        <option
-                            value="Selesai"
-                            {{ $status == 'Selesai' ? 'selected' : '' }}
-                        >
-                            Selesai
-                        </option>
-
-                        <option
-                            value="Diambil"
-                            {{ $status == 'Diambil' ? 'selected' : '' }}
-                        >
-                            Diambil
-                        </option>
-
-                    </select>
-
-                </div>
-
-
-                <!-- FILTER -->
-
-                <button
-                    type="submit"
-                    class="btn-filter"
-                >
-                    Filter
-                </button>
-
-
-                <!-- RESET -->
-
-                <a
-                    href="{{ route('admin.laporan.index') }}"
-                    class="btn-reset"
-                >
-                    Reset
-                </a>
-
-            </form>
+                <i class="fa-solid fa-file-pdf"></i>
+                &nbsp; Unduh PDF
+            </a>
 
         </div>
 
+        <div class="report-table-wrapper">
 
-        <!-- =========================
-             DATA LAPORAN
-        ========================= -->
-
-        <div class="table-box">
-
-            <div class="table-header">
-
-                <h2>
-                    Laporan Pesanan
-                </h2>
-
-            </div>
-
-
-            <table>
+            <table class="report-table">
 
                 <thead>
-
                     <tr>
-
-                        <th>
-                            No
-                        </th>
-
-                        <th>
-                            Pelanggan
-                        </th>
-
-                        <th>
-                            Jenis Pakaian
-                        </th>
-
-                        <th>
-                            Jumlah
-                        </th>
-
-                        <th>
-                            Tanggal Pesan
-                        </th>
-
-                        <th>
-                            Estimasi Selesai
-                        </th>
-
-                        <th>
-                            Status
-                        </th>
-
-                        <th>
-                            Total Harga
-                        </th>
-
-                        <th>
-                            DP
-                        </th>
-
+                        <th>No</th>
+                        <th>Pelanggan</th>
+                        <th>Jenis Pakaian</th>
+                        <th>Jumlah</th>
+                        <th>Tanggal Pesan</th>
+                        <th>Estimasi Selesai</th>
+                        <th>Status</th>
+                        <th>Total Harga</th>
+                        <th>DP</th>
                     </tr>
-
                 </thead>
-
 
                 <tbody>
 
                     @forelse($pesanan as $item)
 
+                        @php
+                            $statusItem = strtolower(trim(
+                                $item->status ?? ''
+                            ));
+                        @endphp
+
                         <tr>
 
-                            <td>
-                                {{ $loop->iteration }}
-                            </td>
-
+                            <td>{{ $loop->iteration }}</td>
 
                             <td>
                                 {{ $item->user->nama ?? '-' }}
                             </td>
 
-
                             <td>
                                 {{ $item->jenis_pakaian ?? '-' }}
                             </td>
-
 
                             <td>
                                 {{ $item->jumlah ?? 0 }}
                             </td>
 
-
                             <td>
-
                                 {{ $item->tanggal_pesan
-                                    ? \Carbon\Carbon::parse(
-                                        $item->tanggal_pesan
-                                    )->format('d-m-Y H:i')
+                                    ? \Carbon\Carbon::parse($item->tanggal_pesan)->format('d-m-Y H:i')
                                     : '-'
                                 }}
-
                             </td>
 
-
                             <td>
-
                                 {{ $item->estimasi_selesai
-                                    ? \Carbon\Carbon::parse(
-                                        $item->estimasi_selesai
-                                    )->format('d-m-Y')
+                                    ? \Carbon\Carbon::parse($item->estimasi_selesai)->format('d-m-Y')
                                     : '-'
                                 }}
-
                             </td>
 
-
                             <td>
-
-                                @php
-
-                                    $statusItem =
-                                        strtolower(
-                                            trim(
-                                                $item->status ?? ''
-                                            )
-                                        );
-
-                                @endphp
-
 
                                 @if($statusItem == 'selesai')
 
-                                    <span
-                                        class="status status-selesai"
-                                    >
+                                    <span class="report-status report-status-selesai">
                                         Selesai
                                     </span>
 
                                 @elseif($statusItem == 'diambil')
 
-                                    <span
-                                        class="status status-diambil"
-                                    >
+                                    <span class="report-status report-status-diambil">
                                         Diambil
                                     </span>
 
@@ -948,17 +487,13 @@
                                     $statusItem == 'menunggu diproses'
                                 )
 
-                                    <span
-                                        class="status status-proses"
-                                    >
+                                    <span class="report-status report-status-proses">
                                         {{ $item->status }}
                                     </span>
 
                                 @else
 
-                                    <span
-                                        class="status status-menunggu"
-                                    >
+                                    <span class="report-status report-status-menunggu">
                                         {{ $item->status ?? 'Menunggu' }}
                                     </span>
 
@@ -966,28 +501,22 @@
 
                             </td>
 
-
                             <td>
-
                                 Rp {{ number_format(
                                     $item->total_harga ?? 0,
                                     0,
                                     ',',
                                     '.'
                                 ) }}
-
                             </td>
 
-
                             <td>
-
                                 Rp {{ number_format(
                                     $item->besaran_dp ?? 0,
                                     0,
                                     ',',
                                     '.'
                                 ) }}
-
                             </td>
 
                         </tr>
@@ -995,15 +524,10 @@
                     @empty
 
                         <tr>
-
-                            <td
-                                colspan="9"
-                                class="empty"
-                            >
-                                Belum ada data laporan
-                                pesanan.
+                            <td colspan="9" class="report-empty">
+                                <i class="fa-solid fa-folder-open"></i>
+                                <p>Belum ada data laporan pesanan.</p>
                             </td>
-
                         </tr>
 
                     @endforelse
@@ -1014,10 +538,8 @@
 
         </div>
 
-    </main>
+    </section>
 
 </div>
 
-</body>
-
-</html>
+@endsection

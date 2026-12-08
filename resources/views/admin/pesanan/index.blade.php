@@ -21,7 +21,16 @@
         display: flex;
         flex-direction: column;
         gap: 22px;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
         color: var(--order-text);
+    }
+
+    .order-page *,
+    .order-page *::before,
+    .order-page *::after {
+        box-sizing: border-box;
     }
 
     /* HEADER */
@@ -65,6 +74,7 @@
     .hero-content {
         position: relative;
         z-index: 1;
+        min-width: 0;
     }
 
     .hero-label {
@@ -91,6 +101,7 @@
 
     .hero-content p {
         max-width: 500px;
+        margin: 0;
         color: rgba(255,255,255,.87);
         font-size: 13px;
         line-height: 1.8;
@@ -117,37 +128,13 @@
         transform: rotate(7deg);
     }
 
-    .btn-add {
-        position: relative;
-        z-index: 2;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 9px;
-        flex-shrink: 0;
-        padding: 12px 17px;
-        border-radius: 12px;
-        background: #fffaf7;
-        color: var(--order-dark);
-        font-size: 12px;
-        font-weight: 750;
-        text-decoration: none;
-        white-space: nowrap;
-        box-shadow: 0 5px 15px rgba(76, 43, 43, .09);
-        transition: .2s ease;
-    }
-
-    .btn-add:hover {
-        background: #fff;
-        transform: translateY(-2px);
-        box-shadow: 0 8px 20px rgba(76, 43, 43, .14);
-    }
-
     /* STATISTIK */
     .order-stats {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 15px;
+        width: 100%;
+        min-width: 0;
     }
 
     .stat-card {
@@ -231,6 +218,7 @@
     .alert > i {
         margin-top: 2px;
         font-size: 16px;
+        flex-shrink: 0;
     }
 
     .alert-success {
@@ -252,6 +240,9 @@
 
     /* PANEL TABEL */
     .table-box {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
         overflow: hidden;
         border: 1px solid var(--order-border);
         border-radius: 20px;
@@ -296,6 +287,7 @@
     }
 
     .table-title p {
+        margin: 0;
         color: var(--order-muted);
         font-size: 11px;
         line-height: 1.5;
@@ -325,6 +317,7 @@
     }
 
     .table-description {
+        margin: 0;
         color: var(--order-muted);
         font-size: 11px;
         line-height: 1.7;
@@ -335,6 +328,7 @@
         align-items: center;
         gap: 9px;
         width: min(100%, 310px);
+        min-width: 0;
         padding: 11px 13px;
         border: 1px solid #eaded8;
         border-radius: 11px;
@@ -363,10 +357,30 @@
         color: #b4a09a;
     }
 
+    /* TABEL RESPONSIF */
     .table-responsive {
         width: 100%;
+        max-width: 100%;
+        min-width: 0;
         overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
         border-top: 1px solid var(--order-border);
+        scrollbar-width: thin;
+        scrollbar-color: #c9a5a5 #f7eeea;
+    }
+
+    .table-responsive::-webkit-scrollbar {
+        height: 7px;
+    }
+
+    .table-responsive::-webkit-scrollbar-track {
+        background: #f7eeea;
+    }
+
+    .table-responsive::-webkit-scrollbar-thumb {
+        background: #c9a5a5;
+        border-radius: 10px;
     }
 
     .order-table {
@@ -545,14 +559,17 @@
         color: #78638e;
     }
 
-    /* AKSI */
+    /* AKSI - IKON SAJA */
     .action-group {
         display: flex;
         align-items: center;
-        gap: 6px;
+        justify-content: center;
+        gap: 7px;
+        white-space: nowrap;
     }
 
     .action-group form {
+        display: flex;
         margin: 0;
     }
 
@@ -560,18 +577,25 @@
         display: inline-flex;
         justify-content: center;
         align-items: center;
-        gap: 6px;
-        padding: 8px 10px;
+        width: 36px;
+        height: 36px;
+        padding: 0;
         border: 0;
         border-radius: 9px;
         color: #fff;
         text-decoration: none;
         font-family: inherit;
-        font-size: 11px;
+        font-size: 0;
         font-weight: 700;
         cursor: pointer;
         white-space: nowrap;
         transition: .2s ease;
+        flex-shrink: 0;
+    }
+
+    .btn-action i {
+        font-size: 13px;
+        line-height: 1;
     }
 
     .btn-action:hover {
@@ -647,12 +671,14 @@
         color: #b8898d;
     }
 
+    /* TABLET */
     @media (max-width: 1200px) {
         .order-stats {
             grid-template-columns: repeat(2, minmax(0, 1fr));
         }
     }
 
+    /* HP */
     @media (max-width: 700px) {
         .order-page {
             gap: 16px;
@@ -661,12 +687,12 @@
         .order-hero {
             align-items: flex-start;
             flex-direction: column;
-            padding: 23px;
+            padding: 22px;
             border-radius: 18px;
         }
 
         .hero-content {
-            padding-right: 36px;
+            padding-right: 35px;
         }
 
         .hero-content h2 {
@@ -679,10 +705,10 @@
 
         .hero-decoration {
             position: absolute;
-            top: 19px;
+            top: 18px;
             right: 17px;
-            width: 56px;
-            height: 56px;
+            width: 55px;
+            height: 55px;
             border-radius: 16px;
             opacity: .65;
         }
@@ -691,44 +717,118 @@
             font-size: 24px;
         }
 
-        .btn-add {
-            width: 100%;
-            box-sizing: border-box;
-        }
-
         .order-stats {
-            grid-template-columns: 1fr;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 10px;
         }
 
         .stat-card {
-            padding: 15px;
+            align-items: flex-start;
+            flex-direction: column;
+            gap: 9px;
+            padding: 13px;
+            border-radius: 14px;
+        }
+
+        .stat-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            font-size: 15px;
+        }
+
+        .stat-info span {
+            font-size: 10px;
+        }
+
+        .stat-info strong {
+            font-size: 21px;
         }
 
         .table-top {
-            padding: 17px;
+            align-items: flex-start;
+            padding: 16px;
+        }
+
+        .table-title {
+            gap: 9px;
+        }
+
+        .table-title-icon {
+            width: 37px;
+            height: 37px;
+            font-size: 15px;
+        }
+
+        .table-title h3 {
+            font-size: 13px;
+        }
+
+        .table-title p {
+            font-size: 10px;
+        }
+
+        .table-count {
+            padding: 7px 9px;
+            font-size: 10px;
         }
 
         .table-tools {
             align-items: stretch;
             flex-direction: column;
-            padding: 15px 17px;
+            gap: 12px;
+            padding: 15px 16px;
+        }
+
+        .table-description {
+            font-size: 10px;
         }
 
         .search-box {
             width: 100%;
-            box-sizing: border-box;
-        }
-
-        .table-count {
-            font-size: 10px;
-            padding: 7px 9px;
+            padding: 12px;
         }
 
         .table-footer {
             align-items: flex-start;
             flex-direction: column;
-            padding: 13px 17px;
+            gap: 7px;
+            padding: 13px 16px;
+        }
+    }
+
+    /* HP KECIL */
+    @media (max-width: 380px) {
+        .order-hero {
+            padding: 18px;
+        }
+
+        .hero-content h2 {
+            font-size: 20px;
+        }
+
+        .order-stats {
+            gap: 8px;
+        }
+
+        .stat-card {
+            padding: 10px;
+        }
+
+        .stat-info span {
+            font-size: 9px;
+        }
+
+        .stat-info strong {
+            font-size: 19px;
+        }
+
+        .table-top {
+            flex-wrap: wrap;
+        }
+
+        .table-count {
+            margin-left: 46px;
         }
     }
 
@@ -765,11 +865,6 @@
         <div class="hero-decoration" aria-hidden="true">
             <i class="fa-solid fa-clipboard-check"></i>
         </div>
-
-        <a href="{{ route('admin.pesanan.create') }}" class="btn-add">
-            <i class="fa-solid fa-plus"></i>
-            Tambah Pesanan
-        </a>
     </section>
 
     {{-- NOTIFIKASI --}}
@@ -801,48 +896,46 @@
         </div>
     @endif
 
-    
-@php
-    $semuaPesanan = $pesanan;
+    @php
+        $semuaPesanan = $pesanan;
 
-    $jumlahMenunggu = $semuaPesanan->filter(function ($item) {
-        $status = strtolower(trim($item->status_pengerjaan ?? 'menunggu produksi'));
+        $jumlahMenunggu = $semuaPesanan->filter(function ($item) {
+            $status = strtolower(trim($item->status_pengerjaan ?? 'menunggu produksi'));
 
-        return in_array($status, [
-            'menunggu',
-            'menunggu produksi',
-            'menunggu diproses',
-            'pending',
-            'baru',
-        ]);
-    })->count();
+            return in_array($status, [
+                'menunggu',
+                'menunggu produksi',
+                'menunggu diproses',
+                'pending',
+                'baru',
+            ]);
+        })->count();
 
-    $jumlahProses = $semuaPesanan->filter(function ($item) {
-        $status = strtolower(trim($item->status_pengerjaan ?? ''));
+        $jumlahProses = $semuaPesanan->filter(function ($item) {
+            $status = strtolower(trim($item->status_pengerjaan ?? ''));
 
-        return in_array($status, [
-            'sedang dipotong',
-            'sedang menjahit',
-            'finishing',
-            'quality check',
-            'sedang dikerjakan',
-            'dalam pengerjaan',
-            'diproses',
-        ]);
-    })->count();
+            return in_array($status, [
+                'sedang dipotong',
+                'sedang menjahit',
+                'finishing',
+                'quality check',
+                'sedang dikerjakan',
+                'dalam pengerjaan',
+                'diproses',
+            ]);
+        })->count();
 
-    $jumlahSelesai = $semuaPesanan->filter(function ($item) {
-        $status = strtolower(trim($item->status_pengerjaan ?? ''));
+        $jumlahSelesai = $semuaPesanan->filter(function ($item) {
+            $status = strtolower(trim($item->status_pengerjaan ?? ''));
 
-        return in_array($status, [
-            'siap diambil',
-            'sudah diambil',
-            'selesai',
-            'diambil',
-        ]);
-    })->count();
-@endphp
-
+            return in_array($status, [
+                'siap diambil',
+                'sudah diambil',
+                'selesai',
+                'diambil',
+            ]);
+        })->count();
+    @endphp
 
     {{-- STATISTIK --}}
     <section class="order-stats">
@@ -944,54 +1037,53 @@
 
                 <tbody id="orderTableBody">
                     @forelse ($semuaPesanan as $item)
-                        
-@php
-    $statusPengerjaan = trim(
-        $item->status_pengerjaan ?? 'Menunggu Produksi'
-    );
 
-    $statusLower = strtolower($statusPengerjaan);
+                        @php
+                            $statusPengerjaan = trim(
+                                $item->status_pengerjaan ?? 'Menunggu Produksi'
+                            );
 
-    if (in_array($statusLower, ['sudah diambil', 'diambil'])) {
-        $statusClass = 'status-diambil';
-    } elseif (in_array($statusLower, [
-        'siap diambil',
-        'selesai',
-    ])) {
-        $statusClass = 'status-selesai';
-    } elseif (in_array($statusLower, [
-        'sedang dipotong',
-        'sedang menjahit',
-        'finishing',
-        'quality check',
-        'sedang dikerjakan',
-        'dalam pengerjaan',
-        'diproses',
-    ])) {
-        $statusClass = 'status-proses';
-    } elseif (in_array($statusLower, [
-        'menunggu',
-        'menunggu produksi',
-        'menunggu diproses',
-        'pending',
-        'baru',
-    ])) {
-        $statusClass = 'status-menunggu';
-    } else {
-        $statusClass = 'status-lain';
-    }
+                            $statusLower = strtolower($statusPengerjaan);
 
-    $namaPelanggan = $item->user->nama
-        ?? $item->user->name
-        ?? 'Pelanggan';
+                            if (in_array($statusLower, ['sudah diambil', 'diambil'])) {
+                                $statusClass = 'status-diambil';
+                            } elseif (in_array($statusLower, [
+                                'siap diambil',
+                                'selesai',
+                            ])) {
+                                $statusClass = 'status-selesai';
+                            } elseif (in_array($statusLower, [
+                                'sedang dipotong',
+                                'sedang menjahit',
+                                'finishing',
+                                'quality check',
+                                'sedang dikerjakan',
+                                'dalam pengerjaan',
+                                'diproses',
+                            ])) {
+                                $statusClass = 'status-proses';
+                            } elseif (in_array($statusLower, [
+                                'menunggu',
+                                'menunggu produksi',
+                                'menunggu diproses',
+                                'pending',
+                                'baru',
+                            ])) {
+                                $statusClass = 'status-menunggu';
+                            } else {
+                                $statusClass = 'status-lain';
+                            }
 
-    $inisial = \Illuminate\Support\Str::substr(
-        trim($namaPelanggan),
-        0,
-        1
-    );
-@endphp
+                            $namaPelanggan = $item->user->nama
+                                ?? $item->user->name
+                                ?? 'Pelanggan';
 
+                            $inisial = \Illuminate\Support\Str::substr(
+                                trim($namaPelanggan),
+                                0,
+                                1
+                            );
+                        @endphp
 
                         <tr class="order-row">
                             <td class="number-cell">{{ $loop->iteration }}</td>
@@ -1051,38 +1143,36 @@
                                 @endif
                             </td>
 
-                            
-<td>
-    <span class="status {{ $statusClass }}">
-        {{ $statusPengerjaan }}
-    </span>
-</td>
-
+                            <td>
+                                <span class="status {{ $statusClass }}">
+                                    {{ $statusPengerjaan }}
+                                </span>
+                            </td>
 
                             <td class="price-cell">
                                 Rp {{ number_format($item->total_harga ?? 0, 0, ',', '.') }}
                             </td>
 
+                            {{-- AKSI IKON SAJA --}}
                             <td>
                                 <div class="action-group">
-                                    
-<a
-    href="{{ route('admin.pesanan.edit', $item->id_pesanan) }}"
-    class="btn-action btn-edit"
-    title="Ubah total harga"
->
-    <i class="fa-solid fa-pen-to-square"></i>
-    Edit Harga
-</a>
 
+                                    <a
+                                        href="{{ route('admin.pesanan.edit', $item->id_pesanan) }}"
+                                        class="btn-action btn-edit"
+                                        title="Edit Harga"
+                                        aria-label="Edit Harga"
+                                    >
+                                        <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+                                    </a>
 
                                     <a
                                         href="{{ route('admin.revisi.index', $item->id_pesanan) }}"
                                         class="btn-action btn-revisi"
-                                        title="Kelola revisi pesanan"
+                                        title="Revisi Pesanan"
+                                        aria-label="Revisi Pesanan"
                                     >
-                                        <i class="fa-solid fa-rotate"></i>
-                                        Revisi
+                                        <i class="fa-solid fa-rotate" aria-hidden="true"></i>
                                     </a>
 
                                     <form
@@ -1096,15 +1186,17 @@
                                         <button
                                             type="submit"
                                             class="btn-action btn-hapus"
-                                            title="Hapus pesanan"
+                                            title="Hapus Pesanan"
+                                            aria-label="Hapus Pesanan"
                                         >
-                                            <i class="fa-solid fa-trash-can"></i>
-                                            Hapus
+                                            <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
                                         </button>
                                     </form>
+
                                 </div>
                             </td>
                         </tr>
+
                     @empty
                         <tr>
                             <td colspan="11" class="empty">
