@@ -22,6 +22,8 @@ use App\Http\Controllers\KaryawanStatusPengerjaanController;
 use App\Http\Controllers\AdminUkuranController;
 use App\Http\Controllers\AdminReferensiModelController;
 use App\Http\Controllers\AdminStatusPengerjaanController;
+use App\Http\Controllers\UserKatalogController;
+use App\Http\Controllers\KontakController;
 
 /*
 |--------------------------------------------------------------------------
@@ -91,7 +93,9 @@ Route::post('/midtrans/webhook', [
 Route::view('/', 'user.beranda')
     ->name('user.beranda');
 
-Route::view('/katalog-model', 'user.katalog')
+
+
+Route::get('/katalog-model', [UserKatalogController::class, 'index'])
     ->name('user.katalog');
 
 Route::view('/layanan-jahit', 'user.layanan')
@@ -105,6 +109,8 @@ Route::view('/tentang-kami', 'user.tentang_kami')
 
 Route::view('/kontak', 'user.kontak')
     ->name('user.kontak');
+Route::post('/kontak/kirim', [KontakController::class, 'kirim'])
+    ->name('kontak.kirim');
 
 /*
 |--------------------------------------------------------------------------

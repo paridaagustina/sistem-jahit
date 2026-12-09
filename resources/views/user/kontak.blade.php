@@ -437,53 +437,99 @@
         margin: 0 0 0 26px;
     }
 
+    
+/* =====================================
+   CTA - JAITIN DUSTY ROSE THEME
+===================================== */
+
+.contact-cta {
+    padding: 0 20px 75px;
+}
+
+.contact-cta-inner {
+    width: min(1120px, 100%);
+    margin: auto;
+    padding: 55px 25px;
+    border-radius: 24px;
+
+    /* Gradasi mengikuti tema halaman */
+    background: linear-gradient(
+        120deg,
+        #79555a 0%,
+        #98676d 48%,
+        #bd8b85 100%
+    );
+
+    text-align: center;
+    color: #fffdfb;
+    box-shadow: 0 12px 30px rgba(152, 103, 109, 0.16);
+    position: relative;
+    overflow: hidden;
+}
+
+.contact-cta-inner h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(27px, 4vw, 36px);
+    font-weight: 700;
+    color: #fffdfb;
+    margin: 0 0 12px;
+}
+
+.contact-cta-inner p {
+    max-width: 580px;
+    margin: 0 auto 26px;
+    color: #fff0ed;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.contact-cta-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    padding: 14px 25px;
+
+    background: #fffdfb;
+    color: #98676d;
+
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,.5);
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+
+    box-shadow: 0 5px 15px rgba(73, 57, 54, .10);
+    transition: all .25s ease;
+}
+
+.contact-cta-btn:hover {
+    background: #f5e7e2;
+    color: #79555a;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(73, 57, 54, .15);
+}
+
+.contact-cta-btn i {
+    font-size: 15px;
+}
+
+@media (max-width: 600px) {
     .contact-cta {
-        padding: 0 20px 75px;
+        padding-bottom: 50px;
     }
 
     .contact-cta-inner {
-        width: min(1120px, 100%);
-        margin: auto;
-        padding: 45px 25px;
-        border-radius: 24px;
-        background: linear-gradient(120deg, #98676d, #c18e88);
-        text-align: center;
-        color: white;
-    }
-
-    .contact-cta-inner h2 {
-        font-family: 'Playfair Display', serif;
-        font-size: clamp(27px, 4vw, 36px);
-        margin: 0 0 12px;
-    }
-
-    .contact-cta-inner p {
-        max-width: 580px;
-        margin: 0 auto 24px;
-        color: #fff0ed;
-        font-size: 13px;
-        line-height: 1.9;
+        padding: 42px 22px;
+        border-radius: 20px;
     }
 
     .contact-cta-btn {
-        display: inline-flex;
-        justify-content: center;
-        align-items: center;
-        gap: 9px;
-        padding: 13px 22px;
-        background: var(--white);
-        color: var(--pink-hover);
-        text-decoration: none;
-        border-radius: 10px;
-        font-size: 13px;
-        font-weight: 700;
-        transition: .2s;
+        width: 100%;
+        box-sizing: border-box;
     }
+}
 
-    .contact-cta-btn:hover {
-        background: var(--pink-light);
-        color: var(--pink-hover);
-    }
 
     @media (max-width: 850px) {
         .contact-layout {
