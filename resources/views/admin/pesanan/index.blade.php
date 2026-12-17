@@ -1,3 +1,4 @@
+
 @extends('layouts.admin')
 
 @section('title', 'Data Pesanan - JAITIN')
@@ -14,7 +15,7 @@
         --order-text: #493936;
         --order-muted: #927f7b;
         --order-border: #eee3de;
-        --order-shadow: 0 10px 30px rgba(103, 72, 65, .055);
+        --order-shadow: 0 10px 30px rgba(103,72,65,.055);
     }
 
     .order-page {
@@ -43,9 +44,9 @@
         gap: 20px;
         padding: 29px;
         border-radius: 22px;
-        background: linear-gradient(120deg, #b8898d 0%, #c99b9d 58%, #dfb9ad 100%);
+        background: linear-gradient(120deg,#b8898d 0%,#c99b9d 58%,#dfb9ad 100%);
         color: #fff;
-        box-shadow: 0 12px 28px rgba(153, 103, 109, .16);
+        box-shadow: 0 12px 28px rgba(153,103,109,.16);
     }
 
     .order-hero::before,
@@ -94,7 +95,7 @@
     .hero-content h2 {
         margin: 0 0 9px;
         color: #fff;
-        font-size: clamp(22px, 3vw, 29px);
+        font-size: clamp(22px,3vw,29px);
         font-weight: 750;
         letter-spacing: -.6px;
     }
@@ -131,7 +132,7 @@
     /* STATISTIK */
     .order-stats {
         display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: repeat(4,minmax(0,1fr));
         gap: 15px;
         width: 100%;
         min-width: 0;
@@ -147,7 +148,7 @@
         border-radius: 17px;
         background: var(--order-cream);
         box-shadow: var(--order-shadow);
-        transition: transform .2s ease, box-shadow .2s ease;
+        transition: transform .2s ease,box-shadow .2s ease;
     }
 
     .stat-card:hover {
@@ -236,6 +237,170 @@
     .alert-error ul {
         margin-top: 7px;
         padding-left: 19px;
+    }
+
+    /* FILTER TANGGAL - PANEL TERPISAH */
+    .date-filter {
+        width: 100%;
+        padding: 21px 24px;
+        border: 1px solid var(--order-border);
+        border-radius: 18px;
+        background: linear-gradient(110deg,#fffaf6,#fffdfb);
+        box-shadow: var(--order-shadow);
+    }
+
+    .date-filter-heading {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        margin-bottom: 19px;
+    }
+
+    .date-filter-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        flex-shrink: 0;
+        border-radius: 12px;
+        background: #f5e7e7;
+        color: #96696e;
+        font-size: 16px;
+    }
+
+    .date-filter-heading strong {
+        display: block;
+        color: var(--order-text);
+        font-size: 13px;
+        font-weight: 750;
+    }
+
+    .date-filter-heading small {
+        display: block;
+        margin-top: 4px;
+        color: var(--order-muted);
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    .date-filter-form {
+        display: flex;
+        align-items: flex-end;
+        flex-wrap: wrap;
+        gap: 13px;
+    }
+
+    .date-field {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        flex: 0 1 230px;
+        min-width: 0;
+    }
+
+    .date-field label {
+        color: #806761;
+        font-size: 10px;
+        font-weight: 750;
+    }
+
+    .date-input-wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    .date-input-wrap > i {
+        position: absolute;
+        left: 12px;
+        z-index: 1;
+        color: #b8898d;
+        font-size: 13px;
+        pointer-events: none;
+    }
+
+    .date-field input {
+        width: 100%;
+        min-width: 0;
+        height: 43px;
+        padding: 0 11px 0 35px;
+        border: 1px solid #eaded8;
+        border-radius: 10px;
+        outline: none;
+        background: #fff;
+        color: var(--order-text);
+        font-family: inherit;
+        font-size: 12px;
+        cursor: pointer;
+        transition: border-color .2s ease,box-shadow .2s ease;
+    }
+
+    .date-field input:focus {
+        border-color: var(--order-primary);
+        box-shadow: 0 0 0 3px rgba(184,137,141,.12);
+    }
+
+    .date-filter-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .btn-filter,
+    .btn-reset-filter {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        height: 43px;
+        padding: 0 17px;
+        border: 0;
+        border-radius: 10px;
+        font-family: inherit;
+        font-size: 11px;
+        font-weight: 750;
+        cursor: pointer;
+        transition: .2s ease;
+        white-space: nowrap;
+    }
+
+    .btn-filter {
+        background: linear-gradient(120deg,#b8898d,#a7747a);
+        color: #fff;
+        box-shadow: 0 4px 10px rgba(184,137,141,.18);
+    }
+
+    .btn-filter:hover {
+        background: #96696e;
+        transform: translateY(-2px);
+    }
+
+    .btn-reset-filter {
+        border: 1px solid #eaded8;
+        background: #fff;
+        color: #927f7b;
+    }
+
+    .btn-reset-filter:hover {
+        border-color: #d9b8b2;
+        background: #fff4ef;
+        color: #96696e;
+    }
+
+    /* INFORMASI FILTER AKTIF */
+    .filter-result {
+        display: none;
+        padding: 11px 16px;
+        border-bottom: 1px solid var(--order-border);
+        background: #fffaf6;
+        color: #927f7b;
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    .filter-result strong {
+        color: #96696e;
     }
 
     /* PANEL TABEL */
@@ -327,14 +492,14 @@
         display: flex;
         align-items: center;
         gap: 9px;
-        width: min(100%, 310px);
+        width: min(100%,310px);
         min-width: 0;
         padding: 11px 13px;
         border: 1px solid #eaded8;
         border-radius: 11px;
         background: #fff;
         color: #a17d7c;
-        transition: border-color .2s ease, box-shadow .2s ease;
+        transition: border-color .2s ease,box-shadow .2s ease;
     }
 
     .search-box:focus-within {
@@ -457,7 +622,7 @@
         height: 39px;
         border: 1px solid #ead5d6;
         border-radius: 12px;
-        background: linear-gradient(145deg, #f7e8e8, #f0dada);
+        background: linear-gradient(145deg,#f7e8e8,#f0dada);
         color: #94656b;
         font-size: 12px;
         font-weight: 800;
@@ -559,7 +724,7 @@
         color: #78638e;
     }
 
-    /* AKSI - IKON SAJA */
+    /* AKSI */
     .action-group {
         display: flex;
         align-items: center;
@@ -671,15 +836,14 @@
         color: #b8898d;
     }
 
-    /* TABLET */
-    @media (max-width: 1200px) {
+    /* RESPONSIVE */
+    @media (max-width:1200px) {
         .order-stats {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-columns: repeat(2,minmax(0,1fr));
         }
     }
 
-    /* HP */
-    @media (max-width: 700px) {
+    @media (max-width:700px) {
         .order-page {
             gap: 16px;
         }
@@ -718,7 +882,7 @@
         }
 
         .order-stats {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-columns: repeat(2,minmax(0,1fr));
             gap: 10px;
         }
 
@@ -743,6 +907,37 @@
 
         .stat-info strong {
             font-size: 21px;
+        }
+
+        .date-filter {
+            padding: 17px 16px;
+        }
+
+        .date-filter-heading {
+            margin-bottom: 15px;
+        }
+
+        .date-filter-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .date-field {
+            max-width: none;
+            flex: 1 1 auto;
+            width: 100%;
+        }
+
+        .date-filter-actions {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .btn-filter,
+        .btn-reset-filter {
+            width: 100%;
         }
 
         .table-top {
@@ -797,8 +992,7 @@
         }
     }
 
-    /* HP KECIL */
-    @media (max-width: 380px) {
+    @media (max-width:380px) {
         .order-hero {
             padding: 18px;
         }
@@ -830,9 +1024,17 @@
         .table-count {
             margin-left: 46px;
         }
+
+        .date-filter-form {
+            grid-template-columns: 1fr;
+        }
+
+        .date-filter-actions {
+            grid-column: auto;
+        }
     }
 
-    @media (prefers-reduced-motion: reduce) {
+    @media (prefers-reduced-motion:reduce) {
         .order-page *,
         .order-page *::before,
         .order-page *::after {
@@ -980,13 +1182,74 @@
         </div>
     </section>
 
-    {{-- TABEL --}}
+    {{-- FILTER TANGGAL PESANAN --}}
+    <section class="date-filter">
+
+        <div class="date-filter-heading">
+            <div class="date-filter-icon">
+                <i class="fa-regular fa-calendar-days"></i>
+            </div>
+
+            <div>
+                <strong>Filter Tanggal Pesanan</strong>
+                <small>
+                    Pilih rentang tanggal untuk melihat pesanan berdasarkan tanggal masuk.
+                </small>
+            </div>
+        </div>
+
+        <div class="date-filter-form">
+
+            <div class="date-field">
+                <label for="startDate">Tanggal Mulai</label>
+
+                <div class="date-input-wrap">
+                    <i class="fa-regular fa-calendar"></i>
+                    <input
+                        type="date"
+                        id="startDate"
+                        aria-label="Tanggal mulai"
+                    >
+                </div>
+            </div>
+
+            <div class="date-field">
+                <label for="endDate">Tanggal Akhir</label>
+
+                <div class="date-input-wrap">
+                    <i class="fa-regular fa-calendar-check"></i>
+                    <input
+                        type="date"
+                        id="endDate"
+                        aria-label="Tanggal akhir"
+                    >
+                </div>
+            </div>
+
+            <div class="date-filter-actions">
+                <button type="button" class="btn-filter" id="applyDateFilter">
+                    <i class="fa-solid fa-filter"></i>
+                    Terapkan Filter
+                </button>
+
+                <button type="button" class="btn-reset-filter" id="resetDateFilter">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    Reset
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    {{-- TABEL PESANAN --}}
     <section class="table-box">
+
         <div class="table-top">
             <div class="table-title">
                 <div class="table-title-icon">
                     <i class="fa-solid fa-list-check"></i>
                 </div>
+
                 <div>
                     <h3>Daftar Pesanan Pelanggan</h3>
                     <p>Informasi pesanan dan progres pengerjaan jahitan.</p>
@@ -999,6 +1262,10 @@
             </span>
         </div>
 
+        {{-- INFORMASI FILTER AKTIF --}}
+        <div class="filter-result" id="dateFilterResult"></div>
+
+        {{-- PENCARIAN --}}
         <div class="table-tools">
             <p class="table-description">
                 <i class="fa-solid fa-circle-info"></i>
@@ -1017,6 +1284,7 @@
             </label>
         </div>
 
+        {{-- TABEL --}}
         <div class="table-responsive">
             <table class="order-table">
                 <thead>
@@ -1083,9 +1351,16 @@
                                 0,
                                 1
                             );
+
+                            $tanggalPesanFilter = $item->tanggal_pesan
+                                ? \Carbon\Carbon::parse($item->tanggal_pesan)->format('Y-m-d')
+                                : '';
                         @endphp
 
-                        <tr class="order-row">
+                        <tr
+                            class="order-row"
+                            data-order-date="{{ $tanggalPesanFilter }}"
+                        >
                             <td class="number-cell">{{ $loop->iteration }}</td>
 
                             <td>
@@ -1099,6 +1374,7 @@
                                     <div class="customer-avatar">
                                         {{ $inisial }}
                                     </div>
+
                                     <div>
                                         <strong>{{ $namaPelanggan }}</strong>
                                         <small>Pelanggan JAITIN</small>
@@ -1153,7 +1429,7 @@
                                 Rp {{ number_format($item->total_harga ?? 0, 0, ',', '.') }}
                             </td>
 
-                            {{-- AKSI IKON SAJA --}}
+                            {{-- AKSI --}}
                             <td>
                                 <div class="action-group">
 
@@ -1203,6 +1479,7 @@
                                 <div class="empty-illustration">
                                     <i class="fa-solid fa-box-open"></i>
                                 </div>
+
                                 <strong>Belum ada data pesanan</strong>
                                 <p>Pesanan pelanggan yang masuk akan ditampilkan di sini.</p>
                             </td>
@@ -1212,7 +1489,7 @@
             </table>
 
             <div class="no-search-results" id="noOrderResults">
-                <i class="fa-solid fa-magnifying-glass" style="margin-right: 6px;"></i>
+                <i class="fa-solid fa-magnifying-glass" style="margin-right:6px;"></i>
                 Pesanan yang kamu cari tidak ditemukan.
             </div>
         </div>
@@ -1224,9 +1501,10 @@
             </span>
 
             <span id="visibleOrderCount">
-                Menampilkan {{ $semuaPesanan->count() }} pesanan
+                Menampilkan {{ $semuaPesanan->count() }} dari {{ $semuaPesanan->count() }} pesanan
             </span>
         </div>
+
     </section>
 </div>
 @endsection
@@ -1234,39 +1512,243 @@
 @section('scripts')
 <script>
 document.addEventListener('DOMContentLoaded', function () {
+
     const searchInput = document.getElementById('orderSearch');
+    const startDateInput = document.getElementById('startDate');
+    const endDateInput = document.getElementById('endDate');
+
+    const applyDateButton = document.getElementById('applyDateFilter');
+    const resetDateButton = document.getElementById('resetDateFilter');
+
     const rows = Array.from(document.querySelectorAll('.order-row'));
+
     const noResults = document.getElementById('noOrderResults');
     const visibleCount = document.getElementById('visibleOrderCount');
+    const filterResult = document.getElementById('dateFilterResult');
 
     if (!searchInput) return;
 
+    let appliedStartDate = '';
+    let appliedEndDate = '';
+
+    /*
+    |--------------------------------------------------------------------------
+    | FORMAT TANGGAL INDONESIA
+    |--------------------------------------------------------------------------
+    */
+
+    function formatDate(dateString) {
+        if (!dateString) return '';
+
+        const parts = dateString.split('-');
+
+        return parts[2] + '-' + parts[1] + '-' + parts[0];
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | FILTER PENCARIAN DAN TANGGAL
+    |--------------------------------------------------------------------------
+    */
+
     function filterOrders() {
-        const keyword = searchInput.value.trim().toLocaleLowerCase('id-ID');
+
+        const keyword = searchInput.value
+            .trim()
+            .toLocaleLowerCase('id-ID');
+
         let visible = 0;
 
         rows.forEach(function (row) {
-            const matches = row.textContent
-                .toLocaleLowerCase('id-ID')
-                .includes(keyword);
 
-            row.style.display = matches ? '' : 'none';
+            const rowText = row.textContent.toLocaleLowerCase('id-ID');
+            const orderDate = row.dataset.orderDate || '';
 
-            if (matches) visible++;
+            const matchesSearch = rowText.includes(keyword);
+
+            const matchesStartDate =
+                !appliedStartDate ||
+                (orderDate && orderDate >= appliedStartDate);
+
+            const matchesEndDate =
+                !appliedEndDate ||
+                (orderDate && orderDate <= appliedEndDate);
+
+            const matchesDate = matchesStartDate && matchesEndDate;
+
+            const shouldShow = matchesSearch && matchesDate;
+
+            row.style.display = shouldShow ? '' : 'none';
+
+            if (shouldShow) {
+                visible++;
+            }
         });
 
+        /*
+        |--------------------------------------------------------------------------
+        | PESAN JIKA TIDAK ADA HASIL
+        |--------------------------------------------------------------------------
+        */
+
         if (noResults) {
-            noResults.style.display =
-                rows.length > 0 && visible === 0 ? 'block' : 'none';
+
+            const noVisibleRows = rows.length > 0 && visible === 0;
+
+            noResults.style.display = noVisibleRows ? 'block' : 'none';
+
+            if (noVisibleRows) {
+
+                if (appliedStartDate || appliedEndDate) {
+                    noResults.innerHTML = `
+                        <i class="fa-regular fa-calendar-xmark"
+                           style="margin-right:6px;"></i>
+                        Tidak ada pesanan pada rentang tanggal atau pencarian tersebut.
+                    `;
+                } else {
+                    noResults.innerHTML = `
+                        <i class="fa-solid fa-magnifying-glass"
+                           style="margin-right:6px;"></i>
+                        Pesanan yang kamu cari tidak ditemukan.
+                    `;
+                }
+            }
         }
+
+        /*
+        |--------------------------------------------------------------------------
+        | JUMLAH DATA YANG DITAMPILKAN
+        |--------------------------------------------------------------------------
+        */
 
         if (visibleCount) {
             visibleCount.textContent =
                 'Menampilkan ' + visible + ' dari ' + rows.length + ' pesanan';
         }
+
+        /*
+        |--------------------------------------------------------------------------
+        | INFORMASI FILTER AKTIF
+        |--------------------------------------------------------------------------
+        */
+
+        if (filterResult) {
+
+            if (appliedStartDate || appliedEndDate) {
+
+                let dateDescription = '';
+
+                if (appliedStartDate && appliedEndDate) {
+                    dateDescription =
+                        formatDate(appliedStartDate) +
+                        ' sampai ' +
+                        formatDate(appliedEndDate);
+                } else if (appliedStartDate) {
+                    dateDescription =
+                        'Mulai ' + formatDate(appliedStartDate);
+                } else {
+                    dateDescription =
+                        'Sampai ' + formatDate(appliedEndDate);
+                }
+
+                filterResult.innerHTML = `
+                    <i class="fa-solid fa-filter"></i>
+                    Filter aktif:
+                    <strong>${dateDescription}</strong>
+                    — ${visible} pesanan ditemukan.
+                `;
+
+                filterResult.style.display = 'block';
+
+            } else {
+                filterResult.style.display = 'none';
+            }
+        }
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    | TERAPKAN FILTER TANGGAL
+    |--------------------------------------------------------------------------
+    */
+
+    if (applyDateButton) {
+
+        applyDateButton.addEventListener('click', function () {
+
+            const startDate = startDateInput.value;
+            const endDate = endDateInput.value;
+
+            if (startDate && endDate && startDate > endDate) {
+                alert('Tanggal mulai tidak boleh melebihi tanggal akhir.');
+                return;
+            }
+
+            appliedStartDate = startDate;
+            appliedEndDate = endDate;
+
+            filterOrders();
+        });
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | RESET FILTER
+    |--------------------------------------------------------------------------
+    */
+
+    if (resetDateButton) {
+
+        resetDateButton.addEventListener('click', function () {
+
+            startDateInput.value = '';
+            endDateInput.value = '';
+
+            startDateInput.removeAttribute('max');
+            endDateInput.removeAttribute('min');
+
+            appliedStartDate = '';
+            appliedEndDate = '';
+
+            filterOrders();
+        });
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | PENCARIAN OTOMATIS
+    |--------------------------------------------------------------------------
+    */
+
     searchInput.addEventListener('input', filterOrders);
+
+    /*
+    |--------------------------------------------------------------------------
+    | VALIDASI TANGGAL MULAI DAN AKHIR
+    |--------------------------------------------------------------------------
+    */
+
+    if (startDateInput && endDateInput) {
+
+        startDateInput.addEventListener('change', function () {
+
+            if (startDateInput.value) {
+                endDateInput.min = startDateInput.value;
+            } else {
+                endDateInput.removeAttribute('min');
+            }
+        });
+
+        endDateInput.addEventListener('change', function () {
+
+            if (endDateInput.value) {
+                startDateInput.max = endDateInput.value;
+            } else {
+                startDateInput.removeAttribute('max');
+            }
+        });
+    }
+
 });
 </script>
 @endsection

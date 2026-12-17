@@ -8,200 +8,604 @@
 @section('styles')
 <style>
     .report-page {
-        color: #4b3832;
+        --report-primary: #b8898d;
+        --report-dark: #96696e;
+        --report-pink: #f5e7e7;
+        --report-cream: #fffaf6;
+        --report-text: #493936;
+        --report-muted: #927f7b;
+        --report-border: #eee3de;
+        --report-shadow: 0 10px 30px rgba(103, 72, 65, .055);
+        color: var(--report-text);
     }
 
     .report-page * {
         box-sizing: border-box;
     }
 
+    @keyframes reportFadeUp {
+        from { opacity: 0; transform: translateY(22px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes reportFloat {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-9px); }
+    }
+
+    .report-animate {
+        animation: reportFadeUp .65s ease both;
+    }
+
+    .report-delay-1 { animation-delay: .08s; }
+    .report-delay-2 { animation-delay: .16s; }
+    .report-delay-3 { animation-delay: .24s; }
+    .report-delay-4 { animation-delay: .32s; }
+
+    /* BANNER */
+    .report-banner {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 25px;
+        min-height: 205px;
+        padding: 32px 36px;
+        margin-bottom: 25px;
+        overflow: hidden;
+        border-radius: 22px;
+        background: linear-gradient(120deg, #b8898d 0%, #c99da0 52%, #e3c5bd 100%);
+        box-shadow: 0 12px 28px rgba(158, 111, 115, .16);
+        color: white;
+        animation: reportFadeUp .65s ease both;
+    }
+
+    .report-banner::before,
+    .report-banner::after {
+        content: "";
+        position: absolute;
+        border: 1px solid rgba(255,255,255,.2);
+        border-radius: 50%;
+        pointer-events: none;
+    }
+
+    .report-banner::before {
+        width: 260px;
+        height: 260px;
+        right: 110px;
+        top: -150px;
+    }
+
+    .report-banner::after {
+        width: 210px;
+        height: 210px;
+        right: -60px;
+        bottom: -125px;
+    }
+
+    .report-banner-content {
+        position: relative;
+        z-index: 2;
+        max-width: 650px;
+    }
+
+    .report-banner-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 13px;
+        margin-bottom: 14px;
+        border: 1px solid rgba(255,255,255,.3);
+        border-radius: 30px;
+        background: rgba(255,255,255,.15);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+
+    .report-banner h2 {
+        margin: 0 0 10px;
+        color: white;
+        font-size: clamp(24px, 3vw, 32px);
+        font-weight: 800;
+        letter-spacing: -.5px;
+    }
+
+    .report-banner p {
+        max-width: 530px;
+        margin: 0;
+        color: rgba(255,255,255,.88);
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .report-banner-info {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .report-banner-info span {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 12px;
+        border: 1px solid rgba(255,255,255,.25);
+        border-radius: 30px;
+        background: rgba(255,255,255,.13);
+        color: white;
+        font-size: 11px;
+    }
+
+    .report-banner-icon {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 125px;
+        height: 125px;
+        margin-right: 30px;
+        border: 1px solid rgba(255,255,255,.3);
+        border-radius: 30px;
+        background: rgba(255,255,255,.16);
+        animation: reportFloat 4s ease-in-out infinite;
+    }
+
+    .report-banner-icon i {
+        color: white;
+        font-size: 58px;
+    }
+
     /* RINGKASAN */
     .report-stats {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 18px;
         margin-bottom: 25px;
     }
 
     .report-stat-card {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        min-width: 0;
         padding: 22px;
-        border: 1px solid #eadbd2;
-        border-radius: 16px;
-        background: #fffaf6;
-        box-shadow: 0 4px 12px rgba(120, 90, 80, .05);
+        overflow: hidden;
+        border: 1px solid var(--report-border);
+        border-radius: 18px;
+        background: var(--report-cream);
+        box-shadow: var(--report-shadow);
+        transition: transform .3s ease, box-shadow .3s ease;
     }
 
-    .report-stat-card p {
-        margin-bottom: 8px;
-        color: #927f7b;
-        font-size: 13px;
+    .report-stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 14px 30px rgba(103,72,65,.1);
     }
 
-    .report-stat-card h2 {
-        color: #4b3832;
-        font-size: 24px;
-        font-weight: 700;
+    .report-stat-card::after {
+        content: "";
+        position: absolute;
+        right: -28px;
+        bottom: -35px;
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        background: var(--stat-soft, #f5e7e7);
+        opacity: .65;
+    }
+
+    .report-stat-icon {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 52px;
+        height: 52px;
+        border-radius: 15px;
+        background: var(--stat-soft);
+        color: var(--stat-color);
+        font-size: 21px;
+    }
+
+    .report-stat-info {
+        position: relative;
+        z-index: 1;
+        min-width: 0;
+    }
+
+    .report-stat-info p {
+        margin: 0 0 7px;
+        color: var(--report-muted);
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .report-stat-info h2 {
+        margin: 0;
+        color: var(--report-text);
+        font-size: clamp(17px, 1.7vw, 22px);
+        font-weight: 800;
+        overflow-wrap: anywhere;
+    }
+
+    .report-stat-orders {
+        --stat-soft: #f5e7e7;
+        --stat-color: #a46f75;
+    }
+
+    .report-stat-price {
+        --stat-soft: #f8eddf;
+        --stat-color: #a67c4e;
+    }
+
+    .report-stat-dp {
+        --stat-soft: #e9eaf5;
+        --stat-color: #7779a7;
+    }
+
+    .report-stat-sisa {
+        --stat-soft: #e5efe6;
+        --stat-color: #638367;
+    }
+
+    /* PANEL UMUM */
+    .report-panel {
+        padding: 25px;
+        margin-bottom: 25px;
+        border: 1px solid var(--report-border);
+        border-radius: 18px;
+        background: var(--report-cream);
+        box-shadow: var(--report-shadow);
+        animation: reportFadeUp .7s ease .2s both;
+    }
+
+    .report-section-heading {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 21px;
+    }
+
+    .report-heading-icon,
+    .report-table-title-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 43px;
+        height: 43px;
+        flex-shrink: 0;
+        border-radius: 13px;
+        background: var(--report-pink);
+        color: var(--report-dark);
+        font-size: 17px;
+    }
+
+    .report-section-heading h2,
+    .report-table-title h2 {
+        margin: 0 0 4px;
+        color: var(--report-text);
+        font-size: 17px;
+        font-weight: 750;
+    }
+
+    .report-section-heading p,
+    .report-table-title p {
+        margin: 0;
+        color: var(--report-muted);
+        font-size: 12px;
     }
 
     /* FILTER */
-    .report-filter {
-        padding: 23px;
-        margin-bottom: 25px;
-        border: 1px solid #eadbd2;
-        border-radius: 16px;
-        background: #fffaf6;
-        box-shadow: 0 4px 12px rgba(120, 90, 80, .05);
-    }
-
-    .report-filter h2 {
-        margin-bottom: 18px;
-        color: #4b3832;
-        font-size: 18px;
-    }
-
     .report-filter-form {
         display: grid;
         grid-template-columns: 1fr 1fr 1fr auto auto;
-        gap: 12px;
+        gap: 13px;
         align-items: end;
     }
 
     .report-form-group label {
         display: block;
-        margin-bottom: 7px;
+        margin-bottom: 8px;
         color: #806e69;
-        font-size: 13px;
+        font-size: 12px;
+        font-weight: 650;
     }
 
     .report-form-group input,
     .report-form-group select {
         width: 100%;
-        min-height: 41px;
+        min-height: 44px;
         padding: 10px 12px;
-        border: 1px solid #decac0;
-        border-radius: 8px;
+        border: 1px solid #e5d5cc;
+        border-radius: 10px;
         outline: none;
         background: white;
-        color: #4b3832;
+        color: var(--report-text);
         font-family: inherit;
         font-size: 13px;
+        transition: border-color .2s, box-shadow .2s;
     }
 
     .report-form-group input:focus,
     .report-form-group select:focus {
-        border-color: #b8898d;
+        border-color: var(--report-primary);
+        box-shadow: 0 0 0 3px rgba(184,137,141,.13);
     }
 
-    .report-btn-filter,
-    .report-btn-reset,
-    .report-btn-pdf {
+    .report-btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        min-height: 41px;
-        padding: 10px 18px;
+        gap: 8px;
+        min-height: 44px;
+        padding: 10px 16px;
         border: none;
-        border-radius: 8px;
+        border-radius: 10px;
         font-family: inherit;
-        font-size: 13px;
+        font-size: 12px;
+        font-weight: 700;
         text-decoration: none;
         cursor: pointer;
-        transition: .2s ease;
         white-space: nowrap;
+        transition: all .25s ease;
     }
 
-    .report-btn-filter {
-        background: #b8898d;
+    .report-btn:hover {
+        transform: translateY(-2px);
+    }
+
+    .report-btn-filter,
+    .report-btn-pdf {
+        background: var(--report-primary);
         color: white;
     }
 
-    .report-btn-filter:hover {
-        background: #9f7378;
+    .report-btn-filter:hover,
+    .report-btn-pdf:hover {
+        background: var(--report-dark);
         color: white;
+        box-shadow: 0 7px 15px rgba(150,105,110,.2);
     }
 
     .report-btn-reset {
-        background: #ead6ca;
+        border: 1px solid #ead6ca;
+        background: #f5e9e1;
         color: #5d4843;
     }
 
     .report-btn-reset:hover {
-        background: #dfc8ba;
+        background: #ead6ca;
         color: #5d4843;
     }
 
-    .report-btn-pdf {
-        background: #b8898d;
-        color: white;
+    .report-btn-excel {
+        background: #e5efe6;
+        color: #55775a;
+        border: 1px solid #d4e4d5;
     }
 
-    .report-btn-pdf:hover {
-        background: #9f7378;
-        color: white;
+    .report-btn-excel:hover {
+        background: #d5e6d7;
+        color: #426849;
     }
 
-    /* TABEL LAPORAN */
+    /* GRAFIK */
+    .report-chart-layout {
+        display: grid;
+        grid-template-columns: minmax(220px, 1fr) minmax(0, 1.5fr);
+        align-items: center;
+        gap: 35px;
+    }
+
+    .report-chart-container {
+        position: relative;
+        width: 100%;
+        max-width: 280px;
+        height: 260px;
+        margin: 0 auto;
+    }
+
+    .report-chart-center {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+    }
+
+    .report-chart-center strong {
+        color: var(--report-text);
+        font-size: 30px;
+        font-weight: 800;
+    }
+
+    .report-chart-center span {
+        margin-top: 4px;
+        color: var(--report-muted);
+        font-size: 11px;
+    }
+
+    .report-chart-legend {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+    }
+
+    .report-legend-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 13px;
+        border: 1px solid #eee3de;
+        border-radius: 12px;
+        background: #fff;
+    }
+
+    .report-legend-dot {
+        width: 11px;
+        height: 11px;
+        flex-shrink: 0;
+        border-radius: 50%;
+    }
+
+    .report-legend-info {
+        min-width: 0;
+    }
+
+    .report-legend-info span {
+        display: block;
+        color: var(--report-muted);
+        font-size: 11px;
+    }
+
+    .report-legend-info strong {
+        display: block;
+        margin-top: 3px;
+        color: var(--report-text);
+        font-size: 16px;
+        font-weight: 800;
+    }
+
+    .report-chart-empty {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 220px;
+        color: var(--report-muted);
+        font-size: 13px;
+        text-align: center;
+    }
+
+    /* TABEL */
     .report-table-box {
-        padding: 24px;
+        padding: 25px;
         overflow: hidden;
-        border: 1px solid #eadbd2;
-        border-radius: 16px;
-        background: #fffaf6;
-        box-shadow: 0 4px 12px rgba(120, 90, 80, .05);
+        border: 1px solid var(--report-border);
+        border-radius: 18px;
+        background: var(--report-cream);
+        box-shadow: var(--report-shadow);
+        animation: reportFadeUp .7s ease .3s both;
     }
 
     .report-table-header {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 12px;
+        gap: 15px;
         margin-bottom: 20px;
     }
 
-    .report-table-header h2 {
-        color: #4b3832;
-        font-size: 19px;
+    .report-table-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .report-table-title-icon {
+        background: #f5e7e7;
+        color: #96696e;
+    }
+
+    .report-export-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
     }
 
     .report-table-wrapper {
         width: 100%;
         overflow-x: auto;
+        border: 1px solid #eee3de;
+        border-radius: 12px;
     }
 
     .report-table {
         width: 100%;
-        min-width: 1000px;
-        border-collapse: collapse;
+        min-width: 1150px;
+        border-collapse: separate;
+        border-spacing: 0;
     }
 
     .report-table th {
-        padding: 13px;
-        background: #ead6ca;
-        color: #5d4843;
+        padding: 15px 13px;
+        background: #f1e1d9;
+        color: #634d47;
         text-align: left;
-        font-size: 13px;
+        font-size: 11px;
+        font-weight: 750;
+        letter-spacing: .3px;
         white-space: nowrap;
     }
 
     .report-table td {
-        padding: 13px;
-        border-bottom: 1px solid #eee0d8;
+        padding: 14px 13px;
+        border-bottom: 1px solid #eee6e1;
         color: #5d4843;
-        font-size: 13px;
+        font-size: 12px;
         vertical-align: middle;
     }
 
+    .report-table tbody tr {
+        transition: background .2s ease;
+    }
+
     .report-table tbody tr:hover {
-        background: #fcf5f0;
+        background: #fcf0ec;
+    }
+
+    .report-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .report-number {
+        color: #a88a81;
+        font-weight: 700;
+    }
+
+    .report-customer {
+        color: #493936;
+        font-weight: 700;
+    }
+
+    .report-money {
+        color: #72524c;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .report-date {
+        white-space: nowrap;
+        color: #76635e;
     }
 
     /* STATUS */
     .report-status {
-        display: inline-block;
-        padding: 6px 10px;
-        border-radius: 20px;
-        font-size: 11px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 11px;
+        border-radius: 30px;
+        font-size: 10px;
+        font-weight: 700;
         white-space: nowrap;
+    }
+
+    .report-status::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: currentColor;
     }
 
     .report-status-menunggu {
@@ -225,19 +629,21 @@
     }
 
     .report-empty {
-        padding: 30px !important;
+        padding: 45px 20px !important;
         color: #927477 !important;
         text-align: center;
     }
 
     .report-empty i {
         display: block;
-        margin-bottom: 10px;
-        font-size: 25px;
+        margin-bottom: 12px;
+        color: #bd999b;
+        font-size: 35px;
     }
 
     .report-empty p {
         margin: 0;
+        font-size: 13px;
     }
 
     /* RESPONSIVE */
@@ -249,22 +655,37 @@
         .report-stats {
             grid-template-columns: repeat(2, minmax(0, 1fr));
         }
+
+        .report-banner-icon {
+            margin-right: 0;
+        }
     }
 
-    @media (max-width: 600px) {
-        .report-stats {
-            grid-template-columns: 1fr;
+    @media (max-width: 700px) {
+        .report-banner {
+            min-height: auto;
+            padding: 25px;
+        }
+
+        .report-banner-icon {
+            width: 85px;
+            height: 85px;
+        }
+
+        .report-banner-icon i {
+            font-size: 38px;
         }
 
         .report-filter-form {
             grid-template-columns: 1fr;
         }
 
-        .report-table-box {
-            padding: 16px;
+        .report-filter-form .report-btn {
+            width: 100%;
         }
 
-        .report-filter {
+        .report-table-box,
+        .report-panel {
             padding: 17px;
         }
 
@@ -273,45 +694,179 @@
             flex-direction: column;
         }
 
-        .report-btn-pdf {
+        .report-export-actions {
             width: 100%;
+        }
+
+        .report-export-actions .report-btn {
+            flex: 1;
+        }
+
+        .report-chart-layout {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .report-chart-container {
+            height: 230px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .report-banner {
+            padding: 22px 19px;
+        }
+
+        .report-banner-icon {
+            display: none;
+        }
+
+        .report-banner h2 {
+            font-size: 24px;
+        }
+
+        .report-banner-info {
+            gap: 7px;
+        }
+
+        .report-banner-info span {
+            font-size: 10px;
+        }
+
+        .report-stats {
+            grid-template-columns: 1fr;
+        }
+
+        .report-stat-card {
+            padding: 18px;
+        }
+
+        .report-chart-legend {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .report-page *,
+        .report-page *::before,
+        .report-page *::after {
+            animation: none !important;
+            transition: none !important;
         }
     }
 </style>
 @endsection
 
+
 @section('content')
 
 <div class="report-page">
 
+    {{-- BANNER --}}
+    <section class="report-banner">
+        <div class="report-banner-content">
+
+            <div class="report-banner-label">
+                <i class="fa-solid fa-chart-line"></i>
+                PUSAT INFORMASI LAPORAN
+            </div>
+
+            <h2>Laporan Pesanan</h2>
+
+            <p>
+                Pantau dan kelola informasi seluruh pesanan pelanggan JAITIN.
+                Gunakan filter untuk melihat laporan berdasarkan periode dan
+                status pesanan, serta unduh laporan dalam format PDF atau Excel.
+            </p>
+
+            <div class="report-banner-info">
+                <span>
+                    <i class="fa-solid fa-file-invoice"></i>
+                    Rekap Pesanan
+                </span>
+
+                <span>
+                    <i class="fa-solid fa-calendar-days"></i>
+                    Filter Periode
+                </span>
+
+                <span>
+                    <i class="fa-solid fa-chart-pie"></i>
+                    Grafik Status
+                </span>
+            </div>
+
+        </div>
+
+        <div class="report-banner-icon">
+            <i class="fa-solid fa-chart-pie"></i>
+        </div>
+    </section>
+
+
     {{-- RINGKASAN LAPORAN --}}
     <section class="report-stats">
 
-        <div class="report-stat-card">
-            <p>Jumlah Pesanan</p>
-            <h2>{{ $jumlahPesanan ?? 0 }}</h2>
+        <div class="report-stat-card report-stat-orders report-animate report-delay-1">
+            <div class="report-stat-icon">
+                <i class="fa-solid fa-bag-shopping"></i>
+            </div>
+
+            <div class="report-stat-info">
+                <p>Jumlah Pesanan</p>
+                <h2>{{ number_format($jumlahPesanan ?? 0, 0, ',', '.') }}</h2>
+            </div>
         </div>
 
-        <div class="report-stat-card">
-            <p>Total Harga</p>
-            <h2>
-                Rp {{ number_format($totalHarga ?? 0, 0, ',', '.') }}
-            </h2>
+        <div class="report-stat-card report-stat-price report-animate report-delay-2">
+            <div class="report-stat-icon">
+                <i class="fa-solid fa-wallet"></i>
+            </div>
+
+            <div class="report-stat-info">
+                <p>Total Harga</p>
+                <h2>Rp {{ number_format($totalHarga ?? 0, 0, ',', '.') }}</h2>
+            </div>
         </div>
 
-        <div class="report-stat-card">
-            <p>Total DP</p>
-            <h2>
-                Rp {{ number_format($totalDp ?? 0, 0, ',', '.') }}
-            </h2>
+        <div class="report-stat-card report-stat-dp report-animate report-delay-3">
+            <div class="report-stat-icon">
+                <i class="fa-solid fa-money-bill-transfer"></i>
+            </div>
+
+            <div class="report-stat-info">
+                <p>Total DP</p>
+                <h2>Rp {{ number_format($totalDp ?? 0, 0, ',', '.') }}</h2>
+            </div>
+        </div>
+
+        <div class="report-stat-card report-stat-sisa report-animate report-delay-4">
+            <div class="report-stat-icon">
+                <i class="fa-solid fa-money-bill-wave"></i>
+            </div>
+
+            <div class="report-stat-info">
+                <p>Sisa Pembayaran</p>
+                <h2>Rp {{ number_format($totalSisaPembayaran ?? 0, 0, ',', '.') }}</h2>
+            </div>
         </div>
 
     </section>
 
-    {{-- FILTER LAPORAN --}}
-    <section class="report-filter">
 
-        <h2>Filter Laporan</h2>
+    {{-- FILTER LAPORAN --}}
+    <section class="report-panel">
+
+        <div class="report-section-heading">
+            <div class="report-heading-icon">
+                <i class="fa-solid fa-sliders"></i>
+            </div>
+
+            <div>
+                <h2>Filter Laporan</h2>
+                <p>Atur periode dan status untuk menemukan data pesanan.</p>
+            </div>
+        </div>
 
         <form
             action="{{ route('admin.laporan.index') }}"
@@ -320,7 +875,10 @@
         >
 
             <div class="report-form-group">
-                <label for="tanggal_mulai">Tanggal Mulai</label>
+                <label for="tanggal_mulai">
+                    <i class="fa-regular fa-calendar"></i>
+                    Tanggal Mulai
+                </label>
 
                 <input
                     type="date"
@@ -331,7 +889,10 @@
             </div>
 
             <div class="report-form-group">
-                <label for="tanggal_selesai">Tanggal Selesai</label>
+                <label for="tanggal_selesai">
+                    <i class="fa-regular fa-calendar-check"></i>
+                    Tanggal Selesai
+                </label>
 
                 <input
                     type="date"
@@ -342,10 +903,12 @@
             </div>
 
             <div class="report-form-group">
-                <label for="status">Status Pesanan</label>
+                <label for="status">
+                    <i class="fa-solid fa-list-check"></i>
+                    Status Pesanan
+                </label>
 
                 <select name="status" id="status">
-
                     <option value="">Semua Status</option>
 
                     <option value="Menunggu"
@@ -367,47 +930,153 @@
                         {{ ($status ?? '') == 'Diambil' ? 'selected' : '' }}>
                         Diambil
                     </option>
-
                 </select>
             </div>
 
-            <button type="submit" class="report-btn-filter">
+            <button type="submit" class="report-btn report-btn-filter">
                 <i class="fa-solid fa-filter"></i>
-                &nbsp; Filter
+                Filter
             </button>
 
             <a
                 href="{{ route('admin.laporan.index') }}"
-                class="report-btn-reset"
+                class="report-btn report-btn-reset"
             >
                 <i class="fa-solid fa-rotate-left"></i>
-                &nbsp; Reset
+                Reset
             </a>
 
         </form>
 
     </section>
 
+
+    {{-- GRAFIK STATUS PESANAN --}}
+    <section class="report-panel">
+
+        <div class="report-section-heading">
+            <div class="report-heading-icon">
+                <i class="fa-solid fa-chart-pie"></i>
+            </div>
+
+            <div>
+                <h2>Statistik Status Pesanan</h2>
+                <p>Perbandingan jumlah pesanan berdasarkan status saat ini.</p>
+            </div>
+        </div>
+
+        @php
+            $chartColors = [
+                '#c69a9e',
+                '#d9b58e',
+                '#91ad94',
+                '#8da5bd',
+            ];
+
+            $chartTotal = array_sum($statusValues ?? []);
+        @endphp
+
+        @if(($chartTotal ?? 0) > 0)
+
+            <div class="report-chart-layout">
+
+                <div class="report-chart-container">
+                    <canvas id="statusDoughnutChart"></canvas>
+
+                    <div class="report-chart-center">
+                        <strong>{{ number_format($chartTotal, 0, ',', '.') }}</strong>
+                        <span>Total Pesanan</span>
+                    </div>
+                </div>
+
+                <div class="report-chart-legend">
+
+                    @foreach(($statusLabels ?? []) as $index => $label)
+
+                        @php
+                            $jumlahStatus = $statusValues[$index] ?? 0;
+                            $persentase = $chartTotal > 0
+                                ? round(($jumlahStatus / $chartTotal) * 100, 1)
+                                : 0;
+                        @endphp
+
+                        <div class="report-legend-item">
+
+                            <span
+                                class="report-legend-dot"
+                                style="background: {{ $chartColors[$index % count($chartColors)] }};"
+                            ></span>
+
+                            <div class="report-legend-info">
+                                <span>{{ $label }} · {{ $persentase }}%</span>
+                                <strong>
+                                    {{ number_format($jumlahStatus, 0, ',', '.') }}
+                                    Pesanan
+                                </strong>
+                            </div>
+
+                        </div>
+
+                    @endforeach
+
+                </div>
+
+            </div>
+
+        @else
+
+            <div class="report-chart-empty">
+                <div>
+                    <i class="fa-solid fa-chart-pie" style="font-size: 35px; display:block; margin-bottom:12px;"></i>
+                    Belum ada data pesanan untuk ditampilkan pada grafik.
+                </div>
+            </div>
+
+        @endif
+
+    </section>
+
+
     {{-- TABEL LAPORAN --}}
     <section class="report-table-box">
 
         <div class="report-table-header">
 
-            <h2>
-                <i class="fa-solid fa-file-lines"></i>
-                Laporan Pesanan
-            </h2>
+            <div class="report-table-title">
+                <div class="report-table-title-icon">
+                    <i class="fa-solid fa-file-lines"></i>
+                </div>
 
-            {{-- TOMBOL EXPORT PDF --}}
-            <a
-                href="{{ route('admin.laporan.pdf', request()->query()) }}"
-                class="report-btn-pdf"
-            >
-                <i class="fa-solid fa-file-pdf"></i>
-                &nbsp; Unduh PDF
-            </a>
+                <div>
+                    <h2>Laporan Pesanan</h2>
+                    <p>Daftar transaksi dan informasi pesanan pelanggan.</p>
+                </div>
+            </div>
+
+            <div class="report-export-actions">
+
+                {{-- EXPORT EXCEL / CSV --}}
+                <a
+                    href="{{ route('admin.laporan.excel', request()->query()) }}"
+                    class="report-btn report-btn-excel"
+                >
+                    <i class="fa-solid fa-file-excel"></i>
+                    Export Excel
+                </a>
+
+                {{-- EXPORT PDF --}}
+                <a
+                    href="{{ route('admin.laporan.pdf', request()->query()) }}"
+                    class="report-btn report-btn-pdf"
+                >
+                    <i class="fa-solid fa-file-pdf"></i>
+                    Unduh PDF
+                </a>
+
+            </div>
 
         </div>
+
 
         <div class="report-table-wrapper">
 
@@ -424,6 +1093,7 @@
                         <th>Status</th>
                         <th>Total Harga</th>
                         <th>DP</th>
+                        <th>Sisa Pembayaran</th>
                     </tr>
                 </thead>
 
@@ -432,16 +1102,21 @@
                     @forelse($pesanan as $item)
 
                         @php
-                            $statusItem = strtolower(trim(
-                                $item->status ?? ''
-                            ));
+                            $statusItem = strtolower(trim($item->status ?? ''));
+
+                            $totalHargaItem = (float) ($item->total_harga ?? 0);
+                            $dpItem = (float) ($item->besaran_dp ?? 0);
+
+                            $sisaItem = max(0, $totalHargaItem - $dpItem);
                         @endphp
 
                         <tr>
 
-                            <td>{{ $loop->iteration }}</td>
+                            <td class="report-number">
+                                {{ $loop->iteration }}
+                            </td>
 
-                            <td>
+                            <td class="report-customer">
                                 {{ $item->user->nama ?? '-' }}
                             </td>
 
@@ -453,14 +1128,14 @@
                                 {{ $item->jumlah ?? 0 }}
                             </td>
 
-                            <td>
+                            <td class="report-date">
                                 {{ $item->tanggal_pesan
                                     ? \Carbon\Carbon::parse($item->tanggal_pesan)->format('d-m-Y H:i')
                                     : '-'
                                 }}
                             </td>
 
-                            <td>
+                            <td class="report-date">
                                 {{ $item->estimasi_selesai
                                     ? \Carbon\Carbon::parse($item->estimasi_selesai)->format('d-m-Y')
                                     : '-'
@@ -501,22 +1176,16 @@
 
                             </td>
 
-                            <td>
-                                Rp {{ number_format(
-                                    $item->total_harga ?? 0,
-                                    0,
-                                    ',',
-                                    '.'
-                                ) }}
+                            <td class="report-money">
+                                Rp {{ number_format($totalHargaItem, 0, ',', '.') }}
                             </td>
 
-                            <td>
-                                Rp {{ number_format(
-                                    $item->besaran_dp ?? 0,
-                                    0,
-                                    ',',
-                                    '.'
-                                ) }}
+                            <td class="report-money">
+                                Rp {{ number_format($dpItem, 0, ',', '.') }}
+                            </td>
+
+                            <td class="report-money">
+                                Rp {{ number_format($sisaItem, 0, ',', '.') }}
                             </td>
 
                         </tr>
@@ -524,7 +1193,7 @@
                     @empty
 
                         <tr>
-                            <td colspan="9" class="report-empty">
+                            <td colspan="10" class="report-empty">
                                 <i class="fa-solid fa-folder-open"></i>
                                 <p>Belum ada data laporan pesanan.</p>
                             </td>
@@ -541,5 +1210,84 @@
     </section>
 
 </div>
+
+
+{{-- CHART JS --}}
+@if(($chartTotal ?? 0) > 0)
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const chartElement = document.getElementById('statusDoughnutChart');
+
+            if (!chartElement || typeof Chart === 'undefined') {
+                return;
+            }
+
+            const statusLabels = @json($statusLabels ?? []);
+            const statusValues = @json($statusValues ?? []);
+
+            const chartColors = [
+                '#c69a9e',
+                '#d9b58e',
+                '#91ad94',
+                '#8da5bd'
+            ];
+
+            new Chart(chartElement, {
+                type: 'doughnut',
+
+                data: {
+                    labels: statusLabels,
+
+                    datasets: [{
+                        data: statusValues,
+                        backgroundColor: chartColors,
+                        borderColor: '#fffaf6',
+                        borderWidth: 5,
+                        hoverOffset: 9,
+                        borderRadius: 5,
+                        spacing: 2
+                    }]
+                },
+
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '72%',
+
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+
+                        tooltip: {
+                            backgroundColor: '#493936',
+                            padding: 12,
+                            cornerRadius: 8,
+
+                            callbacks: {
+                                label: function(context) {
+                                    return ' ' + context.label + ': ' +
+                                        context.parsed + ' pesanan';
+                                }
+                            }
+                        }
+                    },
+
+                    animation: {
+                        animateRotate: true,
+                        animateScale: true,
+                        duration: 1200
+                    }
+                }
+            });
+
+        });
+    </script>
+
+@endif
 
 @endsection

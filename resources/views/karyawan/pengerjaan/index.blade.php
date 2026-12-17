@@ -1,3 +1,4 @@
+
 @extends('layouts.karyawan')
 
 @section('title', 'Status Pengerjaan - JAITIN')
@@ -6,277 +7,404 @@
 
 @push('styles')
 <style>
-    .pengerjaan-page {
-        color: #493b3b;
-    }
+.pengerjaan-page {
+    --pink:#b8898d;--pink-dark:#96696e;--pink-soft:#f8eeeb;
+    --cream:#fffaf6;--brown:#493936;--muted:#927f7b;--border:#eee2dd;
+    color:var(--brown);padding-bottom:25px;
+}
+.pengerjaan-page *{box-sizing:border-box}
+.pengerjaan-page .progress-hero{
+    position:relative;overflow:hidden;display:flex;justify-content:space-between;
+    align-items:center;gap:25px;padding:30px 32px;margin-bottom:23px;
+    border-radius:22px;background:linear-gradient(115deg,#b8898d,#c99fa0 55%,#e0bdb5);
+    color:#fff;box-shadow:0 12px 28px rgba(150,105,110,.17)
+}
+.pengerjaan-page .hero-content{position:relative;z-index:1}
+.pengerjaan-page .hero-label{
+    display:inline-flex;align-items:center;gap:7px;padding:7px 12px;
+    margin-bottom:13px;border-radius:30px;background:#ffffff2e;
+    font-size:10px;font-weight:700;letter-spacing:1.2px
+}
+.pengerjaan-page .progress-hero h2{margin:0 0 8px;color:#fff;font-size:25px;font-weight:750}
+.pengerjaan-page .progress-hero p{max-width:540px;margin:0;color:#ffffffdf;font-size:13px;line-height:1.7}
+.pengerjaan-page .hero-icon{
+    display:flex;align-items:center;justify-content:center;width:90px;height:90px;
+    flex-shrink:0;border:1px solid #ffffff59;border-radius:25px;
+    background:#ffffff29;position:relative;z-index:1
+}
+.pengerjaan-page .hero-icon span{font-size:45px;color:#fff}
 
-    .pengerjaan-page .content-card {
-        background: #fff;
-        border: 1px solid #eee1dc;
-        border-radius: 18px;
-        padding: 25px;
-        box-shadow: 0 8px 24px rgba(99, 65, 65, .05);
-    }
+.pengerjaan-page .summary-grid{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:15px;margin-bottom:23px
+}
+.pengerjaan-page .summary-card{
+    display:flex;align-items:center;gap:14px;min-height:105px;padding:19px;
+    border:1px solid var(--border);border-radius:17px;background:#fff;
+    box-shadow:0 5px 17px #63414109;transition:.25s
+}
+.pengerjaan-page .summary-card:hover{transform:translateY(-4px);box-shadow:0 12px 24px #63414117}
+.pengerjaan-page .summary-icon{
+    display:flex;align-items:center;justify-content:center;width:47px;height:47px;
+    flex-shrink:0;border-radius:14px
+}
+.pengerjaan-page .summary-icon span{font-size:24px}
+.pengerjaan-page .icon-total{background:#f8eeeb;color:#a8787d}
+.pengerjaan-page .icon-waiting{background:#fff4df;color:#b88935}
+.pengerjaan-page .icon-process{background:#edf1ff;color:#647db8}
+.pengerjaan-page .icon-ready{background:#eaf6ec;color:#589269}
+.pengerjaan-page .icon-late{background:#fff0f0;color:#bd5961}
+.pengerjaan-page .icon-tomorrow{background:#fff4df;color:#bd8128}
+.pengerjaan-page .summary-info small{display:block;margin-bottom:5px;color:var(--muted);font-size:11px;font-weight:600}
+.pengerjaan-page .summary-info strong{display:block;color:var(--brown);font-size:25px;font-weight:750}
 
-    .pengerjaan-page .section-heading {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 15px;
-        margin-bottom: 22px;
-        flex-wrap: wrap;
-    }
+.pengerjaan-page .content-card{padding:25px;border:1px solid var(--border);border-radius:19px;background:#fff;box-shadow:0 8px 24px #6341410b}
+.pengerjaan-page .section-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:21px;flex-wrap:wrap}
+.pengerjaan-page .heading-left{display:flex;align-items:center;gap:12px}
+.pengerjaan-page .heading-icon{display:flex;align-items:center;justify-content:center;width:43px;height:43px;border-radius:13px;background:var(--pink-soft);color:var(--pink-dark)}
+.pengerjaan-page .heading-icon span{font-size:23px}
+.pengerjaan-page .section-heading h2{margin:0;color:var(--brown);font-size:17px;font-weight:750}
+.pengerjaan-page .section-heading p{margin:5px 0 0;color:var(--muted);font-size:12px}
+.pengerjaan-page .data-count{padding:8px 12px;border-radius:30px;background:#f8eeeb;color:#96696e;font-size:11px;font-weight:700}
 
-    .pengerjaan-page .section-heading h2 {
-        font-size: 19px;
-        font-weight: 700;
-        color: #493b3b;
-        margin: 0;
-    }
+.pengerjaan-page .notice{display:flex;align-items:flex-start;gap:11px;padding:14px 16px;margin-bottom:18px;border:1px solid;border-radius:12px;font-size:13px;line-height:1.6}
+.pengerjaan-page .notice-success{background:#edf7ef;color:#34734a;border-color:#d2ead8}
+.pengerjaan-page .notice-error{background:#fff0f0;color:#a33d48;border-color:#f0cccc}
+.pengerjaan-page .notice span{font-size:20px}
+.pengerjaan-page .notice ul{margin:6px 0 0 17px;padding:0}
 
-    .pengerjaan-page .section-heading p {
-        color: #8c7b7b;
-        font-size: 13px;
-        margin-top: 5px;
-    }
+/* PERINGATAN ESTIMASI */
+.pengerjaan-page .estimate-alert{
+    display:flex;align-items:flex-start;gap:13px;padding:16px 18px;
+    margin-bottom:19px;border:1px solid #f0d49c;border-radius:13px;
+    background:#fff8e9;color:#865d1e
+}
+.pengerjaan-page .estimate-alert-icon{
+    display:flex;align-items:center;justify-content:center;
+    width:40px;height:40px;flex-shrink:0;border-radius:12px;
+    background:#ffedc5;color:#b7791f
+}
+.pengerjaan-page .estimate-alert-icon span{font-size:23px}
+.pengerjaan-page .estimate-alert-content{flex:1;min-width:0}
+.pengerjaan-page .estimate-alert-content strong{display:block;font-size:13px;font-weight:800}
+.pengerjaan-page .estimate-alert-content p{margin:4px 0 0;color:#96713a;font-size:11px;line-height:1.6}
+.pengerjaan-page .estimate-alert-list{
+    display:flex;flex-wrap:wrap;gap:7px;margin-top:10px
+}
+.pengerjaan-page .estimate-alert-item{
+    display:inline-flex;align-items:center;gap:5px;padding:6px 9px;
+    border:1px solid #f1dcae;border-radius:8px;background:#fff;
+    color:#8c6427;font-size:10px;font-weight:700
+}
+.pengerjaan-page .estimate-alert-item span{font-size:13px}
+.pengerjaan-page .estimate-alert-empty{font-size:11px;color:#9b7944}
 
-    .pengerjaan-page .alert-success {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding: 14px 16px;
-        border-radius: 12px;
-        margin-bottom: 20px;
-        background: #edf7ef;
-        color: #34734a;
-        border: 1px solid #d2ead8;
-        font-size: 14px;
-    }
+.pengerjaan-page .filter-panel{
+    display:grid;grid-template-columns:minmax(220px,1.5fr) repeat(3,minmax(145px,1fr));
+    gap:11px;margin-bottom:12px
+}
+.pengerjaan-page .search-box{position:relative;min-width:0}
+.pengerjaan-page .search-box span{position:absolute;top:50%;left:13px;transform:translateY(-50%);color:#a58d89;font-size:19px}
+.pengerjaan-page .filter-control{
+    width:100%;min-height:42px;padding:10px 12px;border:1px solid #e8dcd7;
+    border-radius:10px;outline:none;background:#fff;color:var(--brown);
+    font-family:inherit;font-size:12px;transition:.2s
+}
+.pengerjaan-page .search-box .filter-control{padding-left:41px}
+.pengerjaan-page .filter-control:focus,.pengerjaan-page .form-control:focus{
+    border-color:var(--pink);box-shadow:0 0 0 3px #b8898d1f
+}
+.pengerjaan-page .date-filter-panel{
+    display:grid;grid-template-columns:1fr 1fr auto auto;gap:11px;
+    align-items:end;margin-bottom:18px;padding:14px;border:1px solid var(--border);
+    border-radius:12px;background:#fffaf8
+}
+.pengerjaan-page .filter-field label{display:block;margin-bottom:6px;color:#806966;font-size:10px;font-weight:700}
+.pengerjaan-page .btn-reset,.pengerjaan-page .btn-export{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:42px;padding:9px 13px;border:1px solid #e8dcd7;border-radius:10px;
+    background:#fff;color:#8c7472;font-family:inherit;font-size:12px;font-weight:600;
+    text-decoration:none;cursor:pointer;transition:.2s;white-space:nowrap
+}
+.pengerjaan-page .btn-reset:hover{background:var(--pink-soft);color:var(--pink-dark);border-color:#d9b9b8}
+.pengerjaan-page .btn-export{background:#96696e;border-color:#96696e;color:#fff}
+.pengerjaan-page .btn-export:hover{background:#79545a;color:#fff;transform:translateY(-2px)}
+.pengerjaan-page .filter-info{display:flex;align-items:center;gap:7px;margin:0 0 15px;color:#927f7b;font-size:11px}
 
-    .pengerjaan-page .table-wrapper {
-        width: 100%;
-        overflow-x: auto;
-        border: 1px solid #eee1dc;
-        border-radius: 12px;
-    }
+.pengerjaan-page .table-wrapper{width:100%;overflow-x:auto;border:1px solid var(--border);border-radius:13px;scrollbar-width:thin;scrollbar-color:#c99fa0 #f8eeeb}
+.pengerjaan-page table{width:100%;min-width:1100px;border-collapse:separate;border-spacing:0}
+.pengerjaan-page thead th{padding:15px 13px;background:#faf2ef;color:#76585b;border-bottom:1px solid var(--border);font-size:10px;font-weight:800;letter-spacing:.45px;text-align:left;white-space:nowrap}
+.pengerjaan-page tbody td{padding:15px 13px;border-bottom:1px solid #f2eae6;color:#594846;font-size:12px;vertical-align:middle}
+.pengerjaan-page tbody tr:hover{background:#fdf9f7}
+.pengerjaan-page .number-cell{width:42px;color:#ad9995;font-weight:600}
+.pengerjaan-page .customer-name{display:block;color:var(--brown);font-size:12px;font-weight:750}
+.pengerjaan-page .customer-caption{display:block;margin-top:4px;color:#a18e89;font-size:10px}
+.pengerjaan-page .clothes-name{font-weight:600;color:#654f50}
+.pengerjaan-page .quantity{display:inline-flex;padding:6px 9px;border-radius:8px;background:#f8eeeb;color:#96696e;font-size:11px;font-weight:700;white-space:nowrap}
 
-    .pengerjaan-page table {
-        width: 100%;
-        min-width: 1050px;
-        border-collapse: collapse;
-    }
+.pengerjaan-page .status-badge{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border-radius:30px;font-size:10px;font-weight:750;white-space:nowrap}
+.pengerjaan-page .status-badge:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pengerjaan-page .status-menunggu{background:#fff3d9;color:#956b1e}
+.pengerjaan-page .status-proses{background:#e9f0ff;color:#4569ae}
+.pengerjaan-page .status-selesai{background:#e8f6eb;color:#34734a}
+.pengerjaan-page .status-diambil{background:#f0eafa;color:#7957a6}
 
-    .pengerjaan-page thead th {
-        background: #f8eeeb;
-        color: #76585b;
-        font-size: 12px;
-        font-weight: 700;
-        padding: 15px 14px;
-        text-align: left;
-        white-space: nowrap;
-        border-bottom: 1px solid #eee1dc;
-    }
+.pengerjaan-page .progress-track{display:flex;align-items:center;gap:4px;min-width:105px;margin-top:8px}
+.pengerjaan-page .progress-track span{display:block;width:13px;height:4px;border-radius:5px;background:#eee6e2}
+.pengerjaan-page .progress-track span.active{background:#b8898d}
+.pengerjaan-page .progress-label{display:block;margin-top:5px;color:#a18e89;font-size:9px}
 
-    .pengerjaan-page tbody td {
-        padding: 15px 14px;
-        border-bottom: 1px solid #f1e8e4;
-        font-size: 13px;
-        vertical-align: middle;
-    }
+.pengerjaan-page .estimate-date{display:block;color:#604d4a;font-size:11px;font-weight:700;white-space:nowrap}
+.pengerjaan-page .estimate-note{display:block;margin-top:5px;color:#9a8984;font-size:10px}
+.pengerjaan-page .estimate-late .estimate-date,.pengerjaan-page .estimate-late .estimate-note{color:#b74750;font-weight:700}
 
-    .pengerjaan-page tbody tr:last-child td {
-        border-bottom: none;
-    }
+/* WARNA ESTIMASI H-1 */
+.pengerjaan-page .estimate-tomorrow .estimate-date,
+.pengerjaan-page .estimate-tomorrow .estimate-note{color:#b7791f;font-weight:800}
+.pengerjaan-page .estimate-today .estimate-date,
+.pengerjaan-page .estimate-today .estimate-note{color:#bd5961;font-weight:800}
 
-    .pengerjaan-page tbody tr:hover {
-        background: #fdf9f7;
-    }
+.pengerjaan-page .priority-label{
+    display:inline-flex;align-items:center;gap:4px;margin-top:6px;
+    padding:5px 8px;border-radius:20px;font-size:9px;font-weight:800
+}
+.pengerjaan-page .priority-urgent{background:#fff0f0;color:#b74750}
+.pengerjaan-page .priority-near{background:#fff4df;color:#a87524}
+.pengerjaan-page .priority-none{background:#f1eef8;color:#7965a2}
+.pengerjaan-page .priority-tomorrow{background:#fff0cb;color:#9b6717;border:1px solid #f3d99f}
 
-    .pengerjaan-page .number-cell {
-        color: #9b8585;
-        width: 45px;
-    }
+.pengerjaan-page .status-form{display:grid;grid-template-columns:1fr 1fr;gap:7px;min-width:230px;align-items:center}
+.pengerjaan-page .form-control{width:100%;min-height:38px;padding:8px 9px;border:1px solid #e6d7d2;border-radius:9px;background:#fff;color:var(--brown);font-family:inherit;font-size:11px;outline:none}
+.pengerjaan-page .status-form select,.pengerjaan-page .status-form input{min-width:0;width:100%;height:37px;padding:7px 9px;font-size:10px}
+.pengerjaan-page .status-form textarea{grid-column:1/-1;width:100%;min-height:48px;height:48px;padding:8px 10px;font-size:10px;resize:vertical}
+.pengerjaan-page .btn-save{display:inline-flex;align-items:center;justify-content:center;gap:5px;grid-column:1/-1;width:100%;min-height:36px;padding:8px 12px;border:0;border-radius:9px;background:var(--pink);color:#fff;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;transition:.2s}
+.pengerjaan-page .btn-save:hover{background:var(--pink-dark);transform:translateY(-2px)}
+.pengerjaan-page .muted{color:#a18e89;font-size:11px}
+.pengerjaan-page .btn-detail{display:inline-flex;align-items:center;gap:5px;min-height:33px;padding:7px 10px;margin-top:7px;border:1px solid #e8dcd7;border-radius:8px;background:#fffaf6;color:#96696e;font-size:10px;font-weight:700;cursor:pointer}
+.pengerjaan-page .btn-detail:hover{background:#f8eeeb}
 
-    .pengerjaan-page .customer-name {
-        font-weight: 600;
-        color: #493b3b;
-    }
+.pengerjaan-page .detail-row{display:none;background:#fffaf8}
+.pengerjaan-page .detail-row.show{display:table-row}
+.pengerjaan-page .detail-row td{padding:22px!important}
+.pengerjaan-page .detail-container{display:grid;grid-template-columns:1.2fr 1fr;gap:22px}
+.pengerjaan-page .detail-box{padding:19px;border:1px solid #eee2dd;border-radius:14px;background:#fff}
+.pengerjaan-page .detail-title{display:flex;align-items:center;gap:8px;margin-bottom:17px;color:#604b49;font-size:13px;font-weight:750}
+.pengerjaan-page .detail-title span{color:#b8898d;font-size:20px}
+.pengerjaan-page .timeline{position:relative;display:flex;flex-direction:column}
+.pengerjaan-page .timeline-item{position:relative;display:flex;gap:12px;min-height:48px}
+.pengerjaan-page .timeline-item:not(:last-child):before{content:"";position:absolute;left:10px;top:22px;width:2px;height:27px;background:#eee2dd}
+.pengerjaan-page .timeline-item.completed:not(:last-child):before{background:#b8898d}
+.pengerjaan-page .timeline-dot{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:22px;height:22px;flex-shrink:0;border:2px solid #e8dcd7;border-radius:50%;background:#fff;color:transparent;font-size:12px}
+.pengerjaan-page .timeline-item.completed .timeline-dot{border-color:#b8898d;background:#b8898d;color:#fff}
+.pengerjaan-page .timeline-item.current .timeline-dot{border-color:#96696e;background:#f8eeeb;color:#96696e;box-shadow:0 0 0 4px #b8898d1f}
+.pengerjaan-page .timeline-text{padding-bottom:13px}
+.pengerjaan-page .timeline-text strong{display:block;color:#705856;font-size:11px}
+.pengerjaan-page .timeline-item.current .timeline-text strong{color:#96696e}
+.pengerjaan-page .timeline-text small{display:block;margin-top:3px;color:#a18e89;font-size:10px}
 
-    .pengerjaan-page .muted {
-        color: #8c7b7b;
-    }
+.pengerjaan-page .history-list{display:flex;flex-direction:column;gap:13px}
+.pengerjaan-page .history-item{padding:12px;border:1px solid #f0e6e1;border-radius:10px;background:#fffaf8}
+.pengerjaan-page .history-status{display:flex;align-items:center;flex-wrap:wrap;gap:6px;color:#654f50;font-size:11px;font-weight:700}
+.pengerjaan-page .history-status .arrow{color:#b8898d}
+.pengerjaan-page .history-meta{margin-top:7px;color:#a18e89;font-size:10px;line-height:1.7}
+.pengerjaan-page .history-note{margin-top:8px;padding:9px;border-radius:8px;background:#f8eeeb;color:#76585b;font-size:10px;line-height:1.6}
+.pengerjaan-page .history-empty{padding:18px;border:1px dashed #e8dcd7;border-radius:10px;color:#a18e89;text-align:center;font-size:11px}
+.pengerjaan-page .empty-state{padding:55px 20px;text-align:center;color:#9a8984}
+.pengerjaan-page .empty-icon{display:flex;align-items:center;justify-content:center;width:65px;height:65px;margin:0 auto 15px;border-radius:20px;background:#f8eeeb;color:#b8898d}
+.pengerjaan-page .empty-icon span{font-size:32px}
+.pengerjaan-page .empty-state strong{display:block;margin-bottom:7px;color:#654f50;font-size:14px}
+.pengerjaan-page .empty-state p{margin:0;font-size:12px}
+.pengerjaan-page .no-filter-result{display:none;padding:30px 15px;color:#927f7b;text-align:center;font-size:12px}
+.pengerjaan-page .table-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:17px;color:#9a8984;font-size:11px;flex-wrap:wrap}
+.pengerjaan-page .table-footer strong{color:#795f5d}
 
-    .pengerjaan-page .status-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 7px 11px;
-        border-radius: 20px;
-        font-size: 11px;
-        font-weight: 600;
-        white-space: nowrap;
-        background: #f5e5e5;
-        color: #80575d;
-    }
-
-    .pengerjaan-page .status-badge::before {
-        content: '';
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: currentColor;
-    }
-
-    .pengerjaan-page .status-menunggu {
-        background: #fff3d9;
-        color: #956b1e;
-    }
-
-    .pengerjaan-page .status-proses {
-        background: #e9f0ff;
-        color: #4569ae;
-    }
-
-    .pengerjaan-page .status-selesai {
-        background: #e8f6eb;
-        color: #34734a;
-    }
-
-    .pengerjaan-page .status-form {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        min-width: 440px;
-    }
-
-    .pengerjaan-page .form-control {
-        min-height: 38px;
-        padding: 9px 10px;
-        border: 1px solid #e6d7d2;
-        border-radius: 9px;
-        background: #fff;
-        color: #493b3b;
-        font-family: inherit;
-        font-size: 12px;
-        outline: none;
-        transition: border-color .2s, box-shadow .2s;
-    }
-
-    .pengerjaan-page .form-control:focus {
-        border-color: #b8898d;
-        box-shadow: 0 0 0 3px rgba(184, 137, 141, .13);
-    }
-
-    .pengerjaan-page select.form-control {
-        width: 180px;
-    }
-
-    .pengerjaan-page input[type="date"].form-control {
-        width: 145px;
-    }
-
-    .pengerjaan-page .btn-save {
-        display: inline-flex;
-        justify-content: center;
-        align-items: center;
-        gap: 6px;
-        min-height: 38px;
-        padding: 9px 13px;
-        border: none;
-        border-radius: 9px;
-        background: #b8898d;
-        color: #fff;
-        font-family: inherit;
-        font-size: 12px;
-        font-weight: 600;
-        cursor: pointer;
-        transition: background .2s, transform .2s;
-        white-space: nowrap;
-    }
-
-    .pengerjaan-page .btn-save:hover {
-        background: #9f7378;
-        transform: translateY(-1px);
-    }
-
-    .pengerjaan-page .empty-state {
-        padding: 55px 20px;
-        text-align: center;
-        color: #8c7b7b;
-    }
-
-    .pengerjaan-page .empty-state .material-symbols-rounded {
-        display: block;
-        font-size: 42px;
-        color: #c7a6a7;
-        margin-bottom: 12px;
-    }
-
-    .pengerjaan-page .empty-state strong {
-        display: block;
-        color: #654f50;
-        font-size: 14px;
-        margin-bottom: 6px;
-    }
-
-    .pengerjaan-page .empty-state p {
-        font-size: 13px;
-    }
-
-    .pengerjaan-page .table-footer {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 10px;
-        margin-top: 17px;
-        color: #8c7b7b;
-        font-size: 12px;
-        flex-wrap: wrap;
-    }
-
-    @media (max-width: 768px) {
-        .pengerjaan-page .content-card {
-            padding: 17px;
-            border-radius: 14px;
-        }
-
-        .pengerjaan-page .section-heading h2 {
-            font-size: 17px;
-        }
-
-        .pengerjaan-page .table-footer {
-            align-items: flex-start;
-            flex-direction: column;
-        }
-    }
+@media(max-width:1100px){
+    .pengerjaan-page .summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .pengerjaan-page .filter-panel{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:768px){
+    .pengerjaan-page .progress-hero{padding:24px 21px;border-radius:17px}
+    .pengerjaan-page .progress-hero h2{font-size:21px}
+    .pengerjaan-page .hero-icon{width:65px;height:65px;border-radius:18px}
+    .pengerjaan-page .hero-icon span{font-size:32px}
+    .pengerjaan-page .content-card{padding:17px;border-radius:15px}
+    .pengerjaan-page .summary-grid{gap:10px}
+    .pengerjaan-page .summary-card{min-height:90px;padding:13px;gap:10px}
+    .pengerjaan-page .summary-icon{width:39px;height:39px}
+    .pengerjaan-page .summary-info strong{font-size:21px}
+    .pengerjaan-page .filter-panel{grid-template-columns:1fr}
+    .pengerjaan-page .date-filter-panel{grid-template-columns:1fr 1fr}
+    .pengerjaan-page .date-filter-panel .btn-reset,.pengerjaan-page .date-filter-panel .btn-export{width:100%}
+    .pengerjaan-page .detail-container{grid-template-columns:1fr}
+    .pengerjaan-page .detail-row td{padding:12px!important}
+    .pengerjaan-page .detail-box{padding:14px}
+    .pengerjaan-page .section-heading{align-items:flex-start}
+    .pengerjaan-page .table-footer{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:420px){
+    .pengerjaan-page .hero-icon{display:none}
+    .pengerjaan-page .summary-grid{grid-template-columns:1fr 1fr}
+    .pengerjaan-page .summary-card{align-items:flex-start;flex-direction:column}
+    .pengerjaan-page .date-filter-panel{grid-template-columns:1fr}
+    .pengerjaan-page .estimate-alert{padding:13px}
+}
 </style>
 @endpush
 
 @section('content')
 <div class="pengerjaan-page">
 
-    <div class="content-card">
+    @php
+        $tahapan = [
+            'Menunggu Produksi',
+            'Sedang Dipotong',
+            'Sedang Menjahit',
+            'Finishing',
+            'Quality Check',
+            'Siap Diambil',
+            'Sudah Diambil'
+        ];
 
-        <div class="section-heading">
-            <div>
-                <h2>Data Pengerjaan Pesanan</h2>
-                <p>Pantau status produksi dan perbarui estimasi penyelesaian jahitan.</p>
+        $progressMap = [
+            'Menunggu Produksi' => 0,
+            'Sedang Dipotong' => 1,
+            'Sedang Menjahit' => 2,
+            'Finishing' => 3,
+            'Quality Check' => 4,
+            'Siap Diambil' => 5,
+            'Sudah Diambil' => 6
+        ];
+
+        $statusSelesai = ['Siap Diambil', 'Sudah Diambil'];
+        $hariIni = now()->startOfDay();
+        $besok = now()->addDay()->startOfDay();
+
+        $totalPesanan = $pesanan->count();
+
+        $totalMenunggu = $pesanan->filter(fn($item) =>
+            ($item->status_pengerjaan ?? 'Menunggu Produksi') === 'Menunggu Produksi'
+        )->count();
+
+        $totalProses = $pesanan->filter(fn($item) =>
+            in_array($item->status_pengerjaan, [
+                'Sedang Dipotong',
+                'Sedang Menjahit',
+                'Finishing',
+                'Quality Check'
+            ])
+        )->count();
+
+        $totalSiap = $pesanan->filter(fn($item) =>
+            in_array($item->status_pengerjaan, $statusSelesai)
+        )->count();
+
+        $totalTerlambat = $pesanan->filter(function($item) use ($statusSelesai, $hariIni) {
+            return $item->estimasi_selesai
+                && \Carbon\Carbon::parse($item->estimasi_selesai)->startOfDay()->lt($hariIni)
+                && !in_array($item->status_pengerjaan, $statusSelesai);
+        })->count();
+
+        // Pesanan yang estimasinya tepat besok (H-1).
+        $pesananBesok = $pesanan->filter(function($item) use ($statusSelesai, $besok) {
+            return $item->estimasi_selesai
+                && \Carbon\Carbon::parse($item->estimasi_selesai)->startOfDay()->equalTo($besok)
+                && !in_array($item->status_pengerjaan, $statusSelesai);
+        });
+
+        $totalBesok = $pesananBesok->count();
+
+        // Pesanan yang estimasinya jatuh tempo hari ini.
+        $totalHariIni = $pesanan->filter(function($item) use ($statusSelesai, $hariIni) {
+            return $item->estimasi_selesai
+                && \Carbon\Carbon::parse($item->estimasi_selesai)->startOfDay()->equalTo($hariIni)
+                && !in_array($item->status_pengerjaan, $statusSelesai);
+        })->count();
+    @endphp
+
+    {{-- HERO --}}
+    <div class="progress-hero">
+        <div class="hero-content">
+            <div class="hero-label">
+                <span class="material-symbols-rounded" style="font-size:15px;">content_cut</span>
+                JAITIN · PRODUCTION CENTER
             </div>
+            <h2>Pantau Proses Pengerjaan</h2>
+            <p>Kelola setiap tahapan produksi pesanan pelanggan, perbarui status pengerjaan, dan pantau estimasi penyelesaian jahitan dengan lebih mudah.</p>
+        </div>
+        <div class="hero-icon">
+            <span class="material-symbols-rounded">apparel</span>
+        </div>
+    </div>
+
+    {{-- RINGKASAN --}}
+    <div class="summary-grid">
+        <div class="summary-card">
+            <div class="summary-icon icon-total"><span class="material-symbols-rounded">receipt_long</span></div>
+            <div class="summary-info"><small>Total Pesanan</small><strong>{{ $totalPesanan }}</strong></div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon icon-waiting"><span class="material-symbols-rounded">hourglass_empty</span></div>
+            <div class="summary-info"><small>Menunggu Produksi</small><strong>{{ $totalMenunggu }}</strong></div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon icon-process"><span class="material-symbols-rounded">autorenew</span></div>
+            <div class="summary-info"><small>Sedang Dikerjakan</small><strong>{{ $totalProses }}</strong></div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon icon-ready"><span class="material-symbols-rounded">task_alt</span></div>
+            <div class="summary-info"><small>Siap / Sudah Diambil</small><strong>{{ $totalSiap }}</strong></div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon icon-late"><span class="material-symbols-rounded">warning</span></div>
+            <div class="summary-info"><small>Pesanan Terlambat</small><strong>{{ $totalTerlambat }}</strong></div>
+        </div>
+
+        {{-- KARTU BARU: ESTIMASI H-1 --}}
+        <div class="summary-card">
+            <div class="summary-icon icon-tomorrow"><span class="material-symbols-rounded">notifications_active</span></div>
+            <div class="summary-info">
+                <small>Estimasi Selesai Besok</small>
+                <strong>{{ $totalBesok }}</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-card">
+        <div class="section-heading">
+            <div class="heading-left">
+                <div class="heading-icon"><span class="material-symbols-rounded">view_kanban</span></div>
+                <div>
+                    <h2>Data Pengerjaan Pesanan</h2>
+                    <p>Pantau status produksi dan perbarui estimasi penyelesaian jahitan.</p>
+                </div>
+            </div>
+            <span class="data-count">{{ $totalPesanan }} Pesanan</span>
         </div>
 
         @if(session('success'))
-            <div class="alert-success">
+            <div class="notice notice-success">
                 <span class="material-symbols-rounded">check_circle</span>
-                <span>{{ session('success') }}</span>
+                <div>{{ session('success') }}</div>
+            </div>
+        @endif
+
+        @if(session('error'))
+            <div class="notice notice-error">
+                <span class="material-symbols-rounded">error</span>
+                <div>{{ session('error') }}</div>
             </div>
         @endif
 
         @if($errors->any())
-            <div class="alert-success" style="background:#fff0f0;color:#a33d48;border-color:#f0cccc;">
+            <div class="notice notice-error">
                 <span class="material-symbols-rounded">error</span>
                 <div>
                     <strong>Data belum berhasil disimpan.</strong>
-                    <ul style="margin:6px 0 0 18px;">
+                    <ul>
                         @foreach($errors->all() as $error)
                             <li>{{ $error }}</li>
                         @endforeach
@@ -285,6 +413,120 @@
             </div>
         @endif
 
+        {{-- PANEL PERINGATAN H-1 --}}
+        @if($totalBesok > 0)
+            <div class="estimate-alert">
+                <div class="estimate-alert-icon">
+                    <span class="material-symbols-rounded">notifications_active</span>
+                </div>
+
+                <div class="estimate-alert-content">
+                    <strong>
+                        Perhatian! Ada {{ $totalBesok }} pesanan dengan estimasi selesai besok.
+                    </strong>
+                    <p>
+                        Segera periksa perkembangan pengerjaan agar pesanan dapat diselesaikan sesuai jadwal.
+                    </p>
+
+                    <div class="estimate-alert-list">
+                        @foreach($pesananBesok as $itemBesok)
+                            <span class="estimate-alert-item">
+                                <span class="material-symbols-rounded">event</span>
+                                #{{ $itemBesok->id_pesanan }}
+                                ·
+                                {{ $itemBesok->user->nama ?? $itemBesok->user->name ?? 'Pelanggan' }}
+                            </span>
+                        @endforeach
+                    </div>
+                </div>
+            </div>
+        @elseif($totalHariIni > 0)
+            <div class="estimate-alert" style="background:#fff0f0;border-color:#f0cccc;color:#a33d48;">
+                <div class="estimate-alert-icon" style="background:#ffe0e0;color:#b74750;">
+                    <span class="material-symbols-rounded">alarm</span>
+                </div>
+                <div class="estimate-alert-content">
+                    <strong style="color:#a33d48;">
+                        Ada {{ $totalHariIni }} pesanan dengan estimasi selesai hari ini.
+                    </strong>
+                    <p style="color:#a85b62;">
+                        Pastikan pengerjaan pesanan tersebut segera diselesaikan sesuai target.
+                    </p>
+                </div>
+            </div>
+        @endif
+
+        {{-- PENCARIAN DAN FILTER --}}
+        <div class="filter-panel">
+            <div class="search-box">
+                <span class="material-symbols-rounded">search</span>
+                <input type="text" id="searchPengerjaan" class="filter-control"
+                    placeholder="Cari nama pelanggan atau jenis pakaian...">
+            </div>
+
+            <select id="filterStatus" class="filter-control">
+                <option value="">Semua Status</option>
+                @foreach($tahapan as $pilihanStatus)
+                    <option value="{{ $pilihanStatus }}">{{ $pilihanStatus }}</option>
+                @endforeach
+            </select>
+
+            <select id="filterPrioritas" class="filter-control">
+                <option value="">Semua Prioritas</option>
+                <option value="urgent">Mendesak / Terlambat</option>
+                <option value="tomorrow">Estimasi Besok (H-1)</option>
+                <option value="near">Mendekati Tenggat</option>
+                <option value="none">Belum Ada Estimasi</option>
+                <option value="normal">Normal</option>
+            </select>
+
+            <select id="filterKeterlambatan" class="filter-control">
+                <option value="">Semua Pesanan</option>
+                <option value="late">Hanya Pesanan Terlambat</option>
+                <option value="ontime">Tidak Terlambat</option>
+            </select>
+        </div>
+
+        {{-- FILTER TANGGAL DAN SORTING --}}
+        <div class="date-filter-panel">
+            <div class="filter-field">
+                <label for="tanggalMulai">Tanggal Pesanan Mulai</label>
+                <input type="date" id="tanggalMulai" class="filter-control">
+            </div>
+
+            <div class="filter-field">
+                <label for="tanggalAkhir">Tanggal Pesanan Sampai</label>
+                <input type="date" id="tanggalAkhir" class="filter-control">
+            </div>
+
+            <div class="filter-field">
+                <label for="sortPengerjaan">Urutkan Pesanan</label>
+                <select id="sortPengerjaan" class="filter-control">
+                    <option value="newest">Terbaru</option>
+                    <option value="oldest">Terlama</option>
+                    <option value="nearest">Estimasi Terdekat</option>
+                    <option value="progress-low">Progress Terendah</option>
+                </select>
+            </div>
+
+            <button type="button" class="btn-reset" id="resetFilter">
+                <span class="material-symbols-rounded" style="font-size:17px;">restart_alt</span>
+                Reset Filter
+            </button>
+
+            <a href="{{ route('karyawan.pengerjaan.export.excel') }}"
+               class="btn-export" id="btnExportExcel">
+                <span class="material-symbols-rounded" style="font-size:17px;">file_download</span>
+                Export Excel
+            </a>
+        </div>
+
+        <div class="filter-info">
+            <span class="material-symbols-rounded" style="font-size:16px;">info</span>
+            Filter tanggal menggunakan tanggal pesanan dibuat. H-1 berarti estimasi selesai tepat besok.
+        </div>
+
+        {{-- TABEL PESANAN --}}
         <div class="table-wrapper">
             <table>
                 <thead>
@@ -294,15 +536,17 @@
                         <th>Jenis Pakaian</th>
                         <th>Jumlah</th>
                         <th>Status Saat Ini</th>
+                        <th>Progress</th>
                         <th>Estimasi Selesai</th>
                         <th>Perbarui Pengerjaan</th>
                     </tr>
                 </thead>
 
-                <tbody>
+                <tbody id="pengerjaanTable">
                     @forelse($pesanan as $item)
                         @php
                             $status = $item->status_pengerjaan ?? 'Menunggu Produksi';
+                            $progress = $progressMap[$status] ?? 0;
 
                             $statusClass = match ($status) {
                                 'Menunggu Produksi' => 'status-menunggu',
@@ -310,93 +554,265 @@
                                 'Sedang Menjahit',
                                 'Finishing',
                                 'Quality Check' => 'status-proses',
-                                'Siap Diambil',
-                                'Sudah Diambil' => 'status-selesai',
-                                default => '',
+                                'Siap Diambil' => 'status-selesai',
+                                'Sudah Diambil' => 'status-diambil',
+                                default => 'status-menunggu',
                             };
+
+                            $tanggalPesan = $item->tanggal_pesan
+                                ? \Carbon\Carbon::parse($item->tanggal_pesan)->format('Y-m-d')
+                                : '';
+
+                            $estimasi = $item->estimasi_selesai
+                                ? \Carbon\Carbon::parse($item->estimasi_selesai)->format('Y-m-d')
+                                : '';
+
+                            $sudahSelesai = in_array($status, $statusSelesai);
+
+                            $tanggalEstimasi = $estimasi
+                                ? \Carbon\Carbon::parse($estimasi)->startOfDay()
+                                : null;
+
+                            $isLate = $tanggalEstimasi
+                                && $tanggalEstimasi->lt($hariIni)
+                                && !$sudahSelesai;
+
+                            // H-1: estimasi tepat besok.
+                            $isTomorrow = $tanggalEstimasi
+                                && $tanggalEstimasi->equalTo($besok)
+                                && !$sudahSelesai;
+
+                            // Estimasi hari ini.
+                            $isToday = $tanggalEstimasi
+                                && $tanggalEstimasi->equalTo($hariIni)
+                                && !$sudahSelesai;
+
+                            // Mendekati tenggat: hari ini sampai dua hari ke depan.
+                            $isNear = $tanggalEstimasi
+                                && !$isLate
+                                && !$sudahSelesai
+                                && $tanggalEstimasi->gte($hariIni)
+                                && $tanggalEstimasi->lte($hariIni->copy()->addDays(2));
+
+                            $prioritas = $isLate ? 'urgent' : (
+                                $isTomorrow ? 'tomorrow' : (
+                                    $isNear ? 'near' : (
+                                        !$estimasi && !$sudahSelesai ? 'none' : 'normal'
+                                    )
+                                )
+                            );
+
+                            $namaPelanggan = $item->user->nama ?? $item->user->name ?? '-';
+                            $jenisPakaian = $item->jenis_pakaian ?? '-';
+                            $riwayat = $item->riwayatStatus ?? collect();
                         @endphp
 
-                        <tr>
+                        <tr class="pengerjaan-row"
+                            data-search="{{ strtolower($namaPelanggan . ' ' . $jenisPakaian . ' ' . $item->id_pesanan) }}"
+                            data-status="{{ $status }}"
+                            data-date="{{ $tanggalPesan }}"
+                            data-estimate="{{ $estimasi }}"
+                            data-late="{{ $isLate ? '1' : '0' }}"
+                            data-priority="{{ $prioritas }}"
+                            data-progress="{{ $progress }}"
+                            data-id="{{ $item->id_pesanan }}">
+
                             <td class="number-cell">{{ $loop->iteration }}</td>
 
                             <td>
-                                <span class="customer-name">
-                                    {{ $item->user->nama ?? '-' }}
-                                </span>
+                                <span class="customer-name">{{ $namaPelanggan }}</span>
+                                <span class="customer-caption">Pesanan #{{ $item->id_pesanan }}</span>
                             </td>
 
-                            <td>{{ $item->jenis_pakaian ?? '-' }}</td>
+                            <td><span class="clothes-name">{{ $jenisPakaian }}</span></td>
 
-                            <td>{{ $item->jumlah ?? 0 }} pcs</td>
+                            <td><span class="quantity">{{ $item->jumlah ?? 0 }} pcs</span></td>
 
                             <td>
-                                <span class="status-badge {{ $statusClass }}">
-                                    {{ $status }}
-                                </span>
+                                <span class="status-badge {{ $statusClass }}">{{ $status }}</span>
                             </td>
 
                             <td>
-                                @if($item->estimasi_selesai)
-                                    {{ \Carbon\Carbon::parse($item->estimasi_selesai)->format('d/m/Y') }}
+                                <div class="progress-track">
+                                    @for($i = 0; $i < 7; $i++)
+                                        <span class="{{ $progress >= $i ? 'active' : '' }}"></span>
+                                    @endfor
+                                </div>
+                                <span class="progress-label">Tahap {{ $progress + 1 }} dari 7</span>
+                            </td>
+
+                            <td>
+                                @if($estimasi)
+                                    <div class="
+                                        {{ $isLate ? 'estimate-late' : '' }}
+                                        {{ $isTomorrow ? 'estimate-tomorrow' : '' }}
+                                        {{ $isToday ? 'estimate-today' : '' }}
+                                    ">
+                                        <span class="estimate-date">
+                                            {{ \Carbon\Carbon::parse($estimasi)->format('d M Y') }}
+                                        </span>
+
+                                        @if($isLate)
+                                            <span class="estimate-note">⚠ Terlambat</span>
+                                        @elseif($isToday)
+                                            <span class="estimate-note">⚠ Jatuh tempo hari ini</span>
+                                        @elseif($isTomorrow)
+                                            <span class="estimate-note">⏰ Besok adalah batas selesai</span>
+                                        @elseif($isNear)
+                                            <span class="estimate-note">Segera jatuh tempo</span>
+                                        @else
+                                            <span class="estimate-note">Target penyelesaian</span>
+                                        @endif
+                                    </div>
                                 @else
                                     <span class="muted">Belum ditentukan</span>
+                                @endif
+
+                                @if($isLate)
+                                    <span class="priority-label priority-urgent">
+                                        <span class="material-symbols-rounded" style="font-size:12px;">warning</span>
+                                        Terlambat
+                                    </span>
+                                @elseif($isToday)
+                                    <span class="priority-label priority-urgent">
+                                        <span class="material-symbols-rounded" style="font-size:12px;">alarm</span>
+                                        Hari Ini
+                                    </span>
+                                @elseif($isTomorrow)
+                                    <span class="priority-label priority-tomorrow">
+                                        <span class="material-symbols-rounded" style="font-size:12px;">notifications_active</span>
+                                        H-1 · Besok Selesai
+                                    </span>
+                                @elseif($isNear)
+                                    <span class="priority-label priority-near">Mendekati Tenggat</span>
+                                @elseif($prioritas === 'none')
+                                    <span class="priority-label priority-none">Belum Ada Estimasi</span>
                                 @endif
                             </td>
 
                             <td>
-                                <form
-                                    action="{{ route('karyawan.pengerjaan.update', $item->id_pesanan) }}"
-                                    method="POST"
-                                    class="status-form"
-                                >
+                                <form action="{{ route('karyawan.pengerjaan.update', $item->id_pesanan) }}"
+                                      method="POST" class="status-form">
                                     @csrf
                                     @method('PUT')
 
-                                    <select
-                                        name="status_pengerjaan"
-                                        class="form-control"
-                                        required
-                                        aria-label="Status pengerjaan"
-                                    >
-                                        @foreach([
-                                            'Menunggu Produksi',
-                                            'Sedang Dipotong',
-                                            'Sedang Menjahit',
-                                            'Finishing',
-                                            'Quality Check',
-                                            'Siap Diambil',
-                                            'Sudah Diambil'
-                                        ] as $pilihanStatus)
-                                            <option
-                                                value="{{ $pilihanStatus }}"
-                                                {{ $status === $pilihanStatus ? 'selected' : '' }}
-                                            >
+                                    <select name="status_pengerjaan" class="form-control" required>
+                                        @foreach($tahapan as $pilihanStatus)
+                                            <option value="{{ $pilihanStatus }}"
+                                                {{ $status === $pilihanStatus ? 'selected' : '' }}>
                                                 {{ $pilihanStatus }}
                                             </option>
                                         @endforeach
                                     </select>
 
-                                    <input
-                                        type="date"
-                                        name="estimasi_selesai"
-                                        class="form-control"
-                                        value="{{ $item->estimasi_selesai ? \Carbon\Carbon::parse($item->estimasi_selesai)->format('Y-m-d') : '' }}"
-                                        aria-label="Estimasi selesai"
-                                    >
+                                    <input type="date" name="estimasi_selesai" class="form-control"
+                                        value="{{ $estimasi }}" aria-label="Estimasi selesai">
+
+                                    <textarea name="keterangan" class="form-control"
+                                        placeholder="Catatan atau kendala pengerjaan (opsional)"
+                                        rows="2"></textarea>
 
                                     <button type="submit" class="btn-save">
-                                        <span class="material-symbols-rounded" style="font-size:16px;">save</span>
-                                        Simpan
+                                        <span class="material-symbols-rounded" style="font-size:15px;">save</span>
+                                        Simpan Perubahan
                                     </button>
                                 </form>
+
+                                <button type="button" class="btn-detail"
+                                    onclick="toggleDetail('detail-{{ $item->id_pesanan }}', this)">
+                                    <span class="material-symbols-rounded" style="font-size:15px;">visibility</span>
+                                    Detail & Riwayat
+                                </button>
+                            </td>
+                        </tr>
+
+                        {{-- DETAIL DAN RIWAYAT --}}
+                        <tr class="detail-row" id="detail-{{ $item->id_pesanan }}">
+                            <td colspan="8">
+                                <div class="detail-container">
+                                    <div class="detail-box">
+                                        <div class="detail-title">
+                                            <span class="material-symbols-rounded">timeline</span>
+                                            Timeline Pengerjaan
+                                        </div>
+
+                                        <div class="timeline">
+                                            @foreach($tahapan as $index => $tahap)
+                                                <div class="timeline-item
+                                                    {{ $index < $progress ? 'completed' : '' }}
+                                                    {{ $index === $progress ? 'current' : '' }}">
+                                                    <div class="timeline-dot">
+                                                        <span class="material-symbols-rounded" style="font-size:13px;">
+                                                            {{ $index < $progress ? 'check' : ($index === $progress ? 'circle' : '') }}
+                                                        </span>
+                                                    </div>
+                                                    <div class="timeline-text">
+                                                        <strong>{{ $tahap }}</strong>
+                                                        <small>
+                                                            @if($index < $progress)
+                                                                Tahap telah dilewati
+                                                            @elseif($index === $progress)
+                                                                Status pengerjaan saat ini
+                                                            @else
+                                                                Menunggu tahap sebelumnya selesai
+                                                            @endif
+                                                        </small>
+                                                    </div>
+                                                </div>
+                                            @endforeach
+                                        </div>
+                                    </div>
+
+                                    <div class="detail-box">
+                                        <div class="detail-title">
+                                            <span class="material-symbols-rounded">history</span>
+                                            Riwayat Perubahan Status
+                                        </div>
+
+                                        @if($riwayat->count())
+                                            <div class="history-list">
+                                                @foreach($riwayat as $history)
+                                                    <div class="history-item">
+                                                        <div class="history-status">
+                                                            <span>{{ $history->status_sebelumnya ?: 'Status awal' }}</span>
+                                                            <span class="material-symbols-rounded arrow">arrow_forward</span>
+                                                            <span>{{ $history->status }}</span>
+                                                        </div>
+
+                                                        <div class="history-meta">
+                                                            <div>
+                                                                <span class="material-symbols-rounded" style="font-size:13px;vertical-align:middle;">person</span>
+                                                                {{ $history->user->nama ?? $history->user->name ?? 'Karyawan' }}
+                                                            </div>
+                                                            <div>
+                                                                <span class="material-symbols-rounded" style="font-size:13px;vertical-align:middle;">schedule</span>
+                                                                {{ $history->tanggal_status?->format('d M Y, H:i') ?? '-' }}
+                                                            </div>
+                                                        </div>
+
+                                                        @if($history->keterangan)
+                                                            <div class="history-note">
+                                                                <strong>Catatan:</strong> {{ $history->keterangan }}
+                                                            </div>
+                                                        @endif
+                                                    </div>
+                                                @endforeach
+                                            </div>
+                                        @else
+                                            <div class="history-empty">
+                                                Belum ada riwayat perubahan status untuk pesanan ini.
+                                            </div>
+                                        @endif
+                                    </div>
+                                </div>
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="7">
+                            <td colspan="8">
                                 <div class="empty-state">
-                                    <span class="material-symbols-rounded">content_cut</span>
-                                    <strong>Belum ada pesanan</strong>
+                                    <div class="empty-icon"><span class="material-symbols-rounded">content_cut</span></div>
+                                    <strong>Belum Ada Pesanan</strong>
                                     <p>Pesanan yang perlu dikelola akan ditampilkan di sini.</p>
                                 </div>
                             </td>
@@ -406,11 +822,184 @@
             </table>
         </div>
 
-        <div class="table-footer">
-            <span>Menampilkan {{ $pesanan->count() }} data pengerjaan</span>
-            <span>JAITIN · Manajemen Produksi</span>
+        <div class="no-filter-result" id="noFilterResult">
+            <span class="material-symbols-rounded" style="display:block;font-size:30px;margin-bottom:8px;">search_off</span>
+            Tidak ada pesanan yang sesuai dengan pencarian atau filter.
         </div>
 
+        <div class="table-footer">
+            <span>
+                Menampilkan <strong id="visibleCount">{{ $totalPesanan }}</strong>
+                dari <strong>{{ $totalPesanan }}</strong> data pengerjaan
+            </span>
+            <span>JAITIN · Manajemen Produksi</span>
+        </div>
     </div>
 </div>
+
+<script>
+function toggleDetail(id, button) {
+    const detail = document.getElementById(id);
+    if (!detail) return;
+
+    const isOpen = detail.classList.toggle('show');
+
+    button.innerHTML = isOpen
+        ? '<span class="material-symbols-rounded" style="font-size:15px;">visibility_off</span> Tutup Detail'
+        : '<span class="material-symbols-rounded" style="font-size:15px;">visibility</span> Detail & Riwayat';
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+    const tbody = document.getElementById('pengerjaanTable');
+    const searchInput = document.getElementById('searchPengerjaan');
+    const statusFilter = document.getElementById('filterStatus');
+    const priorityFilter = document.getElementById('filterPrioritas');
+    const lateFilter = document.getElementById('filterKeterlambatan');
+    const startDate = document.getElementById('tanggalMulai');
+    const endDate = document.getElementById('tanggalAkhir');
+    const sortSelect = document.getElementById('sortPengerjaan');
+    const resetButton = document.getElementById('resetFilter');
+    const visibleCount = document.getElementById('visibleCount');
+    const noResult = document.getElementById('noFilterResult');
+    const exportButton = document.getElementById('btnExportExcel');
+    const tableWrapper = document.querySelector('.table-wrapper');
+
+    const rows = Array.from(tbody.querySelectorAll('.pengerjaan-row'));
+
+    if (tableWrapper) tableWrapper.scrollLeft = 0;
+
+    function getDetailRow(row) {
+        const next = row.nextElementSibling;
+        return next && next.classList.contains('detail-row') ? next : null;
+    }
+
+    function applyFilters() {
+        const keyword = searchInput.value.toLowerCase().trim();
+        const selectedStatus = statusFilter.value;
+        const selectedPriority = priorityFilter.value;
+        const selectedLate = lateFilter.value;
+        const fromDate = startDate.value;
+        const toDate = endDate.value;
+
+        let visible = 0;
+
+        rows.forEach(function (row) {
+            const searchText = row.dataset.search || '';
+            const status = row.dataset.status || '';
+            const date = row.dataset.date || '';
+            const priority = row.dataset.priority || '';
+            const isLate = row.dataset.late === '1';
+
+            const matchSearch = searchText.includes(keyword);
+            const matchStatus = !selectedStatus || status === selectedStatus;
+            const matchPriority = !selectedPriority || priority === selectedPriority;
+
+            const matchLate = !selectedLate ||
+                (selectedLate === 'late' && isLate) ||
+                (selectedLate === 'ontime' && !isLate);
+
+            const matchFrom = !fromDate || (date && date >= fromDate);
+            const matchTo = !toDate || (date && date <= toDate);
+
+            const show = matchSearch && matchStatus && matchPriority &&
+                matchLate && matchFrom && matchTo;
+
+            row.style.display = show ? '' : 'none';
+
+            const detail = getDetailRow(row);
+
+            if (detail && !show) {
+                detail.classList.remove('show');
+                detail.style.display = 'none';
+            } else if (detail && show) {
+                detail.style.display = detail.classList.contains('show')
+                    ? 'table-row'
+                    : 'none';
+            }
+
+            if (show) visible++;
+        });
+
+        visibleCount.textContent = visible;
+        noResult.style.display = rows.length > 0 && visible === 0 ? 'block' : 'none';
+    }
+
+    function sortRows() {
+        const mode = sortSelect.value;
+
+        const sorted = [...rows].sort(function (a, b) {
+            const dateA = a.dataset.date || '';
+            const dateB = b.dataset.date || '';
+            const estimateA = a.dataset.estimate || '9999-12-31';
+            const estimateB = b.dataset.estimate || '9999-12-31';
+            const progressA = Number(a.dataset.progress || 0);
+            const progressB = Number(b.dataset.progress || 0);
+
+            if (mode === 'oldest') return dateA.localeCompare(dateB);
+            if (mode === 'nearest') return estimateA.localeCompare(estimateB);
+            if (mode === 'progress-low') return progressA - progressB;
+
+            return dateB.localeCompare(dateA);
+        });
+
+        sorted.forEach(function (row, index) {
+            const detail = getDetailRow(row);
+
+            row.querySelector('.number-cell').textContent = index + 1;
+
+            tbody.appendChild(row);
+
+            if (detail) tbody.appendChild(detail);
+        });
+
+        applyFilters();
+    }
+
+    function updateExportLink() {
+        const params = new URLSearchParams();
+
+        if (startDate.value) {
+            params.set('tanggal_mulai', startDate.value);
+        }
+
+        if (endDate.value) {
+            params.set('tanggal_akhir', endDate.value);
+        }
+
+        exportButton.href = '{{ route("karyawan.pengerjaan.export.excel") }}' +
+            (params.toString() ? '?' + params.toString() : '');
+    }
+
+    [searchInput, statusFilter, priorityFilter, lateFilter, startDate, endDate]
+        .forEach(function (element) {
+            element.addEventListener(
+                element.tagName === 'INPUT' ? 'input' : 'change',
+                function () {
+                    applyFilters();
+                    updateExportLink();
+                }
+            );
+        });
+
+    sortSelect.addEventListener('change', sortRows);
+
+    resetButton.addEventListener('click', function () {
+        searchInput.value = '';
+        statusFilter.value = '';
+        priorityFilter.value = '';
+        lateFilter.value = '';
+        startDate.value = '';
+        endDate.value = '';
+        sortSelect.value = 'newest';
+
+        sortRows();
+        updateExportLink();
+
+        if (tableWrapper) tableWrapper.scrollLeft = 0;
+    });
+
+    updateExportLink();
+    applyFilters();
+});
+</script>
 @endsection

@@ -20,6 +20,7 @@ class Ukuran extends Model
         'lingkar_pinggang',
         'lingkar_lengan',
         'tanggal',
+        'tanggal_diperbarui',
     ];
 
     protected $casts = [
@@ -29,6 +30,7 @@ class Ukuran extends Model
         'lingkar_pinggang' => 'decimal:2',
         'lingkar_lengan' => 'decimal:2',
         'tanggal' => 'date',
+        'tanggal_diperbarui' => 'datetime',
     ];
 
     public function user()
@@ -38,5 +40,14 @@ class Ukuran extends Model
             'id_user',
             'id_user'
         );
+    }
+
+    public function riwayat()
+    {
+        return $this->hasMany(
+            UkuranRiwayat::class,
+            'id_ukuran',
+            'id_ukuran'
+        )->latest('created_at');
     }
 }

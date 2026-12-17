@@ -1,3 +1,4 @@
+
 @extends('layouts.admin')
 
 @section('title', 'Dashboard Admin - JAITIN')
@@ -6,31 +7,48 @@
 
 @section('styles')
 <style>
-    /* ===== DASHBOARD GLOBAL ===== */
     .dashboard {
-    display: flex;
-    flex-direction: column;
-    gap: 40px !important;
-}
+        --pink: #b8898d;
+        --pink-dark: #98676d;
+        --pink-soft: #f7e9e6;
+        --cream: #fffdfb;
+        --border: #eee1da;
+        --text: #493936;
+        --muted: #99847e;
 
-    .dashboard * {
+        display: flex;
+        flex-direction: column;
+        gap: 42px;
+        padding-bottom: 30px;
+    }
+
+    .dashboard *,
+    .dashboard *::before,
+    .dashboard *::after {
         box-sizing: border-box;
     }
 
-    /* ===== WELCOME BANNER ===== */
+    .dashboard-section {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+    }
+
+    /* WELCOME */
     .dashboard-welcome {
         position: relative;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 24px;
-        min-height: 220px;
-        padding: 34px 36px;
+        gap: 35px;
+        min-height: 230px;
+        padding: 42px 46px;
         overflow: hidden;
-        border-radius: 22px;
-        background: linear-gradient(115deg, #9f6f75 0%, #bd8c8d 53%, #d6a89a 100%);
+        border-radius: 24px;
+        background: linear-gradient(115deg, #95666e, #bd8c8d 55%, #d6a89a);
         color: #fffaf5;
-        box-shadow: 0 14px 35px rgba(142, 98, 104, .16);
+        box-shadow: 0 15px 35px rgba(142, 98, 104, .13);
     }
 
     .dashboard-welcome::before,
@@ -42,50 +60,49 @@
     }
 
     .dashboard-welcome::before {
-        width: 290px;
-        height: 290px;
-        right: 90px;
-        top: -185px;
-        border: 1px solid rgba(255, 250, 245, .2);
-        box-shadow:
-            0 0 0 25px rgba(255, 250, 245, .035),
-            0 0 0 55px rgba(255, 250, 245, .025);
+        width: 330px;
+        height: 330px;
+        right: 105px;
+        top: -210px;
+        border: 1px solid rgba(255,255,255,.2);
+        box-shadow: 0 0 0 28px rgba(255,255,255,.035),
+                    0 0 0 58px rgba(255,255,255,.025);
     }
 
     .dashboard-welcome::after {
-        width: 220px;
-        height: 220px;
-        right: -70px;
-        bottom: -145px;
-        background: rgba(255, 250, 245, .09);
+        width: 250px;
+        height: 250px;
+        right: -75px;
+        bottom: -165px;
+        background: rgba(255,255,255,.09);
     }
 
     .welcome-text {
         position: relative;
         z-index: 1;
-        max-width: 650px;
+        max-width: 680px;
     }
 
     .welcome-label {
         display: inline-flex;
         align-items: center;
-        gap: 8px;
-        padding: 8px 12px;
-        margin-bottom: 18px;
-        border: 1px solid rgba(255, 250, 245, .22);
+        gap: 9px;
+        padding: 9px 15px;
+        margin-bottom: 22px;
+        border: 1px solid rgba(255,255,255,.25);
         border-radius: 30px;
-        background: rgba(255, 250, 245, .13);
+        background: rgba(255,255,255,.13);
         font-size: 10px;
         font-weight: 700;
-        letter-spacing: 1.4px;
+        letter-spacing: 1.5px;
     }
 
     .welcome-text h2 {
-        margin-bottom: 11px;
+        margin: 0 0 15px;
         font-family: 'Playfair Display', serif;
-        font-size: clamp(24px, 3vw, 34px);
+        font-size: clamp(27px, 3vw, 37px);
         font-weight: 700;
-        line-height: 1.35;
+        line-height: 1.4;
     }
 
     .welcome-text h2 span {
@@ -93,10 +110,11 @@
     }
 
     .welcome-text p {
-        max-width: 530px;
-        color: rgba(255, 250, 245, .9);
+        max-width: 560px;
+        margin: 0;
+        color: rgba(255,250,245,.9);
         font-size: 13px;
-        line-height: 1.9;
+        line-height: 2;
     }
 
     .welcome-decoration {
@@ -105,120 +123,117 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 112px;
-        height: 112px;
+        width: 125px;
+        height: 125px;
         flex-shrink: 0;
-        margin-right: 25px;
-        border: 1px solid rgba(255, 250, 245, .32);
-        border-radius: 30px;
-        background: rgba(255, 250, 245, .14);
-        box-shadow: 0 12px 30px rgba(85, 48, 51, .08);
+        margin-right: 30px;
+        border: 1px solid rgba(255,255,255,.32);
+        border-radius: 32px;
+        background: rgba(255,255,255,.14);
         transform: rotate(-5deg);
     }
 
     .welcome-decoration i {
-        font-size: 48px;
+        font-size: 52px;
         color: #fffaf5;
     }
 
     .welcome-decoration .decoration-sparkle {
         position: absolute;
-        top: 12px;
-        right: 13px;
-        font-size: 17px;
+        top: 13px;
+        right: 15px;
+        font-size: 18px;
         color: #ffead8;
     }
 
-    /* ===== SECTION HEADER ===== */
-    .dashboard-section {
-        min-width: 0;
-        
-    }
-
+    /* SECTION HEADER */
     .section-header {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 15px;
-        margin-bottom: 17px;
+        gap: 18px;
+        margin-bottom: 25px;
     }
 
     .section-heading {
         display: flex;
         align-items: center;
-        gap: 12px;
+        gap: 16px;
     }
 
-    .section-heading-icon {
+    .section-heading-icon,
+    .panel-heading-icon {
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 43px;
-        height: 43px;
+        width: 48px;
+        height: 48px;
         flex-shrink: 0;
         border: 1px solid #eddbd6;
-        border-radius: 14px;
+        border-radius: 15px;
         background: #f7e9e6;
         color: #98676d;
-        font-size: 17px;
+        font-size: 18px;
     }
 
     .section-heading h2 {
-        color: #493936;
-        font-size: 17px;
+        margin: 0;
+        color: var(--text);
+        font-size: 18px;
         font-weight: 700;
+        line-height: 1.5;
     }
 
     .section-heading p {
-        margin-top: 5px;
-        color: #99847e;
+        margin: 6px 0 0;
+        color: var(--muted);
         font-size: 12px;
-        line-height: 1.6;
+        line-height: 1.7;
     }
 
     .section-date {
         display: inline-flex;
         align-items: center;
-        gap: 8px;
-        padding: 10px 13px;
-        border: 1px solid #eee1da;
-        border-radius: 12px;
-        background: #fffdfb;
+        gap: 9px;
+        padding: 12px 16px;
+        border: 1px solid var(--border);
+        border-radius: 13px;
+        background: var(--cream);
         color: #8b726d;
         font-size: 11px;
         white-space: nowrap;
     }
 
-    /* ===== STATISTICS CARDS ===== */
+    /* STATISTICS */
     .stats-grid {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 17px;
+        gap: 22px;
     }
 
     .stat-card {
         position: relative;
         min-width: 0;
-        padding: 22px 20px 19px;
+        padding: 26px 24px 23px;
         overflow: hidden;
-        border: 1px solid #eee1da;
-        border-radius: 18px;
-        background: #fffdfb;
-        box-shadow: 0 5px 18px rgba(103, 75, 66, .035);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        background: var(--cream);
+        box-shadow: 0 6px 20px rgba(103,75,66,.04);
         transition: transform .25s ease, box-shadow .25s ease;
     }
 
     .stat-card:hover {
         transform: translateY(-5px);
-        box-shadow: 0 14px 28px rgba(103, 75, 66, .09);
+        box-shadow: 0 14px 28px rgba(103,75,66,.09);
     }
 
     .stat-card::after {
         position: absolute;
-        right: -28px;
-        bottom: -40px;
-        width: 100px;
-        height: 100px;
+        right: -30px;
+        bottom: -42px;
+        width: 115px;
+        height: 115px;
         border-radius: 50%;
         background: var(--stat-soft);
         content: "";
@@ -231,51 +246,49 @@
         display: flex;
         align-items: flex-start;
         justify-content: space-between;
-        gap: 10px;
+        gap: 12px;
     }
 
     .stat-icon {
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 47px;
-        height: 47px;
+        width: 52px;
+        height: 52px;
         flex-shrink: 0;
-        border-radius: 15px;
+        border-radius: 16px;
         background: var(--stat-soft);
         color: var(--stat-color);
-        font-size: 19px;
+        font-size: 20px;
     }
 
     .stat-tag {
-        padding: 6px 8px;
+        padding: 7px 10px;
         border-radius: 8px;
         background: var(--stat-soft);
         color: var(--stat-color);
         font-size: 9px;
         font-weight: 700;
-        letter-spacing: .3px;
+        letter-spacing: .5px;
     }
 
     .stat-label {
         position: relative;
         z-index: 1;
-        margin-top: 23px;
+        margin-top: 27px;
         color: #927d77;
         font-size: 12px;
-        font-weight: 500;
-        line-height: 1.6;
+        line-height: 1.7;
     }
 
     .stat-number {
         position: relative;
         z-index: 1;
-        margin-top: 5px;
-        color: #493936;
-        font-size: clamp(26px, 2.4vw, 34px);
+        margin-top: 7px;
+        color: var(--text);
+        font-size: clamp(27px, 2.4vw, 35px);
         font-weight: 700;
-        line-height: 1.25;
-        overflow-wrap: anywhere;
+        line-height: 1.3;
         font-variant-numeric: tabular-nums;
     }
 
@@ -284,16 +297,15 @@
         z-index: 1;
         display: flex;
         align-items: center;
-        gap: 7px;
-        margin-top: 13px;
+        gap: 8px;
+        margin-top: 17px;
         color: #a18b84;
         font-size: 10px;
-        line-height: 1.5;
+        line-height: 1.6;
     }
 
     .stat-footer i {
         color: var(--stat-color);
-        font-size: 10px;
     }
 
     .stat-pelanggan {
@@ -316,113 +328,341 @@
         --stat-soft: #e4f1e8;
     }
 
-    /* ===== PROGRESS OVERVIEW ===== */
+    /* NOTIFICATION */
+    .notification-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+    }
+
+    .notification-card {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        min-width: 0;
+        min-height: 135px;
+        padding: 25px 27px;
+        border: 1px solid var(--border);
+        border-radius: 19px;
+        background: var(--cream);
+        box-shadow: 0 6px 20px rgba(103,75,66,.04);
+        transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .notification-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 22px rgba(103,75,66,.07);
+    }
+
+    .notification-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 52px;
+        height: 52px;
+        flex-shrink: 0;
+        border-radius: 15px;
+        background: var(--notice-soft);
+        color: var(--notice-color);
+        font-size: 19px;
+    }
+
+    .notification-info {
+        min-width: 0;
+    }
+
+    .notification-info span {
+        display: block;
+        color: #927d77;
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .notification-info strong {
+        display: block;
+        margin-top: 7px;
+        color: var(--text);
+        font-size: 30px;
+        line-height: 1.3;
+    }
+
+    .notification-info small {
+        display: block;
+        margin-top: 7px;
+        color: #a18b84;
+        font-size: 10px;
+        line-height: 1.7;
+    }
+
+    .notice-late {
+        --notice-color: #b65f66;
+        --notice-soft: #f9e6e6;
+    }
+
+    .notice-deadline {
+        --notice-color: #b17c43;
+        --notice-soft: #f8eddd;
+    }
+
+    /* PANELS */
     .overview-grid {
         display: grid;
         grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr);
-        gap: 20px;
+        gap: 25px;
+        align-items: stretch;
     }
 
     .panel {
         min-width: 0;
-        padding: 24px;
-        border: 1px solid #eee1da;
-        border-radius: 19px;
-        background: #fffdfb;
-        box-shadow: 0 5px 18px rgba(103, 75, 66, .035);
+        padding: 30px;
+        border: 1px solid var(--border);
+        border-radius: 21px;
+        background: var(--cream);
+        box-shadow: 0 6px 20px rgba(103,75,66,.04);
     }
 
     .panel-heading {
         display: flex;
         align-items: center;
-        gap: 12px;
-        margin-bottom: 23px;
+        gap: 15px;
+        margin-bottom: 27px;
     }
 
     .panel-heading-icon {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 42px;
-        height: 42px;
-        flex-shrink: 0;
-        border-radius: 13px;
-        background: #f7e9e6;
-        color: #98676d;
-        font-size: 17px;
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
     }
 
     .panel-heading h3 {
-        color: #493936;
+        margin: 0;
+        color: var(--text);
         font-size: 15px;
         font-weight: 700;
-    }
-
-    .panel-heading p {
-        margin-top: 5px;
-        color: #99847e;
-        font-size: 11px;
         line-height: 1.5;
     }
 
-    /* Progress */
-    .progress-summary {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        margin-bottom: 11px;
-    }
-
-    .progress-summary span:first-child {
-        color: #806e69;
-        font-size: 12px;
-    }
-
-    .progress-summary span:last-child {
-        color: #493936;
-        font-size: 12px;
-        font-weight: 700;
-    }
-
-    .progress-track {
-        height: 9px;
-        overflow: hidden;
-        border-radius: 20px;
-        background: #f0e8e2;
-    }
-
-    .progress-fill {
-        height: 100%;
-        width: var(--progress-width);
-        border-radius: inherit;
-        background: linear-gradient(90deg, #b8898d, #d6a89a);
-        transition: width .5s ease;
-    }
-
-    .progress-note {
-        margin-top: 10px;
-        color: #a18b84;
+    .panel-heading p {
+        margin: 6px 0 0;
+        color: var(--muted);
         font-size: 11px;
         line-height: 1.7;
     }
 
+    /* ALERT LIST */
+    .alert-list {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .alert-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        min-height: 82px;
+        padding: 18px 20px;
+        border: 1px solid #f0e6e0;
+        border-radius: 15px;
+        background: #fffaf7;
+        transition: background .2s ease, border-color .2s ease;
+    }
+
+    .alert-item:hover {
+        border-color: #e5cbc4;
+        background: #fff5f0;
+    }
+
+    .alert-main {
+        min-width: 0;
+    }
+
+    .alert-main strong {
+        display: block;
+        color: #604b46;
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .alert-main span {
+        display: block;
+        margin-top: 7px;
+        color: #99847e;
+        font-size: 10px;
+        line-height: 1.7;
+    }
+
+    .alert-date {
+        flex-shrink: 0;
+        color: #a36e77;
+        font-size: 10px;
+        font-weight: 700;
+        line-height: 1.6;
+        text-align: right;
+    }
+
+    .alert-empty {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 100px;
+        padding: 22px;
+        border: 1px dashed #e8d8d0;
+        border-radius: 14px;
+        color: #99847e;
+        background: #fffaf7;
+        font-size: 11px;
+        line-height: 1.8;
+        text-align: center;
+    }
+
+    .alert-empty i {
+        color: #79a38a;
+        font-size: 16px;
+    }
+
+    /* DONUT */
+    .donut-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        gap: 35px;
+        padding: 12px 0 25px;
+    }
+
+    .donut-chart {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 195px;
+        height: 195px;
+        min-width: 195px;
+        border-radius: 50%;
+        background: conic-gradient(
+            #b8898d 0 var(--selesai-end),
+            #a88a9e var(--selesai-end) var(--proses-end),
+            #eee5df var(--proses-end) 100%
+        );
+        animation: donutAppear .85s ease both;
+    }
+
+    .donut-chart::before {
+        position: absolute;
+        width: 137px;
+        height: 137px;
+        border-radius: 50%;
+        background: var(--cream);
+        box-shadow: inset 0 0 0 1px #f3eae5;
+        content: "";
+    }
+
+    .donut-center {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+    }
+
+    .donut-center strong {
+        display: block;
+        color: var(--text);
+        font-size: 35px;
+        font-weight: 800;
+        line-height: 1.3;
+    }
+
+    .donut-center span {
+        display: block;
+        margin-top: 7px;
+        color: var(--muted);
+        font-size: 11px;
+    }
+
+    .donut-legend {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 23px;
+        min-width: 0;
+    }
+
+    .donut-legend-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 13px;
+    }
+
+    .donut-legend-color {
+        width: 13px;
+        height: 13px;
+        min-width: 13px;
+        margin-top: 4px;
+        border-radius: 4px;
+    }
+
+    .donut-legend-color.selesai {
+        background: #b8898d;
+    }
+
+    .donut-legend-color.proses {
+        background: #a88a9e;
+    }
+
+    .donut-legend-color.belum {
+        background: #eee5df;
+        border: 1px solid #dfd1ca;
+    }
+
+    .donut-legend-info span {
+        display: block;
+        color: #927d77;
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    .donut-legend-info strong {
+        display: block;
+        margin-top: 7px;
+        color: var(--text);
+        font-size: 22px;
+    }
+
+    .donut-legend-info small {
+        display: block;
+        margin-top: 5px;
+        color: #a18b84;
+        font-size: 10px;
+    }
+
+    @keyframes donutAppear {
+        from {
+            opacity: 0;
+            transform: scale(.82) rotate(-25deg);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1) rotate(0);
+        }
+    }
+
     .progress-divider {
         height: 1px;
-        margin: 22px 0;
+        margin: 20px 0 25px;
         background: #f0e6e0;
     }
 
     .mini-stats {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
+        gap: 16px;
     }
 
     .mini-stat {
-        padding: 14px;
+        padding: 19px;
         border: 1px solid #f0e6e0;
-        border-radius: 13px;
+        border-radius: 15px;
         background: #fffaf7;
     }
 
@@ -430,22 +670,21 @@
         display: block;
         color: #927d77;
         font-size: 11px;
-        line-height: 1.5;
+        line-height: 1.6;
     }
 
     .mini-stat strong {
         display: block;
-        margin-top: 7px;
-        color: #493936;
-        font-size: 23px;
-        font-weight: 700;
+        margin-top: 9px;
+        color: var(--text);
+        font-size: 25px;
     }
 
-    /* Quick actions */
+    /* QUICK ACTIONS */
     .quick-actions {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
+        gap: 16px;
     }
 
     .quick-action {
@@ -453,54 +692,172 @@
         flex-direction: column;
         align-items: flex-start;
         min-width: 0;
-        min-height: 125px;
-        padding: 16px;
-        border: 1px solid #eee1da;
-        border-radius: 15px;
+        min-height: 145px;
+        padding: 19px;
+        border: 1px solid var(--border);
+        border-radius: 16px;
         background: #fffaf7;
-        transition: border-color .2s ease, transform .2s ease, background .2s ease;
+        text-decoration: none;
+        transition: .2s ease;
     }
 
     .quick-action:hover {
-        transform: translateY(-3px);
+        transform: translateY(-4px);
         border-color: #d9b8b2;
         background: #fff5f1;
+        box-shadow: 0 8px 18px rgba(103,75,66,.06);
     }
 
     .quick-action-icon {
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 39px;
-        height: 39px;
-        margin-bottom: 14px;
-        border-radius: 12px;
+        width: 43px;
+        height: 43px;
+        margin-bottom: 17px;
+        border-radius: 13px;
         background: #f3e2e2;
         color: #98676d;
-        font-size: 16px;
+        font-size: 17px;
     }
 
     .quick-action strong {
         color: #604b46;
         font-size: 12px;
-        line-height: 1.5;
-    }
-
-    .quick-action span {
-        margin-top: 5px;
-        color: #99847e;
-        font-size: 10px;
         line-height: 1.6;
     }
 
-    /* ===== INFORMASI ===== */
+    .quick-action span {
+        margin-top: 7px;
+        color: #99847e;
+        font-size: 10px;
+        line-height: 1.7;
+    }
+
+    /* TABLE */
+    .table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .dashboard-table {
+        width: 100%;
+        min-width: 650px;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+    .dashboard-table thead th {
+        padding: 17px 18px;
+        border-bottom: 1px solid var(--border);
+        background: #fffaf7;
+        color: #927d77;
+        font-size: 10px;
+        font-weight: 700;
+        text-align: left;
+        white-space: nowrap;
+    }
+
+    .dashboard-table thead th:first-child {
+        border-radius: 11px 0 0 0;
+    }
+
+    .dashboard-table thead th:last-child {
+        border-radius: 0 11px 0 0;
+    }
+
+    .dashboard-table tbody td {
+        padding: 19px 18px;
+        border-bottom: 1px solid #f3ebe6;
+        color: #604b46;
+        font-size: 11px;
+        line-height: 1.7;
+        vertical-align: middle;
+    }
+
+    .dashboard-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .dashboard-table tbody tr:hover {
+        background: #fffaf7;
+    }
+
+    .customer-cell strong {
+        display: block;
+        color: var(--text);
+        font-size: 11px;
+    }
+
+    .customer-cell small {
+        display: block;
+        margin-top: 6px;
+        color: #a18b84;
+        font-size: 10px;
+    }
+
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 7px 11px;
+        border-radius: 20px;
+        font-size: 9px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .status-menunggu {
+        color: #a9774b;
+        background: #f7ebdc;
+    }
+
+    .status-proses {
+        color: #8171ad;
+        background: #eee9f8;
+    }
+
+    .status-selesai {
+        color: #588873;
+        background: #e4f1e8;
+    }
+
+    .empty-table {
+        padding: 35px !important;
+        color: #99847e !important;
+        text-align: center;
+    }
+
+    .table-footer {
+        display: flex;
+        justify-content: flex-end;
+        padding-top: 22px;
+        margin-top: 8px;
+        border-top: 1px solid #f0e6e0;
+    }
+
+    .table-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        color: #98676d;
+        font-size: 11px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: gap .2s ease;
+    }
+
+    .table-link:hover {
+        gap: 14px;
+    }
+
+    /* INFORMATION */
     .information-banner {
         display: flex;
         align-items: flex-start;
-        gap: 15px;
-        padding: 20px 22px;
+        gap: 19px;
+        padding: 25px 28px;
         border: 1px solid #ead9d1;
-        border-radius: 17px;
+        border-radius: 19px;
         background: linear-gradient(110deg, #fbf0eb, #fffaf5);
     }
 
@@ -508,221 +865,267 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 43px;
-        height: 43px;
+        width: 48px;
+        height: 48px;
         flex-shrink: 0;
-        border-radius: 14px;
+        border-radius: 15px;
         background: #f1dfe0;
         color: #98676d;
-        font-size: 18px;
+        font-size: 19px;
     }
 
     .information-banner h3 {
-        margin-bottom: 6px;
+        margin: 1px 0 9px;
         color: #604b46;
         font-size: 13px;
+        line-height: 1.6;
     }
 
     .information-banner p {
+        margin: 0;
         color: #8d7770;
         font-size: 12px;
-        line-height: 1.8;
+        line-height: 1.9;
     }
 
-    /* ===== RESPONSIVE ===== */
-    /* ===== RESPONSIVE ===== */
-@media (max-width: 1200px) {
-    .stats-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* RESPONSIVE */
+    @media (max-width: 1200px) {
+        .stats-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .overview-grid {
+            grid-template-columns: 1fr;
+            gap: 22px;
+        }
     }
 
-    .overview-grid {
-        grid-template-columns: 1fr;
-    }
-}
+    @media (max-width: 800px) {
+        .dashboard {
+            gap: 34px;
+        }
 
-@media (max-width: 800px) {
-    .dashboard {
-        gap: 28px;
-    }
+        .dashboard-welcome {
+            min-height: auto;
+            padding: 32px 28px;
+        }
 
-    .dashboard-welcome {
-        min-height: auto;
-        padding: 27px 24px;
-    }
+        .welcome-decoration {
+            width: 90px;
+            height: 90px;
+            margin-right: 5px;
+        }
 
-    .welcome-decoration {
-        width: 82px;
-        height: 82px;
-        margin-right: 5px;
-        border-radius: 23px;
-    }
+        .welcome-decoration i {
+            font-size: 38px;
+        }
 
-    .welcome-decoration i {
-        font-size: 36px;
-    }
+        .welcome-text h2 {
+            font-size: 27px;
+        }
 
-    .welcome-text h2 {
-        font-size: 25px;
-    }
-
-    .panel {
-        padding: 20px;
+        .panel {
+            padding: 24px;
+        }
     }
 
-    .dashboard > .dashboard-section:nth-of-type(3) {
-        margin-top: 20px !important;
-    }
-}
+    @media (max-width: 600px) {
+        .notification-grid {
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
 
-@media (max-width: 520px) {
-    .dashboard {
-        gap: 21px;
-    }
+        .notification-card {
+            min-height: 115px;
+            padding: 20px;
+        }
 
-    .dashboard-welcome {
-        padding: 23px 19px;
-        border-radius: 18px;
-    }
+        .donut-content {
+            flex-direction: column;
+            gap: 28px;
+        }
 
-    .welcome-label {
-        margin-bottom: 13px;
-        font-size: 9px;
-    }
+        .donut-chart {
+            width: 180px;
+            height: 180px;
+            min-width: 180px;
+        }
 
-    .welcome-text h2 {
-        font-size: 22px;
-    }
+        .donut-chart::before {
+            width: 125px;
+            height: 125px;
+        }
 
-    .welcome-text p {
-        font-size: 12px;
-        line-height: 1.8;
-    }
-
-    .welcome-decoration {
-        display: none;
-    }
-
-    .section-header {
-        align-items: flex-start;
+        .donut-legend {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
     }
 
-    .section-heading {
-        gap: 10px;
-    }
+    @media (max-width: 520px) {
+        .dashboard {
+            gap: 30px;
+        }
 
-    .section-heading-icon {
-        width: 38px;
-        height: 38px;
-    }
+        .dashboard-welcome {
+            padding: 26px 22px;
+            border-radius: 19px;
+        }
 
-    .section-heading h2 {
-        font-size: 15px;
-    }
+        .welcome-label {
+            margin-bottom: 16px;
+            font-size: 9px;
+        }
 
-    .section-heading p {
-        font-size: 11px;
-    }
+        .welcome-text h2 {
+            font-size: 23px;
+        }
 
-    .section-date {
-        display: none;
-    }
+        .welcome-text p {
+            font-size: 12px;
+            line-height: 1.9;
+        }
 
-    .stats-grid {
-        gap: 12px;
-    }
+        .welcome-decoration {
+            display: none;
+        }
 
-    .stat-card {
-        padding: 17px 15px;
-        border-radius: 15px;
-    }
+        .section-header {
+            margin-bottom: 20px;
+        }
 
-    .stat-icon {
-        width: 40px;
-        height: 40px;
-        border-radius: 12px;
-        font-size: 16px;
-    }
+        .section-heading {
+            gap: 12px;
+        }
 
-    .stat-tag {
-        font-size: 8px;
-    }
+        .section-heading-icon {
+            width: 41px;
+            height: 41px;
+        }
 
-    .stat-label {
-        margin-top: 17px;
-        font-size: 11px;
-    }
+        .section-heading h2 {
+            font-size: 15px;
+        }
 
-    .stat-number {
-        font-size: 27px;
-    }
+        .section-heading p {
+            font-size: 10px;
+        }
 
-    .stat-footer {
-        font-size: 9px;
-    }
+        .section-date {
+            display: none;
+        }
 
-    .panel {
-        padding: 17px;
-        border-radius: 16px;
-    }
+        .stats-grid {
+            gap: 14px;
+        }
 
-    .panel-heading {
-        margin-bottom: 19px;
-    }
+        .stat-card {
+            padding: 19px 16px;
+            border-radius: 16px;
+        }
 
-    .quick-actions {
-        gap: 9px;
-    }
+        .stat-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            font-size: 17px;
+        }
 
-    .quick-action {
-        min-height: 120px;
-        padding: 13px;
-    }
+        .stat-tag {
+            font-size: 8px;
+        }
 
-    .quick-action strong {
-        font-size: 11px;
-    }
+        .stat-label {
+            margin-top: 20px;
+            font-size: 11px;
+        }
 
-    .mini-stat {
-        padding: 12px;
-    }
+        .stat-number {
+            font-size: 27px;
+        }
 
-    .mini-stat strong {
-        font-size: 21px;
-    }
+        .stat-footer {
+            margin-top: 12px;
+            font-size: 9px;
+        }
 
-    .information-banner {
-        padding: 16px;
-    }
+        .panel {
+            padding: 20px;
+            border-radius: 17px;
+        }
 
-    .information-banner p {
-        font-size: 11px;
-    }
+        .panel-heading {
+            gap: 12px;
+            margin-bottom: 22px;
+        }
 
-    .dashboard > .dashboard-section:nth-of-type(3) {
-        margin-top: 16px !important;
+        .panel-heading-icon {
+            width: 41px;
+            height: 41px;
+        }
+
+        .quick-actions {
+            gap: 12px;
+        }
+
+        .quick-action {
+            min-height: 132px;
+            padding: 15px;
+        }
+
+        .quick-action strong {
+            font-size: 11px;
+        }
+
+        .mini-stats {
+            gap: 11px;
+        }
+
+        .mini-stat {
+            padding: 14px;
+        }
+
+        .mini-stat strong {
+            font-size: 22px;
+        }
+
+        .information-banner {
+            gap: 13px;
+            padding: 19px;
+        }
+
+        .information-icon {
+            width: 40px;
+            height: 40px;
+        }
+
+        .information-banner p {
+            font-size: 11px;
+        }
+
+        .alert-item {
+            align-items: flex-start;
+            flex-direction: column;
+            gap: 10px;
+            padding: 16px;
+        }
+
+        .alert-date {
+            text-align: left;
+        }
     }
-}
 
     @media (prefers-reduced-motion: reduce) {
         .stat-card,
         .quick-action,
-        .progress-fill {
+        .donut-chart,
+        .notification-card {
             transition: none;
+            animation: none;
         }
     }
-    /* Jarak khusus antarbagian dashboard */
-.dashboard > .dashboard-welcome {
-    margin-bottom: 0;
-}
-
-.dashboard > .dashboard-section:nth-of-type(2) {
-    margin-bottom: 24px;
-}
-
-.dashboard > .dashboard-section:nth-of-type(3) {
-    margin-top: 0;
-}
 </style>
 @endsection
 
@@ -734,9 +1137,36 @@
     $totalDiproses = (int) ($pesananDiproses ?? 0);
     $totalSelesai = (int) ($pesananSelesai ?? 0);
 
+    $totalBelumDikerjakan = max(
+        0,
+        $totalPesanan - $totalDiproses - $totalSelesai
+    );
+
     $persentaseSelesai = $totalPesanan > 0
-        ? min(100, round(($totalSelesai / $totalPesanan) * 100))
+        ? round(($totalSelesai / $totalPesanan) * 100)
         : 0;
+
+    $persentaseDiproses = $totalPesanan > 0
+        ? round(($totalDiproses / $totalPesanan) * 100)
+        : 0;
+
+    $persentaseBelumDikerjakan = $totalPesanan > 0
+        ? max(0, 100 - $persentaseSelesai - $persentaseDiproses)
+        : 0;
+
+    $sudutSelesai = $totalPesanan > 0
+        ? ($totalSelesai / $totalPesanan) * 100
+        : 0;
+
+    $sudutDiproses = $totalPesanan > 0
+        ? (($totalSelesai + $totalDiproses) / $totalPesanan) * 100
+        : 0;
+
+    $formatTanggal = function ($tanggal) {
+        return $tanggal
+            ? \Carbon\Carbon::parse($tanggal)->locale('id')->translatedFormat('d M Y')
+            : '-';
+    };
 @endphp
 
 <div class="dashboard">
@@ -774,6 +1204,7 @@
                 <div class="section-heading-icon">
                     <i class="fa-solid fa-chart-pie"></i>
                 </div>
+
                 <div>
                     <h2>Ringkasan Dashboard</h2>
                     <p>Gambaran umum aktivitas JAITIN saat ini.</p>
@@ -787,7 +1218,6 @@
         </div>
 
         <div class="stats-grid">
-
             <article class="stat-card stat-pelanggan">
                 <div class="stat-card-top">
                     <div class="stat-icon">
@@ -797,7 +1227,9 @@
                 </div>
 
                 <div class="stat-label">Total Pelanggan</div>
-                <div class="stat-number">{{ number_format($totalPelanggan, 0, ',', '.') }}</div>
+                <div class="stat-number">
+                    {{ number_format($totalPelanggan, 0, ',', '.') }}
+                </div>
 
                 <div class="stat-footer">
                     <i class="fa-solid fa-user-check"></i>
@@ -814,7 +1246,9 @@
                 </div>
 
                 <div class="stat-label">Total Pesanan</div>
-                <div class="stat-number">{{ number_format($totalPesanan, 0, ',', '.') }}</div>
+                <div class="stat-number">
+                    {{ number_format($totalPesanan, 0, ',', '.') }}
+                </div>
 
                 <div class="stat-footer">
                     <i class="fa-solid fa-layer-group"></i>
@@ -831,7 +1265,9 @@
                 </div>
 
                 <div class="stat-label">Sedang Dikerjakan</div>
-                <div class="stat-number">{{ number_format($totalDiproses, 0, ',', '.') }}</div>
+                <div class="stat-number">
+                    {{ number_format($totalDiproses, 0, ',', '.') }}
+                </div>
 
                 <div class="stat-footer">
                     <i class="fa-solid fa-spinner"></i>
@@ -848,24 +1284,160 @@
                 </div>
 
                 <div class="stat-label">Pesanan Selesai</div>
-                <div class="stat-number">{{ number_format($totalSelesai, 0, ',', '.') }}</div>
+                <div class="stat-number">
+                    {{ number_format($totalSelesai, 0, ',', '.') }}
+                </div>
 
                 <div class="stat-footer">
                     <i class="fa-solid fa-check"></i>
                     Pengerjaan telah selesai
                 </div>
             </article>
-
         </div>
     </section>
 
-    {{-- PROGRES DAN PINTASAN --}}
+    {{-- NOTIFIKASI DAN PENGINGAT --}}
+    <section class="dashboard-section">
+        <div class="section-header">
+            <div class="section-heading">
+                <div class="section-heading-icon">
+                    <i class="fa-solid fa-bell"></i>
+                </div>
+
+                <div>
+                    <h2>Notifikasi dan Pengingat</h2>
+                    <p>Hal-hal yang perlu diperhatikan oleh admin.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="notification-grid">
+            <article class="notification-card notice-late">
+                <div class="notification-icon">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+
+                <div class="notification-info">
+                    <span>Pesanan Terlambat</span>
+                    <strong>{{ $pesananTerlambat->count() }}</strong>
+                    <small>Pesanan melewati estimasi selesai</small>
+                </div>
+            </article>
+
+            <article class="notification-card notice-deadline">
+                <div class="notification-icon">
+                    <i class="fa-solid fa-calendar-day"></i>
+                </div>
+
+                <div class="notification-info">
+                    <span>Mendekati Tenggat</span>
+                    <strong>{{ $pesananMendekatiTenggat->count() }}</strong>
+                    <small>Estimasi selesai dalam tiga hari</small>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    {{-- DETAIL PENGINGAT --}}
+    <section class="dashboard-section">
+        <div class="section-header">
+            <div class="section-heading">
+                <div class="section-heading-icon">
+                    <i class="fa-solid fa-list-check"></i>
+                </div>
+
+                <div>
+                    <h2>Detail Pengingat</h2>
+                    <p>Periksa pesanan yang membutuhkan perhatian lebih lanjut.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="overview-grid">
+            <div class="panel">
+                <div class="panel-heading">
+                    <div class="panel-heading-icon">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+
+                    <div>
+                        <h3>Pesanan Perlu Perhatian</h3>
+                        <p>Daftar pesanan yang telah melewati estimasi selesai.</p>
+                    </div>
+                </div>
+
+                <div class="alert-list">
+                    @forelse($pesananTerlambat as $pesanan)
+                        <div class="alert-item">
+                            <div class="alert-main">
+                                <strong>{{ $pesanan->user->nama ?? 'Pelanggan' }}</strong>
+                                <span>
+                                    {{ $pesanan->jenis_pakaian }}
+                                    · #{{ $pesanan->id_pesanan }}
+                                    · {{ $pesanan->status }}
+                                </span>
+                            </div>
+
+                            <div class="alert-date">
+                                Tenggat {{ $formatTanggal($pesanan->estimasi_selesai) }}
+                            </div>
+                        </div>
+                    @empty
+                        <div class="alert-empty">
+                            <i class="fa-solid fa-circle-check"></i>
+                            Tidak ada pesanan yang terlambat.
+                        </div>
+                    @endforelse
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <div class="panel-heading-icon">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </div>
+
+                    <div>
+                        <h3>Mendekati Tenggat</h3>
+                        <p>Pesanan dengan estimasi selesai tiga hari ke depan.</p>
+                    </div>
+                </div>
+
+                <div class="alert-list">
+                    @forelse($pesananMendekatiTenggat as $pesanan)
+                        <div class="alert-item">
+                            <div class="alert-main">
+                                <strong>{{ $pesanan->user->nama ?? 'Pelanggan' }}</strong>
+                                <span>
+                                    {{ $pesanan->jenis_pakaian }}
+                                    · #{{ $pesanan->id_pesanan }}
+                                    · {{ $pesanan->status }}
+                                </span>
+                            </div>
+
+                            <div class="alert-date">
+                                {{ $formatTanggal($pesanan->estimasi_selesai) }}
+                            </div>
+                        </div>
+                    @empty
+                        <div class="alert-empty">
+                            <i class="fa-solid fa-circle-check"></i>
+                            Tidak ada pesanan yang mendekati tenggat.
+                        </div>
+                    @endforelse
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- IKHTISAR OPERASIONAL --}}
     <section class="dashboard-section">
         <div class="section-header">
             <div class="section-heading">
                 <div class="section-heading-icon">
                     <i class="fa-solid fa-chart-line"></i>
                 </div>
+
                 <div>
                     <h2>Ikhtisar Operasional</h2>
                     <p>Pantau penyelesaian pesanan dan akses fitur penting.</p>
@@ -874,64 +1446,87 @@
         </div>
 
         <div class="overview-grid">
-
-            {{-- PROGRES PESANAN --}}
+            {{-- DIAGRAM DONAT --}}
             <div class="panel">
                 <div class="panel-heading">
                     <div class="panel-heading-icon">
-                        <i class="fa-solid fa-chart-simple"></i>
+                        <i class="fa-solid fa-chart-pie"></i>
                     </div>
+
                     <div>
                         <h3>Progres Pesanan</h3>
-                        <p>Perbandingan pesanan selesai dengan seluruh pesanan.</p>
+                        <p>Perbandingan status seluruh pesanan JAITIN.</p>
                     </div>
                 </div>
 
-                <div class="progress-summary">
-                    <span>Penyelesaian pesanan</span>
-                    <span>{{ $persentaseSelesai }}%</span>
-                </div>
-
-                <div
-                    class="progress-track"
-                    role="progressbar"
-                    aria-label="Persentase pesanan selesai"
-                    aria-valuemin="0"
-                    aria-valuemax="100"
-                    aria-valuenow="{{ $persentaseSelesai }}"
-                >
+                <div class="donut-content">
                     <div
-                        class="progress-fill"
-                        style="--progress-width: {{ $persentaseSelesai }}%;"
-                    ></div>
-                </div>
+                        class="donut-chart"
+                        style="
+                            --selesai-end: {{ $sudutSelesai }}%;
+                            --proses-end: {{ min(100, $sudutDiproses) }}%;
+                        "
+                        role="img"
+                        aria-label="Diagram {{ $totalSelesai }} pesanan selesai, {{ $totalDiproses }} sedang dikerjakan, dan {{ $totalBelumDikerjakan }} belum dikerjakan."
+                    >
+                        <div class="donut-center">
+                            <strong>{{ number_format($totalPesanan, 0, ',', '.') }}</strong>
+                            <span>Total Pesanan</span>
+                        </div>
+                    </div>
 
-                <p class="progress-note">
-                    {{ $totalSelesai }} dari {{ $totalPesanan }} pesanan
-                    telah selesai dikerjakan.
-                </p>
+                    <div class="donut-legend">
+                        <div class="donut-legend-item">
+                            <span class="donut-legend-color selesai"></span>
+                            <div class="donut-legend-info">
+                                <span>Pesanan Selesai</span>
+                                <strong>{{ number_format($totalSelesai, 0, ',', '.') }}</strong>
+                                <small>{{ $persentaseSelesai }}% dari total pesanan</small>
+                            </div>
+                        </div>
+
+                        <div class="donut-legend-item">
+                            <span class="donut-legend-color proses"></span>
+                            <div class="donut-legend-info">
+                                <span>Sedang Dikerjakan</span>
+                                <strong>{{ number_format($totalDiproses, 0, ',', '.') }}</strong>
+                                <small>{{ $persentaseDiproses }}% dari total pesanan</small>
+                            </div>
+                        </div>
+
+                        <div class="donut-legend-item">
+                            <span class="donut-legend-color belum"></span>
+                            <div class="donut-legend-info">
+                                <span>Belum Dikerjakan</span>
+                                <strong>{{ number_format($totalBelumDikerjakan, 0, ',', '.') }}</strong>
+                                <small>{{ $persentaseBelumDikerjakan }}% dari total pesanan</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
                 <div class="progress-divider"></div>
 
                 <div class="mini-stats">
                     <div class="mini-stat">
-                        <span>Total pelanggan</span>
+                        <span>Total Pelanggan</span>
                         <strong>{{ number_format($totalPelanggan, 0, ',', '.') }}</strong>
                     </div>
 
                     <div class="mini-stat">
-                        <span>Pesanan aktif dikerjakan</span>
+                        <span>Pesanan Aktif Dikerjakan</span>
                         <strong>{{ number_format($totalDiproses, 0, ',', '.') }}</strong>
                     </div>
                 </div>
             </div>
 
-            {{-- PINTASAN MENU --}}
+            {{-- AKSES CEPAT --}}
             <div class="panel">
                 <div class="panel-heading">
                     <div class="panel-heading-icon">
                         <i class="fa-solid fa-bolt"></i>
                     </div>
+
                     <div>
                         <h3>Akses Cepat</h3>
                         <p>Langsung menuju fitur pengelolaan.</p>
@@ -972,11 +1567,86 @@
                     </a>
                 </div>
             </div>
-
         </div>
     </section>
 
-    {{-- INFORMASI --}}
+    {{-- PESANAN TERBARU --}}
+    <section class="dashboard-section">
+        <div class="section-header">
+            <div class="section-heading">
+                <div class="section-heading-icon">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                </div>
+
+                <div>
+                    <h2>Pesanan Terbaru</h2>
+                    <p>Lima pesanan terakhir yang masuk ke sistem JAITIN.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="table-wrapper">
+                <table class="dashboard-table">
+                    <thead>
+                        <tr>
+                            <th>Pelanggan</th>
+                            <th>Jenis Pakaian</th>
+                            <th>Tanggal Pesan</th>
+                            <th>Estimasi Selesai</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @forelse($pesananTerbaru as $pesanan)
+                            @php
+                                $statusClass = match($pesanan->status) {
+                                    'Selesai' => 'status-selesai',
+                                    'Diproses', 'Dikerjakan' => 'status-proses',
+                                    default => 'status-menunggu',
+                                };
+                            @endphp
+
+                            <tr>
+                                <td>
+                                    <div class="customer-cell">
+                                        <strong>{{ $pesanan->user->nama ?? 'Pelanggan' }}</strong>
+                                        <small>Pesanan #{{ $pesanan->id_pesanan }}</small>
+                                    </div>
+                                </td>
+
+                                <td>{{ $pesanan->jenis_pakaian }}</td>
+                                <td>{{ $formatTanggal($pesanan->tanggal_pesan) }}</td>
+                                <td>{{ $formatTanggal($pesanan->estimasi_selesai) }}</td>
+
+                                <td>
+                                    <span class="status-badge {{ $statusClass }}">
+                                        {{ $pesanan->status }}
+                                    </span>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="5" class="empty-table">
+                                    Belum ada data pesanan.
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-footer">
+                <a href="{{ route('admin.pesanan.index') }}" class="table-link">
+                    Lihat Semua Pesanan
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    {{-- INFORMASI DASHBOARD --}}
     <section class="information-banner">
         <div class="information-icon">
             <i class="fa-solid fa-lightbulb"></i>
@@ -986,8 +1656,9 @@
             <h3>Tips Pengelolaan JAITIN</h3>
             <p>
                 Periksa data pesanan secara berkala, pastikan ukuran pelanggan
-                tercatat dengan benar, dan perbarui status pengerjaan agar
-                proses layanan jahit dapat dipantau dengan lebih mudah.
+                tercatat dengan benar, perhatikan estimasi penyelesaian, dan
+                pastikan setiap status pesanan diperbarui agar seluruh aktivitas
+                JAITIN dapat dipantau dengan lebih mudah.
             </p>
         </div>
     </section>

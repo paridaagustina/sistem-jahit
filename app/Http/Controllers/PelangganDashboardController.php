@@ -14,7 +14,7 @@ class PelangganDashboardController extends Controller
         // Ambil pesanan milik pelanggan yang sedang login.
         $pesanan = Pesanan::where('id_user', $userId);
 
-        // Pesanan yang belum selesai, belum diambil, dan tidak dibatalkan.
+        // Jumlah pesanan yang masih aktif.
         $pesananAktif = (clone $pesanan)
             ->whereNotIn('status_pengerjaan', [
                 'selesai',
@@ -24,7 +24,7 @@ class PelangganDashboardController extends Controller
             ])
             ->count();
 
-        // Pesanan yang masih menunggu pembayaran.
+        // Jumlah pesanan yang masih menunggu pembayaran.
         $menungguPembayaran = (clone $pesanan)
             ->whereIn('status_pembayaran', [
                 'belum dibayar',
@@ -33,7 +33,7 @@ class PelangganDashboardController extends Controller
             ])
             ->count();
 
-        // Pesanan yang sudah selesai dijahit dan siap diambil.
+        // Jumlah pesanan yang sudah selesai dan siap diambil.
         $siapDiambil = (clone $pesanan)
             ->whereIn('status_pengerjaan', [
                 'siap diambil',
@@ -41,10 +41,25 @@ class PelangganDashboardController extends Controller
             ])
             ->count();
 
+        // Ambil 5 pesanan terbaru untuk menampilkan progres pengerjaan.
+        $pesananTerbaru = (clone $pesanan)
+            ->orderByDesc('tanggal_pesan')
+            ->orderByDesc('id_pesanan')
+            ->limit(5)
+            ->get([
+                'id_pesanan',
+                'jenis_pakaian',
+                'model_pakaian',
+                'tanggal_pesan',
+                'estimasi_selesai',
+                'status_pengerjaan',
+            ]);
+
         return view('pelanggan.dashboard', compact(
             'pesananAktif',
             'menungguPembayaran',
-            'siapDiambil'
+            'siapDiambil',
+            'pesananTerbaru'
         ));
     }
 }

@@ -1,3 +1,4 @@
+
 @extends('layouts.pelanggan')
 
 @section('title', 'Dashboard Pelanggan - JAITIN')
@@ -199,12 +200,14 @@
     .stat-icon.green { background: #e1eee2; }
 
     .stat-info { min-width: 0; }
+
     .stat-info p {
         margin: 0 0 7px;
         color: #89766f;
         font-size: 12px;
         line-height: 1.5;
     }
+
     .stat-info h3 {
         margin: 0;
         color: #59433d;
@@ -214,6 +217,7 @@
     }
 
     .services-section { margin-bottom: 30px; }
+
     .services-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -295,6 +299,208 @@
         transform: translateX(3px);
     }
 
+    .progress-section {
+        margin-bottom: 32px;
+    }
+
+    .progress-list {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .progress-card {
+        padding: 21px 23px;
+        border: 1px solid #eee0d7;
+        border-radius: 18px;
+        background: #fffaf5;
+        box-shadow: 0 5px 18px rgba(90, 62, 49, .035);
+        transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+    }
+
+    .progress-card:hover {
+        transform: translateY(-2px);
+        border-color: #dfc2c0;
+        box-shadow: 0 10px 22px rgba(90, 62, 49, .06);
+    }
+
+    .progress-card-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 15px;
+        margin-bottom: 17px;
+    }
+
+    .progress-order-info { min-width: 0; }
+
+    .progress-order-info h3 {
+        margin: 0 0 6px;
+        color: #59433d;
+        font-size: 15px;
+        font-weight: 700;
+        overflow-wrap: anywhere;
+    }
+
+    .progress-order-info p {
+        margin: 0;
+        color: #927f78;
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .progress-status {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        padding: 7px 12px;
+        border: 1px solid #ead5d3;
+        border-radius: 30px;
+        background: #f8e9e7;
+        color: #986b71;
+        font-size: 11px;
+        font-weight: 700;
+        text-align: center;
+    }
+
+    .progress-status.status-dikerjakan,
+    .progress-status.status-diproses {
+        border-color: #eadbbd;
+        background: #f8f0df;
+        color: #9a7945;
+    }
+
+    .progress-status.status-selesai,
+    .progress-status.status-siap {
+        border-color: #cfe2d0;
+        background: #e8f2e8;
+        color: #5d8962;
+    }
+
+    .progress-status.status-batal {
+        border-color: #edcccc;
+        background: #f9e8e8;
+        color: #a45e5e;
+    }
+
+    .progress-track {
+        width: 100%;
+        height: 8px;
+        overflow: hidden;
+        border-radius: 20px;
+        background: #f0e6e1;
+    }
+
+    .progress-fill {
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #b8898d, #d6a9a4);
+        transition: width .4s ease;
+    }
+
+    .progress-fill.progress-complete {
+        background: linear-gradient(90deg, #b8898d, #d6a9a4);
+    }
+
+    .progress-fill.progress-cancelled {
+        background: #c88b8b;
+    }
+
+    .progress-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 10px;
+    }
+
+    .progress-footer span {
+        color: #927f78;
+        font-size: 11px;
+    }
+
+    .progress-footer strong {
+        color: #986b71;
+        font-size: 12px;
+    }
+
+    .progress-dates {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 24px;
+        margin-top: 17px;
+        padding-top: 14px;
+        border-top: 1px solid #f0e5df;
+    }
+
+    .progress-date-item {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        color: #8c7770;
+        font-size: 11px;
+    }
+
+    .progress-date-item strong {
+        color: #69534c;
+        font-weight: 600;
+    }
+
+    .progress-empty {
+        padding: 35px 20px;
+        border: 1px dashed #dfc8c0;
+        border-radius: 18px;
+        background: #fffaf5;
+        text-align: center;
+    }
+
+    .progress-empty-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 55px;
+        height: 55px;
+        margin: 0 auto 13px;
+        border-radius: 17px;
+        background: #f5e5e2;
+        font-size: 25px;
+    }
+
+    .progress-empty h3 {
+        margin: 0 0 7px;
+        color: #59433d;
+        font-size: 15px;
+    }
+
+    .progress-empty p {
+        max-width: 380px;
+        margin: 0 auto 17px;
+        color: #927f78;
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .progress-empty a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 10px 15px;
+        border-radius: 10px;
+        background: #b8898d;
+        color: #fff;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 700;
+        transition: background .2s ease, transform .2s ease;
+    }
+
+    .progress-empty a:hover {
+        background: #986b71;
+        transform: translateY(-2px);
+    }
+
     .information-card {
         display: flex;
         align-items: flex-start;
@@ -344,6 +550,7 @@
         .stat-card { padding: 17px; }
         .services-grid { gap: 12px; }
         .service-card { min-height: 195px; padding: 17px; }
+        .progress-card { padding: 18px; }
     }
 
     @media (max-width: 560px) {
@@ -352,6 +559,7 @@
             padding: 23px 19px;
             border-radius: 19px;
         }
+
         .welcome-label { margin-bottom: 12px; font-size: 10px; }
         .welcome-banner h2 { font-size: 25px; }
         .welcome-banner p { font-size: 12px; line-height: 1.8; }
@@ -366,6 +574,7 @@
         .stat-info p { margin-bottom: 4px; }
         .stat-info h3 { font-size: 25px; }
         .services-grid { grid-template-columns: 1fr; gap: 11px; }
+
         .service-card {
             display: grid;
             grid-template-columns: 46px minmax(0, 1fr);
@@ -374,6 +583,7 @@
             padding: 16px;
             border-radius: 16px;
         }
+
         .service-icon {
             grid-column: 1;
             grid-row: 1 / span 2;
@@ -383,12 +593,17 @@
             border-radius: 14px;
             font-size: 21px;
         }
+
         .service-card h3 { grid-column: 2; margin: 1px 0 5px; font-size: 14px; }
         .service-card p { grid-column: 2; font-size: 12px; line-height: 1.65; }
-        .service-arrow {
-            grid-column: 2;
-            padding-top: 12px;
-        }
+        .service-arrow { grid-column: 2; padding-top: 12px; }
+
+        .progress-card { padding: 16px; border-radius: 16px; }
+        .progress-card-top { gap: 9px; }
+        .progress-order-info h3 { font-size: 14px; }
+        .progress-status { padding: 6px 9px; font-size: 10px; }
+        .progress-dates { flex-direction: column; gap: 9px; }
+
         .information-card { gap: 12px; padding: 17px; border-radius: 16px; }
         .information-icon { flex-basis: 39px; width: 39px; height: 39px; font-size: 19px; }
         .information-card h3 { font-size: 14px; }
@@ -409,6 +624,7 @@
 
 @section('content')
 <div class="dashboard">
+
     {{-- BANNER SAMBUTAN --}}
     <section class="welcome-banner">
         <div class="welcome-text">
@@ -451,6 +667,7 @@
                     <h3>{{ $pesananAktif ?? 0 }}</h3>
                 </div>
             </div>
+
             <div class="stat-card">
                 <div class="stat-icon cream" aria-hidden="true">💳</div>
                 <div class="stat-info">
@@ -458,6 +675,7 @@
                     <h3>{{ $menungguPembayaran ?? 0 }}</h3>
                 </div>
             </div>
+
             <div class="stat-card">
                 <div class="stat-icon green" aria-hidden="true">📦</div>
                 <div class="stat-info">
@@ -466,6 +684,123 @@
                 </div>
             </div>
         </div>
+    </section>
+
+    {{-- PROGRES PENGERJAAN PESANAN TERBARU --}}
+    <section class="progress-section" aria-labelledby="progress-heading">
+        <div class="section-heading">
+            <div>
+                <h2 id="progress-heading">Progres Pengerjaan Pesanan Terbaru</h2>
+                <p>Pantau perkembangan pesanan jahitmu.</p>
+            </div>
+        </div>
+
+        @if(isset($pesananTerbaru) && $pesananTerbaru->count() > 0)
+            <div class="progress-list">
+                @foreach($pesananTerbaru as $pesanan)
+                    @php
+                        $status = strtolower(trim($pesanan->status_pengerjaan ?? 'menunggu'));
+
+                        $progress = 10;
+                        $statusLabel = $pesanan->status_pengerjaan ?? 'Menunggu';
+                        $statusClass = '';
+                        $progressClass = '';
+
+                        if (in_array($status, ['menunggu', 'menunggu diproses'])) {
+                            $progress = 10;
+                        } elseif ($status === 'diproses') {
+                            $progress = 35;
+                            $statusClass = 'status-diproses';
+                        } elseif (in_array($status, ['dikerjakan', 'sedang dikerjakan', 'dalam pengerjaan'])) {
+                            $progress = 65;
+                            $statusClass = 'status-dikerjakan';
+                        } elseif (in_array($status, ['selesai', 'siap diambil', 'siap diambil pelanggan', 'diambil', 'sudah diambil'])) {
+                            $progress = 100;
+                            $statusClass = 'status-siap';
+                            $progressClass = 'progress-complete';
+                        } elseif (in_array($status, ['dibatalkan', 'ditolak'])) {
+                            $progress = 0;
+                            $statusClass = 'status-batal';
+                            $progressClass = 'progress-cancelled';
+                        }
+                    @endphp
+
+                    <article class="progress-card">
+                        <div class="progress-card-top">
+                            <div class="progress-order-info">
+                                <h3>
+                                    {{ $pesanan->model_pakaian ?: $pesanan->jenis_pakaian }}
+                                </h3>
+                                <p>
+                                    Kode Pesanan: #{{ $pesanan->id_pesanan }}
+                                </p>
+                            </div>
+
+                            <span class="progress-status {{ $statusClass }}">
+                                {{ $statusLabel }}
+                            </span>
+                        </div>
+
+                        <div class="progress-track"
+                             role="progressbar"
+                             aria-label="Progres pengerjaan pesanan"
+                             aria-valuenow="{{ $progress }}"
+                             aria-valuemin="0"
+                             aria-valuemax="100">
+                            <div
+                                class="progress-fill {{ $progressClass }}"
+                                style="width: {{ $progress }}%">
+                            </div>
+                        </div>
+
+                        <div class="progress-footer">
+                            <span>Progres pengerjaan</span>
+                            <strong>{{ $progress }}%</strong>
+                        </div>
+
+                        <div class="progress-dates">
+                            <div class="progress-date-item">
+                                <span aria-hidden="true">📅</span>
+                                <span>
+                                    Tanggal pesan:
+                                    <strong>
+                                        {{ $pesanan->tanggal_pesan
+                                            ? \Carbon\Carbon::parse($pesanan->tanggal_pesan)->translatedFormat('d M Y')
+                                            : '-' }}
+                                    </strong>
+                                </span>
+                            </div>
+
+                            <div class="progress-date-item">
+                                <span aria-hidden="true">🗓️</span>
+                                <span>
+                                    Estimasi selesai:
+                                    <strong>
+                                        {{ $pesanan->estimasi_selesai
+                                            ? \Carbon\Carbon::parse($pesanan->estimasi_selesai)->translatedFormat('d M Y')
+                                            : '-' }}
+                                    </strong>
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+                @endforeach
+            </div>
+
+        @else
+            <div class="progress-empty">
+                <div class="progress-empty-icon" aria-hidden="true">🧵</div>
+                <h3>Belum Ada Pesanan</h3>
+                <p>
+                    Kamu belum memiliki pesanan jahit.
+                    Yuk, mulai buat pesanan pertamamu dan pantau prosesnya di sini.
+                </p>
+                <a href="{{ route('pelanggan.pesanan.create') }}">
+                    <span aria-hidden="true">✂️</span>
+                    Buat Pesanan
+                </a>
+            </div>
+        @endif
     </section>
 
     {{-- LAYANAN --}}
@@ -478,47 +813,73 @@
         </div>
 
         <div class="services-grid">
+
+            {{-- PESAN JASA JAHIT --}}
             <a href="{{ route('pelanggan.pesanan.create') }}" class="service-card">
                 <div class="service-icon" aria-hidden="true">✂️</div>
                 <h3>Pesan Jasa Jahit</h3>
                 <p>Mulai pesanan baru dan pilih model pakaian sesuai keinginanmu.</p>
-                <div class="service-arrow"><span>Buat pesanan</span><span aria-hidden="true">→</span></div>
+                <div class="service-arrow">
+                    <span>Buat pesanan</span>
+                    <span aria-hidden="true">→</span>
+                </div>
             </a>
 
+            {{-- PESANAN SAYA --}}
             <a href="{{ route('pelanggan.pesanan.index') }}" class="service-card">
                 <div class="service-icon" aria-hidden="true">📋</div>
                 <h3>Pesanan Saya</h3>
                 <p>Lihat daftar pesanan dan pantau perkembangan pengerjaannya.</p>
-                <div class="service-arrow"><span>Lihat pesanan</span><span aria-hidden="true">→</span></div>
+                <div class="service-arrow">
+                    <span>Lihat pesanan</span>
+                    <span aria-hidden="true">→</span>
+                </div>
             </a>
 
-            <a href="{{ route('dashboard') }}" class="service-card">
+            {{-- UKURAN SAYA --}}
+            <a href="{{ route('pelanggan.ukuran.index') }}" class="service-card">
                 <div class="service-icon" aria-hidden="true">📏</div>
                 <h3>Ukuran Saya</h3>
                 <p>Kelola informasi ukuran tubuh untuk kebutuhan jahitan.</p>
-                <div class="service-arrow"><span>Kelola ukuran</span><span aria-hidden="true">→</span></div>
+                <div class="service-arrow">
+                    <span>Kelola ukuran</span>
+                    <span aria-hidden="true">→</span>
+                </div>
             </a>
 
-            <a href="{{ route('dashboard') }}" class="service-card">
+            {{-- PEMBAYARAN --}}
+            <a href="{{ route('pelanggan.pembayaran.index') }}" class="service-card">
                 <div class="service-icon" aria-hidden="true">💳</div>
                 <h3>Pembayaran</h3>
                 <p>Periksa informasi pembayaran dan status transaksi pesanan.</p>
-                <div class="service-arrow"><span>Lihat pembayaran</span><span aria-hidden="true">→</span></div>
+                <div class="service-arrow">
+                    <span>Lihat pembayaran</span>
+                    <span aria-hidden="true">→</span>
+                </div>
             </a>
 
-            <a href="{{ route('dashboard') }}" class="service-card">
+            {{-- RIWAYAT REVISI --}}
+            <a href="{{ route('pelanggan.revisi.index') }}" class="service-card">
                 <div class="service-icon" aria-hidden="true">🪡</div>
                 <h3>Riwayat Revisi</h3>
                 <p>Lihat catatan perubahan atau revisi pada pesanan jahitmu.</p>
-                <div class="service-arrow"><span>Lihat revisi</span><span aria-hidden="true">→</span></div>
+                <div class="service-arrow">
+                    <span>Lihat revisi</span>
+                    <span aria-hidden="true">→</span>
+                </div>
             </a>
 
-            <a href="{{ route('dashboard') }}" class="service-card">
+            {{-- PENGAMBILAN --}}
+            <a href="{{ route('pelanggan.pengambilan.index') }}" class="service-card">
                 <div class="service-icon" aria-hidden="true">🎁</div>
                 <h3>Pengambilan</h3>
                 <p>Periksa informasi penyelesaian dan pengambilan pakaian.</p>
-                <div class="service-arrow"><span>Info pengambilan</span><span aria-hidden="true">→</span></div>
+                <div class="service-arrow">
+                    <span>Info pengambilan</span>
+                    <span aria-hidden="true">→</span>
+                </div>
             </a>
+
         </div>
     </section>
 
@@ -537,5 +898,6 @@
             </p>
         </div>
     </section>
+
 </div>
 @endsection

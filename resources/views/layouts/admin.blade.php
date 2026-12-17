@@ -61,20 +61,21 @@
             display: flex;
             flex-direction: column;
             width: var(--sidebar-width);
-            padding: 26px 18px 20px;
+            padding: 22px 18px 20px;
             overflow-y: auto;
             background: var(--white);
             border-right: 1px solid var(--border);
             transition: transform .3s ease;
         }
 
-        /* LOGO */
+        /* LOGO JAITIN */
         .logo-area {
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 4px 8px 25px;
-            margin-bottom: 25px;
+            padding: 8px 8px 23px;
+            margin-bottom: 23px;
             border-bottom: 1px solid var(--border);
         }
 
@@ -83,7 +84,8 @@
             align-items: center;
             justify-content: center;
             width: 100%;
-            min-height: 85px;
+            min-height: 100px;
+            padding: 5px;
             overflow: hidden;
             border-radius: 15px;
             background: #fffaf5;
@@ -91,10 +93,16 @@
 
         .logo-circle img {
             display: block;
-            width: 180px;
-            max-width: 100%;
-            height: 75px;
+            width: 100%;
+            max-width: 190px;
+            height: 95px;
             object-fit: contain;
+            object-position: center;
+            transition: transform .3s ease;
+        }
+
+        .logo-circle:hover img {
+            transform: scale(1.04);
         }
 
         /* JUDUL MENU */
@@ -300,7 +308,7 @@
             box-shadow: 0 4px 12px rgba(120, 90, 80, .04);
         }
 
-        /* TOMBOL HAMBURGER DAN OVERLAY */
+        /* HAMBURGER DAN OVERLAY */
         .sidebar-toggle,
         .sidebar-overlay {
             display: none;
@@ -425,12 +433,13 @@
     {{-- SIDEBAR ADMIN --}}
     <aside class="sidebar" id="adminSidebar">
 
+        {{-- LOGO JAITIN --}}
         <div class="logo-area">
             <div class="logo-circle">
                 <img
-                    src="{{ asset('storage/logo2.png') }}"
+                    src="{{ asset('storage/logo-jaitin.png') }}"
                     alt="Logo JAITIN"
-                    onerror="this.style.display='none'"
+                    onerror="this.onerror=null; this.src='{{ asset('images/logo-jaitin.png') }}';"
                 >
             </div>
         </div>
@@ -439,7 +448,6 @@
 
         <ul class="menu">
 
-            {{-- DASHBOARD --}}
             <li>
                 <a href="{{ route('admin.dashboard') }}"
                    class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
@@ -448,7 +456,6 @@
                 </a>
             </li>
 
-            {{-- DATA PELANGGAN --}}
             <li>
                 <a href="{{ route('admin.pelanggan.index') }}"
                    class="{{ request()->routeIs('admin.pelanggan.*') ? 'active' : '' }}">
@@ -457,7 +464,6 @@
                 </a>
             </li>
 
-            {{-- DATA PESANAN --}}
             <li>
                 <a href="{{ route('admin.pesanan.index') }}"
                    class="{{ request()->routeIs('admin.pesanan.*') ? 'active' : '' }}">
@@ -466,7 +472,6 @@
                 </a>
             </li>
 
-            {{-- DATA UKURAN --}}
             <li>
                 <a href="{{ url('/admin/ukuran') }}"
                    class="{{ request()->is('admin/ukuran*') ? 'active' : '' }}">
@@ -475,7 +480,6 @@
                 </a>
             </li>
 
-            {{-- REFERENSI MODEL --}}
             <li>
                 <a href="{{ url('/admin/referensi-model') }}"
                    class="{{ request()->is('admin/referensi-model*') ? 'active' : '' }}">
@@ -484,7 +488,6 @@
                 </a>
             </li>
 
-            {{-- PEMBAYARAN --}}
             <li>
                 <a href="{{ route('admin.pembayaran.index') }}"
                    class="{{ request()->routeIs('admin.pembayaran.*') ? 'active' : '' }}">
@@ -493,7 +496,6 @@
                 </a>
             </li>
 
-            {{-- STATUS PENGERJAAN --}}
             <li>
                 <a href="{{ url('/admin/status-pengerjaan') }}"
                    class="{{ request()->is('admin/status-pengerjaan*') ? 'active' : '' }}">
@@ -502,7 +504,6 @@
                 </a>
             </li>
 
-            {{-- LAPORAN PESANAN --}}
             <li>
                 <a href="{{ route('admin.laporan.index') }}"
                    class="{{ request()->routeIs('admin.laporan.*') ? 'active' : '' }}">
@@ -591,7 +592,6 @@
 
     adminSidebarOverlay.addEventListener('click', closeAdminSidebar);
 
-    // Tutup sidebar setelah memilih menu pada perangkat mobile.
     adminSidebar.querySelectorAll('.menu a').forEach(function (link) {
         link.addEventListener('click', function () {
             if (window.innerWidth <= 800) {
@@ -600,7 +600,6 @@
         });
     });
 
-    // Pastikan sidebar kembali normal ketika layar diperbesar.
     window.addEventListener('resize', function () {
         if (window.innerWidth > 800) {
             closeAdminSidebar();
@@ -608,7 +607,6 @@
     });
 </script>
 
-{{-- Script halaman turunan --}}
 @yield('scripts')
 
 </body>

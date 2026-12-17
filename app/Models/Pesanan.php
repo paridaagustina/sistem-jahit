@@ -32,11 +32,9 @@ class Pesanan extends Model
         'besaran_dp',
         'status_pembayaran',
         'status_pengerjaan',
+        'tanggal_pengambilan',
     ];
 
-    // =========================
-    // RELASI KE PELANGGAN
-    // =========================
     public function user(): BelongsTo
     {
         return $this->belongsTo(
@@ -46,9 +44,6 @@ class Pesanan extends Model
         );
     }
 
-    // =========================
-    // RELASI KE KARYAWAN
-    // =========================
     public function karyawan(): BelongsTo
     {
         return $this->belongsTo(
@@ -58,9 +53,6 @@ class Pesanan extends Model
         );
     }
 
-    // =========================
-    // RELASI KE REVISI
-    // =========================
     public function revisi(): HasMany
     {
         return $this->hasMany(
@@ -70,10 +62,6 @@ class Pesanan extends Model
         );
     }
 
-    // =========================
-    // RELASI KE RATING
-    // Satu pesanan memiliki maksimal satu rating
-    // =========================
     public function rating(): HasOne
     {
         return $this->hasOne(
@@ -81,5 +69,15 @@ class Pesanan extends Model
             'id_pesanan',
             'id_pesanan'
         );
+    }
+
+    // Riwayat perubahan status pengerjaan.
+    public function riwayatStatus(): HasMany
+    {
+        return $this->hasMany(
+            StatusPengerjaan::class,
+            'id_pesanan',
+            'id_pesanan'
+        )->orderByDesc('tanggal_status');
     }
 }

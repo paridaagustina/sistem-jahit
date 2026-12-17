@@ -23,6 +23,7 @@ use App\Http\Controllers\KaryawanStatusPengerjaanController;
 use App\Http\Controllers\AdminUkuranController;
 use App\Http\Controllers\AdminReferensiModelController;
 use App\Http\Controllers\AdminStatusPengerjaanController;
+use App\Http\Controllers\PelangganPengambilanController;
 
 /*
 |--------------------------------------------------------------------------
@@ -75,7 +76,6 @@ Route::post('/logout', [
 |--------------------------------------------------------------------------
 | MIDTRANS WEBHOOK
 |--------------------------------------------------------------------------
-| Endpoint ini dapat diakses Midtrans tanpa login.
 */
 
 Route::post('/midtrans/webhook', [
@@ -187,7 +187,6 @@ Route::middleware('auth')->group(function () {
     |--------------------------------------------------------------------------
     | REFERENSI MODEL PELANGGAN
     |--------------------------------------------------------------------------
-    | Alur: kategori -> jenis -> galeri model.
     */
 
     Route::get('/referensi-model-pelanggan', [
@@ -242,11 +241,17 @@ Route::middleware('auth')->group(function () {
 
     /*
     |--------------------------------------------------------------------------
-    | PEMBAYARAN DAN FITUR PELANGGAN
+    | FITUR PELANGGAN
     |--------------------------------------------------------------------------
     */
 
     Route::middleware('role:pelanggan')->group(function () {
+
+        /*
+        |--------------------------------------------------------------------------
+        | PEMBAYARAN PELANGGAN
+        |--------------------------------------------------------------------------
+        */
 
         Route::get('/pembayaran-saya', [
             PembayaranController::class,
@@ -259,31 +264,62 @@ Route::middleware('auth')->group(function () {
         ])->name('pelanggan.pembayaran.pay');
 
         /*
-        | UKURAN PELANGGAN
+        |--------------------------------------------------------------------------
+        | PENGAMBILAN PESANAN PELANGGAN
+        |--------------------------------------------------------------------------
         */
 
+        Route::get('/pengambilan', [
+            PelangganPengambilanController::class,
+            'index',
+        ])->name('pelanggan.pengambilan.index');
+
+        /*
+        |--------------------------------------------------------------------------
+        | UKURAN PELANGGAN
+        |--------------------------------------------------------------------------
+        */
+
+        // Halaman daftar ukuran
         Route::get('/ukuran-saya', [
             PelangganUkuranController::class,
             'index',
         ])->name('pelanggan.ukuran.index');
 
+        // Halaman form tambah ukuran
+        Route::get('/ukuran-saya/create', [
+            PelangganUkuranController::class,
+            'create',
+        ])->name('pelanggan.ukuran.create');
+
+        // Proses simpan ukuran baru
         Route::post('/ukuran-saya', [
             PelangganUkuranController::class,
             'store',
         ])->name('pelanggan.ukuran.store');
 
+        // Halaman form edit ukuran
+        Route::get('/ukuran-saya/{id}/edit', [
+            PelangganUkuranController::class,
+            'edit',
+        ])->whereNumber('id')->name('pelanggan.ukuran.edit');
+
+        // Proses perbarui ukuran
         Route::put('/ukuran-saya/{id}', [
             PelangganUkuranController::class,
             'update',
-        ])->name('pelanggan.ukuran.update');
+        ])->whereNumber('id')->name('pelanggan.ukuran.update');
 
+        // Proses hapus ukuran
         Route::delete('/ukuran-saya/{id}', [
             PelangganUkuranController::class,
             'destroy',
-        ])->name('pelanggan.ukuran.destroy');
+        ])->whereNumber('id')->name('pelanggan.ukuran.destroy');
 
         /*
+        |--------------------------------------------------------------------------
         | REVISI PELANGGAN
+        |--------------------------------------------------------------------------
         */
 
         Route::get('/revisi-saya', [
@@ -370,17 +406,20 @@ Route::middleware('auth')->group(function () {
     |--------------------------------------------------------------------------
     */
 
-    // Halaman laporan dan filter pesanan
     Route::get('/admin/laporan', [
         LaporanController::class,
         'index',
     ])->name('admin.laporan.index');
 
-    // Export laporan pesanan ke PDF
     Route::get('/admin/laporan/pdf', [
         LaporanController::class,
         'exportPdf',
     ])->name('admin.laporan.pdf');
+
+    Route::get('/admin/laporan/excel', [
+        LaporanController::class,
+        'exportExcel',
+    ])->name('admin.laporan.excel');
 
     /*
     |--------------------------------------------------------------------------
@@ -402,36 +441,74 @@ Route::middleware('auth')->group(function () {
     Route::middleware('role:karyawan')->group(function () {
 
         /*
+        |--------------------------------------------------------------------------
         | UKURAN KARYAWAN
+        |--------------------------------------------------------------------------
         */
 
-        Route::get('/karyawan/ukuran', [
-            UkuranController::class,
-            'index',
-        ])->name('karyawan.ukuran.index');
+        Route::prefix('/karyawan/ukuran')
+            ->name('karyawan.ukuran.')
+            ->group(function () {
 
-        Route::get('/karyawan/ukuran/create', [
-            UkuranController::class,
-            'create',
-        ])->name('karyawan.ukuran.create');
+                // Daftar ukuran pelanggan
+                Route::get('/', [
+                    UkuranController::class,
+                    'index',
+                ])->name('index');
 
-        Route::post('/karyawan/ukuran', [
-            UkuranController::class,
-            'store',
-        ])->name('karyawan.ukuran.store');
+                // Form tambah ukuran
+                Route::get('/create', [
+                    UkuranController::class,
+                    'create',
+                ])->name('create');
 
-        Route::get('/karyawan/ukuran/{id}/edit', [
-            UkuranController::class,
-            'edit',
-        ])->name('karyawan.ukuran.edit');
+                // Simpan ukuran baru
+                Route::post('/', [
+                    UkuranController::class,
+                    'store',
+                ])->name('store');
 
-        Route::put('/karyawan/ukuran/{id}', [
-            UkuranController::class,
-            'update',
-        ])->name('karyawan.ukuran.update');
+                // Export Excel
+                Route::get('/export/excel', [
+                    UkuranController::class,
+                    'exportExcel',
+                ])->name('export.excel');
+
+                // Export PDF
+                Route::get('/export/pdf', [
+                    UkuranController::class,
+                    'exportPdf',
+                ])->name('export.pdf');
+
+                // Detail ukuran pelanggan
+                Route::get('/{id}', [
+                    UkuranController::class,
+                    'show',
+                ])->whereNumber('id')->name('show');
+
+                // Riwayat perubahan ukuran
+                Route::get('/{id}/riwayat', [
+                    UkuranController::class,
+                    'riwayat',
+                ])->whereNumber('id')->name('riwayat');
+
+                // Form edit ukuran
+                Route::get('/{id}/edit', [
+                    UkuranController::class,
+                    'edit',
+                ])->whereNumber('id')->name('edit');
+
+                // Simpan perubahan ukuran
+                Route::put('/{id}', [
+                    UkuranController::class,
+                    'update',
+                ])->whereNumber('id')->name('update');
+            });
 
         /*
+        |--------------------------------------------------------------------------
         | REVISI KARYAWAN
+        |--------------------------------------------------------------------------
         */
 
         Route::get('/karyawan/revisi', [
@@ -465,7 +542,9 @@ Route::middleware('auth')->group(function () {
         ])->name('karyawan.revisi.destroy');
 
         /*
+        |--------------------------------------------------------------------------
         | STATUS PENGERJAAN KARYAWAN
+        |--------------------------------------------------------------------------
         */
 
         Route::get('/karyawan/pengerjaan', [
@@ -473,15 +552,20 @@ Route::middleware('auth')->group(function () {
             'index',
         ])->name('karyawan.pengerjaan.index');
 
+        Route::get('/karyawan/pengerjaan/export/excel', [
+            KaryawanStatusPengerjaanController::class,
+            'exportExcel',
+        ])->name('karyawan.pengerjaan.export.excel');
+
         Route::put('/karyawan/pengerjaan/{id}', [
             KaryawanStatusPengerjaanController::class,
             'update',
-        ])->name('karyawan.pengerjaan.update');
+        ])->whereNumber('id')->name('karyawan.pengerjaan.update');
 
         Route::patch('/karyawan/pengerjaan/{id}', [
             KaryawanStatusPengerjaanController::class,
             'update',
-        ])->name('karyawan.pengerjaan.patch');
+        ])->whereNumber('id')->name('karyawan.pengerjaan.patch');
     });
 
     /*
@@ -505,6 +589,11 @@ Route::middleware('auth')->group(function () {
         'store',
     ])->name('admin.ukuran.store');
 
+    Route::get('/admin/ukuran/{id}', [
+        AdminUkuranController::class,
+        'show',
+    ])->name('admin.ukuran.show');
+
     Route::get('/admin/ukuran/{id}/edit', [
         AdminUkuranController::class,
         'edit',
@@ -519,6 +608,16 @@ Route::middleware('auth')->group(function () {
         AdminUkuranController::class,
         'destroy',
     ])->name('admin.ukuran.destroy');
+
+    Route::get('/admin/ukuran/export/excel', [
+        AdminUkuranController::class,
+        'exportExcel',
+    ])->name('admin.ukuran.export.excel');
+
+    Route::get('/admin/ukuran/export/pdf', [
+        AdminUkuranController::class,
+        'exportPdf',
+    ])->name('admin.ukuran.export.pdf');
 
     /*
     |--------------------------------------------------------------------------

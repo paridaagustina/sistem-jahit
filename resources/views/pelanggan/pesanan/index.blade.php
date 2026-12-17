@@ -1,3 +1,4 @@
+
 @extends('layouts.pelanggan')
 
 @section('title', 'Pesanan Saya - JAITIN')
@@ -8,16 +9,19 @@
 <style>
     .orders-page {
         --rose: #b8898d;
-        --rose-dark: #9f7378;
-        --rose-light: #f2e3e0;
-        --ink: #4b3832;
-        --muted: #88736d;
+        --rose-dark: #96696e;
+        --rose-deep: #80575d;
+        --rose-light: #f5e5e3;
+        --ink: #493936;
+        --muted: #927f7b;
         --border: #eadbd2;
-        --surface: #fffaf6;
+        --surface: #fffaf5;
         --white: #ffffff;
-        color: var(--ink);
-        min-width: 0;
+
         width: 100%;
+        min-width: 0;
+        color: var(--ink);
+        padding-bottom: 20px;
     }
 
     .orders-page *,
@@ -30,10 +34,114 @@
         -webkit-tap-highlight-color: transparent;
     }
 
+    /* HERO BANNER */
+    .orders-hero {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        min-height: 190px;
+        margin-bottom: 28px;
+        padding: 30px 34px;
+        border-radius: 20px;
+        background: linear-gradient(
+            115deg,
+            #a9747b 0%,
+            #b8898d 52%,
+            #d6a9a4 100%
+        );
+        box-shadow: 0 12px 28px rgba(139, 91, 96, .14);
+    }
+
+    .orders-hero::before,
+    .orders-hero::after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, .09);
+        pointer-events: none;
+    }
+
+    .orders-hero::before {
+        width: 230px;
+        height: 230px;
+        right: 80px;
+        top: -125px;
+    }
+
+    .orders-hero::after {
+        width: 170px;
+        height: 170px;
+        right: -35px;
+        bottom: -100px;
+    }
+
+    .orders-hero-content {
+        position: relative;
+        z-index: 1;
+        max-width: 650px;
+    }
+
+    .orders-hero-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 14px;
+        padding: 7px 12px;
+        border: 1px solid rgba(255, 255, 255, .28);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, .14);
+        color: #fff;
+        font-size: .74rem;
+        font-weight: 800;
+        letter-spacing: .07em;
+        text-transform: uppercase;
+    }
+
+    .orders-hero h2 {
+        margin: 0;
+        color: #fff;
+        font-size: clamp(1.55rem, 3vw, 2.1rem);
+        font-weight: 850;
+        letter-spacing: -.045em;
+        line-height: 1.25;
+    }
+
+    .orders-hero p {
+        max-width: 520px;
+        margin: 11px 0 0;
+        color: rgba(255, 255, 255, .91);
+        font-size: .9rem;
+        line-height: 1.8;
+    }
+
+    .orders-hero-art {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        place-items: center;
+        flex: 0 0 112px;
+        width: 112px;
+        height: 112px;
+        margin-right: 25px;
+        border: 1px solid rgba(255, 255, 255, .3);
+        border-radius: 30px;
+        background: rgba(255, 255, 255, .16);
+        color: #fff;
+        font-size: 3.2rem;
+        transform: rotate(-5deg);
+        box-shadow: 0 10px 25px rgba(90, 50, 55, .08);
+    }
+
+    /* TOOLBAR */
     .orders-toolbar {
         display: flex;
-        justify-content: space-between;
         align-items: center;
+        justify-content: space-between;
         gap: 18px;
         flex-wrap: wrap;
         margin-bottom: 22px;
@@ -46,62 +154,63 @@
     .orders-intro h2 {
         margin: 0;
         color: var(--ink);
-        font-size: clamp(1.3rem, 2vw, 1.7rem);
-        font-weight: 800;
-        letter-spacing: -.04em;
+        font-size: clamp(1.25rem, 2vw, 1.55rem);
+        font-weight: 850;
+        letter-spacing: -.035em;
     }
 
     .orders-intro p {
         margin: 7px 0 0;
         color: var(--muted);
-        font-size: .9rem;
+        font-size: .88rem;
         line-height: 1.7;
     }
 
     .orders-count {
         display: inline-flex;
         align-items: center;
-        gap: 9px;
+        gap: 10px;
         padding: 10px 15px;
-        background: var(--surface);
         border: 1px solid var(--border);
         border-radius: 12px;
+        background: var(--surface);
         color: var(--rose-dark);
-        font-size: .85rem;
-        font-weight: 750;
+        font-size: .84rem;
+        font-weight: 800;
         white-space: nowrap;
     }
 
     .count-icon {
         display: grid;
         place-items: center;
-        width: 30px;
-        height: 30px;
-        border-radius: 9px;
+        width: 32px;
+        height: 32px;
+        border-radius: 10px;
         background: var(--rose-light);
         font-size: 1rem;
     }
 
+    /* ALERT */
     .orders-alert {
         display: flex;
         align-items: flex-start;
-        gap: 11px;
-        padding: 14px 16px;
-        margin-bottom: 18px;
+        gap: 12px;
+        padding: 15px 17px;
+        margin-bottom: 20px;
         border: 1px solid;
-        border-radius: 13px;
-        font-size: .9rem;
-        line-height: 1.6;
+        border-radius: 14px;
+        font-size: .88rem;
+        line-height: 1.7;
     }
 
     .orders-alert-icon {
         display: grid;
         place-items: center;
-        flex: 0 0 25px;
-        width: 25px;
-        height: 25px;
+        flex: 0 0 27px;
+        width: 27px;
+        height: 27px;
         border-radius: 50%;
-        font-weight: 800;
+        font-weight: 850;
     }
 
     .orders-alert-success {
@@ -124,35 +233,43 @@
         background: #f9dedd;
     }
 
+    /* SUMMARY CARDS */
     .orders-summary {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 16px;
-        margin-bottom: 24px;
+        gap: 18px;
+        margin-bottom: 28px;
     }
 
     .summary-card {
         position: relative;
         display: flex;
         align-items: center;
-        gap: 14px;
+        gap: 16px;
         min-width: 0;
-        padding: 19px;
-        background: var(--surface);
+        padding: 22px;
+        overflow: hidden;
         border: 1px solid var(--border);
-        border-radius: 16px;
-        box-shadow: 0 5px 16px rgba(92, 61, 54, .035);
+        border-radius: 17px;
+        background: var(--white);
+        box-shadow: 0 5px 18px rgba(92, 61, 54, .045);
+        transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .summary-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 24px rgba(92, 61, 54, .075);
     }
 
     .summary-icon {
         display: grid;
         place-items: center;
-        flex: 0 0 47px;
-        width: 47px;
-        height: 47px;
-        border-radius: 14px;
+        flex: 0 0 50px;
+        width: 50px;
+        height: 50px;
+        border-radius: 15px;
         background: var(--rose-light);
-        font-size: 1.35rem;
+        font-size: 1.4rem;
     }
 
     .summary-icon.green {
@@ -169,25 +286,26 @@
 
     .summary-info span {
         display: block;
-        margin-bottom: 5px;
+        margin-bottom: 7px;
         color: var(--muted);
-        font-size: .79rem;
+        font-size: .8rem;
         line-height: 1.5;
     }
 
     .summary-info strong {
         display: block;
         color: var(--ink);
-        font-size: 1.45rem;
+        font-size: 1.55rem;
         font-weight: 850;
         line-height: 1.2;
     }
 
+    /* PANEL TABEL */
     .orders-panel {
         overflow: hidden;
-        background: var(--white);
         border: 1px solid var(--border);
-        border-radius: 18px;
+        border-radius: 19px;
+        background: var(--white);
         box-shadow: 0 8px 28px rgba(92, 61, 54, .045);
     }
 
@@ -196,7 +314,7 @@
         align-items: center;
         justify-content: space-between;
         gap: 14px;
-        padding: 22px 24px;
+        padding: 23px 25px;
         background: var(--surface);
         border-bottom: 1px solid #f0e4dd;
     }
@@ -204,35 +322,36 @@
     .orders-panel-heading {
         display: flex;
         align-items: center;
-        gap: 13px;
+        gap: 14px;
         min-width: 0;
     }
 
     .panel-icon {
         display: grid;
         place-items: center;
-        flex: 0 0 42px;
-        width: 42px;
-        height: 42px;
-        border-radius: 12px;
+        flex: 0 0 44px;
+        width: 44px;
+        height: 44px;
+        border-radius: 13px;
         background: var(--rose-light);
-        font-size: 1.2rem;
+        font-size: 1.25rem;
     }
 
     .orders-panel-header h3 {
         margin: 0;
         color: #5d4843;
         font-size: 1rem;
-        font-weight: 800;
+        font-weight: 850;
     }
 
     .orders-panel-header p {
-        margin: 5px 0 0;
+        margin: 6px 0 0;
         color: var(--muted);
         font-size: .82rem;
         line-height: 1.6;
     }
 
+    /* TABLE */
     .orders-table-wrap {
         width: 100%;
         overflow-x: auto;
@@ -250,7 +369,7 @@
     }
 
     .orders-table th {
-        padding: 15px 16px;
+        padding: 16px;
         background: #f8eee8;
         color: #775e56;
         font-size: .72rem;
@@ -261,7 +380,7 @@
     }
 
     .orders-table td {
-        padding: 17px 16px;
+        padding: 18px 16px;
         border-bottom: 1px solid #f3e9e3;
         color: #604e48;
         font-size: .84rem;
@@ -284,11 +403,11 @@
     .order-number {
         display: inline-grid;
         place-items: center;
-        min-width: 32px;
-        height: 32px;
-        padding: 0 7px;
-        background: #f4e7e1;
+        min-width: 33px;
+        height: 33px;
+        padding: 0 8px;
         border-radius: 10px;
+        background: #f4e7e1;
         color: var(--rose-dark);
         font-size: .82rem;
         font-weight: 850;
@@ -304,13 +423,14 @@
         font-weight: 850;
     }
 
+    /* STATUS */
     .order-status {
         display: inline-flex;
         align-items: center;
         gap: 7px;
         max-width: 190px;
-        padding: 7px 10px;
-        border-radius: 8px;
+        padding: 8px 11px;
+        border-radius: 9px;
         background: #f1e9e4;
         color: #765c53;
         font-size: .74rem;
@@ -353,118 +473,98 @@
         color: #786761;
     }
 
-    /* KOLOM PEMBAYARAN */
-.orders-table th:last-child,
-.orders-table td.order-payment-cell {
-    position: sticky;
-    right: 0;
-    min-width: 150px;
-    text-align: center;
-    background: #fffaf6;
-    box-shadow: -5px 0 10px rgba(75, 56, 50, 0.06);
-}
+    /* KOLOM PEMBAYARAN STICKY */
+    .orders-table th:last-child,
+    .orders-table td.order-payment-cell {
+        position: sticky;
+        right: 0;
+        min-width: 150px;
+        text-align: center;
+        background: #fffaf6;
+        box-shadow: -5px 0 10px rgba(75, 56, 50, .06);
+    }
 
-/* Header kolom pembayaran tetap terlihat */
-.orders-table th:last-child {
-    z-index: 5;
-    background: #f0dcd8;
-    color: #603b42;
-}
+    .orders-table th:last-child {
+        z-index: 5;
+        background: #f0dcd8;
+        color: #603b42;
+    }
 
-/* Sel pembayaran berada di atas isi tabel */
-.orders-table td.order-payment-cell {
-    z-index: 2;
-    padding: 14px 12px;
-}
+    .orders-table td.order-payment-cell {
+        z-index: 2;
+        padding: 14px 12px;
+    }
 
-/* TOMBOL BAYAR */
-.orders-table .btn-order-pay {
-    display: inline-flex !important;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
+    /* TOMBOL BAYAR */
+    .orders-table .btn-order-pay {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        min-width: 110px;
+        min-height: 43px;
+        padding: 10px 15px;
+        border: 1px solid transparent;
+        border-radius: 10px;
+        background: #b8898d;
+        color: #fff !important;
+        font-family: inherit;
+        font-size: .84rem;
+        font-weight: 800;
+        line-height: 1.4;
+        text-align: center;
+        text-decoration: none !important;
+        white-space: nowrap;
+        cursor: pointer;
+        box-shadow: 0 4px 10px rgba(169, 79, 103, .15);
+        transition: background .2s ease, box-shadow .2s ease, transform .2s ease;
+    }
 
-    width: 100%;
-    min-width: 110px;
-    min-height: 44px;
-    padding: 11px 16px;
+    .orders-table .btn-order-pay:hover {
+        background: #96696e;
+        color: #fff !important;
+        box-shadow: 0 6px 14px rgba(132, 57, 79, .2);
+        transform: translateY(-2px);
+    }
 
-    background-color: #cf7f94 !important;
-    
-    border-radius: 10px;
+    .orders-table .btn-order-pay:focus-visible {
+        outline: 3px solid #d6a9ae;
+        outline-offset: 3px;
+    }
 
-    color: #ffffff !important;
-    font-family: inherit;
-    font-size: 0.88rem;
-    font-weight: 800;
-    line-height: 1.4;
-    text-align: center;
-    text-decoration: none !important;
-    white-space: nowrap;
+    .orders-table .btn-order-pay:active {
+        transform: translateY(0);
+    }
 
-    cursor: pointer;
-    visibility: visible !important;
-    opacity: 1 !important;
+    .orders-table .payment-complete {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 9px 12px;
+        border-radius: 9px;
+        background: #e4f2e2;
+        color: #286337;
+        font-size: .82rem;
+        font-weight: 800;
+        white-space: nowrap;
+    }
 
-    box-shadow: 0 3px 8px rgba(169, 79, 103, 0.18);
-    transition:
-        background-color 0.2s ease,
-        box-shadow 0.2s ease,
-        transform 0.2s ease;
-}
+    .orders-table .payment-disabled {
+        display: inline-block;
+        padding: 9px 10px;
+        border-radius: 9px;
+        background: #fce8e5;
+        color: #963d37;
+        font-size: .78rem;
+        font-weight: 800;
+        white-space: nowrap;
+    }
 
-/* Efek saat diarahkan kursor */
-.orders-table .btn-order-pay:hover {
-    background-color: #84394f !important;
-    border-color: #84394f !important;
-    color: #ffffff !important;
-
-    box-shadow: 0 5px 12px rgba(132, 57, 79, 0.25);
-    transform: translateY(-1px);
-}
-
-/* Efek saat tombol dipilih dengan keyboard */
-.orders-table .btn-order-pay:focus-visible {
-    outline: 3px solid #d6a9ae;
-    outline-offset: 3px;
-}
-
-/* Tampilan ketika tombol ditekan */
-.orders-table .btn-order-pay:active {
-    transform: translateY(0);
-}
-
-/* Label pembayaran lunas */
-.orders-table .payment-complete {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    padding: 9px 12px;
-    border-radius: 9px;
-    background: #e4f2e2;
-    color: #286337;
-    font-size: 0.82rem;
-    font-weight: 800;
-    white-space: nowrap;
-}
-
-/* Label pembayaran tidak tersedia */
-.orders-table .payment-disabled {
-    display: inline-block;
-    padding: 9px 10px;
-    border-radius: 9px;
-    background: #fce8e5;
-    color: #963d37;
-    font-size: 0.78rem;
-    font-weight: 800;
-    white-space: nowrap;
-}
-
-  
-
+    /* EMPTY STATE */
     .orders-empty {
-        padding: 54px 20px !important;
+        padding: 58px 20px !important;
         text-align: center;
         white-space: normal !important;
     }
@@ -472,17 +572,17 @@
     .empty-icon {
         display: grid;
         place-items: center;
-        width: 65px;
-        height: 65px;
-        margin: 0 auto 16px;
+        width: 68px;
+        height: 68px;
+        margin: 0 auto 17px;
+        border-radius: 21px;
         background: #f7e9e3;
-        border-radius: 20px;
-        font-size: 1.8rem;
+        font-size: 1.9rem;
     }
 
     .orders-empty strong {
         display: block;
-        margin-bottom: 8px;
+        margin-bottom: 9px;
         color: #5d4843;
         font-size: 1.05rem;
     }
@@ -493,158 +593,165 @@
         margin: 0 auto;
         color: var(--muted);
         font-size: .87rem;
-        line-height: 1.7;
+        line-height: 1.8;
     }
 
     .orders-empty a {
         display: inline-flex;
         align-items: center;
-        gap: 7px;
-        margin-top: 18px;
-        padding: 10px 15px;
-        background: var(--rose);
+        gap: 8px;
+        margin-top: 20px;
+        padding: 11px 17px;
         border-radius: 10px;
+        background: var(--rose);
         color: #fff;
         font-size: .84rem;
         font-weight: 800;
         text-decoration: none;
+        transition: background .2s ease, transform .2s ease;
+    }
+
+    .orders-empty a:hover {
+        background: var(--rose-dark);
+        transform: translateY(-2px);
     }
 
     .orders-table-hint {
         display: none;
-        padding: 11px 16px;
-        background: #fff8f3;
+        padding: 12px 17px;
         border-top: 1px solid #f0e4dd;
+        background: #fff8f3;
         color: var(--muted);
         font-size: .77rem;
         line-height: 1.6;
     }
 
-/* INFORMASI PENGAMBILAN */
-.pickup-panel {
-    margin-top: 24px;
-    padding: 25px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    box-shadow: 0 8px 28px rgba(92, 61, 54, .045);
-}
-
-.pickup-header {
-    margin-bottom: 20px;
-}
-
-.pickup-header h3 {
-    margin: 0;
-    color: var(--ink);
-    font-size: 1.15rem;
-    font-weight: 850;
-}
-
-.pickup-header p {
-    margin: 7px 0 0;
-    color: var(--muted);
-    font-size: .84rem;
-    line-height: 1.8;
-}
-
-.pickup-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 15px;
-}
-
-.pickup-card {
-    min-width: 0;
-    padding: 19px;
-    background: #fffdfb;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-}
-
-.pickup-card h4 {
-    margin: 0 0 9px;
-    color: #5d4843;
-    font-size: .95rem;
-    font-weight: 800;
-}
-
-.pickup-card p {
-    margin: 0;
-    color: var(--muted);
-    font-size: .83rem;
-    line-height: 1.8;
-}
-
-.pickup-badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-    margin-top: 12px;
-}
-
-.pickup-badge {
-    display: inline-flex;
-    align-items: center;
-    padding: 6px 10px;
-    border-radius: 999px;
-    font-size: .73rem;
-    font-weight: 750;
-}
-
-.pickup-badge-progress {
-    background: #ecd9ca;
-    color: #795d50;
-}
-
-.pickup-badge-ready {
-    background: #dceaf8;
-    color: #41688e;
-}
-
-.pickup-badge-done {
-    background: #dcebd9;
-    color: #477149;
-}
-
-@media (max-width: 640px) {
+    /* INFORMASI PENGAMBILAN */
     .pickup-panel {
-        padding: 18px;
-        border-radius: 14px;
+        margin-top: 26px;
+        padding: 26px;
+        border: 1px solid var(--border);
+        border-radius: 19px;
+        background: var(--surface);
+        box-shadow: 0 8px 28px rgba(92, 61, 54, .045);
     }
 
-    .pickup-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .pickup-card {
-        padding: 16px;
+    .pickup-header {
+        margin-bottom: 22px;
     }
 
     .pickup-header h3 {
-        font-size: 1.05rem;
+        margin: 0;
+        color: var(--ink);
+        font-size: 1.12rem;
+        font-weight: 850;
     }
-}
 
+    .pickup-header p {
+        margin: 7px 0 0;
+        color: var(--muted);
+        font-size: .84rem;
+        line-height: 1.8;
+    }
 
+    .pickup-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 17px;
+    }
+
+    .pickup-card {
+        min-width: 0;
+        padding: 21px;
+        border: 1px solid var(--border);
+        border-radius: 15px;
+        background: #fffdfb;
+        transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .pickup-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 7px 18px rgba(92, 61, 54, .055);
+    }
+
+    .pickup-card h4 {
+        margin: 0 0 10px;
+        color: #5d4843;
+        font-size: .96rem;
+        font-weight: 850;
+    }
+
+    .pickup-card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: .83rem;
+        line-height: 1.85;
+    }
+
+    .pickup-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 15px;
+    }
+
+    .pickup-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 7px 11px;
+        border-radius: 999px;
+        font-size: .73rem;
+        font-weight: 750;
+        line-height: 1.4;
+    }
+
+    .pickup-badge-progress {
+        background: #ecd9ca;
+        color: #795d50;
+    }
+
+    .pickup-badge-ready {
+        background: #dceaf8;
+        color: #41688e;
+    }
+
+    .pickup-badge-done {
+        background: #dcebd9;
+        color: #477149;
+    }
+
+    /* RESPONSIVE */
     @media (max-width: 1024px) {
         .orders-summary {
-            gap: 12px;
+            gap: 13px;
         }
 
         .summary-card {
-            padding: 16px;
-            gap: 11px;
+            padding: 18px;
+            gap: 12px;
         }
 
-        .summary-icon {
-            flex-basis: 42px;
-            width: 42px;
-            height: 42px;
+        .orders-hero-art {
+            margin-right: 5px;
         }
     }
 
     @media (max-width: 768px) {
+        .orders-hero {
+            min-height: 165px;
+            padding: 25px;
+            border-radius: 17px;
+        }
+
+        .orders-hero-art {
+            flex-basis: 85px;
+            width: 85px;
+            height: 85px;
+            margin-right: 0;
+            border-radius: 24px;
+            font-size: 2.5rem;
+        }
+
         .orders-toolbar {
             align-items: flex-start;
         }
@@ -658,21 +765,56 @@
         }
 
         .orders-panel {
-            border-radius: 14px;
+            border-radius: 15px;
         }
 
         .orders-panel-header {
-            padding: 17px;
+            padding: 19px;
         }
 
         .orders-table-hint {
             display: block;
         }
+
+        .pickup-panel {
+            padding: 21px;
+            border-radius: 16px;
+        }
+
+        .pickup-grid {
+            gap: 12px;
+        }
+
+        .pickup-card {
+            padding: 17px;
+        }
     }
 
-    @media (max-width: 480px) {
-        .orders-toolbar {
-            gap: 12px;
+    @media (max-width: 540px) {
+        .orders-hero {
+            min-height: auto;
+            padding: 23px 20px;
+        }
+
+        .orders-hero-art {
+            flex-basis: 65px;
+            width: 65px;
+            height: 65px;
+            border-radius: 19px;
+            font-size: 2rem;
+        }
+
+        .orders-hero-label {
+            margin-bottom: 10px;
+            font-size: .67rem;
+        }
+
+        .orders-hero h2 {
+            font-size: 1.4rem;
+        }
+
+        .orders-hero p {
+            font-size: .8rem;
         }
 
         .orders-count {
@@ -681,7 +823,7 @@
         }
 
         .orders-intro p {
-            font-size: .84rem;
+            font-size: .82rem;
         }
 
         .orders-summary {
@@ -689,19 +831,19 @@
         }
 
         .summary-card {
-            padding: 13px;
             align-items: flex-start;
             flex-direction: column;
-            gap: 10px;
-            border-radius: 13px;
+            gap: 11px;
+            padding: 15px;
+            border-radius: 14px;
         }
 
         .summary-icon {
-            flex-basis: 38px;
-            width: 38px;
-            height: 38px;
-            border-radius: 11px;
-            font-size: 1.1rem;
+            flex-basis: 40px;
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            font-size: 1.15rem;
         }
 
         .summary-info span {
@@ -709,7 +851,11 @@
         }
 
         .summary-info strong {
-            font-size: 1.25rem;
+            font-size: 1.3rem;
+        }
+
+        .orders-panel-header {
+            padding: 16px;
         }
 
         .orders-panel-heading {
@@ -718,25 +864,68 @@
         }
 
         .panel-icon {
-            flex-basis: 36px;
-            width: 36px;
-            height: 36px;
+            flex-basis: 37px;
+            width: 37px;
+            height: 37px;
+            border-radius: 11px;
             font-size: 1rem;
         }
 
+        .orders-panel-header h3 {
+            font-size: .92rem;
+        }
+
         .orders-panel-header p {
-            font-size: .78rem;
+            font-size: .76rem;
+        }
+
+        .pickup-panel {
+            padding: 18px;
+        }
+
+        .pickup-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .pickup-header h3 {
+            font-size: 1.03rem;
+        }
+
+        .pickup-header p {
+            font-size: .8rem;
+        }
+
+        .pickup-card {
+            padding: 16px;
+        }
+    }
+
+    @media (max-width: 360px) {
+        .orders-hero-art {
+            display: none;
+        }
+
+        .orders-summary {
+            grid-template-columns: 1fr;
+        }
+
+        .summary-card:last-child {
+            grid-column: auto;
+        }
+
+        .summary-card {
+            align-items: center;
+            flex-direction: row;
         }
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .orders-table tbody tr,
-        .btn-order-pay {
-            transition: none;
-        }
-
-        .btn-order-pay:hover {
-            transform: none;
+        .orders-page *,
+        .orders-page *::before,
+        .orders-page *::after {
+            scroll-behavior: auto !important;
+            transition-duration: .01ms !important;
+            animation-duration: .01ms !important;
         }
     }
 </style>
@@ -762,6 +951,29 @@
 @endphp
 
 <div class="orders-page">
+
+    {{-- HERO BANNER --}}
+    <section class="orders-hero">
+        <div class="orders-hero-content">
+            <span class="orders-hero-label">
+                <span aria-hidden="true">✦</span>
+                Ruang Pelanggan JAITIN
+            </span>
+
+            <h2>Pesanan Saya</h2>
+
+            <p>
+                Pantau perjalanan setiap jahitan Anda, mulai dari proses pengerjaan
+                hingga pakaian siap untuk diambil.
+            </p>
+        </div>
+
+        <div class="orders-hero-art" aria-hidden="true">
+            🧵
+        </div>
+    </section>
+
+    {{-- TOOLBAR --}}
     <div class="orders-toolbar">
         <div class="orders-intro">
             <h2>Daftar Pesanan</h2>
@@ -774,6 +986,7 @@
         </div>
     </div>
 
+    {{-- NOTIFIKASI --}}
     @if (session('success'))
         <div class="orders-alert orders-alert-success" role="status">
             <span class="orders-alert-icon" aria-hidden="true">✓</span>
@@ -788,6 +1001,7 @@
         </div>
     @endif
 
+    {{-- RINGKASAN PESANAN --}}
     <div class="orders-summary">
         <div class="summary-card">
             <div class="summary-icon" aria-hidden="true">🧵</div>
@@ -814,10 +1028,12 @@
         </div>
     </div>
 
+    {{-- RIWAYAT PESANAN --}}
     <section class="orders-panel" aria-labelledby="orders-heading">
         <div class="orders-panel-header">
             <div class="orders-panel-heading">
                 <div class="panel-icon" aria-hidden="true">🪡</div>
+
                 <div>
                     <h3 id="orders-heading">Riwayat Pesanan Anda</h3>
                     <p>Informasi pesanan yang Anda ajukan melalui JAITIN.</p>
@@ -825,287 +1041,286 @@
             </div>
         </div>
 
+        <div
+            class="orders-table-wrap"
+            tabindex="0"
+            role="region"
+            aria-label="Tabel pesanan. Geser secara horizontal untuk melihat semua kolom."
+        >
+            <table class="orders-table">
+                <thead>
+                    <tr>
+                        <th scope="col">No.</th>
+                        <th scope="col">Jenis Pakaian</th>
+                        <th scope="col">Jumlah</th>
+                        <th scope="col">Tanggal Pesan</th>
+                        <th scope="col">Tanggal Harapan</th>
+                        <th scope="col">Estimasi Selesai</th>
+                        <th scope="col">Status Pengerjaan</th>
+                        <th scope="col">Total Harga</th>
+                        <th scope="col">Pembayaran</th>
+                    </tr>
+                </thead>
 
-<div
-    class="orders-table-wrap"
-    tabindex="0"
-    role="region"
-    aria-label="Tabel pesanan. Geser secara horizontal untuk melihat semua kolom."
->
-    <table class="orders-table">
-        <thead>
-            <tr>
-                <th scope="col">No.</th>
-                <th scope="col">Jenis Pakaian</th>
-                <th scope="col">Jumlah</th>
-                <th scope="col">Tanggal Pesan</th>
-                <th scope="col">Tanggal Harapan</th>
-                <th scope="col">Estimasi Selesai</th>
-                <th scope="col">Status Pengerjaan</th>
-                <th scope="col">Total Harga</th>
-                <th scope="col">Pembayaran</th>
-            </tr>
-        </thead>
+                <tbody>
+                    @forelse ($daftarPesanan as $item)
+                        @php
+                            /*
+                            |--------------------------------------------------------------------------
+                            | STATUS PENGERJAAN
+                            |--------------------------------------------------------------------------
+                            */
+                            $statusPengerjaan = trim(
+                                (string) ($item->status_pengerjaan ?? '')
+                            );
 
-        <tbody>
-            @forelse ($daftarPesanan as $item)
-                @php
-                    /*
-                    |--------------------------------------------------------------------------
-                    | STATUS PENGERJAAN DARI UPDATE KARYAWAN
-                    |--------------------------------------------------------------------------
-                    */
-                    $statusPengerjaan = trim(
-                        (string) ($item->status_pengerjaan ?? '')
-                    );
+                            $statusLower = strtolower($statusPengerjaan);
 
-                    $statusLower = strtolower($statusPengerjaan);
+                            $statusTampil = $statusPengerjaan !== ''
+                                ? $statusPengerjaan
+                                : 'Menunggu Produksi';
 
-                    $statusTampil = $statusPengerjaan !== ''
-                        ? $statusPengerjaan
-                        : 'Menunggu Produksi';
+                            $statusClass = 'status-progress';
 
-                    $statusClass = 'status-progress';
+                            if (in_array($statusLower, [
+                                'sudah diambil',
+                                'diambil',
+                            ], true)) {
+                                $statusClass = 'status-lunas';
+                                $statusTampil = 'Sudah Diambil';
 
-                    if (in_array($statusLower, [
-                        'sudah diambil',
-                        'diambil',
-                    ], true)) {
-                        $statusClass = 'status-lunas';
-                        $statusTampil = 'Sudah Diambil';
+                            } elseif (in_array($statusLower, [
+                                'siap diambil',
+                                'selesai',
+                                'selesai dijahit',
+                            ], true)) {
+                                $statusClass = 'status-lunas';
 
-                    } elseif (in_array($statusLower, [
-                        'siap diambil',
-                        'selesai',
-                        'selesai dijahit',
-                    ], true)) {
-                        $statusClass = 'status-lunas';
+                            } elseif (in_array($statusLower, [
+                                'menunggu',
+                                'menunggu produksi',
+                                'menunggu diproses',
+                                'pending',
+                                'baru',
+                            ], true)) {
+                                $statusClass = 'status-pending';
 
-                    } elseif (in_array($statusLower, [
-                        'menunggu',
-                        'menunggu produksi',
-                        'menunggu diproses',
-                        'pending',
-                        'baru',
-                    ], true)) {
-                        $statusClass = 'status-pending';
+                            } elseif (in_array($statusLower, [
+                                'dibatalkan',
+                                'ditolak',
+                                'cancelled',
+                                'canceled',
+                            ], true)) {
+                                $statusClass = 'status-rejected';
 
-                    } elseif (in_array($statusLower, [
-                        'dibatalkan',
-                        'ditolak',
-                        'cancelled',
-                        'canceled',
-                    ], true)) {
-                        $statusClass = 'status-rejected';
+                            } elseif ($statusLower === '') {
+                                $statusClass = 'status-neutral';
+                            }
 
-                    } elseif ($statusLower === '') {
-                        $statusClass = 'status-neutral';
-                    }
+                            /*
+                            |--------------------------------------------------------------------------
+                            | STATUS PEMBAYARAN
+                            |--------------------------------------------------------------------------
+                            */
+                            $statusPembayaran = strtolower(trim(
+                                (string) ($item->status_pembayaran ?? '')
+                            ));
 
-                    /*
-                    |--------------------------------------------------------------------------
-                    | STATUS PEMBAYARAN
-                    |--------------------------------------------------------------------------
-                    */
-                    $statusPembayaran = strtolower(trim(
-                        (string) ($item->status_pembayaran ?? '')
-                    ));
+                            $isLunas = in_array($statusPembayaran, [
+                                'lunas',
+                                'paid',
+                                'success',
+                                'berhasil',
+                                'sukses',
+                            ], true);
 
-                    $isLunas = in_array($statusPembayaran, [
-                        'lunas',
-                        'paid',
-                        'success',
-                        'berhasil',
-                        'sukses',
-                    ], true);
+                            $pesananDibatalkan = in_array($statusLower, [
+                                'ditolak',
+                                'dibatalkan',
+                                'cancelled',
+                                'canceled',
+                            ], true);
 
-                    $pesananDibatalkan = in_array($statusLower, [
-                        'ditolak',
-                        'dibatalkan',
-                        'cancelled',
-                        'canceled',
-                    ], true);
+                            /*
+                            |--------------------------------------------------------------------------
+                            | FORMAT TANGGAL
+                            |--------------------------------------------------------------------------
+                            */
+                            $formatTanggal = function ($tanggal) {
+                                if (empty($tanggal)) {
+                                    return '-';
+                                }
 
-                    /*
-                    |--------------------------------------------------------------------------
-                    | FORMAT TANGGAL
-                    |--------------------------------------------------------------------------
-                    */
-                    $formatTanggal = function ($tanggal) {
-                        if (empty($tanggal)) {
-                            return '-';
-                        }
+                                try {
+                                    return \Illuminate\Support\Carbon::parse($tanggal)
+                                        ->format('d M Y');
+                                } catch (\Throwable $e) {
+                                    return '-';
+                                }
+                            };
+                        @endphp
 
-                        try {
-                            return \Illuminate\Support\Carbon::parse($tanggal)
-                                ->format('d M Y');
-                        } catch (\Throwable $e) {
-                            return '-';
-                        }
-                    };
-                @endphp
+                        <tr>
+                            <td>
+                                <span class="order-number">
+                                    {{ $loop->iteration }}
+                                </span>
+                            </td>
 
-                <tr>
-                    <td>
-                        <span class="order-number">
-                            {{ $loop->iteration }}
-                        </span>
-                    </td>
+                            <td>
+                                <span class="order-item-name">
+                                    {{ $item->jenis_pakaian ?? '-' }}
+                                </span>
+                            </td>
 
-                    <td>
-                        <span class="order-item-name">
-                            {{ $item->jenis_pakaian ?? '-' }}
-                        </span>
-                    </td>
+                            <td>{{ $item->jumlah ?? 0 }} pcs</td>
 
-                    <td>{{ $item->jumlah ?? 0 }} pcs</td>
+                            <td>
+                                {{ $formatTanggal($item->tanggal_pesan ?? null) }}
+                            </td>
 
-                    <td>
-                        {{ $formatTanggal($item->tanggal_pesan ?? null) }}
-                    </td>
+                            <td>
+                                {{ $formatTanggal($item->tanggal_harapan ?? null) }}
+                            </td>
 
-                    <td>
-                        {{ $formatTanggal($item->tanggal_harapan ?? null) }}
-                    </td>
+                            <td>
+                                {{ $formatTanggal($item->estimasi_selesai ?? null) }}
+                            </td>
 
-                    <td>
-                        {{ $formatTanggal($item->estimasi_selesai ?? null) }}
-                    </td>
+                            <td>
+                                <span class="order-status {{ $statusClass }}">
+                                    {{ $statusTampil }}
+                                </span>
+                            </td>
 
-                    <td>
-                        <span class="order-status {{ $statusClass }}">
-                            {{ $statusTampil }}
-                        </span>
-                    </td>
+                            <td class="order-price">
+                                Rp {{ number_format(
+                                    (float) ($item->total_harga ?? 0),
+                                    0,
+                                    ',',
+                                    '.'
+                                ) }}
+                            </td>
 
-                    <td class="order-price">
-                        Rp {{ number_format(
-                            (float) ($item->total_harga ?? 0),
-                            0,
-                            ',',
-                            '.'
-                        ) }}
-                    </td>
+                            <td class="order-payment-cell">
+                                @if ($isLunas)
+                                    <span class="payment-complete">
+                                        ✓ Lunas
+                                    </span>
+                                @elseif ($pesananDibatalkan)
+                                    <span class="payment-disabled">
+                                        Tidak tersedia
+                                    </span>
+                                @else
+                                    <a
+                                        href="{{ route('pelanggan.pembayaran.pay', ['id' => $item->id_pesanan]) }}"
+                                        class="btn-order-pay"
+                                        aria-label="Bayar pesanan {{ $item->jenis_pakaian ?? $item->id_pesanan }}"
+                                    >
+                                        Bayar <span aria-hidden="true">→</span>
+                                    </a>
+                                @endif
+                            </td>
+                        </tr>
 
-                    <td class="order-payment-cell">
-                        @if ($isLunas)
-                            <span class="payment-complete">
-                                ✓ Lunas
-                            </span>
-                        @elseif ($pesananDibatalkan)
-                            <span class="payment-disabled">
-                                Tidak tersedia
-                            </span>
-                        @else
-                            <a
-                                href="{{ route('pelanggan.pembayaran.pay', ['id' => $item->id_pesanan]) }}"
-                                class="btn-order-pay"
-                                aria-label="Bayar pesanan {{ $item->jenis_pakaian ?? $item->id_pesanan }}"
-                            >
-                                Bayar <span aria-hidden="true">→</span>
-                            </a>
-                        @endif
-                    </td>
-                </tr>
-            @empty
-                <tr>
-                    <td colspan="9" class="orders-empty">
-                        <div class="empty-icon" aria-hidden="true">✂️</div>
+                    @empty
+                        <tr>
+                            <td colspan="9" class="orders-empty">
+                                <div class="empty-icon" aria-hidden="true">✂️</div>
 
-                        <strong>Belum ada pesanan</strong>
+                                <strong>Belum ada pesanan</strong>
 
-                        <span>
-                            Pesanan jasa jahit yang Anda buat akan tampil di sini.
-                            Mulai buat pesanan untuk menggunakan layanan JAITIN.
-                        </span>
+                                <span>
+                                    Pesanan jasa jahit yang Anda buat akan tampil di sini.
+                                    Mulai buat pesanan untuk menggunakan layanan JAITIN.
+                                </span>
 
-                        <a href="{{ route('pelanggan.pesanan.create') }}">
-                            + Buat Pesanan
-                        </a>
-                    </td>
-                </tr>
-            @endforelse
-        </tbody>
-    </table>
-</div>
-
-<div class="orders-table-hint">
-    Tip: geser tabel ke samping untuk melihat seluruh informasi pesanan.
-</div>
-</section>
-
-{{-- INFORMASI PENGAMBILAN BERDASARKAN STATUS PESANAN --}}
-<section class="pickup-panel" aria-labelledby="pickup-heading">
-
-    <div class="pickup-header">
-        <h3 id="pickup-heading">Informasi Pengambilan</h3>
-
-        <p>
-            Informasi berikut mengikuti status pengerjaan pesanan yang
-            diperbarui oleh karyawan.
-        </p>
-    </div>
-
-    <div class="pickup-grid">
-
-        {{-- MENUNGGU JAHITAN SELESAI --}}
-        <div class="pickup-card">
-            <h4>Menunggu Jahitan Selesai</h4>
-
-            <p>
-                Pesanan yang masih dalam proses belum dapat diambil.
-                Periksa status pengerjaan pada tabel pesanan secara berkala.
-            </p>
-
-            <div class="pickup-badges">
-                <span class="pickup-badge pickup-badge-progress">
-                    Dalam Pengerjaan
-                </span>
-            </div>
+                                <a href="{{ route('pelanggan.pesanan.create') }}">
+                                    + Buat Pesanan
+                                </a>
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
         </div>
 
-        {{-- PENGAMBILAN PAKAIAN --}}
-        <div class="pickup-card">
-            <h4>Pengambilan Pakaian</h4>
+        <div class="orders-table-hint">
+            Tip: geser tabel ke samping untuk melihat seluruh informasi pesanan.
+        </div>
+    </section>
+
+    {{-- INFORMASI PENGAMBILAN --}}
+    <section class="pickup-panel" aria-labelledby="pickup-heading">
+
+        <div class="pickup-header">
+            <h3 id="pickup-heading">Informasi Pengambilan</h3>
 
             <p>
-                Status pengambilan akan mengikuti pembaruan karyawan.
-                Silakan mengambil pakaian ketika status pesanan sudah
-                Siap Diambil.
+                Informasi berikut mengikuti status pengerjaan pesanan yang
+                diperbarui oleh karyawan.
             </p>
-
-            <div class="pickup-badges">
-                @php
-                    $pesananSiapDiambil = $daftarPesanan->contains(function ($pesanan) {
-                        return in_array(
-                            strtolower(trim((string) ($pesanan->status_pengerjaan ?? ''))),
-                            ['siap diambil', 'selesai'],
-                            true
-                        );
-                    });
-
-                    $pesananSudahDiambil = $daftarPesanan->contains(function ($pesanan) {
-                        return in_array(
-                            strtolower(trim((string) ($pesanan->status_pengerjaan ?? ''))),
-                            ['sudah diambil', 'diambil'],
-                            true
-                        );
-                    });
-                @endphp
-
-                <span class="pickup-badge {{ $pesananSiapDiambil ? 'pickup-badge-ready' : 'pickup-badge-progress' }}">
-                    {{ $pesananSiapDiambil ? '✓ Ada Pesanan Siap Diambil' : 'Belum Siap Diambil' }}
-                </span>
-
-                <span class="pickup-badge {{ $pesananSudahDiambil ? 'pickup-badge-done' : 'pickup-badge-progress' }}">
-                    {{ $pesananSudahDiambil ? '✓ Sudah Diambil' : 'Belum Diambil' }}
-                </span>
-            </div>
         </div>
 
-    </div>
-</section>
+        <div class="pickup-grid">
 
+            {{-- MENUNGGU JAHITAN SELESAI --}}
+            <div class="pickup-card">
+                <h4>Menunggu Jahitan Selesai</h4>
+
+                <p>
+                    Pesanan yang masih dalam proses belum dapat diambil.
+                    Periksa status pengerjaan pada tabel pesanan secara berkala.
+                </p>
+
+                <div class="pickup-badges">
+                    <span class="pickup-badge pickup-badge-progress">
+                        Dalam Pengerjaan
+                    </span>
+                </div>
+            </div>
+
+            {{-- PENGAMBILAN PAKAIAN --}}
+            <div class="pickup-card">
+                <h4>Pengambilan Pakaian</h4>
+
+                <p>
+                    Status pengambilan akan mengikuti pembaruan karyawan.
+                    Silakan mengambil pakaian ketika status pesanan sudah
+                    Siap Diambil.
+                </p>
+
+                <div class="pickup-badges">
+                    @php
+                        $pesananSiapDiambil = $daftarPesanan->contains(function ($pesanan) {
+                            return in_array(
+                                strtolower(trim((string) ($pesanan->status_pengerjaan ?? ''))),
+                                ['siap diambil', 'selesai'],
+                                true
+                            );
+                        });
+
+                        $pesananSudahDiambil = $daftarPesanan->contains(function ($pesanan) {
+                            return in_array(
+                                strtolower(trim((string) ($pesanan->status_pengerjaan ?? ''))),
+                                ['sudah diambil', 'diambil'],
+                                true
+                            );
+                        });
+                    @endphp
+
+                    <span class="pickup-badge {{ $pesananSiapDiambil ? 'pickup-badge-ready' : 'pickup-badge-progress' }}">
+                        {{ $pesananSiapDiambil ? '✓ Ada Pesanan Siap Diambil' : 'Belum Siap Diambil' }}
+                    </span>
+
+                    <span class="pickup-badge {{ $pesananSudahDiambil ? 'pickup-badge-done' : 'pickup-badge-progress' }}">
+                        {{ $pesananSudahDiambil ? '✓ Sudah Diambil' : 'Belum Diambil' }}
+                    </span>
+                </div>
+            </div>
+
+        </div>
+    </section>
 
 </div>
 @endsection

@@ -15,35 +15,48 @@ class RevisiController extends Controller
     |--------------------------------------------------------------------------
     */
 
-
     // =========================
-    // TAMPIL RIWAYAT REVISI
+    // TAMPIL RIWAYAT REVISI ADMIN
     // =========================
     public function index($id)
     {
-        // Ambil pesanan
         $pesanan = Pesanan::with([
             'user',
             'revisi.user'
         ])->findOrFail($id);
 
-        // Ambil semua revisi milik pesanan
-        $revisi = Revisi::where(
-            'id_pesanan',
-            $pesanan->id_pesanan
-        )
+        $revisi = Revisi::with('pesanan')
+            ->where('id_pesanan', $pesanan->id_pesanan)
+            ->orderBy('tanggal_revisi', 'desc')
+            ->get();
+
+        return view(
+            'admin.revisi.index',
+            compact('pesanan', 'revisi')
+        );
+    }
+
+    // =========================
+    // RIWAYAT REVISI PELANGGAN
+    // =========================
+    public function riwayatPelanggan()
+    {
+        $idUser = Auth::user()->id_user;
+
+        $revisi = Revisi::with([
+            'pesanan'
+        ])
+        ->whereHas('pesanan', function ($query) use ($idUser) {
+            $query->where('id_user', $idUser);
+        })
         ->orderBy('tanggal_revisi', 'desc')
         ->get();
 
         return view(
-            'admin.revisi.index',
-            compact(
-                'pesanan',
-                'revisi'
-            )
+            'pelanggan.revisi.index',
+            compact('revisi')
         );
     }
-
 
     // =========================
     // FORM TAMBAH REVISI
@@ -59,19 +72,14 @@ class RevisiController extends Controller
         );
     }
 
-
     // =========================
     // SIMPAN REVISI
     // =========================
     public function store(Request $request, $id)
     {
-        // Pastikan pesanan tersedia
         $pesanan = Pesanan::findOrFail($id);
 
-
-        // Validasi
         $validated = $request->validate([
-
             'keterangan' => [
                 'required',
                 'string',
@@ -94,28 +102,10 @@ class RevisiController extends Controller
             ],
         ]);
 
-
-        // =========================
-        // DATA OTOMATIS
-        // =========================
-
-        $validated['id_pesanan'] =
-            $pesanan->id_pesanan;
-
-        $validated['id_user'] =
-            Auth::user()->id_user;
-
-
-        // =========================
-        // SIMPAN
-        // =========================
+        $validated['id_pesanan'] = $pesanan->id_pesanan;
+        $validated['id_user'] = Auth::user()->id_user;
 
         Revisi::create($validated);
-
-
-        // =========================
-        // KEMBALI KE RIWAYAT REVISI
-        // =========================
 
         return redirect()
             ->route(
@@ -127,7 +117,6 @@ class RevisiController extends Controller
                 'Data revisi berhasil ditambahkan.'
             );
     }
-
 
     // =========================
     // FORM EDIT REVISI
@@ -145,7 +134,6 @@ class RevisiController extends Controller
         );
     }
 
-
     // =========================
     // UPDATE REVISI
     // =========================
@@ -153,10 +141,7 @@ class RevisiController extends Controller
     {
         $revisi = Revisi::findOrFail($id);
 
-
-        // Validasi
         $validated = $request->validate([
-
             'keterangan' => [
                 'required',
                 'string',
@@ -179,10 +164,7 @@ class RevisiController extends Controller
             ],
         ]);
 
-
-        // Update revisi
         $revisi->update($validated);
-
 
         return redirect()
             ->route(
@@ -195,7 +177,6 @@ class RevisiController extends Controller
             );
     }
 
-
     // =========================
     // HAPUS REVISI
     // =========================
@@ -203,13 +184,9 @@ class RevisiController extends Controller
     {
         $revisi = Revisi::findOrFail($id);
 
-        // Simpan ID pesanan sebelum dihapus
         $idPesanan = $revisi->id_pesanan;
 
-
-        // Hapus revisi
         $revisi->delete();
-
 
         return redirect()
             ->route(

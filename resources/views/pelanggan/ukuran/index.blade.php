@@ -3,586 +3,726 @@
 
 @section('title', 'Ukuran Saya - JAITIN')
 @section('page-title', 'Ukuran Saya')
-@section('page-description', 'Simpan dan kelola ukuran tubuh untuk mempermudah proses pemesanan jahitan.')
+@section('page-description', 'Kelola dan simpan ukuran tubuh untuk kebutuhan pesanan jahit Anda.')
 
 @section('styles')
 <style>
     .ukuran-page {
-        color: #493a37;
-        padding-bottom: 30px;
+        --pink: #b8898d;
+        --pink-dark: #96696e;
+        --pink-deep: #80575d;
+        --pink-soft: #f5e5e3;
+        --cream: #fffaf5;
+        --ink: #493936;
+        --muted: #927f7b;
+        --border: #eadbd2;
+
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        padding-bottom: 25px;
+        color: var(--ink);
+        animation: ukuranFade .5s ease;
     }
 
+    .ukuran-page *,
+    .ukuran-page *::before,
+    .ukuran-page *::after {
+        box-sizing: border-box;
+    }
+
+    @keyframes ukuranFade {
+        from {
+            opacity: 0;
+            transform: translateY(12px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* BANNER */
     .ukuran-hero {
         position: relative;
+        isolation: isolate;
         overflow: hidden;
-        padding: 28px;
-        margin-bottom: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 25px;
+        min-height: 185px;
+        padding: 32px 36px;
         border-radius: 22px;
-        background: linear-gradient(125deg, #f3dadd, #fff3ed 72%);
-        border: 1px solid #efd8d8;
+        background: linear-gradient(
+            115deg,
+            #a9747b 0%,
+            #b8898d 52%,
+            #d6a9a4 100%
+        );
+        color: #fff;
+        box-shadow: 0 12px 30px rgba(150, 105, 110, .16);
     }
 
+    .ukuran-hero::before,
     .ukuran-hero::after {
         content: "";
         position: absolute;
-        width: 180px;
-        height: 180px;
-        right: -45px;
-        top: -70px;
+        z-index: -1;
         border-radius: 50%;
-        background: rgba(184, 137, 141, .13);
+        background: rgba(255,255,255,.09);
+        pointer-events: none;
+    }
+
+    .ukuran-hero::before {
+        width: 240px;
+        height: 240px;
+        right: 70px;
+        top: -145px;
+    }
+
+    .ukuran-hero::after {
+        width: 190px;
+        height: 190px;
+        right: -50px;
+        bottom: -120px;
+    }
+
+    .ukuran-hero-content {
+        position: relative;
+        z-index: 1;
+        max-width: 650px;
+    }
+
+    .ukuran-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 13px;
+        padding: 7px 12px;
+        border: 1px solid rgba(255,255,255,.24);
+        border-radius: 30px;
+        background: rgba(255,255,255,.13);
+        color: #fff;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1px;
     }
 
     .ukuran-hero h2 {
-        margin: 0 0 9px;
-        font-size: 25px;
+        margin: 0 0 10px;
+        color: #fff;
+        font-size: clamp(22px, 3vw, 28px);
         font-weight: 750;
-        color: #754e53;
+        line-height: 1.3;
+        letter-spacing: -.5px;
     }
 
     .ukuran-hero p {
-        max-width: 600px;
+        max-width: 550px;
         margin: 0;
-        color: #775f5c;
+        color: rgba(255,255,255,.92);
+        font-size: 12px;
+        line-height: 1.9;
+    }
+
+    .ukuran-hero-icon {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100px;
+        height: 100px;
+        flex-shrink: 0;
+        border: 1px solid rgba(255,255,255,.28);
+        border-radius: 28px;
+        background: rgba(255,255,255,.15);
+        color: #fff;
+        font-size: 44px;
+        transform: rotate(-5deg);
+        box-shadow: 0 10px 25px rgba(91, 56, 61, .08);
+    }
+
+    /* ALERT */
+    .ukuran-alert {
+        display: flex;
+        align-items: flex-start;
+        gap: 11px;
+        padding: 15px 17px;
+        border-radius: 13px;
+        font-size: 12px;
         line-height: 1.7;
-        font-size: 14px;
+        animation: ukuranFade .3s ease;
     }
 
-    .ukuran-layout {
-        display: grid;
-        grid-template-columns: minmax(300px, .85fr) minmax(0, 1.5fr);
-        gap: 22px;
-        align-items: start;
+    .ukuran-alert.success {
+        border: 1px solid #d5e9d8;
+        background: #edf7ee;
+        color: #34794c;
     }
 
+    .ukuran-alert.error {
+        border: 1px solid #f0d4d1;
+        background: #fff0ee;
+        color: #a34d48;
+    }
+
+    .ukuran-alert-icon {
+        flex-shrink: 0;
+        font-size: 16px;
+    }
+
+    .ukuran-alert ul {
+        padding-left: 20px;
+        margin: 8px 0 0;
+    }
+
+    /* MAIN CARD */
     .ukuran-card {
+        overflow: hidden;
+        border: 1px solid var(--border);
+        border-radius: 20px;
         background: #fffdfb;
-        border: 1px solid #eee4df;
-        border-radius: 18px;
-        padding: 23px;
-        box-shadow: 0 5px 18px rgba(91, 60, 52, .045);
-        min-width: 0;
+        box-shadow: 0 5px 20px rgba(73, 57, 54, .035);
     }
 
     .ukuran-card-header {
         display: flex;
-        align-items: flex-start;
-        gap: 12px;
-        margin-bottom: 21px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+        padding: 24px 26px;
+        border-bottom: 1px solid #f0e7e2;
+        background: linear-gradient(110deg, #fffaf7, #fffdfb);
     }
 
-    .ukuran-icon {
-        display: grid;
-        place-items: center;
-        flex: 0 0 44px;
-        width: 44px;
-        height: 44px;
-        border-radius: 13px;
-        background: #f7e5e6;
-        color: #986a70;
-        font-size: 21px;
+    .ukuran-heading {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        min-width: 0;
+    }
+
+    .ukuran-heading-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 46px;
+        height: 46px;
+        flex-shrink: 0;
+        border-radius: 14px;
+        background: var(--pink-soft);
+        color: var(--pink-dark);
+        font-size: 20px;
     }
 
     .ukuran-card-header h3 {
-        margin: 2px 0 5px;
-        font-size: 17px;
-        font-weight: 750;
-        color: #533e3c;
-    }
-
-    .ukuran-card-header p {
         margin: 0;
-        color: #927e78;
-        font-size: 12px;
-        line-height: 1.5;
-    }
-
-    .ukuran-form-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 16px 13px;
-    }
-
-    .ukuran-field {
-        min-width: 0;
-    }
-
-    .ukuran-field.full {
-        grid-column: 1 / -1;
-    }
-
-    .ukuran-field label {
-        display: block;
-        margin-bottom: 7px;
-        color: #66504b;
-        font-size: 12px;
-        font-weight: 700;
-    }
-
-    .ukuran-field input {
-        display: block;
-        width: 100%;
-        min-width: 0;
-        box-sizing: border-box;
-        padding: 11px 12px;
-        border: 1px solid #e8d9d3;
-        border-radius: 10px;
-        outline: none;
-        background: #fff;
-        color: #493a37;
-        font: inherit;
-        font-size: 13px;
-        transition: .2s;
-    }
-
-    .ukuran-field input:focus {
-        border-color: #b8898d;
-        box-shadow: 0 0 0 3px rgba(184, 137, 141, .13);
-    }
-
-    .ukuran-field input::placeholder {
-        color: #b5a39d;
-    }
-
-    .ukuran-field input.is-invalid {
-        border-color: #dc6b73;
-    }
-
-    .ukuran-field small {
-        display: block;
-        margin-top: 5px;
-        color: #a18c85;
-        font-size: 11px;
-    }
-
-    .ukuran-error {
-        color: #c44d56 !important;
-    }
-
-    .ukuran-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 9px;
-        margin-top: 22px;
-    }
-
-    .btn-ukuran {
-        display: inline-flex;
-        justify-content: center;
-        align-items: center;
-        gap: 7px;
-        padding: 11px 15px;
-        border: 0;
-        border-radius: 10px;
-        text-decoration: none;
-        font-size: 12px;
+        color: var(--ink);
+        font-size: 16px;
         font-weight: 750;
-        cursor: pointer;
-        transition: .2s;
     }
 
-    .btn-ukuran:hover {
-        transform: translateY(-1px);
-        filter: brightness(.97);
-    }
-
-    .btn-primary-ukuran {
-        flex: 1;
-        background: #a9787d;
-        color: #fff;
-    }
-
-    .btn-secondary-ukuran {
-        background: #f4ebe7;
-        color: #765d57;
-    }
-
-    .btn-edit-ukuran {
-        background: #f7e8d4;
-        color: #8c6337;
-    }
-
-    .btn-delete-ukuran {
-        background: #fae5e5;
-        color: #a14d51;
-    }
-
-    .ukuran-alert {
-        padding: 13px 16px;
-        border-radius: 12px;
-        margin-bottom: 18px;
-        font-size: 13px;
+    .ukuran-card-description {
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 11px;
         line-height: 1.6;
     }
 
-    .ukuran-alert.success {
-        color: #276449;
-        background: #e9f7ef;
-        border: 1px solid #ccebd8;
-    }
-
-    .ukuran-alert.error {
-        color: #9c4148;
-        background: #fff0f0;
-        border: 1px solid #f3d0d0;
-    }
-
-    .ukuran-alert ul {
-        padding-left: 19px;
-        margin: 5px 0 0;
-    }
-
-    .ukuran-history-top {
+    .ukuran-header-actions {
         display: flex;
-        justify-content: space-between;
         align-items: center;
+        gap: 11px;
         flex-wrap: wrap;
-        gap: 12px;
-        margin-bottom: 19px;
-    }
-
-    .ukuran-history-top h3 {
-        margin: 0 0 5px;
-        font-size: 17px;
-        color: #533e3c;
-    }
-
-    .ukuran-history-top p {
-        margin: 0;
-        color: #927e78;
-        font-size: 12px;
     }
 
     .ukuran-count {
-        padding: 7px 11px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        padding: 9px 13px;
+        border: 1px solid #eddbd9;
         border-radius: 30px;
-        color: #895d63;
-        background: #f8e8e9;
+        background: #faf0ee;
+        color: var(--pink-dark);
+        font-size: 10px;
+        font-weight: 750;
+        white-space: nowrap;
+    }
+
+    /* BUTTON */
+    .btn-ukuran {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 38px;
+        padding: 10px 15px;
+        border: 1px solid transparent;
+        border-radius: 10px;
+        cursor: pointer;
+        font-family: inherit;
         font-size: 11px;
+        font-weight: 700;
+        text-decoration: none !important;
+        transition: all .25s ease;
+        white-space: nowrap;
+    }
+
+    .btn-tambah {
+        border-color: var(--pink);
+        background: var(--pink);
+        color: #fff !important;
+    }
+
+    .btn-tambah:hover {
+        border-color: var(--pink-dark);
+        background: var(--pink-dark);
+        color: #fff !important;
+        transform: translateY(-2px);
+        box-shadow: 0 7px 16px rgba(150, 105, 110, .2);
+    }
+
+    .btn-edit {
+        border-color: #eddbd9;
+        background: #faf0ee;
+        color: var(--pink-dark) !important;
+    }
+
+    .btn-edit:hover {
+        border-color: #d9b5b5;
+        background: #f2dfdd;
+        color: var(--pink-deep) !important;
+        transform: translateY(-2px);
+    }
+
+    .btn-hapus {
+        border-color: #f0d6d3;
+        background: #fff0ee;
+        color: #b75b55 !important;
+    }
+
+    .btn-hapus:hover {
+        border-color: #e7bcb7;
+        background: #fbe2df;
+        color: #963e39 !important;
+        transform: translateY(-2px);
+    }
+
+    .btn-ukuran:focus-visible {
+        outline: 3px solid rgba(184, 137, 141, .3);
+        outline-offset: 3px;
+    }
+
+    /* TABLE */
+    .ukuran-table-container {
+        padding: 22px 25px 25px;
+    }
+
+    .ukuran-table-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+
+    .ukuran-table-heading h4 {
+        margin: 0;
+        color: var(--ink);
+        font-size: 13px;
         font-weight: 750;
     }
 
-    .ukuran-table-wrap {
+    .ukuran-table-heading p {
+        margin: 4px 0 0;
+        color: var(--muted);
+        font-size: 10px;
+    }
+
+    .ukuran-table-wrapper {
+        width: 100%;
         overflow-x: auto;
-        border: 1px solid #eee5e0;
-        border-radius: 12px;
+        border: 1px solid #eee4df;
+        border-radius: 13px;
+        scrollbar-width: thin;
+        scrollbar-color: #d7b7b5 #f9f1ed;
     }
 
     .ukuran-table {
         width: 100%;
-        border-collapse: collapse;
-        white-space: nowrap;
-        font-size: 12px;
+        min-width: 900px;
+        border-collapse: separate;
+        border-spacing: 0;
     }
 
     .ukuran-table th {
-        padding: 13px 12px;
-        background: #faf1ed;
-        color: #795e58;
-        font-weight: 750;
+        padding: 15px 14px;
+        border-bottom: 1px solid #eadbd2;
+        background: #f8eeeb;
+        color: #80575d;
         text-align: left;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: .25px;
+        white-space: nowrap;
+    }
+
+    .ukuran-table th:first-child {
+        border-top-left-radius: 12px;
+    }
+
+    .ukuran-table th:last-child {
+        border-top-right-radius: 12px;
     }
 
     .ukuran-table td {
-        padding: 14px 12px;
-        border-top: 1px solid #f1e8e3;
-        color: #68534d;
+        padding: 15px 14px;
+        border-bottom: 1px solid #f1e9e4;
+        color: #594641;
+        font-size: 11px;
+        white-space: nowrap;
         vertical-align: middle;
     }
 
+    .ukuran-table tbody tr {
+        background: #fff;
+        transition: background .2s ease;
+    }
+
     .ukuran-table tbody tr:hover {
-        background: #fffaf7;
+        background: #fff8f5;
     }
 
-    .aksi-cell {
-        display: flex;
-        gap: 6px;
+    .ukuran-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .ukuran-number {
+        display: inline-flex;
         align-items: center;
+        justify-content: center;
+        width: 27px;
+        height: 27px;
+        border-radius: 9px;
+        background: #f8eeeb;
+        color: var(--pink-dark);
+        font-size: 10px;
+        font-weight: 750;
     }
 
-    .aksi-cell form {
+    .ukuran-date {
+        color: #806b65;
+        font-weight: 600;
+    }
+
+    .ukuran-measurement {
+        color: var(--ink);
+        font-weight: 700;
+    }
+
+    .ukuran-unit {
+        margin-left: 2px;
+        color: #a18d87;
+        font-size: 9px;
+        font-weight: 500;
+    }
+
+    .ukuran-actions {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+    }
+
+    .ukuran-actions form {
         margin: 0;
     }
 
-    .ukuran-table .btn-ukuran {
-        padding: 8px 10px;
-        font-size: 11px;
+    .ukuran-actions .btn-ukuran {
+        min-height: 32px;
+        padding: 7px 10px;
+        font-size: 10px;
     }
 
+    /* TABLE FOOTER */
+    .ukuran-table-footer {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 13px;
+        color: var(--muted);
+        font-size: 10px;
+        line-height: 1.6;
+    }
+
+    .ukuran-table-footer i {
+        color: var(--pink-dark);
+    }
+
+    /* EMPTY STATE */
     .ukuran-empty {
-        padding: 38px 18px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 50px 20px;
         text-align: center;
-        border: 1px dashed #e5d2cd;
-        border-radius: 14px;
-        background: #fffbf8;
     }
 
-    .ukuran-empty .empty-icon {
-        display: grid;
-        place-items: center;
-        width: 58px;
-        height: 58px;
-        margin: 0 auto 13px;
-        border-radius: 18px;
-        background: #f7e5e6;
-        color: #a9787d;
-        font-size: 25px;
+    .ukuran-empty-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 78px;
+        height: 78px;
+        margin-bottom: 18px;
+        border-radius: 24px;
+        background: var(--pink-soft);
+        color: var(--pink-dark);
+        font-size: 34px;
     }
 
     .ukuran-empty h4 {
-        margin: 0 0 7px;
-        color: #624946;
-        font-size: 15px;
+        margin: 0 0 9px;
+        color: var(--ink);
+        font-size: 16px;
+        font-weight: 750;
     }
 
     .ukuran-empty p {
-        max-width: 320px;
-        margin: 0 auto;
-        color: #95817b;
-        font-size: 12px;
-        line-height: 1.7;
+        max-width: 400px;
+        margin: 0 0 21px;
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 1.9;
     }
 
-    .ukuran-note {
-        margin-top: 18px;
-        padding: 13px 15px;
-        border-radius: 12px;
-        background: #fbf4e9;
-        color: #81694c;
-        font-size: 12px;
-        line-height: 1.7;
-    }
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+        .ukuran-hero {
+            padding: 28px;
+        }
 
-    @media (max-width: 1100px) {
-        .ukuran-layout {
-            grid-template-columns: 1fr;
+        .ukuran-card-header {
+            padding: 21px;
+        }
+
+        .ukuran-table-container {
+            padding: 19px;
         }
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 650px) {
+        .ukuran-page {
+            gap: 19px;
+        }
+
         .ukuran-hero {
-            padding: 22px 18px;
-            border-radius: 17px;
+            min-height: auto;
+            padding: 25px 22px;
+            border-radius: 18px;
         }
 
         .ukuran-hero h2 {
-            font-size: 21px;
+            font-size: 22px;
+        }
+
+        .ukuran-hero p {
+            font-size: 11px;
+        }
+
+        .ukuran-hero-icon {
+            width: 65px;
+            height: 65px;
+            border-radius: 19px;
+            font-size: 29px;
         }
 
         .ukuran-card {
-            padding: 17px;
+            border-radius: 17px;
         }
 
-        .ukuran-form-grid {
-            grid-template-columns: 1fr;
+        .ukuran-card-header {
+            align-items: flex-start;
+            padding: 18px;
         }
 
-        .ukuran-field.full {
-            grid-column: auto;
+        .ukuran-header-actions {
+            width: 100%;
+            justify-content: space-between;
         }
 
-        .ukuran-actions {
+        .ukuran-table-container {
+            padding: 15px;
+        }
+    }
+
+    @media (max-width: 420px) {
+        .ukuran-hero-icon {
+            display: none;
+        }
+
+        .ukuran-heading-icon {
+            width: 40px;
+            height: 40px;
+        }
+
+        .ukuran-card-header h3 {
+            font-size: 14px;
+        }
+
+        .ukuran-card-description {
+            font-size: 10px;
+        }
+
+        .ukuran-header-actions {
+            align-items: stretch;
             flex-direction: column;
         }
 
-        .ukuran-actions .btn-ukuran {
+        .ukuran-header-actions .btn-ukuran {
             width: 100%;
+        }
+
+        .ukuran-count {
+            justify-content: center;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .ukuran-page,
+        .ukuran-table tbody tr,
+        .btn-ukuran {
+            animation: none;
+            transition: none;
         }
     }
 </style>
 @endsection
 
 @section('content')
+
 <div class="ukuran-page">
 
+    {{-- BANNER --}}
     <div class="ukuran-hero">
-        <h2>Ukuran tubuh, jahitan lebih pas ✨</h2>
-        <p>
-            Kelola catatan ukuran tubuhmu di satu tempat. Gunakan data ini sebagai
-            referensi saat memesan pakaian di JAITIN.
-        </p>
+        <div class="ukuran-hero-content">
+            <div class="ukuran-eyebrow">
+                <span>✦</span>
+                <span>JAITIN CUSTOMER AREA</span>
+            </div>
+
+            <h2>Ukuran Tubuh Saya </h2>
+
+            <p>
+                Simpan dan kelola ukuran tubuh Anda dengan mudah.
+                Data ukuran yang tersimpan dapat membantu proses
+                pemesanan jahitan menjadi lebih praktis dan teratur.
+            </p>
+        </div>
+
+        <div class="ukuran-hero-icon">📏</div>
     </div>
 
+    {{-- ALERT SUCCESS --}}
     @if(session('success'))
         <div class="ukuran-alert success">
-            ✓ {{ session('success') }}
+            <span class="ukuran-alert-icon">
+                <i class="fas fa-check-circle"></i>
+            </span>
+            <div>
+                {{ session('success') }}
+            </div>
         </div>
     @endif
 
+    {{-- ALERT ERROR --}}
     @if(session('error'))
         <div class="ukuran-alert error">
-            {{ session('error') }}
+            <span class="ukuran-alert-icon">
+                <i class="fas fa-exclamation-circle"></i>
+            </span>
+            <div>
+                {{ session('error') }}
+            </div>
         </div>
     @endif
 
+    {{-- VALIDATION ERROR --}}
     @if($errors->any())
         <div class="ukuran-alert error">
-            <strong>Periksa kembali data yang kamu masukkan.</strong>
-            <ul>
-                @foreach($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
+            <span class="ukuran-alert-icon">
+                <i class="fas fa-exclamation-triangle"></i>
+            </span>
+
+            <div>
+                <strong>Terjadi kesalahan:</strong>
+                <ul>
+                    @foreach($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
         </div>
     @endif
 
-    <div class="ukuran-layout">
+    {{-- KARTU DATA UKURAN --}}
+    <div class="ukuran-card">
 
-        {{-- FORM UKURAN --}}
-        <section class="ukuran-card">
+        <div class="ukuran-card-header">
 
-            <div class="ukuran-card-header">
-                <div class="ukuran-icon">📏</div>
+            <div class="ukuran-heading">
+                <div class="ukuran-heading-icon">
+                    <i class="fas fa-ruler-combined"></i>
+                </div>
+
                 <div>
-                    <h3 id="form-title">Tambah Ukuran</h3>
-                    <p>Masukkan ukuran tubuh dalam satuan sentimeter (cm).</p>
+                    <h3>Riwayat Ukuran Tubuh</h3>
+                    <div class="ukuran-card-description">
+                        Daftar ukuran tubuh yang pernah Anda simpan.
+                    </div>
                 </div>
             </div>
 
-            <form
-                id="form-ukuran"
-                action="{{ route('pelanggan.ukuran.store') }}"
-                method="POST"
-            >
-                @csrf
-
-                <div class="ukuran-form-grid">
-
-                    <div class="ukuran-field full">
-                        <label for="tanggal">Tanggal pencatatan *</label>
-                        <input
-                            type="date"
-                            name="tanggal"
-                            id="tanggal"
-                            value="{{ old('tanggal', now()->format('Y-m-d')) }}"
-                            required
-                            class="@error('tanggal') is-invalid @enderror"
-                        >
-                        @error('tanggal')
-                            <small class="ukuran-error">{{ $message }}</small>
-                        @enderror
-                    </div>
-
-                    <div class="ukuran-field">
-                        <label for="panjang_baju">Panjang baju (cm)</label>
-                        <input
-                            type="number"
-                            step="0.01"
-                            min="0.01"
-                            max="500"
-                            name="panjang_baju"
-                            id="panjang_baju"
-                            value="{{ old('panjang_baju') }}"
-                            placeholder="Contoh: 70"
-                        >
-                    </div>
-
-                    <div class="ukuran-field">
-                        <label for="lebar_bahu">Lebar bahu (cm)</label>
-                        <input
-                            type="number"
-                            step="0.01"
-                            min="0.01"
-                            max="200"
-                            name="lebar_bahu"
-                            id="lebar_bahu"
-                            value="{{ old('lebar_bahu') }}"
-                            placeholder="Contoh: 42"
-                        >
-                    </div>
-
-                    <div class="ukuran-field">
-                        <label for="lingkar_dada">Lingkar dada (cm)</label>
-                        <input
-                            type="number"
-                            step="0.01"
-                            min="0.01"
-                            max="300"
-                            name="lingkar_dada"
-                            id="lingkar_dada"
-                            value="{{ old('lingkar_dada') }}"
-                            placeholder="Contoh: 92"
-                        >
-                    </div>
-
-                    <div class="ukuran-field">
-                        <label for="lingkar_pinggang">Lingkar pinggang (cm)</label>
-                        <input
-                            type="number"
-                            step="0.01"
-                            min="0.01"
-                            max="300"
-                            name="lingkar_pinggang"
-                            id="lingkar_pinggang"
-                            value="{{ old('lingkar_pinggang') }}"
-                            placeholder="Contoh: 78"
-                        >
-                    </div>
-
-                    <div class="ukuran-field full">
-                        <label for="lingkar_lengan">Lingkar lengan (cm)</label>
-                        <input
-                            type="number"
-                            step="0.01"
-                            min="0.01"
-                            max="200"
-                            name="lingkar_lengan"
-                            id="lingkar_lengan"
-                            value="{{ old('lingkar_lengan') }}"
-                            placeholder="Contoh: 32"
-                        >
-                    </div>
-
-                </div>
-
-                <div class="ukuran-actions">
-                    <button
-                        type="submit"
-                        class="btn-ukuran btn-primary-ukuran"
-                        id="btn-submit"
-                    >
-                        ＋ Simpan Ukuran
-                    </button>
-
-                    <button
-                        type="button"
-                        class="btn-ukuran btn-secondary-ukuran"
-                        id="btn-reset"
-                        onclick="resetFormUkuran()"
-                        style="display: none;"
-                    >
-                        Batal Edit
-                    </button>
-                </div>
-            </form>
-
-            <div class="ukuran-note">
-                💡 <strong>Tips:</strong> Ukur tubuh menggunakan pita ukur dan pastikan
-                pita tidak terlalu ketat. Isi setidaknya satu ukuran tubuh.
-            </div>
-
-        </section>
-
-        {{-- RIWAYAT UKURAN --}}
-        <section class="ukuran-card">
-
-            <div class="ukuran-history-top">
-                <div>
-                    <h3>Riwayat Ukuran</h3>
-                    <p>Catatan ukuran tubuh yang sudah kamu simpan.</p>
-                </div>
+            <div class="ukuran-header-actions">
 
                 <span class="ukuran-count">
-                    {{ $ukuran->count() }} catatan
+                    <i class="fas fa-database"></i>
+                    {{ $ukuran->count() }} Data Ukuran
                 </span>
+
+                <a href="{{ route('pelanggan.ukuran.create') }}"
+                   class="btn-ukuran btn-tambah">
+                    <i class="fas fa-plus"></i>
+                    Tambah Ukuran
+                </a>
+
             </div>
 
-            @if($ukuran->isNotEmpty())
+        </div>
 
-                <div class="ukuran-table-wrap">
+        @if($ukuran->count() > 0)
+
+            <div class="ukuran-table-container">
+
+                <div class="ukuran-table-heading">
+                    <div>
+                        <h4>Daftar Data Pengukuran</h4>
+                        <p>Informasi ukuran tubuh yang tersimpan dalam akun Anda.</p>
+                    </div>
+                </div>
+
+                <div class="ukuran-table-wrapper">
+
                     <table class="ukuran-table">
+
                         <thead>
                             <tr>
+                                <th>No.</th>
                                 <th>Tanggal</th>
                                 <th>Panjang Baju</th>
                                 <th>Lebar Bahu</th>
@@ -594,158 +734,122 @@
                         </thead>
 
                         <tbody>
-                            @foreach($ukuran as $item)
+
+                            @foreach($ukuran as $index => $item)
+
                                 <tr>
+
                                     <td>
-                                        {{ \Illuminate\Support\Carbon::parse($item->tanggal)->format('d M Y') }}
+                                        <span class="ukuran-number">
+                                            {{ $index + 1 }}
+                                        </span>
                                     </td>
 
-                                    <td>{{ $item->panjang_baju ?? '—' }} cm</td>
-                                    <td>{{ $item->lebar_bahu ?? '—' }} cm</td>
-                                    <td>{{ $item->lingkar_dada ?? '—' }} cm</td>
-                                    <td>{{ $item->lingkar_pinggang ?? '—' }} cm</td>
-                                    <td>{{ $item->lingkar_lengan ?? '—' }} cm</td>
+                                    <td>
+                                        <span class="ukuran-date">
+                                            {{ $item->tanggal
+                                                ? \Carbon\Carbon::parse($item->tanggal)->format('d/m/Y')
+                                                : '-' }}
+                                        </span>
+                                    </td>
 
                                     <td>
-                                        <div class="aksi-cell">
+                                        <span class="ukuran-measurement">{{ $item->panjang_baju ?? '-' }}</span>
+                                        <span class="ukuran-unit">cm</span>
+                                    </td>
 
-                                            <button
-                                                type="button"
-                                                class="btn-ukuran btn-edit-ukuran"
-                                                onclick="editUkuran(this)"
-                                                data-id="{{ $item->id_ukuran }}"
-                                                data-tanggal="{{ $item->tanggal }}"
-                                                data-panjang_baju="{{ $item->panjang_baju }}"
-                                                data-lebar_bahu="{{ $item->lebar_bahu }}"
-                                                data-lingkar_dada="{{ $item->lingkar_dada }}"
-                                                data-lingkar_pinggang="{{ $item->lingkar_pinggang }}"
-                                                data-lingkar_lengan="{{ $item->lingkar_lengan }}"
-                                            >
+                                    <td>
+                                        <span class="ukuran-measurement">{{ $item->lebar_bahu ?? '-' }}</span>
+                                        <span class="ukuran-unit">cm</span>
+                                    </td>
+
+                                    <td>
+                                        <span class="ukuran-measurement">{{ $item->lingkar_dada ?? '-' }}</span>
+                                        <span class="ukuran-unit">cm</span>
+                                    </td>
+
+                                    <td>
+                                        <span class="ukuran-measurement">{{ $item->lingkar_pinggang ?? '-' }}</span>
+                                        <span class="ukuran-unit">cm</span>
+                                    </td>
+
+                                    <td>
+                                        <span class="ukuran-measurement">{{ $item->lingkar_lengan ?? '-' }}</span>
+                                        <span class="ukuran-unit">cm</span>
+                                    </td>
+
+                                    <td>
+                                        <div class="ukuran-actions">
+
+                                            <a href="{{ route('pelanggan.ukuran.edit', $item->id_ukuran) }}"
+                                               class="btn-ukuran btn-edit">
+                                                <i class="fas fa-edit"></i>
                                                 Edit
-                                            </button>
+                                            </a>
 
-                                            <form
-                                                action="{{ route('pelanggan.ukuran.destroy', $item->id_ukuran) }}"
-                                                method="POST"
-                                                onsubmit="return confirm('Yakin ingin menghapus catatan ukuran ini?')"
-                                            >
+                                            <form action="{{ route('pelanggan.ukuran.destroy', $item->id_ukuran) }}"
+                                                  method="POST"
+                                                  onsubmit="return confirm('Apakah Anda yakin ingin menghapus data ukuran ini?')">
+
                                                 @csrf
                                                 @method('DELETE')
 
-                                                <button
-                                                    type="submit"
-                                                    class="btn-ukuran btn-delete-ukuran"
-                                                >
+                                                <button type="submit" class="btn-ukuran btn-hapus">
+                                                    <i class="fas fa-trash"></i>
                                                     Hapus
                                                 </button>
+
                                             </form>
 
                                         </div>
                                     </td>
+
                                 </tr>
+
                             @endforeach
+
                         </tbody>
+
                     </table>
+
                 </div>
 
-            @else
-
-                <div class="ukuran-empty">
-                    <div class="empty-icon">📐</div>
-                    <h4>Belum ada ukuran tersimpan</h4>
-                    <p>
-                        Tambahkan ukuran tubuh melalui formulir di samping.
-                        Catatan yang kamu simpan akan tampil di bagian ini.
-                    </p>
+                <div class="ukuran-table-footer">
+                    <i class="fas fa-info-circle"></i>
+                    <span>Geser tabel ke samping untuk melihat seluruh informasi ukuran.</span>
                 </div>
 
-            @endif
+            </div>
 
-        </section>
+        @else
+
+            {{-- EMPTY STATE --}}
+            <div class="ukuran-empty">
+
+                <div class="ukuran-empty-icon">
+                    <i class="fas fa-ruler"></i>
+                </div>
+
+                <h4>Belum Ada Data Ukuran</h4>
+
+                <p>
+                    Anda belum memiliki data ukuran tubuh.
+                    Silakan tambahkan ukuran pertama Anda agar
+                    lebih mudah saat melakukan pemesanan jahit.
+                </p>
+
+                <a href="{{ route('pelanggan.ukuran.create') }}"
+                   class="btn-ukuran btn-tambah">
+                    <i class="fas fa-plus"></i>
+                    Tambah Ukuran Sekarang
+                </a>
+
+            </div>
+
+        @endif
 
     </div>
+
 </div>
-@endsection
 
-@section('scripts')
-<script>
-    const formUkuran = document.getElementById('form-ukuran');
-
-    const formUkuranDefaultAction = @json(route('pelanggan.ukuran.store'));
-    const formUkuranUpdateBase = @json(url('/ukuran-saya'));
-
-    const formTitle = document.getElementById('form-title');
-    const submitButton = document.getElementById('btn-submit');
-    const resetButton = document.getElementById('btn-reset');
-
-    function editUkuran(button) {
-        const data = button.dataset;
-
-        // Ubah action form menjadi URL update
-        formUkuran.action = formUkuranUpdateBase + '/' + encodeURIComponent(data.id);
-
-        // Tambahkan method PUT
-        let methodInput = formUkuran.querySelector('input[name="_method"]');
-
-        if (!methodInput) {
-            methodInput = document.createElement('input');
-            methodInput.type = 'hidden';
-            methodInput.name = '_method';
-            formUkuran.appendChild(methodInput);
-        }
-
-        methodInput.value = 'PUT';
-
-        // Isi form berdasarkan data yang dipilih
-        [
-            'tanggal',
-            'panjang_baju',
-            'lebar_bahu',
-            'lingkar_dada',
-            'lingkar_pinggang',
-            'lingkar_lengan'
-        ].forEach(function(field) {
-            document.getElementById(field).value = data[field] || '';
-        });
-
-        // Ubah tampilan tombol dan judul
-        formTitle.textContent = 'Edit Ukuran';
-        submitButton.innerHTML = '✓ Perbarui Ukuran';
-        resetButton.style.display = 'inline-flex';
-
-        // Gulir ke formulir
-        formTitle.scrollIntoView({
-            behavior: 'smooth',
-            block: 'center'
-        });
-    }
-
-    function resetFormUkuran() {
-        // Kembalikan action ke route store
-        formUkuran.action = formUkuranDefaultAction;
-
-        // Hapus method PUT
-        const methodInput = formUkuran.querySelector('input[name="_method"]');
-
-        if (methodInput) {
-            methodInput.remove();
-        }
-
-        // Kosongkan formulir
-        formUkuran.reset();
-
-        // Kembalikan tanggal ke hari ini
-        const today = new Date();
-        const localDate = new Date(
-            today.getTime() - today.getTimezoneOffset() * 60000
-        ).toISOString().slice(0, 10);
-
-        document.getElementById('tanggal').value = localDate;
-
-        // Kembalikan tampilan awal
-        formTitle.textContent = 'Tambah Ukuran';
-        submitButton.innerHTML = '＋ Simpan Ukuran';
-        resetButton.style.display = 'none';
-    }
-</script>
 @endsection

@@ -7,7 +7,7 @@
 
     <title>@yield('title', 'Dashboard Karyawan - JAITIN')</title>
 
-    <meta name="theme-color" content="#b8898d">
+    <meta name="theme-color" content="#fffdfb">
     <meta name="description" content="Panel karyawan JAITIN untuk mengelola ukuran pelanggan, revisi, dan pengerjaan jahitan.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,16 +19,16 @@
 
     <style>
         :root {
-            --pink: #b8898d;
-            --pink-dark: #9f7378;
+            --pink: #d19f94;
+            --pink-dark: #98676d;
             --pink-deep: #80575d;
-            --pink-light: #f5e5e5;
+            --pink-light: #f5e7e2;
             --pink-pale: #fff6f5;
-            --cream: #fcf8f4;
-            --white: #ffffff;
-            --text: #493b3b;
-            --muted: #8c7b7b;
-            --border: #eee1dc;
+            --cream: #faf6f2;
+            --white: #fffdfb;
+            --text: #493936;
+            --muted: #927f7b;
+            --border: #eee1da;
             --shadow: 0 8px 24px rgba(99, 65, 65, .06);
         }
 
@@ -92,19 +92,13 @@
             user-select: none;
         }
 
-        /* =========================
-           MAIN LAYOUT
-        ========================= */
-
+        /* MAIN LAYOUT */
         .layout {
             display: flex;
             min-height: 100vh;
         }
 
-        /* =========================
-           MOBILE MENU BUTTON
-        ========================= */
-
+        /* MOBILE MENU BUTTON */
         .mobile-menu-toggle {
             display: none;
         }
@@ -113,14 +107,12 @@
             display: none;
         }
 
-        /* =========================
-           SIDEBAR
-        ========================= */
-
+        /* SIDEBAR KARYAWAN */
         .sidebar {
             position: sticky;
             top: 0;
             z-index: 100;
+
             display: flex;
             flex-direction: column;
             flex-shrink: 0;
@@ -133,27 +125,27 @@
             padding: 25px 17px 20px;
             overflow-y: auto;
 
-            background: linear-gradient(
-                180deg,
-                #b8898d 0%,
-                #a8797e 100%
-            );
+            background: #fffdfb;
+            color: var(--text);
 
-            color: var(--white);
+            border-right: 1px solid var(--border);
+
             scrollbar-width: thin;
-            scrollbar-color: rgba(255,255,255,.3) transparent;
+            scrollbar-color: #d9c5bf transparent;
         }
 
+        /* LOGO */
         .logo-area {
             display: flex;
             flex-direction: column;
             align-items: center;
+            justify-content: center;
             text-align: center;
 
-            padding: 3px 0 25px;
+            padding: 8px 0 25px;
             margin-bottom: 23px;
 
-            border-bottom: 1px solid rgba(255,255,255,.22);
+            border-bottom: 1px solid var(--border);
         }
 
         .logo-circle {
@@ -161,60 +153,36 @@
             align-items: center;
             justify-content: center;
 
-            width: 76px;
-            height: 76px;
-            margin-bottom: 11px;
+            width: 100%;
+            height: 100px;
+            padding: 5px;
 
             overflow: hidden;
-            border-radius: 23px;
+            border-radius: 15px;
 
-            background: #fffaf6;
-            box-shadow: 0 5px 16px rgba(77,43,47,.12);
+            background: #fffaf5;
         }
 
         .logo-circle img {
             display: block;
-            width: 88%;
-            height: 88%;
+            width: 100%;
+            max-width: 190px;
+            height: 95px;
             object-fit: contain;
+            object-position: center;
+            transition: transform .3s ease;
         }
 
-        .brand {
-            color: white;
-            font-size: 24px;
-            line-height: 1.3;
-            font-weight: 800;
-            letter-spacing: 1.5px;
+        .logo-circle:hover img {
+            transform: scale(1.04);
         }
 
-        .role {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-
-            margin-top: 8px;
-            padding: 5px 12px;
-
-            border: 1px solid rgba(255,255,255,.28);
-            border-radius: 20px;
-
-            background: rgba(255,255,255,.13);
-            color: #fff9f7;
-
-            font-size: 11px;
-            font-weight: 600;
-            letter-spacing: .4px;
-        }
-
-        .role .material-symbols-rounded {
-            font-size: 15px;
-        }
-
+        /* MENU */
         .menu-label {
             padding: 0 12px;
             margin-bottom: 10px;
 
-            color: rgba(255,255,255,.68);
+            color: #b4a09a;
             font-size: 10px;
             font-weight: 700;
             letter-spacing: 1.5px;
@@ -248,7 +216,7 @@
 
             border-radius: 11px;
 
-            color: rgba(255,255,255,.9);
+            color: #806c67;
             text-decoration: none;
 
             font-size: 13px;
@@ -266,16 +234,16 @@
         }
 
         .menu li a:hover {
-            color: white;
-            background: rgba(255,255,255,.13);
+            color: var(--pink-dark);
+            background: #faf1ef;
             transform: translateX(2px);
         }
 
         .menu li a.active {
-            color: var(--pink-deep);
-            background: #fffaf7;
+            color: var(--pink-dark);
+            background: linear-gradient(110deg, #f3e2e2, #fbf1ed);
             font-weight: 700;
-            box-shadow: 0 4px 12px rgba(70,40,43,.08);
+            box-shadow: none;
         }
 
         .menu li a.active::before {
@@ -283,33 +251,30 @@
 
             position: absolute;
             top: 25%;
-            left: -17px;
+            left: 0;
 
-            width: 4px;
+            width: 3px;
             height: 50%;
 
             border-radius: 0 5px 5px 0;
-            background: #fffaf7;
+            background: var(--pink);
         }
 
-        /* =========================
-           SIDEBAR FOOTER
-        ========================= */
-
+        /* SIDEBAR FOOTER */
         .sidebar-bottom {
             margin-top: auto;
             padding-top: 25px;
         }
 
         .sidebar-note {
-            padding: 13px;
+            padding: 15px;
             margin-bottom: 16px;
 
-            border: 1px solid rgba(255,255,255,.16);
-            border-radius: 12px;
+            border: none;
+            border-radius: 14px;
 
-            background: rgba(255,255,255,.08);
-            color: rgba(255,255,255,.85);
+            background: linear-gradient(145deg, #f7e9e7, #fcf4ef);
+            color: #927876;
 
             font-size: 11px;
             line-height: 1.7;
@@ -321,7 +286,7 @@
             gap: 7px;
 
             margin-bottom: 5px;
-            color: white;
+            color: #76575a;
             font-size: 12px;
         }
 
@@ -343,31 +308,30 @@
             width: 100%;
             padding: 12px;
 
-            border: 1px solid rgba(255,255,255,.23);
+            border: 1px solid #f0dede;
             border-radius: 11px;
 
-            background: rgba(92,47,53,.22);
-            color: white;
+            background: #fff8f6;
+            color: #a26469;
 
             cursor: pointer;
             font-size: 13px;
             font-weight: 600;
 
-            transition: background .2s ease;
+            transition: all .2s ease;
         }
 
         .logout button:hover {
-            background: rgba(92,47,53,.4);
+            border-color: var(--pink-dark);
+            background: var(--pink-dark);
+            color: white;
         }
 
         .logout button .material-symbols-rounded {
             font-size: 20px;
         }
 
-        /* =========================
-           MAIN CONTENT
-        ========================= */
-
+        /* MAIN CONTENT */
         .main {
             flex: 1;
             min-width: 0;
@@ -429,7 +393,7 @@
 
             border-radius: 12px;
             background: var(--pink-light);
-            color: var(--pink-deep);
+            color: var(--pink-dark);
         }
 
         .user-avatar .material-symbols-rounded {
@@ -459,19 +423,13 @@
             font-size: 11px;
         }
 
-        /* =========================
-           CONTENT AREA
-        ========================= */
-
+        /* CONTENT AREA */
         .content-area {
             width: 100%;
             min-width: 0;
         }
 
-        /* =========================
-           WELCOME BANNER
-        ========================= */
-
+        /* WELCOME BANNER */
         .welcome {
             position: relative;
             overflow: hidden;
@@ -536,10 +494,7 @@
             line-height: 1.8;
         }
 
-        /* =========================
-           SUMMARY CARDS
-        ========================= */
-
+        /* SUMMARY CARDS */
         .cards {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -619,10 +574,7 @@
             line-height: 1.7;
         }
 
-        /* =========================
-           SECTION & PANELS
-        ========================= */
-
+        /* SECTION & PANELS */
         .section,
         .table-box {
             min-width: 0;
@@ -671,10 +623,7 @@
             white-space: nowrap;
         }
 
-        /* =========================
-           QUICK MENU
-        ========================= */
-
+        /* QUICK MENU */
         .quick-menu {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -751,10 +700,7 @@
             font-size: 19px;
         }
 
-        /* =========================
-           TABLE
-        ========================= */
-
+        /* TABLE */
         .table-box {
             overflow: hidden;
         }
@@ -899,10 +845,7 @@
             font-size: 30px;
         }
 
-        /* =========================
-           ALERT / FLASH MESSAGE
-        ========================= */
-
+        /* ALERT / FLASH MESSAGE */
         .alert {
             display: flex;
             align-items: flex-start;
@@ -936,10 +879,7 @@
             color: #9a4545;
         }
 
-        /* =========================
-           RESPONSIVE TABLET
-        ========================= */
-
+        /* RESPONSIVE TABLET */
         @media (max-width: 1200px) {
             .main {
                 padding: 26px 24px;
@@ -954,10 +894,7 @@
             }
         }
 
-        /* =========================
-           RESPONSIVE MOBILE NAVIGATION
-        ========================= */
-
+        /* RESPONSIVE MOBILE */
         @media (max-width: 850px) {
             .layout {
                 display: block;
@@ -978,11 +915,11 @@
                 margin: 10px 14px 0;
                 padding: 9px 14px;
 
-                border: 1px solid #ead1d1;
+                border: 1px solid var(--border);
                 border-radius: 12px;
 
                 background: white;
-                color: var(--pink-deep);
+                color: var(--pink-dark);
                 box-shadow: 0 4px 15px rgba(99,65,65,.08);
 
                 font-size: 12px;
@@ -1031,6 +968,10 @@
                 padding: 23px 17px;
                 overflow-y: auto;
 
+                background: #fffdfb;
+                color: var(--text);
+                border-right: 1px solid var(--border);
+
                 transform: translateX(-105%);
                 visibility: hidden;
 
@@ -1048,33 +989,26 @@
             }
 
             .logo-area {
-                flex-direction: row;
+                flex-direction: column;
                 align-items: center;
-                gap: 12px;
+                justify-content: center;
 
-                padding: 0 0 19px;
+                padding: 8px 0 20px;
                 margin-bottom: 19px;
 
-                text-align: left;
+                text-align: center;
             }
 
             .logo-circle {
-                width: 52px;
-                height: 52px;
-                flex-shrink: 0;
-
+                width: 100%;
+                height: 90px;
                 margin: 0;
                 border-radius: 15px;
             }
 
-            .brand {
-                font-size: 20px;
-            }
-
-            .role {
-                margin-top: 4px;
-                padding: 4px 9px;
-                font-size: 10px;
+            .logo-circle img {
+                max-width: 180px;
+                height: 85px;
             }
 
             .menu-label {
@@ -1100,7 +1034,7 @@
 
             .menu li a.active::before {
                 display: block;
-                left: -17px;
+                left: 0;
             }
 
             .sidebar-bottom {
@@ -1122,10 +1056,7 @@
             }
         }
 
-        /* =========================
-           SMALL MOBILE
-        ========================= */
-
+        /* SMALL MOBILE */
         @media (max-width: 560px) {
             .mobile-menu-toggle {
                 top: 7px;
@@ -1312,10 +1243,7 @@
             }
         }
 
-        /* =========================
-           ACCESSIBILITY
-        ========================= */
-
+        /* ACCESSIBILITY */
         @media (prefers-reduced-motion: reduce) {
             *,
             *::before,
@@ -1355,24 +1283,17 @@
         aria-hidden="true"
     ></div>
 
-    {{-- SIDEBAR --}}
+    {{-- SIDEBAR KARYAWAN --}}
     <aside class="sidebar" id="karyawanSidebar">
 
+        {{-- LOGO TANPA TULISAN DI BAWAHNYA --}}
         <div class="logo-area">
             <div class="logo-circle">
                 <img
-                    src="{{ asset('storage/logo2.png') }}"
+                    src="{{ asset('storage/logo-jaitin.png') }}"
                     alt="Logo JAITIN"
+                    onerror="this.onerror=null; this.src='{{ asset('images/logo-jaitin.png') }}';"
                 >
-            </div>
-
-            <div>
-                <div class="brand">JAITIN</div>
-
-                <div class="role">
-                    <span class="material-symbols-rounded">badge</span>
-                    Panel Karyawan
-                </div>
             </div>
         </div>
 
@@ -1434,15 +1355,18 @@
         <div class="sidebar-bottom">
 
             <div class="sidebar-note">
+
                 <strong>
                     <span class="material-symbols-rounded">checkroom</span>
                     Ruang Kerja JAITIN
                 </strong>
 
                 Kelola ukuran pelanggan, catat revisi, dan pantau proses pengerjaan jahitan dengan lebih mudah.
+
             </div>
 
             <div class="logout">
+
                 <form action="{{ route('logout') }}" method="POST">
                     @csrf
 
@@ -1451,6 +1375,7 @@
                         Keluar dari Akun
                     </button>
                 </form>
+
             </div>
 
         </div>
@@ -1464,6 +1389,7 @@
         <header class="topbar">
 
             <div class="topbar-heading">
+
                 <h1>@yield('page-title', 'Dashboard Karyawan')</h1>
 
                 <p>
@@ -1472,6 +1398,7 @@
                         'Kelola ukuran, revisi, dan proses pengerjaan pesanan.'
                     )
                 </p>
+
             </div>
 
             <div class="user-info">

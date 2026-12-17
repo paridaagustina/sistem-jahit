@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class StatusPengerjaan extends Model
 {
@@ -15,6 +16,7 @@ class StatusPengerjaan extends Model
     protected $fillable = [
         'id_pesanan',
         'id_user',
+        'status_sebelumnya',
         'status',
         'keterangan',
         'tanggal_status',
@@ -24,7 +26,7 @@ class StatusPengerjaan extends Model
         'tanggal_status' => 'datetime',
     ];
 
-    public function pesanan()
+    public function pesanan(): BelongsTo
     {
         return $this->belongsTo(
             Pesanan::class,
@@ -33,7 +35,7 @@ class StatusPengerjaan extends Model
         );
     }
 
-    public function user()
+    public function user(): BelongsTo
     {
         return $this->belongsTo(
             User::class,

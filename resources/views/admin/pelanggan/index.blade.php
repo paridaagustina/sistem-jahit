@@ -1,3 +1,4 @@
+
 @extends('layouts.admin')
 
 @section('title', 'Data Pelanggan - JAITIN')
@@ -24,17 +25,25 @@
         color: var(--customer-text);
     }
 
-    /* HEADER */
+    /* =========================
+       HEADER
+    ========================= */
+
     .customer-hero {
         position: relative;
         overflow: hidden;
         display: flex;
-        justify-content: space-between;
         align-items: center;
+        justify-content: space-between;
         gap: 22px;
         padding: 30px;
         border-radius: 22px;
-        background: linear-gradient(120deg, #b8898d 0%, #c99b9d 58%, #dfb9ad 100%);
+        background: linear-gradient(
+            120deg,
+            #a9767d 0%,
+            #bd9093 55%,
+            #dfb9ad 100%
+        );
         color: #fff;
         box-shadow: 0 12px 28px rgba(153, 103, 109, .16);
     }
@@ -49,22 +58,23 @@
     }
 
     .customer-hero::before {
-        width: 250px;
-        height: 250px;
-        right: 80px;
-        top: -155px;
+        width: 260px;
+        height: 260px;
+        right: 90px;
+        top: -165px;
     }
 
     .customer-hero::after {
         width: 190px;
         height: 190px;
         right: -50px;
-        bottom: -120px;
+        bottom: -125px;
     }
 
     .hero-content {
         position: relative;
         z-index: 1;
+        min-width: 0;
     }
 
     .hero-label {
@@ -72,26 +82,27 @@
         align-items: center;
         gap: 8px;
         margin-bottom: 12px;
-        padding: 7px 11px;
+        padding: 7px 12px;
         border: 1px solid rgba(255,255,255,.25);
         border-radius: 30px;
         background: rgba(255,255,255,.13);
         font-size: 10px;
         font-weight: 800;
-        letter-spacing: 1.4px;
+        letter-spacing: 1.3px;
     }
 
     .hero-content h2 {
         margin: 0 0 9px;
         color: #fff;
-        font-size: clamp(22px, 3vw, 29px);
-        font-weight: 750;
-        letter-spacing: -.6px;
+        font-size: clamp(23px, 3vw, 30px);
+        font-weight: 800;
+        letter-spacing: -.7px;
     }
 
     .hero-content p {
-        max-width: 510px;
-        color: rgba(255,255,255,.86);
+        max-width: 520px;
+        margin: 0;
+        color: rgba(255,255,255,.88);
         font-size: 13px;
         line-height: 1.8;
     }
@@ -117,67 +128,68 @@
         transform: rotate(7deg);
     }
 
-    /* TOMBOL */
-    .btn {
+    /* =========================
+       BUTTON
+    ========================= */
+
+    .customer-page .btn {
         display: inline-flex;
         justify-content: center;
         align-items: center;
-        gap: 9px;
-        padding: 12px 17px;
+        gap: 8px;
+        padding: 11px 15px;
         border: 0;
-        border-radius: 12px;
+        border-radius: 11px;
         font-family: inherit;
-        font-size: 12px;
-        font-weight: 700;
+        font-size: 11px;
+        font-weight: 750;
         text-decoration: none;
         cursor: pointer;
         white-space: nowrap;
-        transition: .2s ease;
+        transition: .22s ease;
     }
 
-    .btn-add {
+    .customer-page .btn-add {
         position: relative;
         z-index: 2;
         flex-shrink: 0;
-        background: #8d5f65;
-        color: var(--customer-primary-dark);
-        box-shadow: 0 5px 15px rgba(76, 43, 43, .09);
+        padding: 13px 18px;
+        background: #fffaf6;
+        color: #895c63;
+        box-shadow: 0 5px 15px rgba(76, 43, 43, .10);
     }
 
-    .btn-add:hover {
-        background: #89595f;
-        transform: translateY(-2px);
-        box-shadow: 0 8px 20px rgba(76, 43, 43, .14);
+    .customer-page .btn-add:hover {
+        background: #fff;
+        color: #70484f;
+        transform: translateY(-3px);
+        box-shadow: 0 9px 20px rgba(76, 43, 43, .15);
     }
 
-    .btn-edit,
-    .btn-delete {
-        padding: 8px 11px;
-        border-radius: 9px;
-        font-size: 11px;
-    }
-
-    .btn-edit {
+    .customer-page .btn-edit {
         background: #f3e4e5;
         color: #8d5f65;
     }
 
-    .btn-edit:hover {
+    .customer-page .btn-edit:hover {
         background: #e9d1d3;
-        transform: translateY(-1px);
+        transform: translateY(-2px);
     }
 
-    .btn-delete {
+    .customer-page .btn-delete {
         background: #fff0ed;
         color: #a74f52;
     }
 
-    .btn-delete:hover {
+    .customer-page .btn-delete:hover {
         background: #f8dcd7;
-        transform: translateY(-1px);
+        transform: translateY(-2px);
     }
 
-    /* STATISTIK */
+    /* =========================
+       STATISTIK
+    ========================= */
+
     .customer-stats {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -185,21 +197,34 @@
     }
 
     .stat-card {
+        position: relative;
+        overflow: hidden;
         display: flex;
         align-items: center;
         gap: 15px;
         min-width: 0;
-        padding: 20px;
+        padding: 21px;
         border: 1px solid var(--customer-border);
         border-radius: 18px;
         background: var(--customer-cream);
         box-shadow: var(--customer-shadow);
-        transition: transform .2s ease, box-shadow .2s ease;
+        transition: .25s ease;
+    }
+
+    .stat-card::after {
+        content: "";
+        position: absolute;
+        width: 90px;
+        height: 90px;
+        right: -35px;
+        bottom: -48px;
+        border-radius: 50%;
+        background: rgba(184,137,141,.07);
     }
 
     .stat-card:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 14px 30px rgba(103,72,65,.09);
+        transform: translateY(-4px);
+        box-shadow: 0 14px 30px rgba(103,72,65,.10);
     }
 
     .stat-icon {
@@ -207,8 +232,8 @@
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
-        width: 50px;
-        height: 50px;
+        width: 51px;
+        height: 51px;
         border-radius: 15px;
         background: var(--customer-pink-soft);
         color: var(--customer-primary-dark);
@@ -226,29 +251,40 @@
     }
 
     .stat-info {
+        position: relative;
+        z-index: 1;
         min-width: 0;
     }
 
     .stat-info span {
         display: block;
-        margin-bottom: 6px;
+        margin-bottom: 7px;
         color: var(--customer-muted);
         font-size: 11px;
-        font-weight: 600;
+        font-weight: 650;
     }
 
     .stat-info strong {
         display: block;
         color: var(--customer-text);
-        font-size: 25px;
+        font-size: 27px;
         line-height: 1.1;
-        font-weight: 800;
-        letter-spacing: -.5px;
-        overflow-wrap: anywhere;
+        font-weight: 850;
+        letter-spacing: -.7px;
     }
 
-    /* NOTIFIKASI */
-    .alert {
+    .stat-info small {
+        display: block;
+        margin-top: 5px;
+        color: #ae9992;
+        font-size: 10px;
+    }
+
+    /* =========================
+       NOTIFIKASI
+    ========================= */
+
+    .customer-alert {
         display: flex;
         align-items: flex-start;
         gap: 11px;
@@ -258,30 +294,38 @@
         line-height: 1.7;
     }
 
-    .alert > i {
+    .customer-alert > i {
         margin-top: 2px;
         font-size: 16px;
     }
 
-    .alert-success {
+    .customer-alert.success {
         background: #edf6ed;
         border: 1px solid #d5e8d4;
         color: #426b47;
     }
 
-    .alert-error,
-    .validation-error {
+    .customer-alert.error {
         background: #fff0ef;
         border: 1px solid #f0d3d1;
         color: #985052;
     }
 
-    .validation-error ul {
+    .customer-alert.validation {
+        background: #fff7e9;
+        border: 1px solid #f0dfbf;
+        color: #8c7043;
+    }
+
+    .customer-alert ul {
         margin: 7px 0 0;
         padding-left: 18px;
     }
 
-    /* TABEL */
+    /* =========================
+       TABLE CONTAINER
+    ========================= */
+
     .table-box {
         overflow: hidden;
         border: 1px solid var(--customer-border);
@@ -292,10 +336,10 @@
 
     .table-top {
         display: flex;
-        justify-content: space-between;
         align-items: center;
-        gap: 20px;
-        padding: 23px 24px;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 22px 24px;
         border-bottom: 1px solid var(--customer-border);
     }
 
@@ -310,26 +354,27 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 43px;
-        height: 43px;
+        width: 44px;
+        height: 44px;
         flex-shrink: 0;
-        border-radius: 13px;
+        border-radius: 14px;
         background: var(--customer-pink-soft);
         color: var(--customer-primary-dark);
-        font-size: 17px;
+        font-size: 18px;
     }
 
     .table-title h3 {
         margin: 0 0 5px;
         color: var(--customer-text);
         font-size: 15px;
-        font-weight: 750;
+        font-weight: 800;
     }
 
     .table-title p {
+        margin: 0;
         color: var(--customer-muted);
         font-size: 11px;
-        line-height: 1.5;
+        line-height: 1.6;
     }
 
     .table-count {
@@ -343,34 +388,52 @@
         background: #f8ebeb;
         color: #8d5f65;
         font-size: 11px;
-        font-weight: 750;
+        font-weight: 800;
     }
+
+    /* =========================
+       SEARCH DAN FILTER
+    ========================= */
 
     .table-tools {
         display: flex;
-        align-items: center;
         justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
         gap: 14px;
         padding: 17px 24px;
     }
 
     .table-description {
+        margin: 0;
         color: var(--customer-muted);
         font-size: 11px;
         line-height: 1.7;
+    }
+
+    .table-description i {
+        margin-right: 5px;
+        color: var(--customer-primary);
+    }
+
+    .filter-tools {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
     }
 
     .search-box {
         display: flex;
         align-items: center;
         gap: 9px;
-        width: min(100%, 300px);
+        width: 260px;
         padding: 11px 13px;
         border: 1px solid #eaded8;
         border-radius: 11px;
         background: #fff;
         color: #a17d7c;
-        transition: border-color .2s ease, box-shadow .2s ease;
+        transition: .2s ease;
     }
 
     .search-box:focus-within {
@@ -386,12 +449,45 @@
         background: transparent;
         color: var(--customer-text);
         font: inherit;
-        font-size: 12px;
+        font-size: 11px;
     }
 
     .search-box input::placeholder {
         color: #b4a09a;
     }
+
+    .filter-select {
+        min-width: 175px;
+        padding: 11px 12px;
+        border: 1px solid #eaded8;
+        border-radius: 11px;
+        outline: none;
+        background: #fff;
+        color: #705b55;
+        font-family: inherit;
+        font-size: 11px;
+        cursor: pointer;
+        transition: .2s ease;
+    }
+
+    .filter-select:focus {
+        border-color: var(--customer-primary);
+        box-shadow: 0 0 0 3px rgba(184,137,141,.12);
+    }
+
+    .btn-reset {
+        padding: 11px 12px !important;
+        background: #f5efeb;
+        color: #8a7169;
+    }
+
+    .btn-reset:hover {
+        background: #eee3dc;
+    }
+
+    /* =========================
+       TABLE
+    ========================= */
 
     .table-responsive {
         width: 100%;
@@ -401,19 +497,19 @@
 
     .customer-table {
         width: 100%;
-        min-width: 950px;
+        min-width: 980px;
         border-collapse: separate;
         border-spacing: 0;
     }
 
     .customer-table thead th {
-        padding: 14px 16px;
+        padding: 15px 16px;
         background: #f8efea;
         color: #806761;
         text-align: left;
         font-size: 10px;
-        font-weight: 800;
-        letter-spacing: .65px;
+        font-weight: 850;
+        letter-spacing: .7px;
         text-transform: uppercase;
         white-space: nowrap;
         border-bottom: 1px solid var(--customer-border);
@@ -443,29 +539,29 @@
     .number-cell {
         width: 55px;
         color: #b1948e !important;
-        font-weight: 750;
+        font-weight: 800;
     }
 
     .customer-profile {
         display: flex;
         align-items: center;
         gap: 11px;
-        min-width: 175px;
+        min-width: 180px;
     }
 
     .customer-avatar {
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 41px;
-        height: 41px;
+        width: 42px;
+        height: 42px;
         flex-shrink: 0;
         border: 1px solid #ead5d6;
-        border-radius: 13px;
+        border-radius: 14px;
         background: linear-gradient(145deg, #f7e8e8, #f0dada);
         color: #94656b;
-        font-size: 13px;
-        font-weight: 800;
+        font-size: 14px;
+        font-weight: 850;
         text-transform: uppercase;
     }
 
@@ -474,7 +570,7 @@
         max-width: 210px;
         color: var(--customer-text);
         font-size: 12px;
-        font-weight: 750;
+        font-weight: 800;
         overflow-wrap: anywhere;
     }
 
@@ -486,7 +582,7 @@
     }
 
     .email-cell {
-        min-width: 180px;
+        min-width: 190px;
         overflow-wrap: anywhere;
     }
 
@@ -510,12 +606,8 @@
         background: #f8ebeb;
         color: #8d5f65;
         font-size: 10px;
-        font-weight: 750;
+        font-weight: 800;
         white-space: nowrap;
-    }
-
-    .role-badge i {
-        font-size: 10px;
     }
 
     .action-buttons {
@@ -528,6 +620,10 @@
         margin: 0;
     }
 
+    /* =========================
+       EMPTY STATE
+    ========================= */
+
     .empty {
         padding: 55px 20px !important;
         text-align: center;
@@ -537,8 +633,8 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 68px;
-        height: 68px;
+        width: 70px;
+        height: 70px;
         margin: 0 auto 15px;
         border-radius: 22px;
         background: #f6e8e6;
@@ -554,17 +650,29 @@
     }
 
     .empty p {
+        margin: 0;
         color: var(--customer-muted);
         font-size: 12px;
     }
 
     .no-search-results {
         display: none;
-        padding: 30px 15px;
+        padding: 35px 15px;
         color: var(--customer-muted);
         text-align: center;
         font-size: 12px;
     }
+
+    .no-search-results i {
+        display: block;
+        margin-bottom: 10px;
+        color: #b8898d;
+        font-size: 25px;
+    }
+
+    /* =========================
+       FOOTER
+    ========================= */
 
     .table-footer {
         display: flex;
@@ -583,25 +691,28 @@
         color: #b8898d;
     }
 
+    /* =========================
+       RESPONSIVE
+    ========================= */
+
     @media (max-width: 1000px) {
         .customer-stats {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 11px;
         }
 
         .stat-card {
-            padding: 15px;
+            padding: 16px;
             gap: 11px;
         }
 
         .stat-icon {
-            width: 42px;
-            height: 42px;
+            width: 43px;
+            height: 43px;
             border-radius: 12px;
         }
 
         .stat-info strong {
-            font-size: 22px;
+            font-size: 23px;
         }
     }
 
@@ -617,22 +728,8 @@
             border-radius: 18px;
         }
 
-        .hero-decoration {
-            position: absolute;
-            right: 17px;
-            top: 20px;
-            width: 57px;
-            height: 57px;
-            border-radius: 17px;
-            opacity: .65;
-        }
-
-        .hero-decoration i {
-            font-size: 25px;
-        }
-
         .hero-content {
-            padding-right: 35px;
+            padding-right: 45px;
         }
 
         .hero-content h2 {
@@ -643,7 +740,21 @@
             font-size: 12px;
         }
 
-        .btn-add {
+        .hero-decoration {
+            position: absolute;
+            top: 20px;
+            right: 17px;
+            width: 55px;
+            height: 55px;
+            border-radius: 16px;
+            opacity: .65;
+        }
+
+        .hero-decoration i {
+            font-size: 25px;
+        }
+
+        .customer-page .btn-add {
             width: 100%;
         }
 
@@ -652,11 +763,7 @@
         }
 
         .stat-card {
-            padding: 16px;
-        }
-
-        .stat-info strong {
-            font-size: 23px;
+            padding: 17px;
         }
 
         .table-box {
@@ -673,13 +780,15 @@
             padding: 15px 17px;
         }
 
-        .search-box {
+        .filter-tools {
             width: 100%;
+            align-items: stretch;
+            flex-direction: column;
         }
 
-        .table-count {
-            font-size: 10px;
-            padding: 7px 9px;
+        .search-box,
+        .filter-select {
+            width: 100%;
         }
 
         .table-footer {
@@ -701,10 +810,24 @@
 @endsection
 
 @section('content')
+
+@php
+    $totalPelanggan = $pelanggan->count();
+
+    $totalEmail = $pelanggan->filter(
+        fn ($item) => filled($item->email)
+    )->count();
+
+    $totalNoHp = $pelanggan->filter(
+        fn ($item) => filled($item->no_hp)
+    )->count();
+@endphp
+
 <div class="customer-page">
 
     {{-- HEADER --}}
     <section class="customer-hero">
+
         <div class="hero-content">
             <div class="hero-label">
                 <i class="fa-solid fa-users"></i>
@@ -714,8 +837,8 @@
             <h2>Data Pelanggan</h2>
 
             <p>
-                Kelola informasi akun pelanggan JAITIN dengan lebih mudah,
-                rapi, dan terorganisasi dalam satu halaman.
+                Kelola informasi akun dan kontak pelanggan JAITIN
+                dengan lebih mudah, rapi, dan terorganisasi.
             </p>
         </div>
 
@@ -727,25 +850,26 @@
             <i class="fa-solid fa-user-plus"></i>
             Tambah Pelanggan
         </a>
+
     </section>
 
     {{-- NOTIFIKASI --}}
     @if(session('success'))
-        <div class="alert alert-success" role="status">
+        <div class="customer-alert success" role="status">
             <i class="fa-solid fa-circle-check"></i>
             <span>{{ session('success') }}</span>
         </div>
     @endif
 
     @if(session('error'))
-        <div class="alert alert-error" role="alert">
+        <div class="customer-alert error" role="alert">
             <i class="fa-solid fa-circle-exclamation"></i>
             <span>{{ session('error') }}</span>
         </div>
     @endif
 
     @if($errors->any())
-        <div class="alert validation-error" role="alert">
+        <div class="customer-alert validation" role="alert">
             <i class="fa-solid fa-triangle-exclamation"></i>
             <div>
                 <strong>Periksa kembali data berikut:</strong>
@@ -760,76 +884,120 @@
 
     {{-- STATISTIK --}}
     <section class="customer-stats">
+
         <div class="stat-card">
             <div class="stat-icon">
                 <i class="fa-solid fa-users"></i>
             </div>
+
             <div class="stat-info">
-                <span>Total Data Pelanggan</span>
-                <strong>{{ $pelanggan->count() }}</strong>
+                <span>Total Pelanggan</span>
+                <strong>{{ $totalPelanggan }}</strong>
+                <small>Seluruh akun pelanggan terdaftar</small>
             </div>
         </div>
 
         <div class="stat-card">
             <div class="stat-icon peach">
-                <i class="fa-solid fa-user-check"></i>
+                <i class="fa-solid fa-envelope"></i>
             </div>
+
             <div class="stat-info">
-                <span>Akun Terdaftar</span>
-                <strong>{{ $pelanggan->count() }}</strong>
+                <span>Memiliki Email</span>
+                <strong>{{ $totalEmail }}</strong>
+                <small>Data email yang tersedia</small>
             </div>
         </div>
 
         <div class="stat-card">
             <div class="stat-icon green">
-                <i class="fa-solid fa-address-book"></i>
+                <i class="fa-solid fa-phone"></i>
             </div>
+
             <div class="stat-info">
-                <span>Informasi Kontak</span>
-                <strong>{{ $pelanggan->filter(fn ($item) => filled($item->email) || filled($item->no_hp))->count() }}</strong>
+                <span>Memiliki Nomor HP</span>
+                <strong>{{ $totalNoHp }}</strong>
+                <small>Data nomor HP yang tersedia</small>
             </div>
         </div>
+
     </section>
 
-    {{-- TABEL DATA --}}
+    {{-- TABEL PELANGGAN --}}
     <section class="table-box">
+
         <div class="table-top">
+
             <div class="table-title">
                 <div class="table-title-icon">
                     <i class="fa-solid fa-address-card"></i>
                 </div>
+
                 <div>
                     <h3>Daftar Pelanggan</h3>
-                    <p>Informasi akun dan kontak pelanggan yang terdaftar.</p>
+                    <p>Informasi akun dan kontak pelanggan JAITIN.</p>
                 </div>
             </div>
 
             <span class="table-count">
                 <i class="fa-solid fa-database"></i>
-                {{ $pelanggan->count() }} data
+                {{ $totalPelanggan }} Data
             </span>
+
         </div>
 
+        {{-- SEARCH DAN FILTER --}}
         <div class="table-tools">
+
             <p class="table-description">
                 <i class="fa-solid fa-circle-info"></i>
-                Gunakan pencarian untuk menemukan data dengan cepat.
+                Cari dan filter data pelanggan dengan mudah.
             </p>
 
-            <label class="search-box">
-                <i class="fa-solid fa-magnifying-glass"></i>
-                <input
-                    type="search"
-                    id="customerSearch"
-                    placeholder="Cari nama, email, nomor HP..."
-                    aria-label="Cari data pelanggan"
-                    autocomplete="off"
+            <div class="filter-tools">
+
+                <label class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="search"
+                        id="customerSearch"
+                        placeholder="Cari nama, email, nomor HP..."
+                        aria-label="Cari data pelanggan"
+                        autocomplete="off"
+                    >
+                </label>
+
+                <select
+                    id="customerFilter"
+                    class="filter-select"
+                    aria-label="Filter kelengkapan kontak"
                 >
-            </label>
+                    <option value="all">Semua Pelanggan</option>
+                    <option value="email">Memiliki Email</option>
+                    <option value="phone">Memiliki Nomor HP</option>
+                    <option value="complete">Kontak Lengkap</option>
+                    <option value="incomplete">Kontak Belum Lengkap</option>
+                </select>
+
+                <button
+                    type="button"
+                    id="resetCustomerFilter"
+                    class="btn btn-reset"
+                    title="Reset pencarian dan filter"
+                >
+                    <i class="fa-solid fa-rotate-left"></i>
+                    Reset
+                </button>
+
+            </div>
         </div>
 
+        {{-- TABEL --}}
         <div class="table-responsive">
+
             <table class="customer-table">
+
                 <thead>
                     <tr>
                         <th>No.</th>
@@ -843,39 +1011,69 @@
                 </thead>
 
                 <tbody id="customerTableBody">
-                    @forelse($pelanggan as $item)
-                        <tr class="customer-row">
-                            <td class="number-cell">{{ $loop->iteration }}</td>
 
+                    @forelse($pelanggan as $item)
+
+                        @php
+                            $hasEmail = filled($item->email);
+                            $hasPhone = filled($item->no_hp);
+                            $hasCompleteContact = $hasEmail && $hasPhone;
+                        @endphp
+
+                        <tr
+                            class="customer-row"
+                            data-email="{{ $hasEmail ? '1' : '0' }}"
+                            data-phone="{{ $hasPhone ? '1' : '0' }}"
+                            data-complete="{{ $hasCompleteContact ? '1' : '0' }}"
+                        >
+
+                            <td class="number-cell">
+                                {{ $loop->iteration }}
+                            </td>
+
+                            {{-- NAMA PELANGGAN --}}
                             <td>
                                 <div class="customer-profile">
+
                                     <div class="customer-avatar">
-                                        {{ \Illuminate\Support\Str::substr(
-                                            trim($item->nama ?? 'P'),
-                                            0,
-                                            1
+                                        {{ \Illuminate\Support\Str::upper(
+                                            \Illuminate\Support\Str::substr(
+                                                trim($item->nama ?? 'P'),
+                                                0,
+                                                1
+                                            )
                                         ) }}
                                     </div>
 
                                     <div>
-                                        <strong>{{ $item->nama ?? '-' }}</strong>
-                                        <small>ID pelanggan: {{ $item->id_user }}</small>
+                                        <strong>
+                                            {{ $item->nama ?? '-' }}
+                                        </strong>
+
+                                        <small>
+                                            ID pelanggan: {{ $item->id_user }}
+                                        </small>
                                     </div>
+
                                 </div>
                             </td>
 
+                            {{-- EMAIL --}}
                             <td class="email-cell">
                                 {{ $item->email ?? '-' }}
                             </td>
 
+                            {{-- NOMOR HP --}}
                             <td class="phone-cell">
                                 {{ $item->no_hp ?? '-' }}
                             </td>
 
+                            {{-- ALAMAT --}}
                             <td class="address-cell">
                                 {{ $item->alamat ?? '-' }}
                             </td>
 
+                            {{-- ROLE --}}
                             <td>
                                 <span class="role-badge">
                                     <i class="fa-solid fa-user-tag"></i>
@@ -883,8 +1081,10 @@
                                 </span>
                             </td>
 
+                            {{-- AKSI --}}
                             <td>
                                 <div class="action-buttons">
+
                                     <a
                                         href="{{ route('admin.pelanggan.edit', $item->id_user) }}"
                                         class="btn btn-edit"
@@ -897,7 +1097,8 @@
                                     <form
                                         action="{{ route('admin.pelanggan.destroy', $item->id_user) }}"
                                         method="POST"
-                                        onsubmit="return confirm('Yakin ingin menghapus pelanggan {{ addslashes($item->nama ?? 'ini') }}? Tindakan ini tidak dapat dibatalkan.');"
+                                        class="delete-customer-form"
+                                        data-customer-name="{{ $item->nama ?? 'pelanggan ini' }}"
                                     >
                                         @csrf
                                         @method('DELETE')
@@ -911,81 +1112,211 @@
                                             Hapus
                                         </button>
                                     </form>
+
                                 </div>
                             </td>
+
                         </tr>
+
                     @empty
+
                         <tr>
                             <td colspan="7" class="empty">
+
                                 <div class="empty-illustration">
                                     <i class="fa-solid fa-users"></i>
                                 </div>
-                                <strong>Belum ada data pelanggan</strong>
-                                <p>Tambahkan pelanggan baru agar datanya tampil di halaman ini.</p>
+
+                                <strong>Belum Ada Data Pelanggan</strong>
+
+                                <p>
+                                    Tambahkan pelanggan baru agar datanya
+                                    tampil di halaman ini.
+                                </p>
+
                             </td>
                         </tr>
+
                     @endforelse
+
                 </tbody>
+
             </table>
 
+            {{-- HASIL PENCARIAN KOSONG --}}
             <div class="no-search-results" id="noSearchResults">
-                <i class="fa-solid fa-magnifying-glass" style="margin-right: 6px;"></i>
-                Data pelanggan yang kamu cari tidak ditemukan.
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <strong>Data Tidak Ditemukan</strong>
+
+                <p>
+                    Coba gunakan kata kunci atau filter yang berbeda.
+                </p>
             </div>
+
         </div>
 
+        {{-- FOOTER --}}
         <div class="table-footer">
+
             <span>
                 <i class="fa-solid fa-shield-heart"></i>
                 Kelola data pelanggan dengan cermat.
             </span>
 
             <span id="visibleCustomerCount">
-                Menampilkan {{ $pelanggan->count() }} data
+                Menampilkan {{ $totalPelanggan }} dari
+                {{ $totalPelanggan }} data
             </span>
+
         </div>
+
     </section>
+
 </div>
 @endsection
 
 @section('scripts')
 <script>
 document.addEventListener('DOMContentLoaded', function () {
+
     const searchInput = document.getElementById('customerSearch');
-    const rows = Array.from(document.querySelectorAll('.customer-row'));
+    const filterSelect = document.getElementById('customerFilter');
+    const resetButton = document.getElementById('resetCustomerFilter');
+
+    const rows = Array.from(
+        document.querySelectorAll('.customer-row')
+    );
+
     const noResults = document.getElementById('noSearchResults');
     const visibleCount = document.getElementById('visibleCustomerCount');
 
-    if (!searchInput) return;
+    // =========================
+    // PENCARIAN DAN FILTER
+    // =========================
 
     function filterCustomers() {
-        const keyword = searchInput.value.trim().toLocaleLowerCase('id-ID');
+
+        const keyword = searchInput.value
+            .trim()
+            .toLocaleLowerCase('id-ID');
+
+        const filter = filterSelect.value;
+
         let visible = 0;
 
         rows.forEach(function (row) {
-            const matches = row.textContent
-                .toLocaleLowerCase('id-ID')
-                .includes(keyword);
 
-            row.style.display = matches ? '' : 'none';
+            const text = row.textContent
+                .toLocaleLowerCase('id-ID');
 
-            if (matches) {
+            const hasEmail = row.dataset.email === '1';
+            const hasPhone = row.dataset.phone === '1';
+            const isComplete = row.dataset.complete === '1';
+
+            const matchesSearch = text.includes(keyword);
+
+            let matchesFilter = true;
+
+            switch (filter) {
+
+                case 'email':
+                    matchesFilter = hasEmail;
+                    break;
+
+                case 'phone':
+                    matchesFilter = hasPhone;
+                    break;
+
+                case 'complete':
+                    matchesFilter = isComplete;
+                    break;
+
+                case 'incomplete':
+                    matchesFilter = !isComplete;
+                    break;
+
+                default:
+                    matchesFilter = true;
+            }
+
+            const shouldShow = matchesSearch && matchesFilter;
+
+            row.style.display = shouldShow ? '' : 'none';
+
+            if (shouldShow) {
                 visible++;
             }
+
         });
 
+        // Tampilkan pesan jika hasil kosong.
         if (noResults) {
             noResults.style.display =
-                rows.length > 0 && visible === 0 ? 'block' : 'none';
+                rows.length > 0 && visible === 0
+                    ? 'block'
+                    : 'none';
         }
 
+        // Perbarui jumlah data.
         if (visibleCount) {
             visibleCount.textContent =
-                'Menampilkan ' + visible + ' dari ' + rows.length + ' data';
+                'Menampilkan ' + visible +
+                ' dari ' + rows.length + ' data';
         }
     }
 
-    searchInput.addEventListener('input', filterCustomers);
+    if (searchInput) {
+        searchInput.addEventListener('input', filterCustomers);
+    }
+
+    if (filterSelect) {
+        filterSelect.addEventListener('change', filterCustomers);
+    }
+
+    // =========================
+    // RESET FILTER
+    // =========================
+
+    if (resetButton) {
+
+        resetButton.addEventListener('click', function () {
+
+            searchInput.value = '';
+            filterSelect.value = 'all';
+
+            filterCustomers();
+
+            searchInput.focus();
+
+        });
+
+    }
+
+    // =========================
+    // KONFIRMASI HAPUS
+    // =========================
+
+    document.querySelectorAll('.delete-customer-form').forEach(function (form) {
+
+        form.addEventListener('submit', function (event) {
+
+            const customerName = form.dataset.customerName;
+
+            const confirmed = window.confirm(
+                'Apakah kamu yakin ingin menghapus pelanggan "' +
+                customerName +
+                '"?\n\nData yang dihapus tidak dapat dikembalikan.'
+            );
+
+            if (!confirmed) {
+                event.preventDefault();
+            }
+
+        });
+
+    });
+
 });
 </script>
 @endsection
