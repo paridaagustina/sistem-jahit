@@ -25,10 +25,7 @@
         color: var(--customer-text);
     }
 
-    /* =========================
-       HEADER
-    ========================= */
-
+    /* HEADER */
     .customer-hero {
         position: relative;
         overflow: hidden;
@@ -128,10 +125,7 @@
         transform: rotate(7deg);
     }
 
-    /* =========================
-       BUTTON
-    ========================= */
-
+    /* BUTTON */
     .customer-page .btn {
         display: inline-flex;
         justify-content: center;
@@ -186,10 +180,7 @@
         transform: translateY(-2px);
     }
 
-    /* =========================
-       STATISTIK
-    ========================= */
-
+    /* STATISTIK */
     .customer-stats {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -280,10 +271,7 @@
         font-size: 10px;
     }
 
-    /* =========================
-       NOTIFIKASI
-    ========================= */
-
+    /* NOTIFIKASI */
     .customer-alert {
         display: flex;
         align-items: flex-start;
@@ -322,10 +310,7 @@
         padding-left: 18px;
     }
 
-    /* =========================
-       TABLE CONTAINER
-    ========================= */
-
+    /* TABLE CONTAINER */
     .table-box {
         overflow: hidden;
         border: 1px solid var(--customer-border);
@@ -391,10 +376,7 @@
         font-weight: 800;
     }
 
-    /* =========================
-       SEARCH DAN FILTER
-    ========================= */
-
+    /* SEARCH DAN FILTER */
     .table-tools {
         display: flex;
         justify-content: space-between;
@@ -485,10 +467,7 @@
         background: #eee3dc;
     }
 
-    /* =========================
-       TABLE
-    ========================= */
-
+    /* TABLE */
     .table-responsive {
         width: 100%;
         overflow-x: auto;
@@ -620,10 +599,7 @@
         margin: 0;
     }
 
-    /* =========================
-       EMPTY STATE
-    ========================= */
-
+    /* EMPTY STATE */
     .empty {
         padding: 55px 20px !important;
         text-align: center;
@@ -670,10 +646,7 @@
         font-size: 25px;
     }
 
-    /* =========================
-       FOOTER
-    ========================= */
-
+    /* FOOTER */
     .table-footer {
         display: flex;
         justify-content: space-between;
@@ -691,10 +664,7 @@
         color: #b8898d;
     }
 
-    /* =========================
-       RESPONSIVE
-    ========================= */
-
+    /* RESPONSIVE */
     @media (max-width: 1000px) {
         .customer-stats {
             gap: 11px;
@@ -1191,10 +1161,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const noResults = document.getElementById('noSearchResults');
     const visibleCount = document.getElementById('visibleCustomerCount');
 
-    // =========================
     // PENCARIAN DAN FILTER
-    // =========================
-
     function filterCustomers() {
 
         const keyword = searchInput.value
@@ -1250,7 +1217,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
         });
 
-        // Tampilkan pesan jika hasil kosong.
         if (noResults) {
             noResults.style.display =
                 rows.length > 0 && visible === 0
@@ -1258,7 +1224,6 @@ document.addEventListener('DOMContentLoaded', function () {
                     : 'none';
         }
 
-        // Perbarui jumlah data.
         if (visibleCount) {
             visibleCount.textContent =
                 'Menampilkan ' + visible +
@@ -1274,10 +1239,7 @@ document.addEventListener('DOMContentLoaded', function () {
         filterSelect.addEventListener('change', filterCustomers);
     }
 
-    // =========================
     // RESET FILTER
-    // =========================
-
     if (resetButton) {
 
         resetButton.addEventListener('click', function () {
@@ -1293,10 +1255,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     }
 
-    // =========================
     // KONFIRMASI HAPUS
-    // =========================
-
     document.querySelectorAll('.delete-customer-form').forEach(function (form) {
 
         form.addEventListener('submit', function (event) {

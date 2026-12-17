@@ -44,7 +44,12 @@
         gap: 20px;
         padding: 29px;
         border-radius: 22px;
-        background: linear-gradient(120deg,#b8898d 0%,#c99b9d 58%,#dfb9ad 100%);
+        background: linear-gradient(
+            120deg,
+            #b8898d 0%,
+            #c99b9d 58%,
+            #dfb9ad 100%
+        );
         color: #fff;
         box-shadow: 0 12px 28px rgba(153,103,109,.16);
     }
@@ -239,7 +244,7 @@
         padding-left: 19px;
     }
 
-    /* FILTER TANGGAL - PANEL TERPISAH */
+    /* FILTER TANGGAL */
     .date-filter {
         width: 100%;
         padding: 21px 24px;
@@ -388,7 +393,7 @@
         color: #96696e;
     }
 
-    /* INFORMASI FILTER AKTIF */
+    /* INFORMASI FILTER */
     .filter-result {
         display: none;
         padding: 11px 16px;
@@ -1141,6 +1146,7 @@
 
     {{-- STATISTIK --}}
     <section class="order-stats">
+
         <div class="stat-card">
             <div class="stat-icon">
                 <i class="fa-solid fa-receipt"></i>
@@ -1180,6 +1186,7 @@
                 <strong>{{ $jumlahSelesai }}</strong>
             </div>
         </div>
+
     </section>
 
     {{-- FILTER TANGGAL PESANAN --}}
@@ -1205,11 +1212,7 @@
 
                 <div class="date-input-wrap">
                     <i class="fa-regular fa-calendar"></i>
-                    <input
-                        type="date"
-                        id="startDate"
-                        aria-label="Tanggal mulai"
-                    >
+                    <input type="date" id="startDate" aria-label="Tanggal mulai">
                 </div>
             </div>
 
@@ -1218,11 +1221,7 @@
 
                 <div class="date-input-wrap">
                     <i class="fa-regular fa-calendar-check"></i>
-                    <input
-                        type="date"
-                        id="endDate"
-                        aria-label="Tanggal akhir"
-                    >
+                    <input type="date" id="endDate" aria-label="Tanggal akhir">
                 </div>
             </div>
 
@@ -1304,6 +1303,7 @@
                 </thead>
 
                 <tbody id="orderTableBody">
+
                     @forelse ($semuaPesanan as $item)
 
                         @php
@@ -1315,10 +1315,7 @@
 
                             if (in_array($statusLower, ['sudah diambil', 'diambil'])) {
                                 $statusClass = 'status-diambil';
-                            } elseif (in_array($statusLower, [
-                                'siap diambil',
-                                'selesai',
-                            ])) {
+                            } elseif (in_array($statusLower, ['siap diambil', 'selesai'])) {
                                 $statusClass = 'status-selesai';
                             } elseif (in_array($statusLower, [
                                 'sedang dipotong',
@@ -1474,6 +1471,7 @@
                         </tr>
 
                     @empty
+
                         <tr>
                             <td colspan="11" class="empty">
                                 <div class="empty-illustration">
@@ -1484,7 +1482,9 @@
                                 <p>Pesanan pelanggan yang masuk akan ditampilkan di sini.</p>
                             </td>
                         </tr>
+
                     @endforelse
+
                 </tbody>
             </table>
 
@@ -1651,12 +1651,9 @@ document.addEventListener('DOMContentLoaded', function () {
                         'Sampai ' + formatDate(appliedEndDate);
                 }
 
-                filterResult.innerHTML = `
-                    <i class="fa-solid fa-filter"></i>
-                    Filter aktif:
-                    <strong>${dateDescription}</strong>
-                    — ${visible} pesanan ditemukan.
-                `;
+                filterResult.textContent =
+                    'Filter aktif: ' + dateDescription +
+                    ' — ' + visible + ' pesanan ditemukan.';
 
                 filterResult.style.display = 'block';
 

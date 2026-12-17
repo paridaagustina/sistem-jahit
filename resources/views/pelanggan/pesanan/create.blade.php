@@ -20,14 +20,11 @@
         width: 100%;
         max-width: 1400px;
         margin: 0 auto;
-        color: var(--ink);
         padding-bottom: 25px;
+        color: var(--ink);
     }
 
-    /* =========================================
-       HERO BANNER
-    ========================================= */
-
+    /* HERO BANNER */
     .pesanan-hero {
         position: relative;
         isolation: isolate;
@@ -36,12 +33,7 @@
         margin-bottom: 30px;
         border: 1px solid rgba(255,255,255,.16);
         border-radius: 23px;
-        background: linear-gradient(
-            115deg,
-            #a9747b 0%,
-            #b8898d 52%,
-            #d6a9a4 100%
-        );
+        background: linear-gradient(115deg, #a9747b 0%, #b8898d 52%, #d6a9a4 100%);
         box-shadow: 0 12px 30px rgba(150, 105, 110, .13);
     }
 
@@ -113,10 +105,7 @@
         line-height: 1.85;
     }
 
-    /* =========================================
-       MAIN CARD
-    ========================================= */
-
+    /* MAIN CARD */
     .pesanan-card {
         padding: clamp(20px, 3vw, 34px);
         border: 1px solid var(--border);
@@ -131,10 +120,7 @@
         border-top: 1px solid #eee1dc;
     }
 
-    /* =========================================
-       SECTION HEADING
-    ========================================= */
-
+    /* SECTION HEADING */
     .section-heading {
         display: flex;
         align-items: flex-start;
@@ -172,10 +158,7 @@
         line-height: 1.7;
     }
 
-    /* =========================================
-       FORM
-    ========================================= */
-
+    /* FORM */
     .form-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -252,10 +235,7 @@
         line-height: 1.7;
     }
 
-    /* =========================================
-       ERROR MESSAGE
-    ========================================= */
-
+    /* ERROR MESSAGE */
     .error-box {
         margin-bottom: 27px;
         padding: 18px 20px;
@@ -278,10 +258,7 @@
         line-height: 1.9;
     }
 
-    /* =========================================
-       REFERENSI MODEL
-    ========================================= */
-
+    /* REFERENSI MODEL */
     .referensi-info {
         margin: -5px 0 22px;
         color: var(--muted);
@@ -297,13 +274,12 @@
         font-weight: 800;
     }
 
-    /* KATEGORI */
-
+    /* KATEGORI REFERENSI */
     .referensi-category-menu {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 18px;
-        margin: 20px 0 30px;
+        gap: 20px;
+        margin: 24px 0 32px;
     }
 
     .referensi-category-btn {
@@ -312,46 +288,46 @@
         flex-direction: column;
         align-items: flex-start;
         width: 100%;
-        min-height: 225px;
-        padding: 23px;
+        min-height: 220px;
+        padding: 24px;
         overflow: hidden;
-        border: 1px solid #eadbd2;
-        border-radius: 19px;
-        background: linear-gradient(145deg, #fff 0%, #fff8f4 100%);
-        color: var(--ink);
+        border: 1px solid #eee0dc;
+        border-radius: 22px;
+        background: linear-gradient(145deg, #ffffff 0%, #fff8f5 100%);
+        color: #493b3b;
         text-align: left;
         cursor: pointer;
-        box-shadow: 0 4px 14px rgba(90, 60, 60, .035);
+        box-shadow: 0 4px 14px rgba(90, 60, 60, .04);
         transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, background .25s ease;
     }
 
     .referensi-category-btn::before {
         content: "";
         position: absolute;
-        top: -55px;
-        right: -45px;
         width: 145px;
         height: 145px;
+        top: -55px;
+        right: -45px;
         border-radius: 50%;
-        background: rgba(184, 137, 141, .09);
+        background: rgba(184, 137, 141, .08);
         transition: transform .3s ease;
     }
 
     .referensi-category-btn::after {
         content: "";
         position: absolute;
-        right: 25px;
-        bottom: -48px;
         width: 80px;
         height: 80px;
+        right: 25px;
+        bottom: -48px;
         border-radius: 50%;
         background: rgba(184, 137, 141, .06);
     }
 
     .referensi-category-btn:hover {
-        transform: translateY(-4px);
+        transform: translateY(-5px);
         border-color: #c99b9e;
-        box-shadow: 0 12px 26px rgba(120, 75, 75, .10);
+        box-shadow: 0 12px 28px rgba(120, 75, 75, .12);
     }
 
     .referensi-category-btn:hover::before {
@@ -359,14 +335,14 @@
     }
 
     .referensi-category-btn.active {
-        padding: 22px;
-        border: 2px solid var(--pink);
-        background: linear-gradient(145deg, #fff5f1 0%, #f8e9e5 100%);
-        box-shadow: 0 9px 24px rgba(184, 137, 141, .15);
+        padding: 23px;
+        border: 2px solid #b8898d;
+        background: linear-gradient(145deg, #fff3f0 0%, #fce9e6 100%);
+        box-shadow: 0 10px 26px rgba(217, 184, 184, .13);
     }
 
     .referensi-category-btn.active::before {
-        background: rgba(184, 137, 141, .16);
+        background: rgba(184, 137, 141, .15);
     }
 
     .category-icon {
@@ -375,25 +351,25 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 62px;
-        height: 62px;
-        margin-bottom: 18px;
-        border: 1px solid #eddbd4;
-        border-radius: 17px;
-        background: #f7eae4;
-        font-size: 32px;
+        width: 66px;
+        height: 66px;
+        margin-bottom: 20px;
+        border: 1px solid #f0dcd7;
+        border-radius: 19px;
+        background: #f5e7e3;
+        font-size: 36px;
         line-height: 1;
-        box-shadow: 0 5px 12px rgba(120, 75, 75, .05);
+        box-shadow: 0 5px 12px rgba(120, 75, 75, .06);
         transition: transform .25s ease;
     }
 
     .referensi-category-btn:hover .category-icon {
-        transform: scale(1.07) rotate(-4deg);
+        transform: scale(1.08) rotate(-4deg);
     }
 
     .referensi-category-btn.active .category-icon {
         border-color: #dfbfba;
-        background: #ead3cc;
+        background: #ead0cc;
     }
 
     .category-card-content {
@@ -407,18 +383,18 @@
     }
 
     .category-card-content strong {
-        color: #59413f;
-        font-size: 17px;
-        font-weight: 800;
-        line-height: 1.4;
+        color: #563f40;
+        font-size: 18px;
+        font-weight: 750;
+        line-height: 1.3;
     }
 
     .category-card-content small {
         max-width: 270px;
-        min-height: 39px;
-        color: #927e77;
-        font-size: 12px;
-        line-height: 1.7;
+        min-height: 36px;
+        color: #927e7d;
+        font-size: 12.5px;
+        line-height: 1.6;
     }
 
     .category-total {
@@ -427,40 +403,40 @@
         gap: 6px;
         margin-top: 8px;
         padding: 7px 12px;
-        border: 1px solid #eddbd4;
+        border: 1px solid #f0dcd7;
         border-radius: 30px;
-        background: #f7eae4;
-        color: #986c6d;
+        background: #f7e9e6;
+        color: #a16f73;
         font-size: 11px;
-        font-weight: 750;
+        font-weight: 700;
     }
 
     .referensi-category-btn.active .category-total {
-        border-color: var(--pink);
-        background: var(--pink);
+        border-color: #b8898d;
+        background: #b8898d;
         color: #fff;
     }
 
     .category-arrow {
         position: absolute;
         z-index: 2;
-        right: 19px;
-        bottom: 20px;
+        right: 22px;
+        bottom: 23px;
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 33px;
-        height: 33px;
+        width: 34px;
+        height: 34px;
         border-radius: 50%;
-        background: #f5e8e2;
-        color: var(--pink-dark);
+        background: #f7e9e6;
+        color: #a7797d;
         font-size: 19px;
-        transition: .25s ease;
+        transition: all .25s ease;
     }
 
     .referensi-category-btn:hover .category-arrow,
     .referensi-category-btn.active .category-arrow {
-        background: var(--pink);
+        background: #b8898d;
         color: #fff;
     }
 
@@ -469,53 +445,51 @@
     }
 
     /* SUBKATEGORI */
-
     .referensi-subcategory-menu {
         display: flex;
         flex-wrap: wrap;
-        gap: 11px;
-        margin: 16px 0 20px;
+        gap: 10px;
+        margin: 16px 0 24px;
     }
 
     .referensi-subcategory-btn {
         padding: 11px 19px;
-        border: 1px solid #e7d8cf;
+        border: 1px solid #eadbd7;
         border-radius: 30px;
         background: #fff;
-        color: #79625c;
+        color: #745d5d;
         font-family: inherit;
         font-size: 13px;
-        font-weight: 650;
+        font-weight: 600;
         cursor: pointer;
-        transition: .2s ease;
+        transition: all .2s ease;
     }
 
     .referensi-subcategory-btn:hover {
-        border-color: var(--pink);
-        background: #fbf0ed;
-        color: var(--pink-dark);
+        border-color: #b8898d;
+        background: #fff4f1;
+        color: #a16f73;
     }
 
     .referensi-subcategory-btn.active {
-        border-color: var(--pink);
-        background: var(--pink);
+        border-color: #b8898d;
+        background: #b8898d;
         color: #fff;
-        box-shadow: 0 4px 12px rgba(150, 105, 110, .17);
+        box-shadow: 0 4px 10px rgba(120, 75, 75, .15);
     }
 
     .referensi-category-description {
-        margin: 0 0 20px;
+        margin: -8px 0 18px;
         color: #998780;
         font-size: 12px;
         line-height: 1.7;
     }
 
-    /* GALERI */
-
     .referensi-hidden {
         display: none !important;
     }
 
+    /* GALERI REFERENSI */
     .referensi-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -651,7 +625,6 @@
     }
 
     /* MODEL TERPILIH */
-
     .selected-reference {
         display: none;
         align-items: center;
@@ -683,10 +656,7 @@
         font-weight: 800;
     }
 
-    /* =========================================
-       BUTTONS
-    ========================================= */
-
+    /* TOMBOL FORM */
     .pesanan-page .button-area {
         display: flex;
         flex-wrap: wrap;
@@ -769,10 +739,7 @@
         transform: translateY(0);
     }
 
-    /* =========================================
-       RESPONSIVE
-    ========================================= */
-
+    /* RESPONSIVE TABLET */
     @media (max-width: 1050px) {
         .referensi-category-menu {
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -783,6 +750,7 @@
         }
     }
 
+    /* RESPONSIVE */
     @media (max-width: 700px) {
         .form-grid {
             grid-template-columns: minmax(0, 1fr);
@@ -800,8 +768,8 @@
 
         .pesanan-hero {
             padding: 27px 22px;
-            border-radius: 18px;
             margin-bottom: 22px;
+            border-radius: 18px;
         }
 
         .pesanan-section + .pesanan-section {
@@ -820,14 +788,18 @@
         }
     }
 
-    @media (max-width: 520px) {
-        .referensi-category-menu,
+    @media (max-width: 560px) {
+        .referensi-category-menu {
+            grid-template-columns: 1fr;
+            gap: 13px;
+        }
+
         .referensi-grid {
-            grid-template-columns: minmax(0, 1fr);
+            grid-template-columns: 1fr;
         }
 
         .referensi-category-btn {
-            min-height: 185px;
+            min-height: 175px;
             padding: 19px;
         }
 
@@ -836,11 +808,11 @@
         }
 
         .category-icon {
-            width: 56px;
-            height: 56px;
-            margin-bottom: 13px;
-            border-radius: 15px;
-            font-size: 29px;
+            width: 57px;
+            height: 57px;
+            margin-bottom: 14px;
+            border-radius: 16px;
+            font-size: 30px;
         }
 
         .category-card-content strong {
@@ -854,7 +826,7 @@
 
         .category-arrow {
             right: 17px;
-            bottom: 17px;
+            bottom: 18px;
         }
 
         .referensi-image {
@@ -880,6 +852,10 @@
             width: 100%;
             min-width: 0;
             min-height: 49px;
+        }
+
+        .section-heading {
+            gap: 10px;
         }
     }
 
@@ -1107,6 +1083,7 @@
                     ];
                 @endphp
 
+                {{-- ID MODEL YANG DIPILIH UNTUK DIKIRIM KE CONTROLLER --}}
                 <input
                     type="hidden"
                     name="model_katalog_id"
@@ -1267,7 +1244,6 @@
                                         for="referensi_model_{{ $model->id }}"
                                         class="referensi-card"
                                     >
-
                                         <div class="referensi-image-wrap">
                                             <img
                                                 src="{{ \Illuminate\Support\Facades\Storage::url($model->foto) }}"
@@ -1282,7 +1258,6 @@
                                         </div>
 
                                         <div class="referensi-content">
-
                                             <div class="referensi-name">
                                                 {{ $model->nama_model }}
                                             </div>
@@ -1294,9 +1269,7 @@
                                             <small class="form-help">
                                                 {{ $subkategori }}
                                             </small>
-
                                         </div>
-
                                     </label>
 
                                 </div>
@@ -1329,6 +1302,7 @@
 
                 @endif
 
+                {{-- INFORMASI MODEL YANG DIPILIH --}}
                 <div
                     id="selectedReference"
                     class="selected-reference"

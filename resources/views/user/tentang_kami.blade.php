@@ -309,73 +309,94 @@
         border-radius: 22px;
     }
 
-    .about-cta {
-        padding: 0 20px 80px;
-    }
+    /* ==========================================
+   CTA - TENTANG KAMI
+   PALET WARNA JAITIN
+========================================== */
 
-    .about-cta-inner {
-        width: min(1120px, 100%);
-        margin: auto;
-        padding: 54px 28px;
-        background: linear-gradient(120deg, #98676d, #c18e88);
-        border-radius: 26px;
-        color: white;
-        text-align: center;
-    }
+.about-cta {
+    padding: 0 20px 80px;
+}
 
-    .about-cta-inner h2 {
-        font-family: 'Playfair Display', serif;
-        font-size: clamp(28px, 4vw, 39px);
-        margin: 0 0 14px;
-    }
+.about-cta-inner {
+    width: min(1120px, 100%);
+    margin: auto;
+    padding: 54px 28px;
+    background: linear-gradient(
+        120deg,
+        #79555a 0%,
+        #98676d 48%,
+        #bd8b85 100%
+    );
+    border-radius: 26px;
+    color: #fffdfb;
+    text-align: center;
+    box-shadow: 0 18px 40px rgba(121, 85, 90, .16);
+}
 
-    .about-cta-inner p {
-        max-width: 600px;
-        margin: 0 auto 27px;
-        color: #fff0ed;
-        font-size: 14px;
-        line-height: 1.9;
-    }
+.about-cta-inner h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 39px);
+    line-height: 1.3;
+    margin: 0 0 14px;
+    color: #fffdfb;
+}
 
-    .about-actions {
-        display: flex;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 12px;
-    }
+.about-cta-inner p {
+    max-width: 600px;
+    margin: 0 auto 27px;
+    color: #fff0ed;
+    font-size: 14px;
+    line-height: 1.9;
+}
 
-    .about-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 9px;
-        padding: 13px 22px;
-        border-radius: 10px;
-        text-decoration: none;
-        font-size: 13px;
-        font-weight: 700;
-        transition: .2s;
-    }
+.about-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
 
-    .about-btn-light {
-        background: var(--white);
-        color: var(--pink-hover);
-    }
+.about-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 13px 22px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: all .25s ease;
+}
 
-    .about-btn-light:hover {
-        background: var(--pink-light);
-        color: var(--pink-hover);
-    }
+/* Tombol Jelajahi Katalog */
+.about-btn-light {
+    background: #fffdfb;
+    color: #98676d;
+    border: 1px solid #fffdfb;
+}
 
-    .about-btn-outline {
-        color: white;
-        border: 1px solid rgba(255,255,255,.75);
-    }
+.about-btn-light:hover {
+    background: #f5e7e2;
+    color: #79555a;
+    border-color: #f5e7e2;
+    transform: translateY(-3px);
+}
 
-    .about-btn-outline:hover {
-        color: white;
-        background: rgba(255,255,255,.12);
-    }
+/* Tombol Lihat Layanan Jahit */
+.about-btn-outline {
+    color: #fffdfb;
+    background: transparent;
+    border: 1px solid rgba(255, 253, 251, .75);
+}
+
+.about-btn-outline:hover {
+    color: #79555a;
+    background: #fffdfb;
+    border-color: #fffdfb;
+    transform: translateY(-3px);
+}
 
     @media (max-width: 900px) {
         .about-hero-grid {

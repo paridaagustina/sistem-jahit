@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -24,6 +23,8 @@ use App\Http\Controllers\AdminUkuranController;
 use App\Http\Controllers\AdminReferensiModelController;
 use App\Http\Controllers\AdminStatusPengerjaanController;
 use App\Http\Controllers\PelangganPengambilanController;
+use App\Http\Controllers\UserKatalogController;
+use App\Http\Controllers\KontakController;
 
 /*
 |--------------------------------------------------------------------------
@@ -92,8 +93,10 @@ Route::post('/midtrans/webhook', [
 Route::view('/', 'user.beranda')
     ->name('user.beranda');
 
-Route::view('/katalog-model', 'user.katalog')
-    ->name('user.katalog');
+Route::get('/katalog-model', [
+    UserKatalogController::class,
+    'index',
+])->name('user.katalog');
 
 Route::view('/layanan-jahit', 'user.layanan')
     ->name('user.layanan');
@@ -106,6 +109,11 @@ Route::view('/tentang-kami', 'user.tentang_kami')
 
 Route::view('/kontak', 'user.kontak')
     ->name('user.kontak');
+
+Route::post('/kontak/kirim', [
+    KontakController::class,
+    'kirim',
+])->name('kontak.kirim');
 
 /*
 |--------------------------------------------------------------------------
@@ -280,41 +288,38 @@ Route::middleware('auth')->group(function () {
         |--------------------------------------------------------------------------
         */
 
-        // Halaman daftar ukuran
         Route::get('/ukuran-saya', [
             PelangganUkuranController::class,
             'index',
         ])->name('pelanggan.ukuran.index');
 
-        // Halaman form tambah ukuran
         Route::get('/ukuran-saya/create', [
             PelangganUkuranController::class,
             'create',
         ])->name('pelanggan.ukuran.create');
 
-        // Proses simpan ukuran baru
         Route::post('/ukuran-saya', [
             PelangganUkuranController::class,
             'store',
         ])->name('pelanggan.ukuran.store');
 
-        // Halaman form edit ukuran
         Route::get('/ukuran-saya/{id}/edit', [
             PelangganUkuranController::class,
             'edit',
-        ])->whereNumber('id')->name('pelanggan.ukuran.edit');
+        ])->whereNumber('id')
+          ->name('pelanggan.ukuran.edit');
 
-        // Proses perbarui ukuran
         Route::put('/ukuran-saya/{id}', [
             PelangganUkuranController::class,
             'update',
-        ])->whereNumber('id')->name('pelanggan.ukuran.update');
+        ])->whereNumber('id')
+          ->name('pelanggan.ukuran.update');
 
-        // Proses hapus ukuran
         Route::delete('/ukuran-saya/{id}', [
             PelangganUkuranController::class,
             'destroy',
-        ])->whereNumber('id')->name('pelanggan.ukuran.destroy');
+        ])->whereNumber('id')
+          ->name('pelanggan.ukuran.destroy');
 
         /*
         |--------------------------------------------------------------------------
@@ -450,55 +455,46 @@ Route::middleware('auth')->group(function () {
             ->name('karyawan.ukuran.')
             ->group(function () {
 
-                // Daftar ukuran pelanggan
                 Route::get('/', [
                     UkuranController::class,
                     'index',
                 ])->name('index');
 
-                // Form tambah ukuran
                 Route::get('/create', [
                     UkuranController::class,
                     'create',
                 ])->name('create');
 
-                // Simpan ukuran baru
                 Route::post('/', [
                     UkuranController::class,
                     'store',
                 ])->name('store');
 
-                // Export Excel
                 Route::get('/export/excel', [
                     UkuranController::class,
                     'exportExcel',
                 ])->name('export.excel');
 
-                // Export PDF
                 Route::get('/export/pdf', [
                     UkuranController::class,
                     'exportPdf',
                 ])->name('export.pdf');
 
-                // Detail ukuran pelanggan
                 Route::get('/{id}', [
                     UkuranController::class,
                     'show',
                 ])->whereNumber('id')->name('show');
 
-                // Riwayat perubahan ukuran
                 Route::get('/{id}/riwayat', [
                     UkuranController::class,
                     'riwayat',
                 ])->whereNumber('id')->name('riwayat');
 
-                // Form edit ukuran
                 Route::get('/{id}/edit', [
                     UkuranController::class,
                     'edit',
                 ])->whereNumber('id')->name('edit');
 
-                // Simpan perubahan ukuran
                 Route::put('/{id}', [
                     UkuranController::class,
                     'update',
@@ -560,12 +556,14 @@ Route::middleware('auth')->group(function () {
         Route::put('/karyawan/pengerjaan/{id}', [
             KaryawanStatusPengerjaanController::class,
             'update',
-        ])->whereNumber('id')->name('karyawan.pengerjaan.update');
+        ])->whereNumber('id')
+          ->name('karyawan.pengerjaan.update');
 
         Route::patch('/karyawan/pengerjaan/{id}', [
             KaryawanStatusPengerjaanController::class,
             'update',
-        ])->whereNumber('id')->name('karyawan.pengerjaan.patch');
+        ])->whereNumber('id')
+          ->name('karyawan.pengerjaan.patch');
     });
 
     /*
