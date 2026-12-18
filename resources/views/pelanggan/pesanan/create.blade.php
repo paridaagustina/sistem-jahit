@@ -20,8 +20,15 @@
         width: 100%;
         max-width: 1400px;
         margin: 0 auto;
-        padding-bottom: 25px;
+        padding-bottom: 30px;
         color: var(--ink);
+        font-family: inherit;
+    }
+
+    .pesanan-page *,
+    .pesanan-page *::before,
+    .pesanan-page *::after {
+        box-sizing: border-box;
     }
 
     /* HERO BANNER */
@@ -29,12 +36,13 @@
         position: relative;
         isolation: isolate;
         overflow: hidden;
-        padding: clamp(27px, 4vw, 42px);
+        padding: clamp(28px, 4vw, 43px);
         margin-bottom: 30px;
         border: 1px solid rgba(255,255,255,.16);
         border-radius: 23px;
         background: linear-gradient(115deg, #a9747b 0%, #b8898d 52%, #d6a9a4 100%);
         box-shadow: 0 12px 30px rgba(150, 105, 110, .13);
+        animation: pesananHeroEnter .65s ease both;
     }
 
     .pesanan-hero::before,
@@ -47,19 +55,21 @@
     }
 
     .pesanan-hero::before {
-        width: 250px;
-        height: 250px;
-        top: -135px;
+        width: 270px;
+        height: 270px;
+        top: -145px;
         right: 8%;
         background: rgba(255,255,255,.09);
+        animation: pesananFloat 8s ease-in-out infinite;
     }
 
     .pesanan-hero::after {
-        width: 190px;
-        height: 190px;
+        width: 200px;
+        height: 200px;
         right: -55px;
-        bottom: -115px;
+        bottom: -120px;
         background: rgba(255,255,255,.12);
+        animation: pesananFloat 9s ease-in-out infinite reverse;
     }
 
     .pesanan-eyebrow {
@@ -74,6 +84,7 @@
         font-weight: 800;
         letter-spacing: .15em;
         text-transform: uppercase;
+        animation: pesananTextEnter .65s .08s ease both;
     }
 
     .pesanan-eyebrow::before {
@@ -88,11 +99,13 @@
         position: relative;
         z-index: 1;
         margin: 0 0 12px;
-        color: #fff;
-        font-size: clamp(25px, 3vw, 35px);
-        font-weight: 800;
-        line-height: 1.25;
-        letter-spacing: -.5px;
+        color: #fffaf5;
+        font-family: inherit;
+        font-size: clamp(1.45rem, 3vw, 2rem);
+        font-weight: 900;
+        line-height: 1.3;
+        letter-spacing: -.04em;
+        animation: pesananTextEnter .65s .16s ease both;
     }
 
     .pesanan-subtitle {
@@ -100,23 +113,68 @@
         z-index: 1;
         max-width: 760px;
         margin: 0;
-        color: rgba(255,255,255,.91);
-        font-size: 14px;
-        line-height: 1.85;
+        color: rgba(255,250,245,.91);
+        font-family: inherit;
+        font-size: .87rem;
+        line-height: 1.8;
+        animation: pesananTextEnter .65s .24s ease both;
+    }
+
+    @keyframes pesananHeroEnter {
+        from {
+            opacity: 0;
+            transform: translateY(16px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes pesananTextEnter {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes pesananFloat {
+        0%, 100% {
+            transform: translate3d(0, 0, 0);
+        }
+        50% {
+            transform: translate3d(-12px, 12px, 0);
+        }
     }
 
     /* MAIN CARD */
     .pesanan-card {
-        padding: clamp(20px, 3vw, 34px);
+        padding: clamp(21px, 3vw, 35px);
         border: 1px solid var(--border);
         border-radius: 22px;
         background: var(--cream);
         box-shadow: 0 8px 28px rgba(104, 63, 76, .055);
+        animation: pesananCardEnter .7s .12s ease both;
+    }
+
+    @keyframes pesananCardEnter {
+        from {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
     }
 
     .pesanan-section + .pesanan-section {
-        margin-top: 38px;
-        padding-top: 32px;
+        margin-top: 40px;
+        padding-top: 34px;
         border-top: 1px solid #eee1dc;
     }
 
@@ -125,35 +183,39 @@
         display: flex;
         align-items: flex-start;
         gap: 15px;
-        margin-bottom: 25px;
+        margin-bottom: 26px;
     }
 
     .section-number {
         display: inline-flex;
-        flex: 0 0 42px;
+        flex: 0 0 43px;
         align-items: center;
         justify-content: center;
-        width: 42px;
-        height: 42px;
+        width: 43px;
+        height: 43px;
         border: 1px solid #ecd8d5;
-        border-radius: 13px;
+        border-radius: 14px;
         background: var(--pink-soft);
         color: var(--pink-dark);
         font-size: 14px;
         font-weight: 800;
+        box-shadow: 0 4px 10px rgba(150,105,110,.06);
     }
 
     .section-title {
         margin: 0 0 6px;
         color: var(--ink);
-        font-size: 19px;
-        font-weight: 800;
+        font-family: inherit;
+        font-size: 18px;
+        font-weight: 850;
         line-height: 1.4;
+        letter-spacing: -.02em;
     }
 
     .section-description {
         margin: 0;
         color: var(--muted);
+        font-family: inherit;
         font-size: 13px;
         line-height: 1.7;
     }
@@ -162,7 +224,7 @@
     .form-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 23px 22px;
+        gap: 24px 23px;
     }
 
     .form-group {
@@ -177,6 +239,7 @@
         display: block;
         margin-bottom: 9px;
         color: #59433f;
+        font-family: inherit;
         font-size: 13px;
         font-weight: 750;
     }
@@ -190,7 +253,7 @@
     .pesanan-page textarea {
         display: block;
         width: 100%;
-        min-height: 48px;
+        min-height: 49px;
         padding: 12px 15px;
         border: 1px solid #e6d4cc;
         border-radius: 12px;
@@ -198,9 +261,9 @@
         background: #fff;
         color: var(--ink);
         font-family: inherit;
-        font-size: 14px;
-        line-height: 1.6;
-        transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+        font-size: 13px;
+        line-height: 1.7;
+        transition: border-color .22s ease, box-shadow .22s ease, background .22s ease;
     }
 
     .pesanan-page .form-control:hover,
@@ -231,19 +294,21 @@
         display: block;
         margin-top: 8px;
         color: #998780;
-        font-size: 12px;
+        font-family: inherit;
+        font-size: 11.5px;
         line-height: 1.7;
     }
 
     /* ERROR MESSAGE */
     .error-box {
-        margin-bottom: 27px;
-        padding: 18px 20px;
+        margin-bottom: 28px;
+        padding: 19px 21px;
         border: 1px solid #efc4c8;
         border-radius: 14px;
         background: #fff3f2;
         color: #984c55;
         font-size: 13px;
+        animation: pesananTextEnter .35s ease both;
     }
 
     .error-box strong {
@@ -268,10 +333,10 @@
 
     .referensi-subcategory-title,
     .referensi-gallery-title {
-        margin: 27px 0 15px;
+        margin: 28px 0 15px;
         color: #59433f;
-        font-size: 15px;
-        font-weight: 800;
+        font-size: 14px;
+        font-weight: 850;
     }
 
     /* KATEGORI REFERENSI */
@@ -292,8 +357,8 @@
         padding: 24px;
         overflow: hidden;
         border: 1px solid #eee0dc;
-        border-radius: 22px;
-        background: linear-gradient(145deg, #ffffff 0%, #fff8f5 100%);
+        border-radius: 20px;
+        background: linear-gradient(145deg, #fff 0%, #fff8f5 100%);
         color: #493b3b;
         text-align: left;
         cursor: pointer;
@@ -357,7 +422,7 @@
         border: 1px solid #f0dcd7;
         border-radius: 19px;
         background: #f5e7e3;
-        font-size: 36px;
+        font-size: 34px;
         line-height: 1;
         box-shadow: 0 5px 12px rgba(120, 75, 75, .06);
         transition: transform .25s ease;
@@ -384,17 +449,17 @@
 
     .category-card-content strong {
         color: #563f40;
-        font-size: 18px;
-        font-weight: 750;
-        line-height: 1.3;
+        font-size: 17px;
+        font-weight: 800;
+        line-height: 1.4;
     }
 
     .category-card-content small {
         max-width: 270px;
         min-height: 36px;
         color: #927e7d;
-        font-size: 12.5px;
-        line-height: 1.6;
+        font-size: 12px;
+        line-height: 1.7;
     }
 
     .category-total {
@@ -459,8 +524,8 @@
         background: #fff;
         color: #745d5d;
         font-family: inherit;
-        font-size: 13px;
-        font-weight: 600;
+        font-size: 12px;
+        font-weight: 650;
         cursor: pointer;
         transition: all .2s ease;
     }
@@ -493,20 +558,20 @@
     .referensi-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 19px;
+        gap: 20px;
         margin-top: 17px;
     }
 
     .referensi-option {
         position: relative;
         min-width: 0;
-        animation: referenceFade .3s ease;
+        animation: referenceFade .3s ease both;
     }
 
     @keyframes referenceFade {
         from {
             opacity: 0;
-            transform: translateY(7px);
+            transform: translateY(8px);
         }
         to {
             opacity: 1;
@@ -601,8 +666,8 @@
     .referensi-name {
         margin-bottom: 7px;
         color: #51403c;
-        font-size: 14px;
-        font-weight: 800;
+        font-size: 13px;
+        font-weight: 850;
         line-height: 1.5;
     }
 
@@ -629,14 +694,15 @@
         display: none;
         align-items: center;
         gap: 12px;
-        margin-top: 20px;
-        padding: 15px 17px;
+        margin-top: 21px;
+        padding: 16px 18px;
         border: 1px solid #e7d1c9;
         border-radius: 13px;
         background: #f8efea;
         color: #765951;
         font-size: 13px;
         line-height: 1.7;
+        animation: pesananTextEnter .3s ease both;
     }
 
     .selected-reference.show {
@@ -645,11 +711,11 @@
 
     .selected-reference-icon {
         display: inline-flex;
-        flex: 0 0 30px;
+        flex: 0 0 31px;
         align-items: center;
         justify-content: center;
-        width: 30px;
-        height: 30px;
+        width: 31px;
+        height: 31px;
         border-radius: 10px;
         background: #ead5cc;
         color: var(--pink-dark);
@@ -663,8 +729,8 @@
         justify-content: flex-end;
         align-items: center;
         gap: 13px;
-        margin-top: 38px;
-        padding-top: 28px;
+        margin-top: 40px;
+        padding-top: 29px;
         border-top: 1px solid #eee1dc;
     }
 
@@ -724,6 +790,7 @@
     }
 
     .pesanan-page .btn-cancel:hover {
+        transform: translateY(-2px);
         border-color: #cda9a2;
         background: #f8eeea;
         color: var(--pink-dark) !important;
@@ -754,7 +821,7 @@
     @media (max-width: 700px) {
         .form-grid {
             grid-template-columns: minmax(0, 1fr);
-            gap: 19px;
+            gap: 20px;
         }
 
         .form-group.full {
@@ -773,18 +840,23 @@
         }
 
         .pesanan-section + .pesanan-section {
-            margin-top: 30px;
-            padding-top: 26px;
+            margin-top: 31px;
+            padding-top: 27px;
         }
 
         .section-heading {
             gap: 12px;
+            margin-bottom: 21px;
         }
 
         .section-number {
-            flex-basis: 38px;
-            width: 38px;
-            height: 38px;
+            flex-basis: 39px;
+            width: 39px;
+            height: 39px;
+        }
+
+        .section-title {
+            font-size: 16px;
         }
     }
 
@@ -1083,7 +1155,6 @@
                     ];
                 @endphp
 
-                {{-- ID MODEL YANG DIPILIH UNTUK DIKIRIM KE CONTROLLER --}}
                 <input
                     type="hidden"
                     name="model_katalog_id"
@@ -1302,7 +1373,6 @@
 
                 @endif
 
-                {{-- INFORMASI MODEL YANG DIPILIH --}}
                 <div
                     id="selectedReference"
                     class="selected-reference"

@@ -8,245 +8,1220 @@
 @push('styles')
 <style>
 .pengerjaan-page {
-    --pink:#b8898d;--pink-dark:#96696e;--pink-soft:#f8eeeb;
-    --cream:#fffaf6;--brown:#493936;--muted:#927f7b;--border:#eee2dd;
-    color:var(--brown);padding-bottom:25px;
+    --pink: #b8898d;
+    --pink-dark: #96696e;
+    --pink-deep: #80575d;
+    --pink-soft: #f5e7e7;
+    --pink-pale: #fbf3f1;
+    --cream: #fffaf5;
+    --brown: #493936;
+    --muted: #927f7b;
+    --border: #eadbd2;
+    color: var(--brown);
+    padding-bottom: 25px;
+    font-family: inherit;
 }
-.pengerjaan-page *{box-sizing:border-box}
-.pengerjaan-page .progress-hero{
-    position:relative;overflow:hidden;display:flex;justify-content:space-between;
-    align-items:center;gap:25px;padding:30px 32px;margin-bottom:23px;
-    border-radius:22px;background:linear-gradient(115deg,#b8898d,#c99fa0 55%,#e0bdb5);
-    color:#fff;box-shadow:0 12px 28px rgba(150,105,110,.17)
-}
-.pengerjaan-page .hero-content{position:relative;z-index:1}
-.pengerjaan-page .hero-label{
-    display:inline-flex;align-items:center;gap:7px;padding:7px 12px;
-    margin-bottom:13px;border-radius:30px;background:#ffffff2e;
-    font-size:10px;font-weight:700;letter-spacing:1.2px
-}
-.pengerjaan-page .progress-hero h2{margin:0 0 8px;color:#fff;font-size:25px;font-weight:750}
-.pengerjaan-page .progress-hero p{max-width:540px;margin:0;color:#ffffffdf;font-size:13px;line-height:1.7}
-.pengerjaan-page .hero-icon{
-    display:flex;align-items:center;justify-content:center;width:90px;height:90px;
-    flex-shrink:0;border:1px solid #ffffff59;border-radius:25px;
-    background:#ffffff29;position:relative;z-index:1
-}
-.pengerjaan-page .hero-icon span{font-size:45px;color:#fff}
 
-.pengerjaan-page .summary-grid{
-    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:15px;margin-bottom:23px
+.pengerjaan-page * {
+    box-sizing: border-box;
 }
-.pengerjaan-page .summary-card{
-    display:flex;align-items:center;gap:14px;min-height:105px;padding:19px;
-    border:1px solid var(--border);border-radius:17px;background:#fff;
-    box-shadow:0 5px 17px #63414109;transition:.25s
-}
-.pengerjaan-page .summary-card:hover{transform:translateY(-4px);box-shadow:0 12px 24px #63414117}
-.pengerjaan-page .summary-icon{
-    display:flex;align-items:center;justify-content:center;width:47px;height:47px;
-    flex-shrink:0;border-radius:14px
-}
-.pengerjaan-page .summary-icon span{font-size:24px}
-.pengerjaan-page .icon-total{background:#f8eeeb;color:#a8787d}
-.pengerjaan-page .icon-waiting{background:#fff4df;color:#b88935}
-.pengerjaan-page .icon-process{background:#edf1ff;color:#647db8}
-.pengerjaan-page .icon-ready{background:#eaf6ec;color:#589269}
-.pengerjaan-page .icon-late{background:#fff0f0;color:#bd5961}
-.pengerjaan-page .icon-tomorrow{background:#fff4df;color:#bd8128}
-.pengerjaan-page .summary-info small{display:block;margin-bottom:5px;color:var(--muted);font-size:11px;font-weight:600}
-.pengerjaan-page .summary-info strong{display:block;color:var(--brown);font-size:25px;font-weight:750}
 
-.pengerjaan-page .content-card{padding:25px;border:1px solid var(--border);border-radius:19px;background:#fff;box-shadow:0 8px 24px #6341410b}
-.pengerjaan-page .section-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:21px;flex-wrap:wrap}
-.pengerjaan-page .heading-left{display:flex;align-items:center;gap:12px}
-.pengerjaan-page .heading-icon{display:flex;align-items:center;justify-content:center;width:43px;height:43px;border-radius:13px;background:var(--pink-soft);color:var(--pink-dark)}
-.pengerjaan-page .heading-icon span{font-size:23px}
-.pengerjaan-page .section-heading h2{margin:0;color:var(--brown);font-size:17px;font-weight:750}
-.pengerjaan-page .section-heading p{margin:5px 0 0;color:var(--muted);font-size:12px}
-.pengerjaan-page .data-count{padding:8px 12px;border-radius:30px;background:#f8eeeb;color:#96696e;font-size:11px;font-weight:700}
+/* =========================
+   HERO BANNER
+========================= */
+.pengerjaan-page .progress-hero {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    padding: 30px 32px;
+    margin-bottom: 25px;
+    border-radius: 22px;
+    background: linear-gradient(115deg, #a9747b 0%, #b8898d 52%, #d6a9a4 100%);
+    color: #fffaf5;
+    box-shadow: 0 12px 28px rgba(150, 105, 110, .17);
+    animation: pengerjaanFadeUp .65s ease both;
+}
 
-.pengerjaan-page .notice{display:flex;align-items:flex-start;gap:11px;padding:14px 16px;margin-bottom:18px;border:1px solid;border-radius:12px;font-size:13px;line-height:1.6}
-.pengerjaan-page .notice-success{background:#edf7ef;color:#34734a;border-color:#d2ead8}
-.pengerjaan-page .notice-error{background:#fff0f0;color:#a33d48;border-color:#f0cccc}
-.pengerjaan-page .notice span{font-size:20px}
-.pengerjaan-page .notice ul{margin:6px 0 0 17px;padding:0}
+.pengerjaan-page .progress-hero::before,
+.pengerjaan-page .progress-hero::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(255, 255, 255, .15);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: pengerjaanFloat 8s ease-in-out infinite;
+}
 
-/* PERINGATAN ESTIMASI */
-.pengerjaan-page .estimate-alert{
-    display:flex;align-items:flex-start;gap:13px;padding:16px 18px;
-    margin-bottom:19px;border:1px solid #f0d49c;border-radius:13px;
-    background:#fff8e9;color:#865d1e
+.pengerjaan-page .progress-hero::before {
+    width: 220px;
+    height: 220px;
+    right: 100px;
+    top: -145px;
 }
-.pengerjaan-page .estimate-alert-icon{
-    display:flex;align-items:center;justify-content:center;
-    width:40px;height:40px;flex-shrink:0;border-radius:12px;
-    background:#ffedc5;color:#b7791f
-}
-.pengerjaan-page .estimate-alert-icon span{font-size:23px}
-.pengerjaan-page .estimate-alert-content{flex:1;min-width:0}
-.pengerjaan-page .estimate-alert-content strong{display:block;font-size:13px;font-weight:800}
-.pengerjaan-page .estimate-alert-content p{margin:4px 0 0;color:#96713a;font-size:11px;line-height:1.6}
-.pengerjaan-page .estimate-alert-list{
-    display:flex;flex-wrap:wrap;gap:7px;margin-top:10px
-}
-.pengerjaan-page .estimate-alert-item{
-    display:inline-flex;align-items:center;gap:5px;padding:6px 9px;
-    border:1px solid #f1dcae;border-radius:8px;background:#fff;
-    color:#8c6427;font-size:10px;font-weight:700
-}
-.pengerjaan-page .estimate-alert-item span{font-size:13px}
-.pengerjaan-page .estimate-alert-empty{font-size:11px;color:#9b7944}
 
-.pengerjaan-page .filter-panel{
-    display:grid;grid-template-columns:minmax(220px,1.5fr) repeat(3,minmax(145px,1fr));
-    gap:11px;margin-bottom:12px
+.pengerjaan-page .progress-hero::after {
+    width: 160px;
+    height: 160px;
+    right: -40px;
+    bottom: -110px;
+    animation-delay: 1.5s;
 }
-.pengerjaan-page .search-box{position:relative;min-width:0}
-.pengerjaan-page .search-box span{position:absolute;top:50%;left:13px;transform:translateY(-50%);color:#a58d89;font-size:19px}
-.pengerjaan-page .filter-control{
-    width:100%;min-height:42px;padding:10px 12px;border:1px solid #e8dcd7;
-    border-radius:10px;outline:none;background:#fff;color:var(--brown);
-    font-family:inherit;font-size:12px;transition:.2s
+
+.pengerjaan-page .hero-content {
+    position: relative;
+    z-index: 1;
 }
-.pengerjaan-page .search-box .filter-control{padding-left:41px}
-.pengerjaan-page .filter-control:focus,.pengerjaan-page .form-control:focus{
-    border-color:var(--pink);box-shadow:0 0 0 3px #b8898d1f
+
+.pengerjaan-page .hero-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 12px;
+    margin-bottom: 13px;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, .18);
+    border: 1px solid rgba(255, 255, 255, .15);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
 }
-.pengerjaan-page .date-filter-panel{
-    display:grid;grid-template-columns:1fr 1fr auto auto;gap:11px;
-    align-items:end;margin-bottom:18px;padding:14px;border:1px solid var(--border);
-    border-radius:12px;background:#fffaf8
+
+.pengerjaan-page .progress-hero h2 {
+    margin: 0 0 8px;
+    color: #fffaf5;
+    font-family: inherit;
+    font-size: clamp(1.45rem, 3vw, 2rem);
+    font-weight: 900;
+    letter-spacing: -.04em;
+    line-height: 1.3;
 }
-.pengerjaan-page .filter-field label{display:block;margin-bottom:6px;color:#806966;font-size:10px;font-weight:700}
-.pengerjaan-page .btn-reset,.pengerjaan-page .btn-export{
-    display:inline-flex;align-items:center;justify-content:center;gap:6px;
-    min-height:42px;padding:9px 13px;border:1px solid #e8dcd7;border-radius:10px;
-    background:#fff;color:#8c7472;font-family:inherit;font-size:12px;font-weight:600;
-    text-decoration:none;cursor:pointer;transition:.2s;white-space:nowrap
+
+.pengerjaan-page .progress-hero p {
+    max-width: 540px;
+    margin: 0;
+    color: rgba(255, 250, 245, .91);
+    font-family: inherit;
+    font-size: .87rem;
+    line-height: 1.8;
 }
-.pengerjaan-page .btn-reset:hover{background:var(--pink-soft);color:var(--pink-dark);border-color:#d9b9b8}
-.pengerjaan-page .btn-export{background:#96696e;border-color:#96696e;color:#fff}
-.pengerjaan-page .btn-export:hover{background:#79545a;color:#fff;transform:translateY(-2px)}
-.pengerjaan-page .filter-info{display:flex;align-items:center;gap:7px;margin:0 0 15px;color:#927f7b;font-size:11px}
 
-.pengerjaan-page .table-wrapper{width:100%;overflow-x:auto;border:1px solid var(--border);border-radius:13px;scrollbar-width:thin;scrollbar-color:#c99fa0 #f8eeeb}
-.pengerjaan-page table{width:100%;min-width:1100px;border-collapse:separate;border-spacing:0}
-.pengerjaan-page thead th{padding:15px 13px;background:#faf2ef;color:#76585b;border-bottom:1px solid var(--border);font-size:10px;font-weight:800;letter-spacing:.45px;text-align:left;white-space:nowrap}
-.pengerjaan-page tbody td{padding:15px 13px;border-bottom:1px solid #f2eae6;color:#594846;font-size:12px;vertical-align:middle}
-.pengerjaan-page tbody tr:hover{background:#fdf9f7}
-.pengerjaan-page .number-cell{width:42px;color:#ad9995;font-weight:600}
-.pengerjaan-page .customer-name{display:block;color:var(--brown);font-size:12px;font-weight:750}
-.pengerjaan-page .customer-caption{display:block;margin-top:4px;color:#a18e89;font-size:10px}
-.pengerjaan-page .clothes-name{font-weight:600;color:#654f50}
-.pengerjaan-page .quantity{display:inline-flex;padding:6px 9px;border-radius:8px;background:#f8eeeb;color:#96696e;font-size:11px;font-weight:700;white-space:nowrap}
+.pengerjaan-page .hero-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 90px;
+    height: 90px;
+    flex-shrink: 0;
+    border: 1px solid rgba(255, 255, 255, .35);
+    border-radius: 25px;
+    background: rgba(255, 255, 255, .16);
+    position: relative;
+    z-index: 1;
+    animation: pengerjaanFloat 5s ease-in-out infinite;
+}
 
-.pengerjaan-page .status-badge{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border-radius:30px;font-size:10px;font-weight:750;white-space:nowrap}
-.pengerjaan-page .status-badge:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
-.pengerjaan-page .status-menunggu{background:#fff3d9;color:#956b1e}
-.pengerjaan-page .status-proses{background:#e9f0ff;color:#4569ae}
-.pengerjaan-page .status-selesai{background:#e8f6eb;color:#34734a}
-.pengerjaan-page .status-diambil{background:#f0eafa;color:#7957a6}
+.pengerjaan-page .hero-icon span {
+    font-size: 45px;
+    color: #fffaf5;
+}
 
-.pengerjaan-page .progress-track{display:flex;align-items:center;gap:4px;min-width:105px;margin-top:8px}
-.pengerjaan-page .progress-track span{display:block;width:13px;height:4px;border-radius:5px;background:#eee6e2}
-.pengerjaan-page .progress-track span.active{background:#b8898d}
-.pengerjaan-page .progress-label{display:block;margin-top:5px;color:#a18e89;font-size:9px}
+/* =========================
+   ANIMASI
+========================= */
+@keyframes pengerjaanFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
 
-.pengerjaan-page .estimate-date{display:block;color:#604d4a;font-size:11px;font-weight:700;white-space:nowrap}
-.pengerjaan-page .estimate-note{display:block;margin-top:5px;color:#9a8984;font-size:10px}
-.pengerjaan-page .estimate-late .estimate-date,.pengerjaan-page .estimate-late .estimate-note{color:#b74750;font-weight:700}
+@keyframes pengerjaanFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-9px);
+    }
+}
 
-/* WARNA ESTIMASI H-1 */
+/* =========================
+   SUMMARY
+========================= */
+.pengerjaan-page .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.pengerjaan-page .summary-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 105px;
+    padding: 19px;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    background: #fff;
+    box-shadow: 0 5px 17px rgba(99, 65, 65, .05);
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    animation: pengerjaanFadeUp .65s ease both;
+}
+
+.pengerjaan-page .summary-card:nth-child(1) { animation-delay: .05s; }
+.pengerjaan-page .summary-card:nth-child(2) { animation-delay: .10s; }
+.pengerjaan-page .summary-card:nth-child(3) { animation-delay: .15s; }
+.pengerjaan-page .summary-card:nth-child(4) { animation-delay: .20s; }
+.pengerjaan-page .summary-card:nth-child(5) { animation-delay: .25s; }
+.pengerjaan-page .summary-card:nth-child(6) { animation-delay: .30s; }
+
+.pengerjaan-page .summary-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 13px 26px rgba(150, 105, 110, .12);
+    border-color: #d9b9b8;
+}
+
+.pengerjaan-page .summary-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 47px;
+    height: 47px;
+    flex-shrink: 0;
+    border-radius: 14px;
+}
+
+.pengerjaan-page .summary-icon span {
+    font-size: 24px;
+}
+
+.pengerjaan-page .icon-total {
+    background: #f5e7e7;
+    color: #96696e;
+}
+
+.pengerjaan-page .icon-waiting {
+    background: #f8eee8;
+    color: #a77b62;
+}
+
+.pengerjaan-page .icon-process {
+    background: #f0e9ef;
+    color: #8b7086;
+}
+
+.pengerjaan-page .icon-ready {
+    background: #f1e9e8;
+    color: #80575d;
+}
+
+.pengerjaan-page .icon-late {
+    background: #faeaea;
+    color: #a45f65;
+}
+
+.pengerjaan-page .icon-tomorrow {
+    background: #f7ece9;
+    color: #a87572;
+}
+
+.pengerjaan-page .summary-info small {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.pengerjaan-page .summary-info strong {
+    display: block;
+    color: var(--brown);
+    font-size: 25px;
+    font-weight: 800;
+}
+
+/* =========================
+   CONTENT CARD
+========================= */
+.pengerjaan-page .content-card {
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 19px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(99, 65, 65, .06);
+    animation: pengerjaanFadeUp .7s ease .15s both;
+}
+
+.pengerjaan-page .section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 21px;
+    flex-wrap: wrap;
+}
+
+.pengerjaan-page .heading-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.pengerjaan-page .heading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+    background: var(--pink-soft);
+    color: var(--pink-dark);
+}
+
+.pengerjaan-page .heading-icon span {
+    font-size: 23px;
+}
+
+.pengerjaan-page .section-heading h2 {
+    margin: 0;
+    color: var(--brown);
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.pengerjaan-page .section-heading p {
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.pengerjaan-page .data-count {
+    padding: 8px 12px;
+    border-radius: 30px;
+    background: var(--pink-soft);
+    color: var(--pink-dark);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* =========================
+   NOTIFICATION
+========================= */
+.pengerjaan-page .notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    border: 1px solid;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.pengerjaan-page .notice-success {
+    background: #f4eceb;
+    color: #80575d;
+    border-color: #e7d5d3;
+}
+
+.pengerjaan-page .notice-error {
+    background: #faeeee;
+    color: #a45f65;
+    border-color: #efd3d3;
+}
+
+.pengerjaan-page .notice span {
+    font-size: 20px;
+}
+
+.pengerjaan-page .notice ul {
+    margin: 6px 0 0 17px;
+    padding: 0;
+}
+
+/* =========================
+   ESTIMATE ALERT
+========================= */
+.pengerjaan-page .estimate-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 16px 18px;
+    margin-bottom: 19px;
+    border: 1px solid #e8d3cf;
+    border-radius: 13px;
+    background: #fbf2ef;
+    color: #80575d;
+}
+
+.pengerjaan-page .estimate-alert-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #f2dfdc;
+    color: #96696e;
+}
+
+.pengerjaan-page .estimate-alert-icon span {
+    font-size: 23px;
+}
+
+.pengerjaan-page .estimate-alert-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.pengerjaan-page .estimate-alert-content strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.pengerjaan-page .estimate-alert-content p {
+    margin: 4px 0 0;
+    color: #92716f;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.pengerjaan-page .estimate-alert-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 10px;
+}
+
+.pengerjaan-page .estimate-alert-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 9px;
+    border: 1px solid #eadbd5;
+    border-radius: 8px;
+    background: #fffaf6;
+    color: #80575d;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.pengerjaan-page .estimate-alert-item span {
+    font-size: 13px;
+}
+
+.pengerjaan-page .estimate-alert-empty {
+    font-size: 11px;
+    color: #9b7976;
+}
+
+/* =========================
+   FILTER
+========================= */
+.pengerjaan-page .filter-panel {
+    display: grid;
+    grid-template-columns: minmax(220px, 1.5fr) repeat(3, minmax(145px, 1fr));
+    gap: 11px;
+    margin-bottom: 12px;
+}
+
+.pengerjaan-page .search-box {
+    position: relative;
+    min-width: 0;
+}
+
+.pengerjaan-page .search-box span {
+    position: absolute;
+    top: 50%;
+    left: 13px;
+    transform: translateY(-50%);
+    color: #a58d89;
+    font-size: 19px;
+}
+
+.pengerjaan-page .filter-control {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid #e8dcd7;
+    border-radius: 10px;
+    outline: none;
+    background: #fff;
+    color: var(--brown);
+    font-family: inherit;
+    font-size: 12px;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.pengerjaan-page .search-box .filter-control {
+    padding-left: 41px;
+}
+
+.pengerjaan-page .filter-control:focus,
+.pengerjaan-page .form-control:focus {
+    border-color: var(--pink);
+    box-shadow: 0 0 0 3px rgba(184, 137, 141, .13);
+}
+
+/* =========================
+   DATE FILTER
+========================= */
+.pengerjaan-page .date-filter-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto auto;
+    gap: 11px;
+    align-items: end;
+    margin-bottom: 18px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #fffaf8;
+}
+
+.pengerjaan-page .filter-field label {
+    display: block;
+    margin-bottom: 6px;
+    color: #806966;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.pengerjaan-page .btn-reset,
+.pengerjaan-page .btn-export {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 42px;
+    padding: 9px 13px;
+    border: 1px solid #e8dcd7;
+    border-radius: 10px;
+    background: #fff;
+    color: #8c7472;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .2s ease;
+    white-space: nowrap;
+}
+
+.pengerjaan-page .btn-reset:hover {
+    background: var(--pink-soft);
+    color: var(--pink-dark);
+    border-color: #d9b9b8;
+    transform: translateY(-2px);
+}
+
+.pengerjaan-page .btn-export {
+    background: var(--pink-dark);
+    border-color: var(--pink-dark);
+    color: #fffaf5;
+}
+
+.pengerjaan-page .btn-export:hover {
+    background: var(--pink-deep);
+    border-color: var(--pink-deep);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 13px rgba(150, 105, 110, .2);
+}
+
+.pengerjaan-page .filter-info {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0 0 15px;
+    color: #927f7b;
+    font-size: 11px;
+}
+
+/* =========================
+   TABLE
+========================= */
+.pengerjaan-page .table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    scrollbar-width: thin;
+    scrollbar-color: #c99fa0 #f8eeeb;
+}
+
+.pengerjaan-page table {
+    width: 100%;
+    min-width: 1100px;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.pengerjaan-page thead th {
+    padding: 15px 13px;
+    background: #faf2ef;
+    color: #76585b;
+    border-bottom: 1px solid var(--border);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .45px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.pengerjaan-page tbody td {
+    padding: 15px 13px;
+    border-bottom: 1px solid #f2eae6;
+    color: #594846;
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.pengerjaan-page tbody tr:hover {
+    background: #fdf9f7;
+}
+
+.pengerjaan-page .number-cell {
+    width: 42px;
+    color: #ad9995;
+    font-weight: 600;
+}
+
+.pengerjaan-page .customer-name {
+    display: block;
+    color: var(--brown);
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.pengerjaan-page .customer-caption {
+    display: block;
+    margin-top: 4px;
+    color: #a18e89;
+    font-size: 10px;
+}
+
+.pengerjaan-page .clothes-name {
+    font-weight: 600;
+    color: #654f50;
+}
+
+.pengerjaan-page .quantity {
+    display: inline-flex;
+    padding: 6px 9px;
+    border-radius: 8px;
+    background: var(--pink-soft);
+    color: var(--pink-dark);
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* =========================
+   STATUS BADGE
+========================= */
+.pengerjaan-page .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 10px;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.pengerjaan-page .status-badge:before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.pengerjaan-page .status-menunggu {
+    background: #f8eee8;
+    color: #a77b62;
+}
+
+.pengerjaan-page .status-proses {
+    background: #f0e9ef;
+    color: #8b7086;
+}
+
+.pengerjaan-page .status-selesai {
+    background: #f1e9e8;
+    color: #80575d;
+}
+
+.pengerjaan-page .status-diambil {
+    background: #f3edf1;
+    color: #8b7180;
+}
+
+/* =========================
+   PROGRESS
+========================= */
+.pengerjaan-page .progress-track {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 105px;
+    margin-top: 8px;
+}
+
+.pengerjaan-page .progress-track span {
+    display: block;
+    width: 13px;
+    height: 4px;
+    border-radius: 5px;
+    background: #eee6e2;
+}
+
+.pengerjaan-page .progress-track span.active {
+    background: var(--pink);
+}
+
+.pengerjaan-page .progress-label {
+    display: block;
+    margin-top: 5px;
+    color: #a18e89;
+    font-size: 9px;
+}
+
+/* =========================
+   ESTIMATE
+========================= */
+.pengerjaan-page .estimate-date {
+    display: block;
+    color: #604d4a;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.pengerjaan-page .estimate-note {
+    display: block;
+    margin-top: 5px;
+    color: #9a8984;
+    font-size: 10px;
+}
+
+.pengerjaan-page .estimate-late .estimate-date,
+.pengerjaan-page .estimate-late .estimate-note {
+    color: #a45f65;
+    font-weight: 700;
+}
+
 .pengerjaan-page .estimate-tomorrow .estimate-date,
-.pengerjaan-page .estimate-tomorrow .estimate-note{color:#b7791f;font-weight:800}
+.pengerjaan-page .estimate-tomorrow .estimate-note {
+    color: #a87572;
+    font-weight: 800;
+}
+
 .pengerjaan-page .estimate-today .estimate-date,
-.pengerjaan-page .estimate-today .estimate-note{color:#bd5961;font-weight:800}
-
-.pengerjaan-page .priority-label{
-    display:inline-flex;align-items:center;gap:4px;margin-top:6px;
-    padding:5px 8px;border-radius:20px;font-size:9px;font-weight:800
+.pengerjaan-page .estimate-today .estimate-note {
+    color: #a45f65;
+    font-weight: 800;
 }
-.pengerjaan-page .priority-urgent{background:#fff0f0;color:#b74750}
-.pengerjaan-page .priority-near{background:#fff4df;color:#a87524}
-.pengerjaan-page .priority-none{background:#f1eef8;color:#7965a2}
-.pengerjaan-page .priority-tomorrow{background:#fff0cb;color:#9b6717;border:1px solid #f3d99f}
 
-.pengerjaan-page .status-form{display:grid;grid-template-columns:1fr 1fr;gap:7px;min-width:230px;align-items:center}
-.pengerjaan-page .form-control{width:100%;min-height:38px;padding:8px 9px;border:1px solid #e6d7d2;border-radius:9px;background:#fff;color:var(--brown);font-family:inherit;font-size:11px;outline:none}
-.pengerjaan-page .status-form select,.pengerjaan-page .status-form input{min-width:0;width:100%;height:37px;padding:7px 9px;font-size:10px}
-.pengerjaan-page .status-form textarea{grid-column:1/-1;width:100%;min-height:48px;height:48px;padding:8px 10px;font-size:10px;resize:vertical}
-.pengerjaan-page .btn-save{display:inline-flex;align-items:center;justify-content:center;gap:5px;grid-column:1/-1;width:100%;min-height:36px;padding:8px 12px;border:0;border-radius:9px;background:var(--pink);color:#fff;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;transition:.2s}
-.pengerjaan-page .btn-save:hover{background:var(--pink-dark);transform:translateY(-2px)}
-.pengerjaan-page .muted{color:#a18e89;font-size:11px}
-.pengerjaan-page .btn-detail{display:inline-flex;align-items:center;gap:5px;min-height:33px;padding:7px 10px;margin-top:7px;border:1px solid #e8dcd7;border-radius:8px;background:#fffaf6;color:#96696e;font-size:10px;font-weight:700;cursor:pointer}
-.pengerjaan-page .btn-detail:hover{background:#f8eeeb}
-
-.pengerjaan-page .detail-row{display:none;background:#fffaf8}
-.pengerjaan-page .detail-row.show{display:table-row}
-.pengerjaan-page .detail-row td{padding:22px!important}
-.pengerjaan-page .detail-container{display:grid;grid-template-columns:1.2fr 1fr;gap:22px}
-.pengerjaan-page .detail-box{padding:19px;border:1px solid #eee2dd;border-radius:14px;background:#fff}
-.pengerjaan-page .detail-title{display:flex;align-items:center;gap:8px;margin-bottom:17px;color:#604b49;font-size:13px;font-weight:750}
-.pengerjaan-page .detail-title span{color:#b8898d;font-size:20px}
-.pengerjaan-page .timeline{position:relative;display:flex;flex-direction:column}
-.pengerjaan-page .timeline-item{position:relative;display:flex;gap:12px;min-height:48px}
-.pengerjaan-page .timeline-item:not(:last-child):before{content:"";position:absolute;left:10px;top:22px;width:2px;height:27px;background:#eee2dd}
-.pengerjaan-page .timeline-item.completed:not(:last-child):before{background:#b8898d}
-.pengerjaan-page .timeline-dot{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:22px;height:22px;flex-shrink:0;border:2px solid #e8dcd7;border-radius:50%;background:#fff;color:transparent;font-size:12px}
-.pengerjaan-page .timeline-item.completed .timeline-dot{border-color:#b8898d;background:#b8898d;color:#fff}
-.pengerjaan-page .timeline-item.current .timeline-dot{border-color:#96696e;background:#f8eeeb;color:#96696e;box-shadow:0 0 0 4px #b8898d1f}
-.pengerjaan-page .timeline-text{padding-bottom:13px}
-.pengerjaan-page .timeline-text strong{display:block;color:#705856;font-size:11px}
-.pengerjaan-page .timeline-item.current .timeline-text strong{color:#96696e}
-.pengerjaan-page .timeline-text small{display:block;margin-top:3px;color:#a18e89;font-size:10px}
-
-.pengerjaan-page .history-list{display:flex;flex-direction:column;gap:13px}
-.pengerjaan-page .history-item{padding:12px;border:1px solid #f0e6e1;border-radius:10px;background:#fffaf8}
-.pengerjaan-page .history-status{display:flex;align-items:center;flex-wrap:wrap;gap:6px;color:#654f50;font-size:11px;font-weight:700}
-.pengerjaan-page .history-status .arrow{color:#b8898d}
-.pengerjaan-page .history-meta{margin-top:7px;color:#a18e89;font-size:10px;line-height:1.7}
-.pengerjaan-page .history-note{margin-top:8px;padding:9px;border-radius:8px;background:#f8eeeb;color:#76585b;font-size:10px;line-height:1.6}
-.pengerjaan-page .history-empty{padding:18px;border:1px dashed #e8dcd7;border-radius:10px;color:#a18e89;text-align:center;font-size:11px}
-.pengerjaan-page .empty-state{padding:55px 20px;text-align:center;color:#9a8984}
-.pengerjaan-page .empty-icon{display:flex;align-items:center;justify-content:center;width:65px;height:65px;margin:0 auto 15px;border-radius:20px;background:#f8eeeb;color:#b8898d}
-.pengerjaan-page .empty-icon span{font-size:32px}
-.pengerjaan-page .empty-state strong{display:block;margin-bottom:7px;color:#654f50;font-size:14px}
-.pengerjaan-page .empty-state p{margin:0;font-size:12px}
-.pengerjaan-page .no-filter-result{display:none;padding:30px 15px;color:#927f7b;text-align:center;font-size:12px}
-.pengerjaan-page .table-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:17px;color:#9a8984;font-size:11px;flex-wrap:wrap}
-.pengerjaan-page .table-footer strong{color:#795f5d}
-
-@media(max-width:1100px){
-    .pengerjaan-page .summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .pengerjaan-page .filter-panel{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pengerjaan-page .priority-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 6px;
+    padding: 5px 8px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 800;
 }
-@media(max-width:768px){
-    .pengerjaan-page .progress-hero{padding:24px 21px;border-radius:17px}
-    .pengerjaan-page .progress-hero h2{font-size:21px}
-    .pengerjaan-page .hero-icon{width:65px;height:65px;border-radius:18px}
-    .pengerjaan-page .hero-icon span{font-size:32px}
-    .pengerjaan-page .content-card{padding:17px;border-radius:15px}
-    .pengerjaan-page .summary-grid{gap:10px}
-    .pengerjaan-page .summary-card{min-height:90px;padding:13px;gap:10px}
-    .pengerjaan-page .summary-icon{width:39px;height:39px}
-    .pengerjaan-page .summary-info strong{font-size:21px}
-    .pengerjaan-page .filter-panel{grid-template-columns:1fr}
-    .pengerjaan-page .date-filter-panel{grid-template-columns:1fr 1fr}
-    .pengerjaan-page .date-filter-panel .btn-reset,.pengerjaan-page .date-filter-panel .btn-export{width:100%}
-    .pengerjaan-page .detail-container{grid-template-columns:1fr}
-    .pengerjaan-page .detail-row td{padding:12px!important}
-    .pengerjaan-page .detail-box{padding:14px}
-    .pengerjaan-page .section-heading{align-items:flex-start}
-    .pengerjaan-page .table-footer{align-items:flex-start;flex-direction:column}
+
+.pengerjaan-page .priority-urgent {
+    background: #faeaea;
+    color: #a45f65;
 }
-@media(max-width:420px){
-    .pengerjaan-page .hero-icon{display:none}
-    .pengerjaan-page .summary-grid{grid-template-columns:1fr 1fr}
-    .pengerjaan-page .summary-card{align-items:flex-start;flex-direction:column}
-    .pengerjaan-page .date-filter-panel{grid-template-columns:1fr}
-    .pengerjaan-page .estimate-alert{padding:13px}
+
+.pengerjaan-page .priority-near {
+    background: #f8eee8;
+    color: #a77b62;
+}
+
+.pengerjaan-page .priority-none {
+    background: #f0e9ef;
+    color: #8b7086;
+}
+
+.pengerjaan-page .priority-tomorrow {
+    background: #f5e7e7;
+    color: #96696e;
+    border: 1px solid #e8d1d0;
+}
+
+/* =========================
+   FORM STATUS
+========================= */
+.pengerjaan-page .status-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    min-width: 230px;
+    align-items: center;
+}
+
+.pengerjaan-page .form-control {
+    width: 100%;
+    min-height: 38px;
+    padding: 8px 9px;
+    border: 1px solid #e6d7d2;
+    border-radius: 9px;
+    background: #fff;
+    color: var(--brown);
+    font-family: inherit;
+    font-size: 11px;
+    outline: none;
+    transition: .2s ease;
+}
+
+.pengerjaan-page .status-form select,
+.pengerjaan-page .status-form input {
+    min-width: 0;
+    width: 100%;
+    height: 37px;
+    padding: 7px 9px;
+    font-size: 10px;
+}
+
+.pengerjaan-page .status-form textarea {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-height: 48px;
+    height: 48px;
+    padding: 8px 10px;
+    font-size: 10px;
+    resize: vertical;
+}
+
+.pengerjaan-page .btn-save {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    grid-column: 1 / -1;
+    width: 100%;
+    min-height: 36px;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--pink);
+    color: #fff;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.pengerjaan-page .btn-save:hover {
+    background: var(--pink-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(150, 105, 110, .2);
+}
+
+.pengerjaan-page .muted {
+    color: #a18e89;
+    font-size: 11px;
+}
+
+.pengerjaan-page .btn-detail {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 33px;
+    padding: 7px 10px;
+    margin-top: 7px;
+    border: 1px solid #e8dcd7;
+    border-radius: 8px;
+    background: #fffaf6;
+    color: var(--pink-dark);
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.pengerjaan-page .btn-detail:hover {
+    background: var(--pink-soft);
+    border-color: #d9b9b8;
+    transform: translateY(-1px);
+}
+
+/* =========================
+   DETAIL & HISTORY
+========================= */
+.pengerjaan-page .detail-row {
+    display: none;
+    background: #fffaf8;
+}
+
+.pengerjaan-page .detail-row.show {
+    display: table-row;
+}
+
+.pengerjaan-page .detail-row td {
+    padding: 22px !important;
+}
+
+.pengerjaan-page .detail-container {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 22px;
+}
+
+.pengerjaan-page .detail-box {
+    padding: 19px;
+    border: 1px solid #eee2dd;
+    border-radius: 14px;
+    background: #fff;
+}
+
+.pengerjaan-page .detail-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 17px;
+    color: #604b49;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.pengerjaan-page .detail-title span {
+    color: var(--pink);
+    font-size: 20px;
+}
+
+.pengerjaan-page .timeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.pengerjaan-page .timeline-item {
+    position: relative;
+    display: flex;
+    gap: 12px;
+    min-height: 48px;
+}
+
+.pengerjaan-page .timeline-item:not(:last-child):before {
+    content: "";
+    position: absolute;
+    left: 10px;
+    top: 22px;
+    width: 2px;
+    height: 27px;
+    background: #eee2dd;
+}
+
+.pengerjaan-page .timeline-item.completed:not(:last-child):before {
+    background: var(--pink);
+}
+
+.pengerjaan-page .timeline-dot {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    border: 2px solid #e8dcd7;
+    border-radius: 50%;
+    background: #fff;
+    color: transparent;
+    font-size: 12px;
+}
+
+.pengerjaan-page .timeline-item.completed .timeline-dot {
+    border-color: var(--pink);
+    background: var(--pink);
+    color: #fff;
+}
+
+.pengerjaan-page .timeline-item.current .timeline-dot {
+    border-color: var(--pink-dark);
+    background: var(--pink-soft);
+    color: var(--pink-dark);
+    box-shadow: 0 0 0 4px rgba(184, 137, 141, .12);
+}
+
+.pengerjaan-page .timeline-text {
+    padding-bottom: 13px;
+}
+
+.pengerjaan-page .timeline-text strong {
+    display: block;
+    color: #705856;
+    font-size: 11px;
+}
+
+.pengerjaan-page .timeline-item.current .timeline-text strong {
+    color: var(--pink-dark);
+}
+
+.pengerjaan-page .timeline-text small {
+    display: block;
+    margin-top: 3px;
+    color: #a18e89;
+    font-size: 10px;
+}
+
+.pengerjaan-page .history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.pengerjaan-page .history-item {
+    padding: 12px;
+    border: 1px solid #f0e6e1;
+    border-radius: 10px;
+    background: #fffaf8;
+}
+
+.pengerjaan-page .history-status {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    color: #654f50;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.pengerjaan-page .history-status .arrow {
+    color: var(--pink);
+}
+
+.pengerjaan-page .history-meta {
+    margin-top: 7px;
+    color: #a18e89;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.pengerjaan-page .history-note {
+    margin-top: 8px;
+    padding: 9px;
+    border-radius: 8px;
+    background: var(--pink-soft);
+    color: #76585b;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.pengerjaan-page .history-empty {
+    padding: 18px;
+    border: 1px dashed #e8dcd7;
+    border-radius: 10px;
+    color: #a18e89;
+    text-align: center;
+    font-size: 11px;
+}
+
+/* =========================
+   EMPTY STATE & FOOTER
+========================= */
+.pengerjaan-page .empty-state {
+    padding: 55px 20px;
+    text-align: center;
+    color: #9a8984;
+}
+
+.pengerjaan-page .empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 15px;
+    border-radius: 20px;
+    background: var(--pink-soft);
+    color: var(--pink);
+}
+
+.pengerjaan-page .empty-icon span {
+    font-size: 32px;
+}
+
+.pengerjaan-page .empty-state strong {
+    display: block;
+    margin-bottom: 7px;
+    color: #654f50;
+    font-size: 14px;
+}
+
+.pengerjaan-page .empty-state p {
+    margin: 0;
+    font-size: 12px;
+}
+
+.pengerjaan-page .no-filter-result {
+    display: none;
+    padding: 30px 15px;
+    color: #927f7b;
+    text-align: center;
+    font-size: 12px;
+}
+
+.pengerjaan-page .table-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 17px;
+    color: #9a8984;
+    font-size: 11px;
+    flex-wrap: wrap;
+}
+
+.pengerjaan-page .table-footer strong {
+    color: var(--pink-dark);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media(max-width: 1100px) {
+    .pengerjaan-page .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pengerjaan-page .filter-panel {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 768px) {
+    .pengerjaan-page .progress-hero {
+        padding: 24px 21px;
+        border-radius: 17px;
+    }
+
+    .pengerjaan-page .progress-hero h2 {
+        font-size: 1.45rem;
+    }
+
+    .pengerjaan-page .hero-icon {
+        width: 65px;
+        height: 65px;
+        border-radius: 18px;
+    }
+
+    .pengerjaan-page .hero-icon span {
+        font-size: 32px;
+    }
+
+    .pengerjaan-page .content-card {
+        padding: 17px;
+        border-radius: 15px;
+    }
+
+    .pengerjaan-page .summary-grid {
+        gap: 10px;
+    }
+
+    .pengerjaan-page .summary-card {
+        min-height: 90px;
+        padding: 13px;
+        gap: 10px;
+    }
+
+    .pengerjaan-page .summary-icon {
+        width: 39px;
+        height: 39px;
+    }
+
+    .pengerjaan-page .summary-info strong {
+        font-size: 21px;
+    }
+
+    .pengerjaan-page .filter-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .pengerjaan-page .date-filter-panel {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .pengerjaan-page .date-filter-panel .btn-reset,
+    .pengerjaan-page .date-filter-panel .btn-export {
+        width: 100%;
+    }
+
+    .pengerjaan-page .detail-container {
+        grid-template-columns: 1fr;
+    }
+
+    .pengerjaan-page .detail-row td {
+        padding: 12px !important;
+    }
+
+    .pengerjaan-page .detail-box {
+        padding: 14px;
+    }
+
+    .pengerjaan-page .section-heading {
+        align-items: flex-start;
+    }
+
+    .pengerjaan-page .table-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media(max-width: 420px) {
+    .pengerjaan-page .hero-icon {
+        display: none;
+    }
+
+    .pengerjaan-page .summary-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .pengerjaan-page .summary-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .pengerjaan-page .date-filter-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .pengerjaan-page .estimate-alert {
+        padding: 13px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .pengerjaan-page *,
+    .pengerjaan-page *::before,
+    .pengerjaan-page *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
 }
 </style>
 @endpush
@@ -363,7 +1338,6 @@
             <div class="summary-info"><small>Pesanan Terlambat</small><strong>{{ $totalTerlambat }}</strong></div>
         </div>
 
-        {{-- KARTU BARU: ESTIMASI H-1 --}}
         <div class="summary-card">
             <div class="summary-icon icon-tomorrow"><span class="material-symbols-rounded">notifications_active</span></div>
             <div class="summary-info">
@@ -441,15 +1415,15 @@
                 </div>
             </div>
         @elseif($totalHariIni > 0)
-            <div class="estimate-alert" style="background:#fff0f0;border-color:#f0cccc;color:#a33d48;">
-                <div class="estimate-alert-icon" style="background:#ffe0e0;color:#b74750;">
+            <div class="estimate-alert" style="background:#faeeee;border-color:#efd3d3;color:#a45f65;">
+                <div class="estimate-alert-icon" style="background:#f5dede;color:#a45f65;">
                     <span class="material-symbols-rounded">alarm</span>
                 </div>
                 <div class="estimate-alert-content">
-                    <strong style="color:#a33d48;">
+                    <strong style="color:#a45f65;">
                         Ada {{ $totalHariIni }} pesanan dengan estimasi selesai hari ini.
                     </strong>
-                    <p style="color:#a85b62;">
+                    <p style="color:#a46f72;">
                         Pastikan pengerjaan pesanan tersebut segera diselesaikan sesuai target.
                     </p>
                 </div>
@@ -577,17 +1551,14 @@
                                 && $tanggalEstimasi->lt($hariIni)
                                 && !$sudahSelesai;
 
-                            // H-1: estimasi tepat besok.
                             $isTomorrow = $tanggalEstimasi
                                 && $tanggalEstimasi->equalTo($besok)
                                 && !$sudahSelesai;
 
-                            // Estimasi hari ini.
                             $isToday = $tanggalEstimasi
                                 && $tanggalEstimasi->equalTo($hariIni)
                                 && !$sudahSelesai;
 
-                            // Mendekati tenggat: hari ini sampai dua hari ke depan.
                             $isNear = $tanggalEstimasi
                                 && !$isLate
                                 && !$sudahSelesai

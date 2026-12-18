@@ -32,8 +32,67 @@
     }
 
     @keyframes ukuranFade {
-        from { opacity: 0; transform: translateY(12px); }
-        to { opacity: 1; transform: translateY(0); }
+        from {
+            opacity: 0;
+            transform: translateY(12px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes ukuranHeroEnter {
+        from {
+            opacity: 0;
+            transform: translateY(18px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes ukuranTextEnter {
+        from {
+            opacity: 0;
+            transform: translateY(12px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes ukuranIconEnter {
+        from {
+            opacity: 0;
+            transform: translateY(15px) rotate(-12deg) scale(.85);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0) rotate(-5deg) scale(1);
+        }
+    }
+
+    @keyframes ukuranFloat {
+        0%, 100% {
+            transform: translateY(0) rotate(-5deg);
+        }
+        50% {
+            transform: translateY(-7px) rotate(-2deg);
+        }
+    }
+
+    @keyframes ukuranCircle {
+        from {
+            transform: scale(.85);
+            opacity: .5;
+        }
+        to {
+            transform: scale(1.12);
+            opacity: 1;
+        }
     }
 
     /* BANNER */
@@ -48,9 +107,15 @@
         min-height: 185px;
         padding: 32px 36px;
         border-radius: 22px;
-        background: linear-gradient(115deg, #a9747b 0%, #b8898d 52%, #d6a9a4 100%);
+        background: linear-gradient(
+            115deg,
+            #a9747b 0%,
+            #b8898d 52%,
+            #d6a9a4 100%
+        );
         color: #fff;
         box-shadow: 0 12px 30px rgba(150, 105, 110, .16);
+        animation: ukuranHeroEnter .7s ease both;
     }
 
     .ukuran-hero::before,
@@ -68,6 +133,7 @@
         height: 240px;
         right: 70px;
         top: -145px;
+        animation: ukuranCircle 5s ease-in-out infinite alternate;
     }
 
     .ukuran-hero::after {
@@ -75,6 +141,7 @@
         height: 190px;
         right: -50px;
         bottom: -120px;
+        animation: ukuranCircle 6s ease-in-out infinite alternate-reverse;
     }
 
     .ukuran-hero-content {
@@ -96,23 +163,28 @@
         font-size: 10px;
         font-weight: 700;
         letter-spacing: 1px;
+        animation: ukuranTextEnter .7s .2s ease both;
     }
 
     .ukuran-hero h2 {
         margin: 0 0 10px;
-        color: #fff;
-        font-size: clamp(22px, 3vw, 28px);
-        font-weight: 750;
+        color: #fffaf5;
+        font-family: inherit;
+        font-size: clamp(1.45rem, 3vw, 2rem);
+        font-weight: 900;
+        letter-spacing: -.04em;
         line-height: 1.3;
-        letter-spacing: -.5px;
+        animation: ukuranTextEnter .7s .4s ease both;
     }
 
     .ukuran-hero p {
         max-width: 550px;
         margin: 0;
-        color: rgba(255,255,255,.92);
-        font-size: 12px;
-        line-height: 1.9;
+        color: rgba(255,250,245,.91);
+        font-family: inherit;
+        font-size: .87rem;
+        line-height: 1.8;
+        animation: ukuranTextEnter .7s .5s ease both;
     }
 
     .ukuran-hero-icon {
@@ -131,6 +203,8 @@
         font-size: 44px;
         transform: rotate(-5deg);
         box-shadow: 0 10px 25px rgba(91, 56, 61, .08);
+        animation: ukuranIconEnter .8s .35s ease both,
+                   ukuranFloat 4s 1.2s ease-in-out infinite;
     }
 
     /* ALERT */
@@ -174,6 +248,12 @@
         border-radius: 20px;
         background: #fffdfb;
         box-shadow: 0 5px 20px rgba(73, 57, 54, .035);
+        transition: box-shadow .3s ease, transform .3s ease;
+        animation: ukuranFade .6s ease both;
+    }
+
+    .ukuran-card:hover {
+        box-shadow: 0 10px 28px rgba(73, 57, 54, .07);
     }
 
     .ukuran-card-header {
@@ -205,6 +285,11 @@
         background: var(--pink-soft);
         color: var(--pink-dark);
         font-size: 20px;
+        transition: transform .3s ease;
+    }
+
+    .ukuran-card:hover .ukuran-heading-icon {
+        transform: rotate(-5deg) scale(1.05);
     }
 
     .ukuran-card-header h3,
@@ -717,10 +802,17 @@
 
     @media (prefers-reduced-motion: reduce) {
         .ukuran-page,
+        .ukuran-hero,
+        .ukuran-hero::before,
+        .ukuran-hero::after,
+        .ukuran-hero h2,
+        .ukuran-hero p,
+        .ukuran-eyebrow,
+        .ukuran-hero-icon,
         .ukuran-table tbody tr,
         .btn-ukuran {
-            animation: none;
-            transition: none;
+            animation: none !important;
+            transition: none !important;
         }
     }
 </style>

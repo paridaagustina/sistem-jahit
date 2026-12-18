@@ -22,7 +22,7 @@
         flex-direction: column;
         gap: 25px;
         padding-bottom: 25px;
-        animation: revisiFade .5s ease;
+        animation: revisiFade .6s ease both;
     }
 
     .riwayat-revisi *,
@@ -32,14 +32,33 @@
     }
 
     @keyframes revisiFade {
-        from {
-            opacity: 0;
-            transform: translateY(12px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
+        from { opacity: 0; transform: translateY(12px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes revisiHeroEnter {
+        from { opacity: 0; transform: translateY(18px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes revisiTextEnter {
+        from { opacity: 0; transform: translateX(-15px); }
+        to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes revisiIconEnter {
+        from { opacity: 0; transform: translateY(12px) rotate(-15deg) scale(.85); }
+        to { opacity: 1; transform: translateY(0) rotate(-5deg) scale(1); }
+    }
+
+    @keyframes revisiFloat {
+        0%, 100% { transform: translateY(0) rotate(-5deg); }
+        50% { transform: translateY(-7px) rotate(-2deg); }
+    }
+
+    @keyframes revisiCircle {
+        0%, 100% { transform: translate(0, 0) scale(1); }
+        50% { transform: translate(-10px, 9px) scale(1.06); }
     }
 
     /* BANNER */
@@ -54,14 +73,10 @@
         min-height: 180px;
         padding: 32px 36px;
         border-radius: 22px;
-        background: linear-gradient(
-            115deg,
-            #a9747b 0%,
-            #b8898d 52%,
-            #d6a9a4 100%
-        );
+        background: linear-gradient(115deg, #a9747b 0%, #b8898d 52%, #d6a9a4 100%);
         color: white;
         box-shadow: 0 12px 30px rgba(150, 105, 110, .16);
+        animation: revisiHeroEnter .7s ease both;
     }
 
     .revisi-banner::before,
@@ -72,6 +87,7 @@
         border-radius: 50%;
         background: rgba(255,255,255,.09);
         pointer-events: none;
+        animation: revisiCircle 7s ease-in-out infinite;
     }
 
     .revisi-banner::before {
@@ -86,12 +102,14 @@
         height: 180px;
         right: -45px;
         bottom: -115px;
+        animation-delay: 1.5s;
     }
 
     .revisi-banner-content {
         position: relative;
         z-index: 1;
         max-width: 650px;
+        animation: revisiTextEnter .8s .12s ease both;
     }
 
     .revisi-eyebrow {
@@ -111,19 +129,21 @@
 
     .revisi-banner h2 {
         margin: 0 0 10px;
-        color: white;
-        font-size: clamp(22px, 3vw, 28px);
-        font-weight: 750;
+        color: #fffaf5;
+        font-family: inherit;
+        font-size: clamp(1.45rem, 3vw, 2rem);
+        font-weight: 900;
         line-height: 1.3;
-        letter-spacing: -.5px;
+        letter-spacing: -.04em;
     }
 
     .revisi-banner p {
         max-width: 570px;
         margin: 0;
-        color: rgba(255,255,255,.92);
-        font-size: 12px;
-        line-height: 1.9;
+        color: rgba(255,250,245,.91);
+        font-family: inherit;
+        font-size: .87rem;
+        line-height: 1.8;
     }
 
     .revisi-banner-icon {
@@ -142,6 +162,8 @@
         font-size: 43px;
         transform: rotate(-5deg);
         box-shadow: 0 10px 25px rgba(91, 56, 61, .08);
+        animation: revisiIconEnter .8s .25s ease both,
+                   revisiFloat 4s 1s ease-in-out infinite;
     }
 
     /* SECTION INTRO */
@@ -194,6 +216,7 @@
         background: #fffdfb;
         box-shadow: 0 5px 18px rgba(73, 57, 54, .035);
         transition: transform .25s ease, box-shadow .25s ease;
+        animation: revisiFade .6s ease both;
     }
 
     .revisi-card:hover {
@@ -301,12 +324,13 @@
         border: 1px solid #f0e6e2;
         border-radius: 13px;
         background: #fffaf7;
-        transition: border-color .2s ease, background .2s ease;
+        transition: border-color .2s ease, background .2s ease, transform .2s ease;
     }
 
     .revisi-info:hover {
         border-color: #e3c5c4;
         background: #fff8f6;
+        transform: translateY(-2px);
     }
 
     .revisi-label {
@@ -436,12 +460,13 @@
         border: 1px solid #eee2dd;
         border-radius: 15px;
         background: #fff;
-        transition: border-color .2s ease, box-shadow .2s ease;
+        transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
     }
 
     .foto-card:hover {
         border-color: #dcbabb;
         box-shadow: 0 7px 18px rgba(73, 57, 54, .05);
+        transform: translateY(-2px);
     }
 
     .foto-card-title {
@@ -535,6 +560,7 @@
         border-radius: 19px;
         background: #fffdfb;
         text-align: center;
+        animation: revisiFade .6s ease both;
     }
 
     .revisi-empty-icon {
@@ -699,12 +725,19 @@
 
     @media (prefers-reduced-motion: reduce) {
         .riwayat-revisi,
+        .revisi-banner,
+        .revisi-banner-content,
+        .revisi-banner-icon,
+        .revisi-banner::before,
+        .revisi-banner::after,
         .revisi-card,
         .revisi-info,
+        .foto-card,
         .foto-preview,
-        .btn-revisi {
-            animation: none;
-            transition: none;
+        .btn-revisi,
+        .revisi-empty {
+            animation: none !important;
+            transition: none !important;
         }
     }
 </style>
@@ -722,7 +755,7 @@
                 <span>JAITIN CUSTOMER AREA</span>
             </div>
 
-            <h2>Riwayat Revisi Pesanan </h2>
+            <h2>Riwayat Revisi Pesanan</h2>
 
             <p>
                 Pantau setiap perkembangan revisi pesanan jahitmu
@@ -785,33 +818,24 @@
 
                         <div class="revisi-grid">
 
-                            {{-- NOMOR PESANAN --}}
                             <div class="revisi-info">
-                                <div class="revisi-label">
-                                    Nomor Pesanan
-                                </div>
+                                <div class="revisi-label">Nomor Pesanan</div>
                                 <div class="revisi-value">
                                     #{{ $item->id_pesanan }}
                                 </div>
                             </div>
 
-                            {{-- TANGGAL REVISI --}}
                             <div class="revisi-info">
-                                <div class="revisi-label">
-                                    Tanggal Revisi
-                                </div>
+                                <div class="revisi-label">Tanggal Revisi</div>
                                 <div class="revisi-value">
                                     {{ $item->tanggal_revisi
-                                        ? $item->tanggal_revisi->format('d-m-Y H:i')
+                                        ? \Carbon\Carbon::parse($item->tanggal_revisi)->format('d-m-Y H:i')
                                         : 'Belum tersedia' }}
                                 </div>
                             </div>
 
-                            {{-- BIAYA REVISI --}}
                             <div class="revisi-info">
-                                <div class="revisi-label">
-                                    Biaya Revisi
-                                </div>
+                                <div class="revisi-label">Biaya Revisi</div>
                                 <div class="revisi-value">
                                     {{ $item->biaya_revisi !== null
                                         ? 'Rp ' . number_format((float) $item->biaya_revisi, 0, ',', '.')
@@ -819,23 +843,17 @@
                                 </div>
                             </div>
 
-                            {{-- BATAS WAKTU --}}
                             <div class="revisi-info">
-                                <div class="revisi-label">
-                                    Batas Waktu Revisi
-                                </div>
+                                <div class="revisi-label">Batas Waktu Revisi</div>
                                 <div class="revisi-value">
                                     {{ $item->batas_waktu_revisi
-                                        ? $item->batas_waktu_revisi->format('d-m-Y')
+                                        ? \Carbon\Carbon::parse($item->batas_waktu_revisi)->format('d-m-Y')
                                         : 'Belum ditentukan' }}
                                 </div>
                             </div>
 
-                            {{-- STATUS REVISI --}}
                             <div class="revisi-info">
-                                <div class="revisi-label">
-                                    Status Revisi
-                                </div>
+                                <div class="revisi-label">Status Revisi</div>
 
                                 @php
                                     $status = strtolower(trim($item->status_revisi ?? 'menunggu'));
@@ -858,9 +876,7 @@
                         <div class="revisi-keterangan">
 
                             <div class="revisi-keterangan-block">
-                                <div class="revisi-label">
-                                    Keterangan Revisi
-                                </div>
+                                <div class="revisi-label">Keterangan Revisi</div>
 
                                 <div class="revisi-value">
                                     {{ $item->keterangan ?: 'Belum ada keterangan revisi.' }}
@@ -868,17 +884,13 @@
                             </div>
 
                             @if(!empty($item->alasan_revisi))
-
                                 <div class="revisi-keterangan-block">
-                                    <div class="revisi-label">
-                                        Alasan Revisi
-                                    </div>
+                                    <div class="revisi-label">Alasan Revisi</div>
 
                                     <div class="revisi-value">
                                         {{ $item->alasan_revisi }}
                                     </div>
                                 </div>
-
                             @endif
 
                         </div>
@@ -970,11 +982,9 @@
                                 </div>
 
                             </div>
-
                         </div>
 
                     </div>
-
                 </div>
 
             @endforeach

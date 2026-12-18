@@ -9,17 +9,20 @@
 <style>
     .dashboard {
         --pink: #b8898d;
-        --pink-dark: #98676d;
-        --pink-soft: #f7e9e6;
-        --cream: #fffdfb;
-        --border: #eee1da;
+        --pink-dark: #96696e;
+        --pink-deep: #80575d;
+        --pink-soft: #f5e5e3;
+        --cream: #fffaf5;
         --text: #493936;
-        --muted: #99847e;
+        --muted: #927f7b;
+        --border: #eadbd2;
 
         display: flex;
         flex-direction: column;
-        gap: 42px;
+        gap: 30px;
         padding-bottom: 30px;
+        color: var(--text);
+        font-family: inherit;
     }
 
     .dashboard *,
@@ -29,92 +32,127 @@
     }
 
     .dashboard-section {
-        display: block;
         width: 100%;
         min-width: 0;
-        margin: 0;
+        animation: sectionEnter .65s ease both;
     }
 
-    /* WELCOME */
+    .dashboard-section:nth-of-type(2) { animation-delay: .08s; }
+    .dashboard-section:nth-of-type(3) { animation-delay: .14s; }
+    .dashboard-section:nth-of-type(4) { animation-delay: .20s; }
+    .dashboard-section:nth-of-type(5) { animation-delay: .26s; }
+    .dashboard-section:nth-of-type(6) { animation-delay: .32s; }
+
+    @keyframes sectionEnter {
+        from { opacity: 0; transform: translateY(15px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* WELCOME BANNER */
     .dashboard-welcome {
         position: relative;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 35px;
-        min-height: 230px;
-        padding: 42px 46px;
+        gap: 25px;
+        min-height: 175px;
+        padding: 27px 34px;
         overflow: hidden;
-        border-radius: 24px;
-        background: linear-gradient(115deg, #95666e, #bd8c8d 55%, #d6a89a);
+        isolation: isolate;
+        border-radius: 20px;
+        background: linear-gradient(115deg, #a9747b 0%, #b8898d 52%, #d6a9a4 100%);
         color: #fffaf5;
-        box-shadow: 0 15px 35px rgba(142, 98, 104, .13);
+        box-shadow: 0 12px 28px rgba(142, 98, 104, .12);
+        animation: heroEnter .8s ease both;
+    }
+
+    @keyframes heroEnter {
+        from { opacity: 0; transform: translateY(18px) scale(.99); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .dashboard-welcome::before,
     .dashboard-welcome::after {
         position: absolute;
+        z-index: -1;
         content: "";
         pointer-events: none;
         border-radius: 50%;
     }
 
     .dashboard-welcome::before {
-        width: 330px;
-        height: 330px;
+        width: 280px;
+        height: 280px;
         right: 105px;
-        top: -210px;
+        top: -190px;
         border: 1px solid rgba(255,255,255,.2);
-        box-shadow: 0 0 0 28px rgba(255,255,255,.035),
-                    0 0 0 58px rgba(255,255,255,.025);
+        box-shadow: 0 0 0 25px rgba(255,255,255,.035),
+                    0 0 0 52px rgba(255,255,255,.025);
+        animation: circleFloat 9s ease-in-out infinite alternate;
     }
 
     .dashboard-welcome::after {
-        width: 250px;
-        height: 250px;
-        right: -75px;
-        bottom: -165px;
+        width: 210px;
+        height: 210px;
+        right: -65px;
+        bottom: -145px;
         background: rgba(255,255,255,.09);
+        animation: circleFloat 7s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes circleFloat {
+        from { transform: translate3d(0, 0, 0); }
+        to { transform: translate3d(-12px, 15px, 0); }
     }
 
     .welcome-text {
         position: relative;
         z-index: 1;
         max-width: 680px;
+        animation: textEnter .8s .12s ease both;
+    }
+
+    @keyframes textEnter {
+        from { opacity: 0; transform: translateX(-15px); }
+        to { opacity: 1; transform: translateX(0); }
     }
 
     .welcome-label {
         display: inline-flex;
         align-items: center;
         gap: 9px;
-        padding: 9px 15px;
-        margin-bottom: 22px;
+        padding: 7px 13px;
+        margin-bottom: 12px;
         border: 1px solid rgba(255,255,255,.25);
         border-radius: 30px;
         background: rgba(255,255,255,.13);
-        font-size: 10px;
+        color: #fffaf5;
+        font-size: 9px;
         font-weight: 700;
-        letter-spacing: 1.5px;
+        letter-spacing: 1.3px;
     }
+
+    .welcome-label i { color: #ffead8; }
 
     .welcome-text h2 {
-        margin: 0 0 15px;
-        font-family: 'Playfair Display', serif;
-        font-size: clamp(27px, 3vw, 37px);
-        font-weight: 700;
-        line-height: 1.4;
+        margin: 0 0 8px;
+        color: #fffaf5;
+        font-family: inherit;
+        font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+        font-weight: 900;
+        letter-spacing: -.04em;
+        line-height: 1.3;
     }
 
-    .welcome-text h2 span {
-        color: #ffead8;
-    }
+    .welcome-text h2 span { color: #ffead8; }
 
     .welcome-text p {
         max-width: 560px;
         margin: 0;
-        color: rgba(255,250,245,.9);
-        font-size: 13px;
-        line-height: 2;
+        color: rgba(255,250,245,.91);
+        font-family: inherit;
+        font-size: .82rem;
+        line-height: 1.7;
     }
 
     .welcome-decoration {
@@ -123,26 +161,38 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 125px;
-        height: 125px;
+        width: 100px;
+        height: 100px;
         flex-shrink: 0;
-        margin-right: 30px;
+        margin-right: 20px;
         border: 1px solid rgba(255,255,255,.32);
-        border-radius: 32px;
+        border-radius: 26px;
         background: rgba(255,255,255,.14);
         transform: rotate(-5deg);
+        animation: decorationEnter .9s .2s ease both,
+                   decorationFloat 4s 1.2s ease-in-out infinite;
+    }
+
+    @keyframes decorationEnter {
+        from { opacity: 0; transform: rotate(-15deg) scale(.75); }
+        to { opacity: 1; transform: rotate(-5deg) scale(1); }
+    }
+
+    @keyframes decorationFloat {
+        0%, 100% { translate: 0 0; }
+        50% { translate: 0 -7px; }
     }
 
     .welcome-decoration i {
-        font-size: 52px;
+        font-size: 42px;
         color: #fffaf5;
     }
 
     .welcome-decoration .decoration-sparkle {
         position: absolute;
-        top: 13px;
-        right: 15px;
-        font-size: 18px;
+        top: 11px;
+        right: 13px;
+        font-size: 16px;
         color: #ffead8;
     }
 
@@ -152,13 +202,13 @@
         align-items: center;
         justify-content: space-between;
         gap: 18px;
-        margin-bottom: 25px;
+        margin-bottom: 23px;
     }
 
     .section-heading {
         display: flex;
         align-items: center;
-        gap: 16px;
+        gap: 15px;
     }
 
     .section-heading-icon,
@@ -166,26 +216,34 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 48px;
-        height: 48px;
+        width: 46px;
+        height: 46px;
         flex-shrink: 0;
         border: 1px solid #eddbd6;
-        border-radius: 15px;
+        border-radius: 14px;
         background: #f7e9e6;
         color: #98676d;
-        font-size: 18px;
+        font-size: 17px;
+        transition: transform .25s ease, background .25s ease;
+    }
+
+    .section-heading-icon:hover,
+    .panel-heading-icon:hover {
+        transform: translateY(-3px) rotate(-5deg);
+        background: #f2dfdf;
     }
 
     .section-heading h2 {
         margin: 0;
         color: var(--text);
-        font-size: 18px;
-        font-weight: 700;
+        font-family: inherit;
+        font-size: 17px;
+        font-weight: 800;
         line-height: 1.5;
     }
 
     .section-heading p {
-        margin: 6px 0 0;
+        margin: 5px 0 0;
         color: var(--muted);
         font-size: 12px;
         line-height: 1.7;
@@ -195,9 +253,9 @@
         display: inline-flex;
         align-items: center;
         gap: 9px;
-        padding: 12px 16px;
+        padding: 11px 15px;
         border: 1px solid var(--border);
-        border-radius: 13px;
+        border-radius: 12px;
         background: var(--cream);
         color: #8b726d;
         font-size: 11px;
@@ -208,23 +266,24 @@
     .stats-grid {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 22px;
+        gap: 20px;
     }
 
     .stat-card {
         position: relative;
         min-width: 0;
-        padding: 26px 24px 23px;
+        padding: 25px 23px 22px;
         overflow: hidden;
         border: 1px solid var(--border);
-        border-radius: 20px;
+        border-radius: 19px;
         background: var(--cream);
         box-shadow: 0 6px 20px rgba(103,75,66,.04);
-        transition: transform .25s ease, box-shadow .25s ease;
+        transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
     }
 
     .stat-card:hover {
         transform: translateY(-5px);
+        border-color: #dfc3bd;
         box-shadow: 0 14px 28px rgba(103,75,66,.09);
     }
 
@@ -238,7 +297,10 @@
         background: var(--stat-soft);
         content: "";
         opacity: .65;
+        transition: transform .35s ease;
     }
+
+    .stat-card:hover::after { transform: scale(1.2); }
 
     .stat-card-top {
         position: relative;
@@ -253,14 +315,17 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 52px;
-        height: 52px;
+        width: 50px;
+        height: 50px;
         flex-shrink: 0;
-        border-radius: 16px;
+        border-radius: 15px;
         background: var(--stat-soft);
         color: var(--stat-color);
-        font-size: 20px;
+        font-size: 19px;
+        transition: transform .25s ease;
     }
+
+    .stat-card:hover .stat-icon { transform: scale(1.08) rotate(-5deg); }
 
     .stat-tag {
         padding: 7px 10px;
@@ -268,14 +333,14 @@
         background: var(--stat-soft);
         color: var(--stat-color);
         font-size: 9px;
-        font-weight: 700;
+        font-weight: 800;
         letter-spacing: .5px;
     }
 
     .stat-label {
         position: relative;
         z-index: 1;
-        margin-top: 27px;
+        margin-top: 25px;
         color: #927d77;
         font-size: 12px;
         line-height: 1.7;
@@ -287,7 +352,7 @@
         margin-top: 7px;
         color: var(--text);
         font-size: clamp(27px, 2.4vw, 35px);
-        font-weight: 700;
+        font-weight: 800;
         line-height: 1.3;
         font-variant-numeric: tabular-nums;
     }
@@ -298,41 +363,24 @@
         display: flex;
         align-items: center;
         gap: 8px;
-        margin-top: 17px;
+        margin-top: 16px;
         color: #a18b84;
         font-size: 10px;
         line-height: 1.6;
     }
 
-    .stat-footer i {
-        color: var(--stat-color);
-    }
+    .stat-footer i { color: var(--stat-color); }
 
-    .stat-pelanggan {
-        --stat-color: #a36e77;
-        --stat-soft: #f5e5e7;
-    }
-
-    .stat-pesanan {
-        --stat-color: #a9774b;
-        --stat-soft: #f7ebdc;
-    }
-
-    .stat-proses {
-        --stat-color: #8171ad;
-        --stat-soft: #eee9f8;
-    }
-
-    .stat-selesai {
-        --stat-color: #588873;
-        --stat-soft: #e4f1e8;
-    }
+    .stat-pelanggan { --stat-color: #a36e77; --stat-soft: #f5e5e7; }
+    .stat-pesanan { --stat-color: #a9774b; --stat-soft: #f7ebdc; }
+    .stat-proses { --stat-color: #8171ad; --stat-soft: #eee9f8; }
+    .stat-selesai { --stat-color: #588873; --stat-soft: #e4f1e8; }
 
     /* NOTIFICATION */
     .notification-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 22px;
+        gap: 20px;
     }
 
     .notification-card {
@@ -340,13 +388,13 @@
         align-items: center;
         gap: 18px;
         min-width: 0;
-        min-height: 135px;
-        padding: 25px 27px;
+        min-height: 130px;
+        padding: 24px 26px;
         border: 1px solid var(--border);
-        border-radius: 19px;
+        border-radius: 18px;
         background: var(--cream);
         box-shadow: 0 6px 20px rgba(103,75,66,.04);
-        transition: transform .2s ease, box-shadow .2s ease;
+        transition: transform .25s ease, box-shadow .25s ease;
     }
 
     .notification-card:hover {
@@ -358,18 +406,19 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 52px;
-        height: 52px;
+        width: 51px;
+        height: 51px;
         flex-shrink: 0;
         border-radius: 15px;
         background: var(--notice-soft);
         color: var(--notice-color);
         font-size: 19px;
+        transition: transform .25s ease;
     }
 
-    .notification-info {
-        min-width: 0;
-    }
+    .notification-card:hover .notification-icon { transform: scale(1.08); }
+
+    .notification-info { min-width: 0; }
 
     .notification-info span {
         display: block;
@@ -380,70 +429,69 @@
 
     .notification-info strong {
         display: block;
-        margin-top: 7px;
+        margin-top: 6px;
         color: var(--text);
-        font-size: 30px;
+        font-size: 29px;
         line-height: 1.3;
     }
 
     .notification-info small {
         display: block;
-        margin-top: 7px;
+        margin-top: 6px;
         color: #a18b84;
         font-size: 10px;
         line-height: 1.7;
     }
 
-    .notice-late {
-        --notice-color: #b65f66;
-        --notice-soft: #f9e6e6;
-    }
-
-    .notice-deadline {
-        --notice-color: #b17c43;
-        --notice-soft: #f8eddd;
-    }
+    .notice-late { --notice-color: #b65f66; --notice-soft: #f9e6e6; }
+    .notice-deadline { --notice-color: #b17c43; --notice-soft: #f8eddd; }
 
     /* PANELS */
     .overview-grid {
         display: grid;
         grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr);
-        gap: 25px;
+        gap: 23px;
         align-items: stretch;
     }
 
     .panel {
         min-width: 0;
-        padding: 30px;
+        padding: 27px;
         border: 1px solid var(--border);
-        border-radius: 21px;
+        border-radius: 20px;
         background: var(--cream);
         box-shadow: 0 6px 20px rgba(103,75,66,.04);
+        transition: box-shadow .25s ease, border-color .25s ease;
+    }
+
+    .panel:hover {
+        border-color: #e3cfc7;
+        box-shadow: 0 10px 25px rgba(103,75,66,.06);
     }
 
     .panel-heading {
         display: flex;
         align-items: center;
-        gap: 15px;
-        margin-bottom: 27px;
+        gap: 14px;
+        margin-bottom: 24px;
     }
 
     .panel-heading-icon {
-        width: 46px;
-        height: 46px;
-        border-radius: 14px;
+        width: 45px;
+        height: 45px;
+        border-radius: 13px;
     }
 
     .panel-heading h3 {
         margin: 0;
         color: var(--text);
-        font-size: 15px;
-        font-weight: 700;
+        font-size: 14px;
+        font-weight: 800;
         line-height: 1.5;
     }
 
     .panel-heading p {
-        margin: 6px 0 0;
+        margin: 5px 0 0;
         color: var(--muted);
         font-size: 11px;
         line-height: 1.7;
@@ -453,30 +501,29 @@
     .alert-list {
         display: flex;
         flex-direction: column;
-        gap: 14px;
+        gap: 12px;
     }
 
     .alert-item {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 20px;
-        min-height: 82px;
-        padding: 18px 20px;
+        gap: 18px;
+        min-height: 78px;
+        padding: 17px 19px;
         border: 1px solid #f0e6e0;
-        border-radius: 15px;
+        border-radius: 14px;
         background: #fffaf7;
-        transition: background .2s ease, border-color .2s ease;
+        transition: background .2s ease, border-color .2s ease, transform .2s ease;
     }
 
     .alert-item:hover {
+        transform: translateX(3px);
         border-color: #e5cbc4;
         background: #fff5f0;
     }
 
-    .alert-main {
-        min-width: 0;
-    }
+    .alert-main { min-width: 0; }
 
     .alert-main strong {
         display: block;
@@ -487,7 +534,7 @@
 
     .alert-main span {
         display: block;
-        margin-top: 7px;
+        margin-top: 6px;
         color: #99847e;
         font-size: 10px;
         line-height: 1.7;
@@ -497,7 +544,7 @@
         flex-shrink: 0;
         color: #a36e77;
         font-size: 10px;
-        font-weight: 700;
+        font-weight: 800;
         line-height: 1.6;
         text-align: right;
     }
@@ -518,18 +565,23 @@
         text-align: center;
     }
 
-    .alert-empty i {
-        color: #79a38a;
-        font-size: 16px;
+    .alert-empty i { color: #79a38a; font-size: 16px; }
+
+    /* DONUT DAN GRAFIK PENJUALAN */
+    .progress-visual-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 22px;
+        align-items: center;
     }
 
-    /* DONUT */
     .donut-content {
         display: flex;
         align-items: center;
-        justify-content: space-around;
-        gap: 35px;
-        padding: 12px 0 25px;
+        justify-content: center;
+        gap: 18px;
+        min-width: 0;
+        padding: 12px 0 18px;
     }
 
     .donut-chart {
@@ -537,9 +589,9 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 195px;
-        height: 195px;
-        min-width: 195px;
+        width: 150px;
+        height: 150px;
+        min-width: 150px;
         border-radius: 50%;
         background: conic-gradient(
             #b8898d 0 var(--selesai-end),
@@ -551,8 +603,8 @@
 
     .donut-chart::before {
         position: absolute;
-        width: 137px;
-        height: 137px;
+        width: 105px;
+        height: 105px;
         border-radius: 50%;
         background: var(--cream);
         box-shadow: inset 0 0 0 1px #f3eae5;
@@ -568,47 +620,47 @@
     .donut-center strong {
         display: block;
         color: var(--text);
-        font-size: 35px;
+        font-size: 28px;
         font-weight: 800;
         line-height: 1.3;
     }
 
     .donut-center span {
         display: block;
-        margin-top: 7px;
+        margin-top: 5px;
         color: var(--muted);
-        font-size: 11px;
+        font-size: 9px;
+    }
+
+    @keyframes donutAppear {
+        from { opacity: 0; transform: scale(.82) rotate(-25deg); }
+        to { opacity: 1; transform: scale(1) rotate(0); }
     }
 
     .donut-legend {
         flex: 1;
         display: flex;
         flex-direction: column;
-        gap: 23px;
+        gap: 15px;
         min-width: 0;
     }
 
     .donut-legend-item {
         display: flex;
         align-items: flex-start;
-        gap: 13px;
+        gap: 9px;
     }
 
     .donut-legend-color {
-        width: 13px;
-        height: 13px;
-        min-width: 13px;
+        width: 10px;
+        height: 10px;
+        min-width: 10px;
         margin-top: 4px;
         border-radius: 4px;
     }
 
-    .donut-legend-color.selesai {
-        background: #b8898d;
-    }
-
-    .donut-legend-color.proses {
-        background: #a88a9e;
-    }
+    .donut-legend-color.selesai { background: #b8898d; }
+    .donut-legend-color.proses { background: #a88a9e; }
 
     .donut-legend-color.belum {
         background: #eee5df;
@@ -618,52 +670,185 @@
     .donut-legend-info span {
         display: block;
         color: #927d77;
-        font-size: 11px;
-        line-height: 1.6;
+        font-size: 10px;
+        line-height: 1.5;
     }
 
     .donut-legend-info strong {
         display: block;
-        margin-top: 7px;
+        margin-top: 4px;
         color: var(--text);
-        font-size: 22px;
+        font-size: 18px;
     }
 
     .donut-legend-info small {
         display: block;
-        margin-top: 5px;
+        margin-top: 3px;
         color: #a18b84;
-        font-size: 10px;
+        font-size: 9px;
     }
 
-    @keyframes donutAppear {
-        from {
-            opacity: 0;
-            transform: scale(.82) rotate(-25deg);
-        }
-        to {
-            opacity: 1;
-            transform: scale(1) rotate(0);
-        }
+    /* SALES CHART */
+    .sales-chart-panel {
+        min-width: 0;
+        padding: 16px 15px;
+        border: 1px solid #f0e6e0;
+        border-radius: 15px;
+        background: #fffaf7;
+    }
+
+    .sales-chart-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 14px;
+    }
+
+    .sales-chart-heading {
+        min-width: 0;
+    }
+
+    .sales-chart-heading strong {
+        display: block;
+        color: #604b46;
+        font-size: 12px;
+        font-weight: 800;
+        line-height: 1.5;
+    }
+
+    .sales-chart-heading span {
+        display: block;
+        margin-top: 4px;
+        color: #a18b84;
+        font-size: 9px;
+        line-height: 1.5;
+    }
+
+    .sales-year-form { flex-shrink: 0; }
+
+    .sales-year-select {
+        max-width: 82px;
+        padding: 7px 8px;
+        border: 1px solid #eadbd2;
+        border-radius: 8px;
+        outline: none;
+        background: #fff;
+        color: #80575d;
+        font-family: inherit;
+        font-size: 10px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .sales-year-select:focus {
+        border-color: var(--pink);
+        box-shadow: 0 0 0 3px rgba(184,137,141,.12);
+    }
+
+    .sales-total-label {
+        color: #a18b84;
+        font-size: 9px;
+    }
+
+    .sales-total-value {
+        display: block;
+        margin-top: 4px;
+        color: #80575d;
+        font-size: 17px;
+        font-weight: 800;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+
+    .sales-chart {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        align-items: end;
+        gap: 5px;
+        height: 155px;
+        padding: 13px 0 0;
+        border-bottom: 1px solid #eadbd2;
+    }
+
+    .sales-bar-column {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        min-width: 0;
+        height: 100%;
+        gap: 6px;
+    }
+
+    .sales-bar-value {
+        width: 100%;
+        min-height: 2px;
+        border-radius: 5px 5px 2px 2px;
+        background: linear-gradient(180deg, #d5a9a9, #a9747b);
+        transition: height .5s ease, filter .2s ease;
+        animation: barGrow .8s ease both;
+        transform-origin: bottom;
+    }
+
+    .sales-bar-column:hover .sales-bar-value {
+        filter: brightness(.92);
+    }
+
+    @keyframes barGrow {
+        from { transform: scaleY(.15); opacity: .4; }
+        to { transform: scaleY(1); opacity: 1; }
+    }
+
+    .sales-month-label {
+        color: #9a8580;
+        font-size: 8px;
+        line-height: 1.3;
+        text-align: center;
+    }
+
+    .sales-chart-note {
+        margin-top: 10px;
+        color: #a18b84;
+        font-size: 9px;
+        line-height: 1.6;
+    }
+
+    .sales-empty {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 115px;
+        padding: 15px;
+        color: #a18b84;
+        font-size: 10px;
+        line-height: 1.7;
+        text-align: center;
     }
 
     .progress-divider {
         height: 1px;
-        margin: 20px 0 25px;
+        margin: 18px 0 23px;
         background: #f0e6e0;
     }
 
     .mini-stats {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 16px;
+        gap: 14px;
     }
 
     .mini-stat {
-        padding: 19px;
+        padding: 17px;
         border: 1px solid #f0e6e0;
-        border-radius: 15px;
+        border-radius: 14px;
         background: #fffaf7;
+        transition: background .2s ease, transform .2s ease;
+    }
+
+    .mini-stat:hover {
+        transform: translateY(-3px);
+        background: #fff5f0;
     }
 
     .mini-stat span {
@@ -675,16 +860,16 @@
 
     .mini-stat strong {
         display: block;
-        margin-top: 9px;
+        margin-top: 8px;
         color: var(--text);
-        font-size: 25px;
+        font-size: 24px;
     }
 
     /* QUICK ACTIONS */
     .quick-actions {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 16px;
+        gap: 14px;
     }
 
     .quick-action {
@@ -692,13 +877,13 @@
         flex-direction: column;
         align-items: flex-start;
         min-width: 0;
-        min-height: 145px;
-        padding: 19px;
+        min-height: 140px;
+        padding: 18px;
         border: 1px solid var(--border);
-        border-radius: 16px;
+        border-radius: 15px;
         background: #fffaf7;
         text-decoration: none;
-        transition: .2s ease;
+        transition: transform .25s ease, border-color .25s ease, background .25s ease, box-shadow .25s ease;
     }
 
     .quick-action:hover {
@@ -712,13 +897,18 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 43px;
-        height: 43px;
-        margin-bottom: 17px;
-        border-radius: 13px;
+        width: 42px;
+        height: 42px;
+        margin-bottom: 15px;
+        border-radius: 12px;
         background: #f3e2e2;
         color: #98676d;
         font-size: 17px;
+        transition: transform .25s ease;
+    }
+
+    .quick-action:hover .quick-action-icon {
+        transform: scale(1.08) rotate(-5deg);
     }
 
     .quick-action strong {
@@ -728,7 +918,7 @@
     }
 
     .quick-action span {
-        margin-top: 7px;
+        margin-top: 6px;
         color: #99847e;
         font-size: 10px;
         line-height: 1.7;
@@ -738,6 +928,7 @@
     .table-wrapper {
         width: 100%;
         overflow-x: auto;
+        border-radius: 12px;
     }
 
     .dashboard-table {
@@ -748,26 +939,21 @@
     }
 
     .dashboard-table thead th {
-        padding: 17px 18px;
+        padding: 16px 18px;
         border-bottom: 1px solid var(--border);
-        background: #fffaf7;
+        background: #fff5f0;
         color: #927d77;
         font-size: 10px;
-        font-weight: 700;
+        font-weight: 800;
         text-align: left;
         white-space: nowrap;
     }
 
-    .dashboard-table thead th:first-child {
-        border-radius: 11px 0 0 0;
-    }
-
-    .dashboard-table thead th:last-child {
-        border-radius: 0 11px 0 0;
-    }
+    .dashboard-table thead th:first-child { border-radius: 11px 0 0 0; }
+    .dashboard-table thead th:last-child { border-radius: 0 11px 0 0; }
 
     .dashboard-table tbody td {
-        padding: 19px 18px;
+        padding: 17px 18px;
         border-bottom: 1px solid #f3ebe6;
         color: #604b46;
         font-size: 11px;
@@ -775,13 +961,9 @@
         vertical-align: middle;
     }
 
-    .dashboard-table tbody tr:last-child td {
-        border-bottom: none;
-    }
-
-    .dashboard-table tbody tr:hover {
-        background: #fffaf7;
-    }
+    .dashboard-table tbody tr { transition: background .2s ease; }
+    .dashboard-table tbody tr:last-child td { border-bottom: none; }
+    .dashboard-table tbody tr:hover { background: #fffaf7; }
 
     .customer-cell strong {
         display: block;
@@ -791,7 +973,7 @@
 
     .customer-cell small {
         display: block;
-        margin-top: 6px;
+        margin-top: 5px;
         color: #a18b84;
         font-size: 10px;
     }
@@ -802,24 +984,13 @@
         padding: 7px 11px;
         border-radius: 20px;
         font-size: 9px;
-        font-weight: 700;
+        font-weight: 800;
         white-space: nowrap;
     }
 
-    .status-menunggu {
-        color: #a9774b;
-        background: #f7ebdc;
-    }
-
-    .status-proses {
-        color: #8171ad;
-        background: #eee9f8;
-    }
-
-    .status-selesai {
-        color: #588873;
-        background: #e4f1e8;
-    }
+    .status-menunggu { color: #a9774b; background: #f7ebdc; }
+    .status-proses { color: #8171ad; background: #eee9f8; }
+    .status-selesai { color: #588873; background: #e4f1e8; }
 
     .empty-table {
         padding: 35px !important;
@@ -830,7 +1001,7 @@
     .table-footer {
         display: flex;
         justify-content: flex-end;
-        padding-top: 22px;
+        padding-top: 20px;
         margin-top: 8px;
         border-top: 1px solid #f0e6e0;
     }
@@ -838,292 +1009,205 @@
     .table-link {
         display: inline-flex;
         align-items: center;
-        gap: 9px;
+        gap: 8px;
         color: #98676d;
         font-size: 11px;
-        font-weight: 700;
+        font-weight: 800;
         text-decoration: none;
-        transition: gap .2s ease;
+        transition: gap .2s ease, color .2s ease;
     }
 
     .table-link:hover {
-        gap: 14px;
-    }
-
-    /* INFORMATION */
-    .information-banner {
-        display: flex;
-        align-items: flex-start;
-        gap: 19px;
-        padding: 25px 28px;
-        border: 1px solid #ead9d1;
-        border-radius: 19px;
-        background: linear-gradient(110deg, #fbf0eb, #fffaf5);
-    }
-
-    .information-icon {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 48px;
-        height: 48px;
-        flex-shrink: 0;
-        border-radius: 15px;
-        background: #f1dfe0;
-        color: #98676d;
-        font-size: 19px;
-    }
-
-    .information-banner h3 {
-        margin: 1px 0 9px;
-        color: #604b46;
-        font-size: 13px;
-        line-height: 1.6;
-    }
-
-    .information-banner p {
-        margin: 0;
-        color: #8d7770;
-        font-size: 12px;
-        line-height: 1.9;
+        gap: 13px;
+        color: var(--pink-deep);
     }
 
     /* RESPONSIVE */
     @media (max-width: 1200px) {
-        .stats-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+        .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .overview-grid { grid-template-columns: 1fr; gap: 20px; }
+    }
+
+    @media (max-width: 900px) {
+        .progress-visual-grid {
+            grid-template-columns: 1fr;
         }
 
-        .overview-grid {
-            grid-template-columns: 1fr;
-            gap: 22px;
+        .donut-content {
+            justify-content: space-around;
+        }
+
+        .sales-chart-panel {
+            padding: 18px;
         }
     }
 
     @media (max-width: 800px) {
-        .dashboard {
-            gap: 34px;
-        }
+        .dashboard { gap: 27px; }
 
         .dashboard-welcome {
-            min-height: auto;
-            padding: 32px 28px;
+            min-height: 155px;
+            padding: 25px 26px;
         }
 
         .welcome-decoration {
-            width: 90px;
-            height: 90px;
+            width: 82px;
+            height: 82px;
             margin-right: 5px;
         }
 
-        .welcome-decoration i {
-            font-size: 38px;
-        }
-
-        .welcome-text h2 {
-            font-size: 27px;
-        }
-
-        .panel {
-            padding: 24px;
-        }
+        .welcome-decoration i { font-size: 34px; }
+        .panel { padding: 23px; }
     }
 
     @media (max-width: 600px) {
         .notification-grid {
             grid-template-columns: 1fr;
-            gap: 14px;
+            gap: 13px;
         }
 
         .notification-card {
-            min-height: 115px;
-            padding: 20px;
+            min-height: 110px;
+            padding: 19px;
         }
 
         .donut-content {
             flex-direction: column;
-            gap: 28px;
+            gap: 25px;
         }
 
         .donut-chart {
-            width: 180px;
-            height: 180px;
-            min-width: 180px;
+            width: 175px;
+            height: 175px;
+            min-width: 175px;
         }
 
         .donut-chart::before {
-            width: 125px;
-            height: 125px;
+            width: 122px;
+            height: 122px;
         }
 
         .donut-legend {
             width: 100%;
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 20px;
+            gap: 18px;
         }
     }
 
     @media (max-width: 520px) {
-        .dashboard {
-            gap: 30px;
-        }
+        .dashboard { gap: 24px; }
 
         .dashboard-welcome {
-            padding: 26px 22px;
-            border-radius: 19px;
+            min-height: auto;
+            padding: 24px 21px;
+            border-radius: 18px;
         }
 
         .welcome-label {
-            margin-bottom: 16px;
+            margin-bottom: 12px;
             font-size: 9px;
         }
 
-        .welcome-text h2 {
-            font-size: 23px;
-        }
+        .welcome-text h2 { font-size: 1.4rem; }
 
         .welcome-text p {
-            font-size: 12px;
-            line-height: 1.9;
+            font-size: .8rem;
+            line-height: 1.7;
         }
 
-        .welcome-decoration {
-            display: none;
-        }
+        .welcome-decoration { display: none; }
 
-        .section-header {
-            margin-bottom: 20px;
-        }
-
-        .section-heading {
-            gap: 12px;
-        }
+        .section-header { margin-bottom: 18px; }
+        .section-heading { gap: 11px; }
 
         .section-heading-icon {
-            width: 41px;
-            height: 41px;
-        }
-
-        .section-heading h2 {
-            font-size: 15px;
-        }
-
-        .section-heading p {
-            font-size: 10px;
-        }
-
-        .section-date {
-            display: none;
-        }
-
-        .stats-grid {
-            gap: 14px;
-        }
-
-        .stat-card {
-            padding: 19px 16px;
-            border-radius: 16px;
-        }
-
-        .stat-icon {
-            width: 42px;
-            height: 42px;
-            border-radius: 12px;
-            font-size: 17px;
-        }
-
-        .stat-tag {
-            font-size: 8px;
-        }
-
-        .stat-label {
-            margin-top: 20px;
-            font-size: 11px;
-        }
-
-        .stat-number {
-            font-size: 27px;
-        }
-
-        .stat-footer {
-            margin-top: 12px;
-            font-size: 9px;
-        }
-
-        .panel {
-            padding: 20px;
-            border-radius: 17px;
-        }
-
-        .panel-heading {
-            gap: 12px;
-            margin-bottom: 22px;
-        }
-
-        .panel-heading-icon {
-            width: 41px;
-            height: 41px;
-        }
-
-        .quick-actions {
-            gap: 12px;
-        }
-
-        .quick-action {
-            min-height: 132px;
-            padding: 15px;
-        }
-
-        .quick-action strong {
-            font-size: 11px;
-        }
-
-        .mini-stats {
-            gap: 11px;
-        }
-
-        .mini-stat {
-            padding: 14px;
-        }
-
-        .mini-stat strong {
-            font-size: 22px;
-        }
-
-        .information-banner {
-            gap: 13px;
-            padding: 19px;
-        }
-
-        .information-icon {
             width: 40px;
             height: 40px;
         }
 
-        .information-banner p {
-            font-size: 11px;
+        .section-heading h2 { font-size: 14px; }
+        .section-heading p { font-size: 10px; }
+        .section-date { display: none; }
+
+        .stats-grid { gap: 12px; }
+
+        .stat-card {
+            padding: 18px 15px;
+            border-radius: 15px;
         }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 11px;
+            font-size: 16px;
+        }
+
+        .stat-tag {
+            padding: 6px 8px;
+            font-size: 8px;
+        }
+
+        .stat-label {
+            margin-top: 18px;
+            font-size: 10px;
+        }
+
+        .stat-number { font-size: 25px; }
+        .stat-footer { margin-top: 11px; font-size: 9px; }
+
+        .panel {
+            padding: 18px;
+            border-radius: 16px;
+        }
+
+        .panel-heading {
+            gap: 11px;
+            margin-bottom: 19px;
+        }
+
+        .panel-heading-icon {
+            width: 39px;
+            height: 39px;
+        }
+
+        .quick-actions { gap: 11px; }
+
+        .quick-action {
+            min-height: 128px;
+            padding: 14px;
+        }
+
+        .quick-action strong { font-size: 11px; }
+
+        .mini-stats { gap: 10px; }
+        .mini-stat { padding: 13px; }
+        .mini-stat strong { font-size: 21px; }
 
         .alert-item {
             align-items: flex-start;
             flex-direction: column;
-            gap: 10px;
-            padding: 16px;
+            gap: 9px;
+            padding: 15px;
         }
 
-        .alert-date {
-            text-align: left;
-        }
+        .alert-date { text-align: left; }
+
+        .sales-chart { gap: 3px; height: 135px; }
+        .sales-month-label { font-size: 7px; }
+        .sales-chart-panel { padding: 14px 10px; }
+        .sales-chart-heading strong { font-size: 11px; }
+        .sales-total-value { font-size: 15px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .stat-card,
-        .quick-action,
-        .donut-chart,
-        .notification-card {
-            transition: none;
-            animation: none;
+        .dashboard *,
+        .dashboard *::before,
+        .dashboard *::after {
+            animation: none !important;
+            transition: none !important;
+            scroll-behavior: auto !important;
         }
     }
 </style>
@@ -1166,6 +1250,27 @@
         return $tanggal
             ? \Carbon\Carbon::parse($tanggal)->locale('id')->translatedFormat('d M Y')
             : '-';
+    };
+
+    $nilaiMaksimumGrafik = max(
+        (float) ($penjualanBulanan->max('total') ?? 0),
+        1
+    );
+
+    $formatRupiahGrafik = function ($nilai) {
+        if ($nilai >= 1000000000) {
+            return 'Rp ' . number_format($nilai / 1000000000, 1, ',', '.') . ' M';
+        }
+
+        if ($nilai >= 1000000) {
+            return 'Rp ' . number_format($nilai / 1000000, 1, ',', '.') . ' jt';
+        }
+
+        if ($nilai >= 1000) {
+            return 'Rp ' . number_format($nilai / 1000, 0, ',', '.') . ' rb';
+        }
+
+        return 'Rp ' . number_format($nilai, 0, ',', '.');
     };
 @endphp
 
@@ -1370,7 +1475,7 @@
                     @forelse($pesananTerlambat as $pesanan)
                         <div class="alert-item">
                             <div class="alert-main">
-                                <strong>{{ $pesanan->user->nama ?? 'Pelanggan' }}</strong>
+                                <strong>{{ $pesanan->nama ?? 'Pelanggan' }}</strong>
                                 <span>
                                     {{ $pesanan->jenis_pakaian }}
                                     · #{{ $pesanan->id_pesanan }}
@@ -1407,7 +1512,7 @@
                     @forelse($pesananMendekatiTenggat as $pesanan)
                         <div class="alert-item">
                             <div class="alert-main">
-                                <strong>{{ $pesanan->user->nama ?? 'Pelanggan' }}</strong>
+                                <strong>{{ $pesanan->nama ?? 'Pelanggan' }}</strong>
                                 <span>
                                     {{ $pesanan->jenis_pakaian }}
                                     · #{{ $pesanan->id_pesanan }}
@@ -1446,7 +1551,8 @@
         </div>
 
         <div class="overview-grid">
-            {{-- DIAGRAM DONAT --}}
+
+            {{-- PROGRES PESANAN DAN GRAFIK PENJUALAN --}}
             <div class="panel">
                 <div class="panel-heading">
                     <div class="panel-heading-icon">
@@ -1455,54 +1561,132 @@
 
                     <div>
                         <h3>Progres Pesanan</h3>
-                        <p>Perbandingan status seluruh pesanan JAITIN.</p>
+                        <p>Perbandingan status pesanan dan penjualan JAITIN.</p>
                     </div>
                 </div>
 
-                <div class="donut-content">
-                    <div
-                        class="donut-chart"
-                        style="
-                            --selesai-end: {{ $sudutSelesai }}%;
-                            --proses-end: {{ min(100, $sudutDiproses) }}%;
-                        "
-                        role="img"
-                        aria-label="Diagram {{ $totalSelesai }} pesanan selesai, {{ $totalDiproses }} sedang dikerjakan, dan {{ $totalBelumDikerjakan }} belum dikerjakan."
-                    >
-                        <div class="donut-center">
-                            <strong>{{ number_format($totalPesanan, 0, ',', '.') }}</strong>
-                            <span>Total Pesanan</span>
+                <div class="progress-visual-grid">
+
+                    {{-- DIAGRAM DONAT --}}
+                    <div class="donut-content">
+                        <div
+                            class="donut-chart"
+                            style="
+                                --selesai-end: {{ $sudutSelesai }}%;
+                                --proses-end: {{ min(100, $sudutDiproses) }}%;
+                            "
+                            role="img"
+                            aria-label="Diagram {{ $totalSelesai }} pesanan selesai, {{ $totalDiproses }} sedang dikerjakan, dan {{ $totalBelumDikerjakan }} belum dikerjakan."
+                        >
+                            <div class="donut-center">
+                                <strong>{{ number_format($totalPesanan, 0, ',', '.') }}</strong>
+                                <span>Total Pesanan</span>
+                            </div>
+                        </div>
+
+                        <div class="donut-legend">
+                            <div class="donut-legend-item">
+                                <span class="donut-legend-color selesai"></span>
+                                <div class="donut-legend-info">
+                                    <span>Pesanan Selesai</span>
+                                    <strong>{{ number_format($totalSelesai, 0, ',', '.') }}</strong>
+                                    <small>{{ $persentaseSelesai }}% dari total</small>
+                                </div>
+                            </div>
+
+                            <div class="donut-legend-item">
+                                <span class="donut-legend-color proses"></span>
+                                <div class="donut-legend-info">
+                                    <span>Sedang Dikerjakan</span>
+                                    <strong>{{ number_format($totalDiproses, 0, ',', '.') }}</strong>
+                                    <small>{{ $persentaseDiproses }}% dari total</small>
+                                </div>
+                            </div>
+
+                            <div class="donut-legend-item">
+                                <span class="donut-legend-color belum"></span>
+                                <div class="donut-legend-info">
+                                    <span>Belum Dikerjakan</span>
+                                    <strong>{{ number_format($totalBelumDikerjakan, 0, ',', '.') }}</strong>
+                                    <small>{{ $persentaseBelumDikerjakan }}% dari total</small>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="donut-legend">
-                        <div class="donut-legend-item">
-                            <span class="donut-legend-color selesai"></span>
-                            <div class="donut-legend-info">
-                                <span>Pesanan Selesai</span>
-                                <strong>{{ number_format($totalSelesai, 0, ',', '.') }}</strong>
-                                <small>{{ $persentaseSelesai }}% dari total pesanan</small>
+                    {{-- GRAFIK PENJUALAN BULANAN --}}
+                    <div class="sales-chart-panel">
+                        <div class="sales-chart-header">
+                            <div class="sales-chart-heading">
+                                <strong>Penjualan Bulanan</strong>
+                                <span>Ringkasan nilai pesanan</span>
                             </div>
+
+                            <form
+                                action="{{ url('/admin/dashboard') }}"
+                                method="GET"
+                                class="sales-year-form"
+                            >
+                                <select
+                                    name="tahun"
+                                    class="sales-year-select"
+                                    aria-label="Pilih tahun grafik penjualan"
+                                    onchange="this.form.submit()"
+                                >
+                                    @foreach($daftarTahun as $tahun)
+                                        <option
+                                            value="{{ $tahun }}"
+                                            {{ (int) $tahunGrafik === (int) $tahun ? 'selected' : '' }}
+                                        >
+                                            {{ $tahun }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </form>
                         </div>
 
-                        <div class="donut-legend-item">
-                            <span class="donut-legend-color proses"></span>
-                            <div class="donut-legend-info">
-                                <span>Sedang Dikerjakan</span>
-                                <strong>{{ number_format($totalDiproses, 0, ',', '.') }}</strong>
-                                <small>{{ $persentaseDiproses }}% dari total pesanan</small>
-                            </div>
+                        <div class="sales-total-label">
+                            Total nilai pesanan tahun {{ $tahunGrafik }}
                         </div>
 
-                        <div class="donut-legend-item">
-                            <span class="donut-legend-color belum"></span>
-                            <div class="donut-legend-info">
-                                <span>Belum Dikerjakan</span>
-                                <strong>{{ number_format($totalBelumDikerjakan, 0, ',', '.') }}</strong>
-                                <small>{{ $persentaseBelumDikerjakan }}% dari total pesanan</small>
+                        <strong class="sales-total-value">
+                            {{ $formatRupiahGrafik($totalPenjualanTahun) }}
+                        </strong>
+
+                        @if($totalPenjualanTahun > 0)
+                            <div class="sales-chart">
+                                @foreach($penjualanBulanan as $bulan)
+                                    @php
+                                        $tinggiBar = $bulan->total > 0
+                                            ? max(5, ($bulan->total / $nilaiMaksimumGrafik) * 100)
+                                            : 2;
+                                    @endphp
+
+                                    <div class="sales-bar-column">
+                                        <div
+                                            class="sales-bar-value"
+                                            style="height: {{ $tinggiBar }}%;"
+                                            title="{{ $bulan->bulan }}: Rp {{ number_format($bulan->total, 0, ',', '.') }}"
+                                        ></div>
+
+                                        <span class="sales-month-label">
+                                            {{ $bulan->bulan }}
+                                        </span>
+                                    </div>
+                                @endforeach
                             </div>
-                        </div>
+                        @else
+                            <div class="sales-empty">
+                                Belum ada data penjualan pada tahun {{ $tahunGrafik }}.
+                            </div>
+                        @endif
+
+                        <p class="sales-chart-note">
+                            <i class="fa-solid fa-circle-info"></i>
+                            Berdasarkan tanggal pemesanan.
+                        </p>
                     </div>
+
                 </div>
 
                 <div class="progress-divider"></div>
@@ -1611,7 +1795,7 @@
                             <tr>
                                 <td>
                                     <div class="customer-cell">
-                                        <strong>{{ $pesanan->user->nama ?? 'Pelanggan' }}</strong>
+                                        <strong>{{ $pesanan->nama ?? 'Pelanggan' }}</strong>
                                         <small>Pesanan #{{ $pesanan->id_pesanan }}</small>
                                     </div>
                                 </td>
@@ -1643,23 +1827,6 @@
                     <i class="fa-solid fa-arrow-right"></i>
                 </a>
             </div>
-        </div>
-    </section>
-
-    {{-- INFORMASI DASHBOARD --}}
-    <section class="information-banner">
-        <div class="information-icon">
-            <i class="fa-solid fa-lightbulb"></i>
-        </div>
-
-        <div>
-            <h3>Tips Pengelolaan JAITIN</h3>
-            <p>
-                Periksa data pesanan secara berkala, pastikan ukuran pelanggan
-                tercatat dengan benar, perhatikan estimasi penyelesaian, dan
-                pastikan setiap status pesanan diperbarui agar seluruh aktivitas
-                JAITIN dapat dipantau dengan lebih mudah.
-            </p>
         </div>
     </section>
 

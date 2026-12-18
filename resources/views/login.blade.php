@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -103,40 +104,29 @@
         }
 
         .brand-header {
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: 13px;
+            justify-content: center;
+            width: 160px;
+            min-height: 90px;
+            padding: 10px 18px;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(73, 51, 47, 0.10);
+            position: relative;
+            z-index: 1;
         }
 
-        .brand-symbol {
-            width: 48px;
-            height: 48px;
-            display: grid;
-            place-items: center;
-            border-radius: 15px;
-            color: var(--pink-dark);
-            background: white;
-            box-shadow: 0 5px 20px rgba(83, 46, 49, .10);
+        .brand-logo {
+            display: block;
+            width: 100%;
+            max-width: 180px;
+            height: 70px;
+            object-fit: contain;
+            object-position: center;
         }
 
-        .brand-symbol .material-symbols-rounded {
-            font-size: 29px;
-        }
-
-        .brand-name {
-            font-family: 'Playfair Display', serif;
-            font-size: 29px;
-            font-weight: 700;
-            letter-spacing: -.8px;
-        }
-
-        .brand-tagline {
-            margin-top: 2px;
-            font-size: 11px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            opacity: .85;
-        }
+        /* PANEL KONTEN */
 
         .brand-content {
             max-width: 540px;
@@ -516,42 +506,21 @@
             font-size: 15px;
         }
 
-   .brand-header {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 160px;
-    min-height: 90px;
-    padding: 10px 18px;
-    background: #ffffff;
-    border-radius: 16px;
-    box-shadow: 0 8px 24px rgba(73, 51, 47, 0.10);
-    position: relative;
-    z-index: 1;
-}
+        /* LOGO TAMPILAN HP */
 
-.brand-logo {
-    display: block;
-    width: 100%;
-    max-width: 180px;
-    height: 70px;
-    object-fit: contain;
-    object-position: center;
-}
+        .mobile-brand .brand-logo {
+            width: 160px;
+            height: 60px;
+            object-fit: contain;
+        }
 
-/* Logo pada tampilan HP */
-.mobile-brand .brand-logo {
-    width: 160px;
-    height: 60px;
-}
-
-@media (max-width: 720px) {
-    .mobile-brand {
-        display: flex;
-        align-items: center;
-        margin-bottom: 46px;
-    }
-}
+        @media (max-width: 720px) {
+            .mobile-brand {
+                display: flex;
+                align-items: center;
+                margin-bottom: 46px;
+            }
+        }
 
         /* RESPONSIVE */
 
@@ -657,12 +626,12 @@
     <aside class="brand-panel">
 
         <a href="{{ url('/') }}" class="brand-header">
-    <img
-        src="{{ asset('storage/logo2.png') }}"
-        alt="Logo JAITIN"
-        class="brand-logo"
-    >
-</a>
+            <img
+                src="{{ asset('images/logo-jaitin.png') }}"
+                alt="Logo JAITIN"
+                class="brand-logo"
+            >
+        </a>
 
         <div class="brand-content">
 
@@ -720,12 +689,12 @@
 
             <!-- Branding khusus tampilan HP -->
             <a href="{{ url('/') }}" class="mobile-brand">
-    <img
-        src="{{ asset('storage/logo2.png') }}"
-        alt="Logo JAITIN"
-        class="brand-logo"
-    >
-</a>
+                <img
+                    src="{{ asset('images/logo-jaitin.png') }}"
+                    alt="Logo JAITIN"
+                    class="brand-logo"
+                >
+            </a>
 
             <div class="welcome-label">
                 <span class="material-symbols-rounded">waving_hand</span>
@@ -833,7 +802,6 @@
                         <span>Ingat saya</span>
                     </label>
 
-                    {{-- Ganti # dengan route reset password jika tersedia --}}
                     <a href="#" class="forgot-link">
                         Lupa password?
                     </a>
@@ -841,12 +809,11 @@
                 </div>
 
                 <button type="submit" class="btn btn-primary">
-    <span>Masuk ke JAITIN</span>
-    <span class="material-symbols-rounded">arrow_forward</span>
-</button>
-</form>
+                    <span>Masuk ke JAITIN</span>
+                    <span class="material-symbols-rounded">arrow_forward</span>
+                </button>
+            </form>
 
-</a>
             <div class="divider">
                 <span>atau masuk dengan</span>
             </div>
@@ -873,7 +840,6 @@
 
             <p class="register-text">
                 Belum memiliki akun?
-                {{-- Ganti # dengan route register jika tersedia --}}
                 <a href="{{ route('register') }}" class="register-link">Daftar sekarang</a>
             </p>
 
@@ -907,11 +873,10 @@
         togglePassword.setAttribute('aria-pressed', String(isHidden));
     });
 
-   // Arahkan pengguna ke route Google OAuth Laravel
-document.getElementById('googleLogin').addEventListener('click', function () {
-    window.location.href = "{{ route('google.redirect') }}";
-});
-
+    // Arahkan pengguna ke route Google OAuth Laravel
+    document.getElementById('googleLogin').addEventListener('click', function () {
+        window.location.href = "{{ route('google.redirect') }}";
+    });
 </script>
 
 </body>

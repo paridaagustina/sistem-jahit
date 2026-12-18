@@ -1,3 +1,4 @@
+
 @extends('layouts.admin')
 
 @section('title', 'Referensi Model - JAITIN')
@@ -6,22 +7,24 @@
 
 @section('styles')
 <style>
-    /* ===== REFERENSI MODEL JAITIN ===== */
     .reference-page {
-        --ref-primary: #ad7b82;
-        --ref-primary-dark: #91646b;
-        --ref-primary-light: #f5e7e8;
-        --ref-cream: #fffaf7;
-        --ref-border: #ecddd6;
+        --ref-primary: #b8898d;
+        --ref-primary-dark: #96696e;
+        --ref-primary-deep: #80575d;
+        --ref-primary-light: #f5e5e3;
+        --ref-cream: #fffaf5;
+        --ref-border: #eadbd2;
         --ref-text: #493936;
-        --ref-muted: #927e78;
+        --ref-muted: #927f7b;
         --ref-shadow: 0 8px 26px rgba(103, 75, 66, .055);
 
         display: flex;
         flex-direction: column;
-        gap: 26px;
+        gap: 28px;
         min-width: 0;
+        padding-bottom: 12px;
         color: var(--ref-text);
+        animation: refPageEnter .55s ease both;
     }
 
     .reference-page *,
@@ -36,20 +39,82 @@
         margin-top: 0;
     }
 
-    /* ===== PAGE INTRO ===== */
+    /* =========================
+       ANIMATION
+    ========================= */
+    @keyframes refPageEnter {
+        from {
+            opacity: 0;
+            transform: translateY(12px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes refBannerEnter {
+        from {
+            opacity: 0;
+            transform: translateY(16px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes refIconFloat {
+        0%, 100% {
+            transform: rotate(-5deg) translateY(0);
+        }
+        50% {
+            transform: rotate(-2deg) translateY(-5px);
+        }
+    }
+
+    @keyframes refCircleFloat {
+        0%, 100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-12px);
+        }
+    }
+
+    @keyframes refCardEnter {
+        from {
+            opacity: 0;
+            transform: translateY(18px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* =========================
+       BANNER
+    ========================= */
     .reference-intro {
         position: relative;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 22px;
-        padding: 28px 30px;
+        gap: 24px;
+        padding: 30px 32px;
         overflow: hidden;
-        border: 1px solid rgba(255,255,255,.4);
+        border: 1px solid rgba(255,255,255,.35);
         border-radius: 22px;
-        background: linear-gradient(120deg, #95666f 0%, #b78389 56%, #d5a69a 100%);
-        color: #fffaf6;
+        background: linear-gradient(
+            115deg,
+            #a9747b 0%,
+            #b8898d 52%,
+            #d6a9a4 100%
+        );
+        color: #fffaf5;
         box-shadow: 0 12px 30px rgba(145, 100, 107, .13);
+        animation: refBannerEnter .65s ease both;
     }
 
     .reference-intro::before,
@@ -57,64 +122,68 @@
         position: absolute;
         content: "";
         pointer-events: none;
-        border: 1px solid rgba(255,255,255,.14);
+        border: 1px solid rgba(255,255,255,.15);
         border-radius: 50%;
     }
 
     .reference-intro::before {
-        width: 230px;
-        height: 230px;
-        top: -135px;
-        right: 90px;
+        width: 240px;
+        height: 240px;
+        top: -145px;
+        right: 100px;
         box-shadow:
             0 0 0 22px rgba(255,255,255,.035),
             0 0 0 48px rgba(255,255,255,.025);
+        animation: refCircleFloat 7s ease-in-out infinite;
     }
 
     .reference-intro::after {
-        width: 170px;
-        height: 170px;
+        width: 175px;
+        height: 175px;
         right: -60px;
-        bottom: -115px;
+        bottom: -120px;
         background: rgba(255,255,255,.07);
+        animation: refCircleFloat 8s ease-in-out infinite reverse;
     }
 
     .reference-intro-content {
         position: relative;
         z-index: 1;
-        max-width: 700px;
+        max-width: 720px;
     }
 
     .reference-eyebrow {
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        margin-bottom: 13px;
-        padding: 7px 11px;
+        margin-bottom: 14px;
+        padding: 7px 12px;
         border: 1px solid rgba(255,255,255,.25);
         border-radius: 30px;
         background: rgba(255,255,255,.12);
-        color: #fffaf6;
+        color: #fffaf5;
         font-size: 10px;
-        font-weight: 700;
+        font-weight: 800;
         letter-spacing: 1.1px;
     }
 
     .reference-intro h2 {
         margin-bottom: 9px;
-        color: #fffaf6;
-        font-family: 'Playfair Display', Georgia, serif;
-        font-size: clamp(23px, 2.5vw, 31px);
-        line-height: 1.35;
-        font-weight: 700;
+        color: #fffaf5;
+        font-family: inherit;
+        font-size: clamp(1.45rem, 3vw, 2rem);
+        font-weight: 900;
+        letter-spacing: -.04em;
+        line-height: 1.3;
     }
 
     .reference-intro p {
         max-width: 610px;
         margin-bottom: 0;
-        color: rgba(255,250,246,.9);
-        font-size: 13px;
-        line-height: 1.85;
+        color: rgba(255,250,245,.91);
+        font-family: inherit;
+        font-size: .87rem;
+        line-height: 1.8;
     }
 
     .reference-intro-icon {
@@ -130,34 +199,38 @@
         border: 1px solid rgba(255,255,255,.3);
         border-radius: 25px;
         background: rgba(255,255,255,.13);
-        color: #fffaf6;
-        font-size: 37px;
-        transform: rotate(-5deg);
+        color: #fffaf5;
+        font-size: 36px;
+        animation: refIconFloat 4s ease-in-out infinite;
     }
 
-    /* ===== SHARED CARD ===== */
+    /* =========================
+       SHARED CARD
+    ========================= */
     .reference-card {
         min-width: 0;
-        padding: 26px;
+        padding: 28px;
         border: 1px solid var(--ref-border);
         border-radius: 20px;
         background: #fffdfb;
         box-shadow: var(--ref-shadow);
+        animation: refCardEnter .65s ease both;
+        animation-delay: .1s;
     }
 
     .reference-card-header {
         display: flex;
         align-items: flex-start;
-        gap: 13px;
-        margin-bottom: 24px;
+        gap: 14px;
+        margin-bottom: 25px;
     }
 
     .reference-card-icon {
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 46px;
-        height: 46px;
+        width: 47px;
+        height: 47px;
         flex-shrink: 0;
         border: 1px solid #eedcdd;
         border-radius: 14px;
@@ -170,7 +243,7 @@
         margin-bottom: 5px;
         color: var(--ref-text);
         font-size: 17px;
-        font-weight: 750;
+        font-weight: 800;
         line-height: 1.45;
     }
 
@@ -183,19 +256,21 @@
 
     .reference-divider {
         height: 1px;
-        margin: 0 0 24px;
+        margin: 0 0 25px;
         background: #f0e6e0;
     }
 
-    /* ===== FLASH MESSAGES ===== */
+    /* =========================
+       FLASH MESSAGE
+    ========================= */
     .form-message {
         display: flex;
         align-items: flex-start;
-        gap: 10px;
-        margin-bottom: 18px;
-        padding: 14px 16px;
+        gap: 11px;
+        margin-bottom: 20px;
+        padding: 15px 17px;
         border: 1px solid;
-        border-radius: 12px;
+        border-radius: 13px;
         font-size: 13px;
         line-height: 1.7;
     }
@@ -222,17 +297,19 @@
         padding-left: 19px;
     }
 
-    /* ===== FORM ===== */
+    /* =========================
+       FORM
+    ========================= */
     .upload-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 21px 20px;
+        gap: 23px 22px;
     }
 
     .upload-group {
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        gap: 9px;
         min-width: 0;
     }
 
@@ -243,7 +320,7 @@
     .upload-group label {
         color: #604b46;
         font-size: 12px;
-        font-weight: 700;
+        font-weight: 800;
     }
 
     .required-mark {
@@ -256,6 +333,7 @@
         display: block;
         width: 100%;
         min-width: 0;
+        min-height: 44px;
         padding: 12px 14px;
         border: 1px solid #e8d9d2;
         border-radius: 11px;
@@ -284,11 +362,11 @@
     .upload-group textarea:focus {
         border-color: var(--ref-primary);
         background: #fffdfd;
-        box-shadow: 0 0 0 4px rgba(173,123,130,.12);
+        box-shadow: 0 0 0 4px rgba(184,137,141,.12);
     }
 
     .upload-group textarea {
-        min-height: 115px;
+        min-height: 120px;
         resize: vertical;
     }
 
@@ -298,36 +376,39 @@
         line-height: 1.6;
     }
 
-    /* ===== FILE UPLOAD ===== */
+    /* =========================
+       FILE UPLOAD
+    ========================= */
     .file-upload-box {
         position: relative;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 8px;
-        min-height: 150px;
-        padding: 18px;
+        gap: 9px;
+        min-height: 160px;
+        padding: 19px;
         overflow: hidden;
         border: 1px dashed #d8b9b8;
-        border-radius: 13px;
+        border-radius: 14px;
         background: #fff9f7;
         text-align: center;
-        transition: border-color .2s, background .2s;
+        transition: border-color .25s, background .25s, box-shadow .25s;
     }
 
     .file-upload-box:hover,
     .file-upload-box.is-dragging {
         border-color: var(--ref-primary);
         background: #fff0f0;
+        box-shadow: 0 5px 16px rgba(184,137,141,.08);
     }
 
     .file-upload-box > i {
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 42px;
-        height: 42px;
+        width: 43px;
+        height: 43px;
         border-radius: 13px;
         background: #f4e3e5;
         color: var(--ref-primary-dark);
@@ -337,7 +418,7 @@
     .file-upload-title {
         color: #604b46;
         font-size: 12px;
-        font-weight: 700;
+        font-weight: 800;
     }
 
     .file-upload-caption {
@@ -357,11 +438,12 @@
     .file-preview {
         display: none;
         width: 100%;
-        margin-top: 8px;
+        margin-top: 9px;
     }
 
     .file-preview.is-visible {
         display: block;
+        animation: refCardEnter .3s ease both;
     }
 
     .file-preview img {
@@ -382,13 +464,15 @@
         font-size: 11px;
     }
 
-    /* ===== BUTTONS ===== */
+    /* =========================
+       BUTTON
+    ========================= */
     .reference-actions {
         display: flex;
         justify-content: flex-end;
         gap: 12px;
-        margin-top: 24px;
-        padding-top: 22px;
+        margin-top: 26px;
+        padding-top: 23px;
         border-top: 1px solid #f0e6e0;
     }
 
@@ -398,49 +482,62 @@
         align-items: center;
         justify-content: center;
         gap: 9px;
-        min-height: 43px;
-        padding: 12px 18px;
+        min-height: 44px;
+        padding: 12px 19px;
         border: 1px solid transparent;
         border-radius: 11px;
         background: linear-gradient(135deg, #b8898d, #a7737a);
         color: #fff;
         font-family: inherit;
         font-size: 12px;
-        font-weight: 700;
+        font-weight: 800;
         text-align: center;
         text-decoration: none;
         cursor: pointer;
-        transition: transform .2s, box-shadow .2s, background .2s;
+        transition: transform .22s ease, box-shadow .22s ease, background .22s ease;
     }
 
     .upload-button:hover,
     .category-button:hover {
-        transform: translateY(-2px);
+        transform: translateY(-3px);
         background: linear-gradient(135deg, #a8757c, #91636b);
         color: #fff;
-        box-shadow: 0 7px 17px rgba(145,100,107,.2);
+        box-shadow: 0 8px 19px rgba(145,100,107,.2);
+    }
+
+    .upload-button:active,
+    .category-button:active {
+        transform: translateY(-1px);
     }
 
     .upload-button:focus-visible,
     .category-button:focus-visible {
-        outline: 3px solid rgba(173,123,130,.3);
+        outline: 3px solid rgba(184,137,141,.3);
         outline-offset: 3px;
     }
 
-    /* ===== CATEGORY SECTION ===== */
+    /* =========================
+       CATEGORY
+    ========================= */
+    .category-section {
+        animation: refCardEnter .7s ease both;
+        animation-delay: .2s;
+    }
+
     .category-section-heading {
         display: flex;
         align-items: flex-end;
         justify-content: space-between;
         gap: 15px;
-        margin-bottom: 17px;
+        margin-bottom: 19px;
     }
 
     .category-section-heading h2 {
-        margin-bottom: 5px;
+        margin-bottom: 6px;
         color: var(--ref-text);
-        font-size: 18px;
-        font-weight: 750;
+        font-size: 19px;
+        font-weight: 900;
+        letter-spacing: -.025em;
     }
 
     .category-section-heading p {
@@ -453,7 +550,7 @@
     .category-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 18px;
+        gap: 19px;
     }
 
     .category-card {
@@ -461,32 +558,49 @@
         display: flex;
         flex-direction: column;
         min-width: 0;
-        padding: 23px;
+        padding: 24px;
         overflow: hidden;
         border: 1px solid var(--ref-border);
         border-radius: 19px;
         background: #fffdfb;
         box-shadow: 0 5px 18px rgba(103,75,66,.035);
-        transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+        transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+    }
+
+    .category-card:nth-child(1) {
+        animation: refCardEnter .65s ease .25s both;
+    }
+
+    .category-card:nth-child(2) {
+        animation: refCardEnter .65s ease .35s both;
+    }
+
+    .category-card:nth-child(3) {
+        animation: refCardEnter .65s ease .45s both;
     }
 
     .category-card::after {
         position: absolute;
         right: -34px;
         bottom: -45px;
-        width: 115px;
-        height: 115px;
+        width: 120px;
+        height: 120px;
         border-radius: 50%;
         background: var(--category-soft);
         content: "";
         opacity: .65;
         pointer-events: none;
+        transition: transform .3s ease;
     }
 
     .category-card:hover {
-        transform: translateY(-4px);
+        transform: translateY(-5px);
         border-color: #d9b9b6;
-        box-shadow: 0 13px 28px rgba(103,75,66,.09);
+        box-shadow: 0 14px 29px rgba(103,75,66,.09);
+    }
+
+    .category-card:hover::after {
+        transform: scale(1.2);
     }
 
     .category-card-top {
@@ -494,60 +608,66 @@
         align-items: flex-start;
         justify-content: space-between;
         gap: 10px;
-        margin-bottom: 18px;
+        margin-bottom: 19px;
     }
 
     .category-icon {
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 54px;
-        height: 54px;
+        width: 55px;
+        height: 55px;
         flex-shrink: 0;
         border-radius: 16px;
         background: var(--category-soft);
         color: var(--category-color);
         font-size: 22px;
+        transition: transform .25s ease;
+    }
+
+    .category-card:hover .category-icon {
+        transform: rotate(-7deg) scale(1.06);
     }
 
     .category-number {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        min-width: 31px;
-        height: 27px;
+        min-width: 32px;
+        height: 28px;
         padding: 0 8px;
         border: 1px solid var(--category-soft);
         border-radius: 8px;
         background: var(--category-soft);
         color: var(--category-color);
         font-size: 10px;
-        font-weight: 800;
+        font-weight: 900;
     }
 
     .category-card h3 {
         position: relative;
         z-index: 1;
-        margin-bottom: 9px;
+        margin-bottom: 10px;
         color: var(--ref-text);
         font-size: 16px;
-        font-weight: 750;
+        font-weight: 850;
     }
 
     .category-card p {
         position: relative;
         z-index: 1;
         flex: 1;
-        margin-bottom: 22px;
+        margin-bottom: 23px;
         color: var(--ref-muted);
         font-size: 12px;
-        line-height: 1.8;
+        line-height: 1.85;
     }
 
     .category-card .category-button {
         position: relative;
         z-index: 1;
         width: 100%;
+        min-height: 43px;
     }
 
     .category-kebaya {
@@ -565,28 +685,38 @@
         --category-soft: #eee9f7;
     }
 
-    /* ===== BOTTOM NOTE ===== */
+    /* =========================
+       INFORMATION NOTE
+    ========================= */
     .reference-note {
         display: flex;
         align-items: flex-start;
-        gap: 12px;
+        gap: 13px;
         margin: 0;
-        padding: 17px 19px;
+        padding: 18px 20px;
         border: 1px solid #eaded3;
-        border-radius: 14px;
+        border-radius: 15px;
         background: #fbf4ee;
         color: #806e69;
         font-size: 12px;
-        line-height: 1.8;
+        line-height: 1.85;
+        animation: refCardEnter .7s ease .5s both;
     }
 
     .reference-note i {
         margin-top: 3px;
         color: var(--ref-primary-dark);
-        font-size: 16px;
+        font-size: 17px;
     }
 
-    /* ===== RESPONSIVE ===== */
+    .reference-note strong {
+        color: #6f5752;
+        font-weight: 850;
+    }
+
+    /* =========================
+       RESPONSIVE
+    ========================= */
     @media (max-width: 1100px) {
         .category-grid {
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -595,40 +725,39 @@
 
     @media (max-width: 768px) {
         .reference-page {
-            gap: 20px;
+            gap: 22px;
         }
 
         .reference-intro {
-            padding: 23px;
-            border-radius: 18px;
+            padding: 24px;
+            border-radius: 19px;
         }
 
         .reference-intro-icon {
-            width: 70px;
-            height: 70px;
+            width: 72px;
+            height: 72px;
             margin-right: 0;
             border-radius: 20px;
             font-size: 29px;
         }
 
         .reference-card {
-            padding: 21px;
-            border-radius: 17px;
+            padding: 22px;
+            border-radius: 18px;
         }
 
         .category-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 13px;
+            gap: 14px;
         }
 
         .category-card {
-            padding: 18px;
+            padding: 19px;
         }
     }
 
     @media (max-width: 560px) {
         .reference-intro {
-            padding: 21px 19px;
+            padding: 22px 19px;
         }
 
         .reference-intro-icon {
@@ -636,25 +765,25 @@
         }
 
         .reference-intro h2 {
-            font-size: 24px;
+            font-size: 1.5rem;
         }
 
         .reference-intro p {
-            font-size: 12px;
+            font-size: .8rem;
         }
 
         .reference-card {
-            padding: 17px;
+            padding: 18px;
         }
 
         .reference-card-header {
-            gap: 10px;
-            margin-bottom: 19px;
+            gap: 11px;
+            margin-bottom: 20px;
         }
 
         .reference-card-icon {
-            width: 41px;
-            height: 41px;
+            width: 42px;
+            height: 42px;
             border-radius: 12px;
         }
 
@@ -676,26 +805,25 @@
         }
 
         .category-card {
-            padding: 20px;
+            padding: 21px;
         }
 
         .category-section-heading h2 {
-            font-size: 16px;
+            font-size: 17px;
         }
 
         .reference-note {
-            padding: 15px;
+            padding: 16px;
         }
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .category-card,
-        .upload-button,
-        .category-button,
-        .upload-group input,
-        .upload-group select,
-        .upload-group textarea {
-            transition: none;
+        .reference-page *,
+        .reference-page *::before,
+        .reference-page *::after {
+            animation: none !important;
+            transition: none !important;
+            scroll-behavior: auto !important;
         }
     }
 </style>
@@ -880,7 +1008,7 @@
     </section>
 
     {{-- KATEGORI REFERENSI --}}
-    <section>
+    <section class="category-section">
         <div class="category-section-heading">
             <div>
                 <h2>Kategori Referensi</h2>
@@ -1066,6 +1194,8 @@ document.addEventListener('DOMContentLoaded', function () {
             alert('Format foto harus JPG, JPEG, PNG, atau WEBP.');
             this.value = '';
             previewBox.classList.remove('is-visible');
+            previewImage.removeAttribute('src');
+            previewName.textContent = '';
             return;
         }
 
@@ -1073,6 +1203,8 @@ document.addEventListener('DOMContentLoaded', function () {
             alert('Ukuran foto maksimal 2 MB.');
             this.value = '';
             previewBox.classList.remove('is-visible');
+            previewImage.removeAttribute('src');
+            previewName.textContent = '';
             return;
         }
 
@@ -1082,8 +1214,7 @@ document.addEventListener('DOMContentLoaded', function () {
         previewBox.classList.add('is-visible');
     });
 
-    /* Efek visual saat file diseret ke area unggah.
-       Pengunggahan tetap melalui input file standar. */
+    /* Efek visual saat file diseret ke area unggah */
     ['dragenter', 'dragover'].forEach(function (eventName) {
         uploadBox.addEventListener(eventName, function (event) {
             event.preventDefault();

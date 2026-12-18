@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -101,19 +102,19 @@
             z-index: 1;
         }
 
-           .brand-header {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 160px;
-    min-height: 90px;
-    padding: 10px 18px;
-    background: #ffffff;
-    border-radius: 16px;
-    box-shadow: 0 8px 24px rgba(73, 51, 47, 0.10);
-    position: relative;
-    z-index: 1;
-}
+        .brand-header {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 160px;
+            min-height: 90px;
+            padding: 10px 18px;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(73, 51, 47, 0.10);
+            position: relative;
+            z-index: 1;
+        }
 
         .brand-logo {
             display: block;
@@ -491,8 +492,8 @@
                 padding: 7px 14px;
                 margin-bottom: 34px;
                 border-radius: 13px;
-                background: transparent;
-                
+                background: #ffffff;
+                box-shadow: 0 8px 24px rgba(73, 51, 47, 0.08);
             }
 
             .mobile-brand .brand-logo {
@@ -545,7 +546,7 @@
 
         <a href="{{ url('/') }}" class="brand-header">
             <img
-                src="{{ asset('storage/logo2.png') }}"
+                src="{{ asset('images/logo-jaitin.png') }}"
                 alt="Logo JAITIN"
                 class="brand-logo"
             >
@@ -610,7 +611,7 @@
             <!-- LOGO MOBILE -->
             <a href="{{ url('/') }}" class="mobile-brand">
                 <img
-                    src="{{ asset('storage/logo2.png') }}"
+                    src="{{ asset('images/logo-jaitin.png') }}"
                     alt="Logo JAITIN"
                     class="brand-logo"
                 >

@@ -1,270 +1,852 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>
-        @if ($kategori === 'kebaya')
-            Katalog Kebaya
-        @elseif ($kategori === 'dress')
-            Katalog Dress
-        @else
-            Perbaikan Pakaian
-        @endif
-        - Jaitin
-    </title>
+@extends('layouts.admin')
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
+@section('title')
+    @if ($kategori === 'kebaya')
+        Katalog Kebaya - JAITIN
+    @elseif ($kategori === 'dress')
+        Katalog Dress - JAITIN
+    @else
+        Perbaikan Pakaian - JAITIN
+    @endif
+@endsection
+
+@section('page-title')
+    @if ($kategori === 'kebaya')
+        Katalog Kebaya
+    @elseif ($kategori === 'dress')
+        Katalog Dress
+    @else
+        Perbaikan Pakaian
+    @endif
+@endsection
+
+@section('page-description', 'Pilih jenis model untuk melihat kumpulan foto referensi JAITIN.')
+
+@section('styles')
+<style>
+    .katalog-page {
+        --pink: #b8898d;
+        --pink-dark: #96696e;
+        --pink-deep: #80575d;
+        --pink-soft: #f5e5e3;
+        --pink-light: #fbf3f1;
+        --cream: #fffaf5;
+        --ink: #493936;
+        --muted: #927f7b;
+        --border: #eadbd2;
+
+        width: 100%;
+        padding-bottom: 30px;
+        color: var(--ink);
+        font-family: inherit;
+    }
+
+    .katalog-page *,
+    .katalog-page *::before,
+    .katalog-page *::after {
+        box-sizing: border-box;
+    }
+
+    /* ANIMASI */
+    @keyframes katalogFadeUp {
+        from {
+            opacity: 0;
+            transform: translateY(22px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes katalogFloat {
+        0%, 100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-12px);
+        }
+    }
+
+    @keyframes katalogPulse {
+        0%, 100% {
+            box-shadow: 0 0 0 0 rgba(255,255,255,.12);
+        }
+        50% {
+            box-shadow: 0 0 0 12px rgba(255,255,255,0);
+        }
+    }
+
+    @keyframes katalogShine {
+        from {
+            transform: translateX(-150%) skewX(-20deg);
+        }
+        to {
+            transform: translateX(250%) skewX(-20deg);
+        }
+    }
+
+    /* NAVIGASI */
+    .katalog-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        margin-bottom: 20px;
+        animation: katalogFadeUp .6s ease both;
+    }
+
+    .katalog-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        color: var(--pink-dark);
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 800;
+        transition: .25s ease;
+    }
+
+    .katalog-back:hover {
+        color: var(--pink-deep);
+        transform: translateX(-4px);
+    }
+
+    .katalog-back-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        border: 1px solid var(--border);
+        border-radius: 11px;
+        background: white;
+        font-size: 18px;
+        transition: .25s ease;
+    }
+
+    .katalog-back:hover .katalog-back-icon {
+        background: var(--pink-soft);
+        border-color: var(--pink);
+    }
+
+    .katalog-breadcrumb {
+        color: #a18e89;
+        font-size: 11px;
+    }
+
+    .katalog-breadcrumb strong {
+        color: var(--pink-dark);
+    }
+
+    /* HERO */
+    .katalog-hero {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 25px;
+        min-height: 190px;
+        overflow: hidden;
+        padding: 32px 35px;
+        margin-bottom: 25px;
+        border-radius: 22px;
+        background: linear-gradient(
+            115deg,
+            #a9747b 0%,
+            #b8898d 52%,
+            #d6a9a4 100%
+        );
+        box-shadow: 0 13px 30px rgba(150,105,110,.17);
+        animation: katalogFadeUp .7s ease both;
+    }
+
+    .katalog-hero::before,
+    .katalog-hero::after {
+        content: "";
+        position: absolute;
+        border: 1px solid rgba(255,255,255,.17);
+        border-radius: 50%;
+        pointer-events: none;
+    }
+
+    .katalog-hero::before {
+        width: 250px;
+        height: 250px;
+        top: -160px;
+        right: 120px;
+        animation: katalogFloat 7s ease-in-out infinite;
+    }
+
+    .katalog-hero::after {
+        width: 190px;
+        height: 190px;
+        right: -55px;
+        bottom: -125px;
+        background: rgba(255,255,255,.07);
+        animation: katalogFloat 8s ease-in-out infinite reverse;
+    }
+
+    .katalog-hero-content {
+        position: relative;
+        z-index: 1;
+        max-width: 680px;
+    }
+
+    .katalog-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 7px 12px;
+        margin-bottom: 13px;
+        border: 1px solid rgba(255,255,255,.25);
+        border-radius: 30px;
+        background: rgba(255,255,255,.15);
+        color: #fffaf5;
+        font-size: 10px;
+        font-weight: 850;
+        letter-spacing: 1.2px;
+    }
+
+    .katalog-hero h2 {
+        margin: 0 0 9px;
+        color: #fffaf5;
+        font-family: inherit;
+        font-size: clamp(1.45rem, 3vw, 2rem);
+        font-weight: 900;
+        letter-spacing: -.04em;
+        line-height: 1.3;
+    }
+
+    .katalog-hero p {
+        max-width: 580px;
+        margin: 0;
+        color: rgba(255,250,245,.92);
+        font-family: inherit;
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .katalog-brand {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        width: 88px;
+        height: 88px;
+        border: 1px solid rgba(255,255,255,.4);
+        border-radius: 25px;
+        background: rgba(255,255,255,.17);
+        color: #fffaf5;
+        font-size: 17px;
+        font-weight: 900;
+        letter-spacing: 1px;
+        animation: katalogPulse 4s ease-in-out infinite;
+    }
+
+    /* NOTICE */
+    .katalog-notice {
+        position: relative;
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 22px 24px;
+        margin-bottom: 30px;
+        border: 1px solid var(--border);
+        border-radius: 17px;
+        background: white;
+        box-shadow: 0 7px 22px rgba(91,61,58,.045);
+        animation: katalogFadeUp .7s ease .12s both;
+    }
+
+    .katalog-notice-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 47px;
+        height: 47px;
+        flex-shrink: 0;
+        border-radius: 14px;
+        background: var(--pink-soft);
+        color: var(--pink-dark);
+        font-size: 22px;
+    }
+
+    .katalog-notice-content h3 {
+        margin: 1px 0 7px;
+        color: var(--ink);
+        font-size: 15px;
+        font-weight: 850;
+    }
+
+    .katalog-notice-content p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.9;
+    }
+
+    /* SECTION */
+    .katalog-section-heading {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 15px;
+        margin-bottom: 19px;
+        animation: katalogFadeUp .7s ease .2s both;
+    }
+
+    .katalog-section-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0 0 7px;
+        color: var(--ink);
+        font-size: 19px;
+        font-weight: 900;
+        letter-spacing: -.4px;
+    }
+
+    .katalog-section-title::before {
+        content: "";
+        display: block;
+        width: 5px;
+        height: 24px;
+        flex-shrink: 0;
+        border-radius: 5px;
+        background: var(--pink);
+    }
+
+    .katalog-section-description {
+        margin: 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.8;
+    }
+
+    .katalog-count {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+        padding: 8px 12px;
+        border: 1px solid #ead8d5;
+        border-radius: 30px;
+        background: var(--pink-light);
+        color: var(--pink-dark);
+        font-size: 10px;
+        font-weight: 850;
+    }
+
+    /* GRID */
+    .katalog-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
+    }
+
+    .katalog-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        border-radius: 19px;
+        background: white;
+        box-shadow: 0 5px 18px rgba(91,61,58,.045);
+        transition:
+            transform .3s ease,
+            box-shadow .3s ease,
+            border-color .3s ease;
+        animation: katalogFadeUp .65s ease both;
+    }
+
+    .katalog-card:nth-child(1) {
+        animation-delay: .25s;
+    }
+
+    .katalog-card:nth-child(2) {
+        animation-delay: .36s;
+    }
+
+    .katalog-card:nth-child(3) {
+        animation-delay: .47s;
+    }
+
+    .katalog-card:hover {
+        transform: translateY(-8px);
+        border-color: #d8b7b8;
+        box-shadow: 0 17px 35px rgba(126,83,88,.13);
+    }
+
+    .katalog-card-link {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .katalog-card-link:focus-visible,
+    .katalog-action:focus-visible {
+        outline: 3px solid var(--pink);
+        outline-offset: 3px;
+    }
+
+    /* AREA IKON */
+    .katalog-placeholder {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 13px;
+        min-height: 195px;
+        overflow: hidden;
+        padding: 25px;
+        background: linear-gradient(
+            145deg,
+            #f8eaea,
+            #f2e1df 55%,
+            #ead3d1
+        );
+        color: var(--pink-dark);
+        text-align: center;
+        transition: .35s ease;
+    }
+
+    .katalog-placeholder::before,
+    .katalog-placeholder::after {
+        content: "";
+        position: absolute;
+        border: 1px solid rgba(150,105,110,.13);
+        border-radius: 50%;
+        transition: .45s ease;
+    }
+
+    .katalog-placeholder::before {
+        width: 180px;
+        height: 180px;
+        top: -115px;
+        left: -60px;
+    }
+
+    .katalog-placeholder::after {
+        width: 145px;
+        height: 145px;
+        right: -70px;
+        bottom: -85px;
+    }
+
+    .katalog-card:hover .katalog-placeholder::before {
+        transform: scale(1.2);
+    }
+
+    .katalog-card:hover .katalog-placeholder::after {
+        transform: scale(1.25);
+    }
+
+    .katalog-icon {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 76px;
+        height: 76px;
+        border: 1px solid rgba(255,255,255,.8);
+        border-radius: 24px;
+        background: rgba(255,255,255,.65);
+        box-shadow: 0 7px 18px rgba(126,83,88,.08);
+        font-size: 37px;
+        transition: transform .35s ease;
+    }
+
+    .katalog-card:hover .katalog-icon {
+        transform: translateY(-5px) rotate(-5deg);
+    }
+
+    .katalog-placeholder-text {
+        position: relative;
+        z-index: 1;
+        color: var(--pink-deep);
+        font-size: 12px;
+        font-weight: 800;
+        line-height: 1.6;
+    }
+
+    /* ISI KARTU */
+    .katalog-card-content {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        padding: 21px 21px 18px;
+    }
+
+    .katalog-card-content h3 {
+        margin: 0 0 10px;
+        color: var(--ink);
+        font-size: 16px;
+        font-weight: 850;
+        line-height: 1.55;
+        transition: color .2s ease;
+    }
+
+    .katalog-card:hover .katalog-card-content h3 {
+        color: var(--pink-dark);
+    }
+
+    .katalog-card-content p {
+        flex: 1;
+        margin: 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.85;
+    }
+
+    .katalog-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        align-self: flex-start;
+        padding: 7px 11px;
+        margin-top: 16px;
+        border: 1px solid #ead8d5;
+        border-radius: 30px;
+        background: var(--pink-light);
+        color: var(--pink-dark);
+        font-size: 10px;
+        font-weight: 800;
+    }
+
+    .katalog-tag::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--pink);
+    }
+
+    /* TOMBOL */
+    .katalog-action {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 43px;
+        overflow: hidden;
+        padding: 11px 15px;
+        margin: 0 20px 20px;
+        border: 1px solid var(--pink);
+        border-radius: 10px;
+        background: var(--pink);
+        color: #fffaf5;
+        text-decoration: none;
+        text-align: center;
+        font-size: 12px;
+        font-weight: 850;
+        transition: .25s ease;
+    }
+
+    .katalog-action::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: 0;
+        width: 35%;
+        height: 200%;
+        background: rgba(255,255,255,.17);
+        transform: translateX(-150%) skewX(-20deg);
+    }
+
+    .katalog-action:hover::before {
+        animation: katalogShine .7s ease;
+    }
+
+    .katalog-action:hover {
+        transform: translateY(-2px);
+        border-color: var(--pink-dark);
+        background: var(--pink-dark);
+        box-shadow: 0 7px 15px rgba(150,105,110,.2);
+    }
+
+    .katalog-action span {
+        font-size: 17px;
+        transition: transform .25s ease;
+    }
+
+    .katalog-action:hover span {
+        transform: translateX(4px);
+    }
+
+    /* EMPTY */
+    .katalog-empty {
+        padding: 45px 25px;
+        border: 1px dashed #d8b7b8;
+        border-radius: 17px;
+        background: white;
+        color: var(--muted);
+        text-align: center;
+        line-height: 1.8;
+        animation: katalogFadeUp .6s ease both;
+    }
+
+    .katalog-empty-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 65px;
+        height: 65px;
+        margin: 0 auto 15px;
+        border-radius: 20px;
+        background: var(--pink-soft);
+        font-size: 29px;
+    }
+
+    .katalog-empty strong {
+        display: block;
+        margin-bottom: 7px;
+        color: var(--ink);
+        font-size: 15px;
+    }
+
+    .katalog-empty p {
+        margin: 0;
+        font-size: 12px;
+    }
+
+    /* FOOTER */
+    .katalog-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-top: 20px;
+        margin-top: 30px;
+        border-top: 1px solid var(--border);
+        color: #a18e89;
+        font-size: 10px;
+        animation: katalogFadeUp .7s ease .4s both;
+    }
+
+    .katalog-footer strong {
+        color: var(--pink-dark);
+        font-weight: 900;
+        letter-spacing: .6px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1100px) {
+        .katalog-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+    }
+
+    @media (max-width: 700px) {
+        .katalog-hero {
+            padding: 27px 23px;
+            border-radius: 18px;
         }
 
-        body {
-            background: #f8f1eb;
-            color: #4b3832;
+        .katalog-hero h2 {
+            font-size: 23px;
         }
 
-        .container {
-            max-width: 1200px;
-            margin: auto;
-            padding: 30px;
-        }
-
-        .back {
-            display: inline-block;
-            margin-bottom: 25px;
-            color: #8f6268;
-            text-decoration: none;
+        .katalog-brand {
+            width: 68px;
+            height: 68px;
+            border-radius: 19px;
             font-size: 14px;
-            font-weight: bold;
         }
 
-        .back:hover {
-            color: #79545a;
+        .katalog-notice {
+            padding: 18px;
         }
 
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 20px;
-            margin-bottom: 25px;
-        }
-
-        .header h1 {
-            font-size: 28px;
-            margin-bottom: 8px;
-        }
-
-        .header p {
-            color: #806e69;
-            line-height: 1.6;
-        }
-
-        .brand {
-            background: #fffaf5;
-            border: 1px solid #ead6ca;
-            color: #8e6268;
-            border-radius: 20px;
-            padding: 11px 18px;
-            font-weight: bold;
-        }
-
-        .notice {
-            background: #fffaf5;
-            border: 1px solid #ead6ca;
-            border-radius: 14px;
-            padding: 22px;
-            margin-bottom: 25px;
-        }
-
-        .notice h2 {
-            font-size: 19px;
-            margin-bottom: 10px;
-        }
-
-        .notice p {
-            color: #806e69;
-            font-size: 14px;
-            line-height: 1.8;
-        }
-
-        .section-title {
-            font-size: 21px;
-            margin-bottom: 18px;
-        }
-
-        .section-description {
-            color: #806e69;
-            font-size: 14px;
-            line-height: 1.7;
-            margin-top: -8px;
-            margin-bottom: 20px;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 22px;
-        }
-
-        .card {
-            display: flex;
+        .katalog-section-heading {
+            align-items: flex-start;
             flex-direction: column;
-            background: #fffaf5;
-            border: 1px solid #ead6ca;
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 4px 12px rgba(120, 90, 80, 0.05);
-            transition: transform 0.2s, box-shadow 0.2s;
         }
 
-        .card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 18px rgba(120, 90, 80, 0.12);
-        }
-
-        .card-link {
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-            color: inherit;
-            text-decoration: none;
-        }
-
-        .card-link:focus-visible {
-            outline: 3px solid #b8898d;
-            outline-offset: -3px;
-        }
-
-        .placeholder {
-            min-height: 220px;
-            padding: 20px;
-            background: #f1dfe0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-direction: column;
-            gap: 12px;
-            color: #8f6268;
-            text-align: center;
-        }
-
-        .placeholder .icon {
-            font-size: 43px;
-        }
-
-        .placeholder span:last-child {
-            font-size: 13px;
-            line-height: 1.6;
-        }
-
-        .card-content {
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-            padding: 20px;
-        }
-
-        .card-content h3 {
-            font-size: 18px;
-            line-height: 1.5;
-            margin-bottom: 10px;
-        }
-
-        .card-content p {
-            color: #806e69;
-            font-size: 14px;
-            line-height: 1.7;
-            flex: 1;
-        }
-
-        .tag {
-            display: inline-block;
+        .katalog-count {
             align-self: flex-start;
-            margin-top: 15px;
-            padding: 7px 10px;
-            border-radius: 20px;
-            background: #eee0e2;
-            color: #8f5d64;
+        }
+    }
+
+    @media (max-width: 550px) {
+        .katalog-top {
+            align-items: flex-start;
+        }
+
+        .katalog-breadcrumb {
+            display: none;
+        }
+
+        .katalog-hero {
+            padding: 25px 20px;
+        }
+
+        .katalog-brand {
+            display: none;
+        }
+
+        .katalog-hero p {
             font-size: 12px;
         }
 
-        .card-action {
-            display: block;
-            margin: 0 20px 20px;
-            padding: 11px;
-            border-radius: 9px;
-            background: #b8898d;
-            color: white;
-            text-decoration: none;
-            text-align: center;
+        .katalog-notice {
+            gap: 12px;
+        }
+
+        .katalog-notice-icon {
+            width: 40px;
+            height: 40px;
+            font-size: 19px;
+        }
+
+        .katalog-notice-content h3 {
             font-size: 14px;
-            font-weight: bold;
-            transition: background 0.2s;
         }
 
-        .card-action:hover {
-            background: #9f7378;
+        .katalog-notice-content p {
+            font-size: 11px;
         }
 
-        .empty {
-            background: #fffaf5;
-            border: 1px dashed #d8b7b8;
-            border-radius: 14px;
-            padding: 30px;
-            text-align: center;
-            color: #806e69;
-            line-height: 1.8;
+        .katalog-grid {
+            grid-template-columns: 1fr;
+            gap: 17px;
         }
 
-        .empty strong {
-            display: block;
-            color: #4b3832;
-            margin-bottom: 6px;
+        .katalog-placeholder {
+            min-height: 175px;
         }
 
-        @media (max-width: 900px) {
-            .grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
+        .katalog-card-content {
+            padding: 19px;
         }
 
-        @media (max-width: 600px) {
-            .container {
-                padding: 20px;
-            }
-
-            .header {
-                align-items: flex-start;
-                flex-direction: column;
-            }
-
-            .header h1 {
-                font-size: 24px;
-            }
-
-            .grid {
-                grid-template-columns: 1fr;
-            }
+        .katalog-footer {
+            align-items: flex-start;
+            flex-direction: column;
         }
-    </style>
-</head>
+    }
 
-<body>
-<div class="container">
+    @media (prefers-reduced-motion: reduce) {
+        .katalog-page *,
+        .katalog-page *::before,
+        .katalog-page *::after {
+            animation-duration: .01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: .01ms !important;
+        }
+    }
+</style>
+@endsection
 
-    <a class="back" href="{{ route('admin.referensi-model.index') }}">
-        &larr; Kembali ke Referensi Model
-    </a>
+@section('content')
 
-    <div class="header">
-        <div>
-            <h1>
+@php
+    $daftarJenis = [
+        'kebaya' => [
+            [
+                'slug' => 'kebaya-klasik',
+                'nama' => 'Kebaya Klasik',
+                'deskripsi' => 'Kumpulan referensi kebaya klasik untuk inspirasi jahitan.',
+                'ikon' => '🪡',
+            ],
+            [
+                'slug' => 'kebaya-modern',
+                'nama' => 'Kebaya Modern',
+                'deskripsi' => 'Kumpulan foto kebaya modern dengan beragam desain dan detail.',
+                'ikon' => '👗',
+            ],
+            [
+                'slug' => 'kebaya-minimalis',
+                'nama' => 'Kebaya Minimalis',
+                'deskripsi' => 'Referensi kebaya minimalis dengan desain sederhana dan elegan.',
+                'ikon' => '🌷',
+            ],
+        ],
+
+        'dress' => [
+            [
+                'slug' => 'dress-pesta',
+                'nama' => 'Dress Pesta',
+                'deskripsi' => 'Kumpulan referensi dress untuk acara pesta.',
+                'ikon' => '✨',
+            ],
+            [
+                'slug' => 'dress-formal',
+                'nama' => 'Dress Formal',
+                'deskripsi' => 'Referensi dress formal untuk acara resmi.',
+                'ikon' => '👗',
+            ],
+            [
+                'slug' => 'dress-casual',
+                'nama' => 'Dress Casual',
+                'deskripsi' => 'Kumpulan referensi dress untuk gaya sehari-hari.',
+                'ikon' => '🌸',
+            ],
+        ],
+
+        'perbaikan' => [
+            [
+                'slug' => 'perbaikan-kerusakan-robekan',
+                'nama' => 'Perbaikan Kerusakan & Robekan (Mending)',
+                'deskripsi' => 'Layanan untuk memperbaiki pakaian yang rusak, sobek, jahitan terlepas, atau bagian pakaian yang perlu diperbaiki.',
+                'ikon' => '🪡',
+            ],
+            [
+                'slug' => 'penyesuaian-ukuran-model',
+                'nama' => 'Penyesuaian Ukuran & Model (Alteration / Vermak)',
+                'deskripsi' => 'Layanan untuk menyesuaikan ukuran dan model pakaian, seperti mengecilkan, memperbesar, memendekkan, atau mengganti resleting.',
+                'ikon' => '✂️',
+            ],
+        ],
+    ];
+
+    $pilihanJenis = $daftarJenis[$kategori] ?? [];
+@endphp
+
+<div class="katalog-page">
+
+    {{-- NAVIGASI --}}
+    <div class="katalog-top">
+        <a class="katalog-back" href="{{ route('admin.referensi-model.index') }}">
+            <span class="katalog-back-icon">&larr;</span>
+            Kembali ke Referensi Model
+        </a>
+
+        <div class="katalog-breadcrumb">
+            Referensi Model /
+            <strong>
+                @if ($kategori === 'kebaya')
+                    Kebaya
+                @elseif ($kategori === 'dress')
+                    Dress
+                @else
+                    Perbaikan Pakaian
+                @endif
+            </strong>
+        </div>
+    </div>
+
+    {{-- BANNER --}}
+    <header class="katalog-hero">
+        <div class="katalog-hero-content">
+
+            <div class="katalog-label">
+                <span>✦</span>
+                JAITIN · MODEL COLLECTION
+            </div>
+
+            <h2>
                 @if ($kategori === 'kebaya')
                     Katalog Kebaya
                 @elseif ($kategori === 'dress')
@@ -272,159 +854,120 @@
                 @else
                     Layanan Perbaikan Pakaian
                 @endif
-            </h1>
+            </h2>
 
             <p>
-                Pilih jenis model untuk melihat kumpulan foto referensinya.
+                Temukan inspirasi model dan pilihan layanan jahit JAITIN.
+                Pilih kategori yang sesuai untuk melihat galeri referensi lebih lanjut.
             </p>
         </div>
 
-        <div class="brand">Jaitin</div>
-    </div>
+        <div class="katalog-brand">JAITIN</div>
+    </header>
 
-    <section class="notice">
-        <h2>
-            @if ($kategori === 'kebaya')
-                Pilihan Jenis Kebaya
-            @elseif ($kategori === 'dress')
-                Pilihan Jenis Dress
-            @else
-                Pilihan Layanan Perbaikan
-            @endif
-        </h2>
+    {{-- INFORMASI KATEGORI --}}
+    <section class="katalog-notice">
+        <div class="katalog-notice-icon">✧</div>
 
-        <p>
-            @if ($kategori === 'kebaya')
-                Pilih Kebaya Klasik, Kebaya Modern, atau Kebaya Minimalis.
-                Setiap pilihan membuka galeri foto khusus untuk jenis tersebut.
-            @elseif ($kategori === 'dress')
-                Pilih Dress Pesta, Dress Formal, atau Dress Casual untuk
-                melihat kumpulan foto referensi masing-masing.
-            @else
-                Pilih salah satu dari dua kelompok layanan, yaitu Perbaikan
-                Kerusakan & Robekan (Mending) atau Penyesuaian Ukuran & Model
-                (Alteration / Vermak). Setiap pilihan membuka galeri referensi
-                layanan yang sesuai.
-            @endif
-        </p>
+        <div class="katalog-notice-content">
+            <h3>
+                @if ($kategori === 'kebaya')
+                    Pilihan Jenis Kebaya
+                @elseif ($kategori === 'dress')
+                    Pilihan Jenis Dress
+                @else
+                    Pilihan Layanan Perbaikan
+                @endif
+            </h3>
+
+            <p>
+                @if ($kategori === 'kebaya')
+                    Pilih Kebaya Klasik, Kebaya Modern, atau Kebaya Minimalis.
+                    Setiap pilihan membuka galeri foto khusus untuk jenis tersebut.
+                @elseif ($kategori === 'dress')
+                    Pilih Dress Pesta, Dress Formal, atau Dress Casual untuk
+                    melihat kumpulan foto referensi masing-masing.
+                @else
+                    Pilih salah satu dari dua kelompok layanan, yaitu Perbaikan
+                    Kerusakan & Robekan (Mending) atau Penyesuaian Ukuran & Model
+                    (Alteration / Vermak). Setiap pilihan membuka galeri referensi
+                    layanan yang sesuai.
+                @endif
+            </p>
+        </div>
     </section>
 
-    <h2 class="section-title">
-        @if ($kategori === 'kebaya')
-            Pilihan Model Kebaya
-        @elseif ($kategori === 'dress')
-            Pilihan Model Dress
-        @else
-            Jenis Layanan Perbaikan
-        @endif
-    </h2>
+    {{-- JUDUL DAFTAR --}}
+    <div class="katalog-section-heading">
+        <div>
+            <h3 class="katalog-section-title">
+                @if ($kategori === 'kebaya')
+                    Pilihan Model Kebaya
+                @elseif ($kategori === 'dress')
+                    Pilihan Model Dress
+                @else
+                    Jenis Layanan Perbaikan
+                @endif
+            </h3>
 
-    <p class="section-description">
-        Klik salah satu kartu atau tombol di bawahnya untuk membuka halaman
-        jenis model atau layanan yang dipilih.
-    </p>
+            <p class="katalog-section-description">
+                Klik salah satu kartu atau tombol di bawahnya untuk membuka halaman
+                jenis model atau layanan yang dipilih.
+            </p>
+        </div>
 
-    @php
-        $daftarJenis = [
-            'kebaya' => [
-                [
-                    'slug' => 'kebaya-klasik',
-                    'nama' => 'Kebaya Klasik',
-                    'deskripsi' => 'Kumpulan referensi kebaya klasik untuk inspirasi jahitan.',
-                    'ikon' => '🪡',
-                ],
-                [
-                    'slug' => 'kebaya-modern',
-                    'nama' => 'Kebaya Modern',
-                    'deskripsi' => 'Kumpulan foto kebaya modern dengan beragam desain dan detail.',
-                    'ikon' => '👗',
-                ],
-                [
-                    'slug' => 'kebaya-minimalis',
-                    'nama' => 'Kebaya Minimalis',
-                    'deskripsi' => 'Referensi kebaya minimalis dengan desain sederhana dan elegan.',
-                    'ikon' => '🌷',
-                ],
-            ],
+        <span class="katalog-count">
+            ✦
+            {{ count($pilihanJenis) }}
+            {{ $kategori === 'perbaikan' ? 'Pilihan Layanan' : 'Pilihan Model' }}
+        </span>
+    </div>
 
-            'dress' => [
-                [
-                    'slug' => 'dress-pesta',
-                    'nama' => 'Dress Pesta',
-                    'deskripsi' => 'Kumpulan referensi dress untuk acara pesta.',
-                    'ikon' => '✨',
-                ],
-                [
-                    'slug' => 'dress-formal',
-                    'nama' => 'Dress Formal',
-                    'deskripsi' => 'Referensi dress formal untuk acara resmi.',
-                    'ikon' => '👗',
-                ],
-                [
-                    'slug' => 'dress-casual',
-                    'nama' => 'Dress Casual',
-                    'deskripsi' => 'Kumpulan referensi dress untuk gaya sehari-hari.',
-                    'ikon' => '🌸',
-                ],
-            ],
-
-            'perbaikan' => [
-                [
-                    'slug' => 'perbaikan-kerusakan-robekan',
-                    'nama' => 'Perbaikan Kerusakan & Robekan (Mending)',
-                    'deskripsi' => 'Layanan untuk memperbaiki pakaian yang rusak, sobek, jahitan terlepas, atau bagian pakaian yang perlu diperbaiki.',
-                    'ikon' => '🪡',
-                ],
-                [
-                    'slug' => 'penyesuaian-ukuran-model',
-                    'nama' => 'Penyesuaian Ukuran & Model (Alteration / Vermak)',
-                    'deskripsi' => 'Layanan untuk menyesuaikan ukuran dan model pakaian, seperti mengecilkan, memperbesar, memendekkan, atau mengganti resleting.',
-                    'ikon' => '✂️',
-                ],
-            ],
-        ];
-
-        $pilihanJenis = $daftarJenis[$kategori] ?? [];
-    @endphp
-
+    {{-- DAFTAR KARTU --}}
     @if (count($pilihanJenis) > 0)
 
-        <div class="grid">
+        <div class="katalog-grid">
 
             @foreach ($pilihanJenis as $jenis)
-                <article class="card">
+                <article class="katalog-card">
 
                     <a
-                        class="card-link"
+                        class="katalog-card-link"
                         href="{{ route('admin.referensi-model.jenis', [
                             'kategori' => $kategori,
                             'jenis' => $jenis['slug']
                         ]) }}"
                     >
-                        <div class="placeholder">
-                            <span class="icon">{{ $jenis['ikon'] }}</span>
-                            <span>Galeri {{ $jenis['nama'] }}</span>
+                        <div class="katalog-placeholder">
+                            <span class="katalog-icon">
+                                {{ $jenis['ikon'] }}
+                            </span>
+
+                            <span class="katalog-placeholder-text">
+                                Galeri {{ $jenis['nama'] }}
+                            </span>
                         </div>
 
-                        <div class="card-content">
+                        <div class="katalog-card-content">
                             <h3>{{ $jenis['nama'] }}</h3>
 
                             <p>{{ $jenis['deskripsi'] }}</p>
 
-                            <span class="tag">
-                                {{ $kategori === 'perbaikan' ? 'Layanan Jaitin' : 'Referensi Model' }}
+                            <span class="katalog-tag">
+                                {{ $kategori === 'perbaikan' ? 'Layanan JAITIN' : 'Referensi Model' }}
                             </span>
                         </div>
                     </a>
 
                     <a
-                        class="card-action"
+                        class="katalog-action"
                         href="{{ route('admin.referensi-model.jenis', [
                             'kategori' => $kategori,
                             'jenis' => $jenis['slug']
                         ]) }}"
                     >
-                        Lihat Galeri &rarr;
+                        Lihat Galeri
+                        <span>&rarr;</span>
                     </a>
 
                 </article>
@@ -434,13 +977,29 @@
 
     @else
 
-        <div class="empty">
+        <div class="katalog-empty">
+            <div class="katalog-empty-icon">✧</div>
+
             <strong>Kategori tidak ditemukan.</strong>
-            Silakan kembali ke halaman Referensi Model dan pilih kategori yang tersedia.
+
+            <p>
+                Silakan kembali ke halaman Referensi Model dan pilih kategori yang tersedia.
+            </p>
         </div>
 
     @endif
 
+    {{-- FOOTER --}}
+    <footer class="katalog-footer">
+        <span>
+            © {{ date('Y') }} <strong>JAITIN</strong> · Sistem Manajemen Jahit
+        </span>
+
+        <span>
+            Inspirasi model dan layanan jahit dalam satu tempat.
+        </span>
+    </footer>
+
 </div>
-</body>
-</html>
+
+@endsection

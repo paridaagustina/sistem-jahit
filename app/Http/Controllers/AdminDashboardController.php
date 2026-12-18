@@ -2,12 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 
 class AdminDashboardController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
         // ==========================================
         // 1. STATISTIK UTAMA
@@ -170,6 +171,83 @@ class AdminDashboardController extends Controller
             ->limit(5)
             ->get();
 
+        // ==========================================
+        // 9. GRAFIK PENJUALAN BULANAN
+        // ==========================================
+
+        $tahunSekarang = Carbon::now()->year;
+
+        // Ambil tahun yang tersedia dari data pesanan
+        $daftarTahun = DB::table('pesanan')
+            ->whereNotNull('tanggal_pesan')
+            ->selectRaw('YEAR(tanggal_pesan) as tahun')
+            ->distinct()
+            ->orderByDesc('tahun')
+            ->pluck('tahun')
+            ->map(fn ($tahun) => (int) $tahun)
+            ->values();
+
+        // Pastikan tahun sekarang tetap tersedia
+        if (!$daftarTahun->contains($tahunSekarang)) {
+            $daftarTahun->push($tahunSekarang);
+        }
+
+        $daftarTahun = $daftarTahun
+            ->unique()
+            ->sortDesc()
+            ->values();
+
+        // Ambil tahun dari pilihan pengguna
+        $tahunGrafik = (int) $request->query('tahun', $tahunSekarang);
+
+        // Cegah pemilihan tahun yang tidak tersedia
+        if (!$daftarTahun->contains($tahunGrafik)) {
+            $tahunGrafik = $tahunSekarang;
+        }
+
+        // Ambil total nilai pesanan berdasarkan bulan
+        $dataPenjualan = DB::table('pesanan')
+            ->selectRaw('
+                MONTH(tanggal_pesan) as bulan,
+                SUM(total_harga) as total_penjualan
+            ')
+            ->whereNotNull('tanggal_pesan')
+            ->whereYear('tanggal_pesan', $tahunGrafik)
+            ->groupByRaw('MONTH(tanggal_pesan)')
+            ->orderByRaw('MONTH(tanggal_pesan)')
+            ->get()
+            ->keyBy('bulan');
+
+        // Nama bulan
+        $namaBulan = [
+            1 => 'Jan',
+            2 => 'Feb',
+            3 => 'Mar',
+            4 => 'Apr',
+            5 => 'Mei',
+            6 => 'Jun',
+            7 => 'Jul',
+            8 => 'Agu',
+            9 => 'Sep',
+            10 => 'Okt',
+            11 => 'Nov',
+            12 => 'Des',
+        ];
+
+        // Pastikan semua bulan tetap ditampilkan
+        $penjualanBulanan = collect($namaBulan)->map(
+            function ($nama, $bulan) use ($dataPenjualan) {
+                return (object) [
+                    'bulan' => $nama,
+                    'total' => (float) (
+                        $dataPenjualan->get($bulan)->total_penjualan ?? 0
+                    ),
+                ];
+            }
+        )->values();
+
+        $totalPenjualanTahun = $penjualanBulanan->sum('total');
+
         return view('admin.dashboard', compact(
             'jumlahPelanggan',
             'jumlahPesanan',
@@ -184,7 +262,11 @@ class AdminDashboardController extends Controller
             'pesananTerlambat',
             'pesananMendekatiTenggat',
             'jumlahPembayaranPending',
-            'pesananTerbaru'
+            'pesananTerbaru',
+            'penjualanBulanan',
+            'totalPenjualanTahun',
+            'tahunGrafik',
+            'daftarTahun'
         ));
     }
 }
