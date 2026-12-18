@@ -1156,6 +1156,352 @@
             scroll-behavior: auto !important;
         }
     }
+
+
+/* =====================================================
+   PENYEMPURNAAN TAMPILAN HALAMAN DATA PESANAN JAITIN
+===================================================== */
+
+/* Jarak keseluruhan halaman */
+.order-page {
+    padding-top: 35px;
+    padding-bottom: 35px;
+    gap: 30px;
+}
+
+/* Banner utama */
+.order-hero {
+    min-height: 195px;
+    padding: 34px 38px;
+    border: 1px solid rgba(255,255,255,.25);
+    box-shadow: 0 15px 35px rgba(153,103,109,.17);
+}
+
+.hero-label {
+    font-size: 10px;
+    letter-spacing: 1.4px;
+}
+
+.hero-content h2 {
+    font-size: clamp(1.6rem, 3vw, 2.15rem);
+    letter-spacing: -.6px;
+}
+
+.hero-content p {
+    font-size: .9rem;
+    line-height: 1.9;
+}
+
+/* Kartu statistik */
+.order-stats {
+    gap: 20px;
+}
+
+.stat-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 112px;
+    padding: 23px;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #fffdfb, #fff8f4);
+    box-shadow: 0 8px 25px rgba(103,72,65,.055);
+}
+
+.stat-card::after {
+    content: "";
+    position: absolute;
+    width: 95px;
+    height: 95px;
+    right: -42px;
+    bottom: -53px;
+    border-radius: 50%;
+    background: rgba(184,137,141,.07);
+    pointer-events: none;
+}
+
+.stat-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    font-size: 19px;
+}
+
+.stat-info span {
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.stat-info strong {
+    font-size: 27px;
+}
+
+/* Notifikasi */
+.alert {
+    padding: 17px 20px;
+    border-radius: 16px;
+    box-shadow: 0 5px 16px rgba(103,72,65,.035);
+}
+
+/* Filter tanggal */
+.date-filter {
+    padding: 27px 29px;
+    border-radius: 21px;
+    background: linear-gradient(135deg, #fffaf6, #fffdfb);
+    box-shadow: 0 10px 28px rgba(103,72,65,.055);
+}
+
+.date-filter-heading {
+    margin-bottom: 23px;
+}
+
+.date-filter-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 15px;
+    font-size: 19px;
+}
+
+.date-filter-heading strong {
+    font-size: 15px;
+}
+
+.date-filter-heading small {
+    font-size: 12px;
+}
+
+.date-filter-form {
+    gap: 17px;
+}
+
+.date-field {
+    flex-basis: 245px;
+}
+
+.date-field label {
+    font-size: 12px;
+}
+
+.date-field input {
+    height: 47px;
+    border-radius: 12px;
+    font-size: 13px;
+}
+
+.btn-filter,
+.btn-reset-filter {
+    height: 47px;
+    padding: 0 20px;
+    border-radius: 12px;
+    font-size: 12px;
+}
+
+/* Panel tabel */
+.table-box {
+    border-radius: 21px;
+    box-shadow: 0 10px 30px rgba(103,72,65,.06);
+}
+
+.table-top {
+    padding: 25px 28px;
+    background: linear-gradient(110deg, #fffaf6, #fffdfb);
+}
+
+.table-title-icon {
+    width: 49px;
+    height: 49px;
+    border-radius: 15px;
+}
+
+.table-title h3 {
+    font-size: 16px;
+}
+
+.table-title p {
+    font-size: 12px;
+}
+
+.table-count {
+    padding: 9px 14px;
+    font-size: 12px;
+}
+
+.table-tools {
+    padding: 20px 28px;
+}
+
+.table-description {
+    font-size: 12px;
+}
+
+.search-box {
+    width: min(100%, 350px);
+    padding: 13px 15px;
+    border-radius: 12px;
+}
+
+.search-box input {
+    font-size: 13px;
+}
+
+/* Header tabel */
+.order-table thead th {
+    padding: 17px 16px;
+    font-size: 10px;
+    letter-spacing: .7px;
+    background: #f7ece8;
+}
+
+.order-table tbody td {
+    padding: 18px 16px;
+    font-size: 12px;
+}
+
+.order-table tbody tr:hover {
+    background: #fff5f1;
+}
+
+/* Profil pelanggan */
+.customer-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+}
+
+.customer-profile strong {
+    font-size: 12px;
+}
+
+/* Badge status */
+.status {
+    padding: 8px 12px;
+    font-size: 10px;
+}
+
+/* Tombol aksi */
+.btn-action {
+    width: 39px;
+    height: 39px;
+    border-radius: 11px;
+}
+
+/* Footer tabel */
+.table-footer {
+    padding: 17px 28px;
+    background: #fffaf6;
+    font-size: 11px;
+}
+
+/* Hover lebih halus */
+.stat-card,
+.date-filter,
+.table-box {
+    transition: box-shadow .25s ease, border-color .25s ease;
+}
+
+.date-filter:hover,
+.table-box:hover {
+    border-color: #e2c9c4;
+}
+
+/* Tablet */
+@media (max-width: 1200px) {
+    .order-page {
+        padding-top: 28px;
+        gap: 25px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+    .order-page {
+        padding-top: 22px;
+        padding-bottom: 24px;
+        gap: 21px;
+    }
+
+    .order-hero {
+        min-height: 170px;
+        padding: 25px 22px;
+    }
+
+    .order-stats {
+        gap: 12px;
+    }
+
+    .stat-card {
+        min-height: 105px;
+        padding: 15px;
+    }
+
+    .date-filter {
+        padding: 20px 17px;
+    }
+
+    .table-top {
+        padding: 18px 17px;
+    }
+
+    .table-tools {
+        padding: 17px;
+    }
+
+    .table-footer {
+        padding: 15px 17px;
+    }
+}
+
+/* Mobile kecil */
+@media (max-width: 380px) {
+    .order-page {
+        padding-top: 17px;
+        gap: 18px;
+    }
+
+    .order-hero {
+        padding: 20px 17px;
+    }
+
+    .stat-card {
+        min-height: 100px;
+        padding: 12px;
+    }
+}
+
+/* Pusatkan seluruh menu filter tanggal */
+.date-filter-heading {
+    justify-content: center;
+    text-align: center;
+}
+
+
+
+.date-filter-form {
+    justify-content: center;
+}
+
+.date-field {
+    flex: 0 1 245px;
+}
+
+.date-filter-actions {
+    justify-content: center;
+}
+
+/* Tampilan mobile */
+@media (max-width: 700px) {
+    .date-filter-heading {
+        justify-content: center;
+        text-align: left;
+    }
+
+    .date-filter-form {
+        justify-content: center;
+    }
+
+    .date-filter-actions {
+        justify-content: center;
+    }
+}
 </style>
 @endsection
 

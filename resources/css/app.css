@@ -1,9 +1,81 @@
-@import 'tailwindcss';
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: 'DM Sans', sans-serif;
+        background-color: #faf6f2;
+        color: #493936;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+        font: inherit;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+        outline: 3px solid rgba(209, 159, 148, 0.55);
+        outline-offset: 3px;
+    }
+
+    ::selection {
+        background: #f3e2e2;
+        color: #79555a;
+    }
+}
+
+@layer components {
+    .admin-menu-link {
+        @apply relative flex min-h-[47px] items-center gap-[13px]
+        rounded-xl px-[14px] py-3 text-[13px] font-medium
+        text-[#806c67] transition-all duration-200;
+    }
+
+    .admin-menu-link i {
+        @apply flex w-[22px] min-w-[22px] items-center justify-center
+        text-[16px] transition-transform duration-200;
+    }
+
+    .admin-menu-link:hover {
+        @apply translate-x-0.5 bg-[#faf1ef] text-[#98676d];
+    }
+
+    .admin-menu-link:hover i {
+        @apply scale-110;
+    }
+
+    .admin-menu-link.active {
+        @apply bg-gradient-to-r from-[#f3e2e2] to-[#fbf1ed]
+        font-bold text-[#98676d];
+        box-shadow: inset 0 0 0 1px rgba(209, 159, 148, 0.12);
+    }
+
+    .admin-menu-link.active::before {
+        content: '';
+        @apply absolute bottom-3 left-0 top-3 w-[3px] rounded-r-full bg-[#d19f94];
+    }
+
+    .admin-content-box {
+        @apply rounded-2xl border border-[#eee1da]
+        bg-[#fffdfb] p-[25px] shadow-sm;
+    }
+
+    .admin-card {
+        @apply rounded-2xl border border-[#eee1da] bg-[#fffdfb]
+        shadow-[0_5px_20px_rgba(120,90,80,0.04)]
+        transition-all duration-200;
+    }
+
+    .admin-card:hover {
+        @apply -translate-y-0.5 shadow-[0_10px_25px_rgba(120,90,80,0.08)];
+    }
 }
