@@ -8,20 +8,26 @@
 @section('styles')
 <style>
     .riwayat-revisi {
-        --pink: #b8898d;
-        --pink-dark: #96696e;
-        --pink-deep: #80575d;
-        --pink-soft: #f5e5e3;
+        --pink: #b87983;
+        --pink-dark: #96636f;
+        --pink-deep: #80515f;
+        --pink-soft: #f8e9e9;
+        --mauve: #94718f;
+        --mauve-soft: #f0e9f3;
+        --peach: #e8b49f;
+        --peach-soft: #fff0e8;
+        --gold: #c9a75e;
+        --gold-soft: #fbf4df;
         --cream: #fffaf5;
         --ink: #493936;
         --muted: #927f7b;
         --border: #eadbd2;
 
-        color: var(--ink);
         display: flex;
         flex-direction: column;
         gap: 25px;
         padding-bottom: 25px;
+        color: var(--ink);
         animation: revisiFade .6s ease both;
     }
 
@@ -29,6 +35,19 @@
     .riwayat-revisi *::before,
     .riwayat-revisi *::after {
         box-sizing: border-box;
+    }
+
+    .riwayat-revisi .material-symbols-rounded {
+        font-size: inherit;
+        line-height: 1;
+        vertical-align: middle;
+        font-weight: normal;
+        font-style: normal;
+        font-variation-settings:
+            'FILL' 0,
+            'wght' 500,
+            'GRAD' 0,
+            'opsz' 24;
     }
 
     @keyframes revisiFade {
@@ -70,12 +89,15 @@
         align-items: center;
         justify-content: space-between;
         gap: 25px;
-        min-height: 180px;
-        padding: 32px 36px;
-        border-radius: 22px;
-        background: linear-gradient(115deg, #a9747b 0%, #b8898d 52%, #d6a9a4 100%);
+        min-height: 190px;
+        padding: 34px 38px;
+        border: 1px solid rgba(255,255,255,.35);
+        border-radius: 23px;
+        background:
+            radial-gradient(circle at 85% 15%, rgba(255,255,255,.2), transparent 25%),
+            linear-gradient(115deg, #a66f7c 0%, #b87983 40%, #a486a5 75%, #c49b9b 100%);
         color: white;
-        box-shadow: 0 12px 30px rgba(150, 105, 110, .16);
+        box-shadow: 0 14px 32px rgba(150, 105, 110, .18);
         animation: revisiHeroEnter .7s ease both;
     }
 
@@ -116,15 +138,20 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        margin-bottom: 13px;
-        padding: 7px 12px;
-        border: 1px solid rgba(255,255,255,.24);
+        margin-bottom: 14px;
+        padding: 8px 13px;
+        border: 1px solid rgba(255,255,255,.27);
         border-radius: 30px;
-        background: rgba(255,255,255,.13);
+        background: rgba(255,255,255,.14);
         color: white;
         font-size: 10px;
-        font-weight: 700;
+        font-weight: 750;
         letter-spacing: 1px;
+    }
+
+    .revisi-eyebrow .material-symbols-rounded {
+        color: #ffe5b2;
+        font-size: 15px;
     }
 
     .revisi-banner h2 {
@@ -140,7 +167,7 @@
     .revisi-banner p {
         max-width: 570px;
         margin: 0;
-        color: rgba(255,250,245,.91);
+        color: rgba(255,250,245,.93);
         font-family: inherit;
         font-size: .87rem;
         line-height: 1.8;
@@ -153,13 +180,13 @@
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
-        width: 100px;
-        height: 100px;
-        border: 1px solid rgba(255,255,255,.28);
-        border-radius: 28px;
-        background: rgba(255,255,255,.15);
-        color: white;
-        font-size: 43px;
+        width: 105px;
+        height: 105px;
+        border: 1px solid rgba(255,255,255,.3);
+        border-radius: 30px;
+        background: linear-gradient(145deg, rgba(255,255,255,.22), rgba(255,255,255,.08));
+        color: #fff5e9;
+        font-size: 48px;
         transform: rotate(-5deg);
         box-shadow: 0 10px 25px rgba(91, 56, 61, .08);
         animation: revisiIconEnter .8s .25s ease both,
@@ -178,7 +205,7 @@
         margin: 0;
         color: var(--ink);
         font-size: 17px;
-        font-weight: 750;
+        font-weight: 800;
     }
 
     .revisi-intro p {
@@ -192,17 +219,22 @@
         display: inline-flex;
         align-items: center;
         gap: 7px;
-        padding: 9px 14px;
-        border: 1px solid #eddbd9;
+        padding: 10px 15px;
+        border: 1px solid #e7d9eb;
         border-radius: 30px;
-        background: #faf0ee;
-        color: var(--pink-dark);
+        background: linear-gradient(120deg, #f4ebf5, #faf0ee);
+        color: var(--mauve);
         font-size: 11px;
-        font-weight: 750;
+        font-weight: 800;
         white-space: nowrap;
     }
 
-    /* CARD */
+    .revisi-total .material-symbols-rounded {
+        color: var(--pink);
+        font-size: 16px;
+    }
+
+    /* LIST DAN CARD */
     .revisi-list {
         display: flex;
         flex-direction: column;
@@ -231,7 +263,8 @@
         gap: 15px;
         padding: 22px 25px;
         border-bottom: 1px solid #f0e7e2;
-        background: linear-gradient(110deg, #fffaf7, #fffdfb);
+        background:
+            linear-gradient(105deg, #fff4f1 0%, #f8f0f5 55%, #fffaf0 100%);
     }
 
     .revisi-card-title {
@@ -246,12 +279,14 @@
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
-        width: 45px;
-        height: 45px;
-        border-radius: 14px;
-        background: var(--pink-soft);
+        width: 47px;
+        height: 47px;
+        border: 1px solid #edd9dc;
+        border-radius: 15px;
+        background: linear-gradient(145deg, #f9e7e8, #f1e6f2);
         color: var(--pink-dark);
-        font-size: 20px;
+        font-size: 23px;
+        box-shadow: 0 4px 10px rgba(150, 105, 110, .06);
     }
 
     .revisi-card-title small {
@@ -259,15 +294,15 @@
         margin-bottom: 5px;
         color: var(--muted);
         font-size: 10px;
-        font-weight: 600;
-        letter-spacing: .5px;
+        font-weight: 700;
+        letter-spacing: .6px;
     }
 
     .revisi-card-header h5 {
         margin: 0;
         color: var(--ink);
         font-size: 15px;
-        font-weight: 750;
+        font-weight: 800;
         overflow-wrap: anywhere;
     }
 
@@ -275,43 +310,45 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
+        gap: 5px;
         padding: 8px 13px;
-        border: 1px solid #eddbd9;
+        border: 1px solid #ead8e9;
         border-radius: 30px;
-        background: #f8e8e6;
-        color: var(--pink-dark);
+        background: linear-gradient(120deg, #f3e8f3, #fceced);
+        color: var(--mauve);
         font-size: 10px;
-        font-weight: 750;
+        font-weight: 800;
         white-space: nowrap;
     }
 
     .revisi-card-body {
-        padding: 24px 25px 25px;
+        padding: 25px;
     }
 
-    /* INFORMASI REVISI */
+    /* SUBHEADING */
     .revisi-subheading {
         display: flex;
         align-items: center;
         gap: 9px;
-        margin: 0 0 15px;
+        margin: 0 0 16px;
         color: var(--ink);
         font-size: 13px;
-        font-weight: 750;
+        font-weight: 800;
     }
 
     .revisi-subheading-icon {
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 30px;
-        height: 30px;
-        border-radius: 9px;
-        background: var(--pink-soft);
+        width: 32px;
+        height: 32px;
+        border-radius: 10px;
+        background: linear-gradient(145deg, #f8e8e8, #f0e8f3);
         color: var(--pink-dark);
-        font-size: 13px;
+        font-size: 17px;
     }
 
+    /* INFORMASI */
     .revisi-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -319,18 +356,39 @@
     }
 
     .revisi-info {
+        position: relative;
         min-width: 0;
-        padding: 16px;
+        padding: 17px;
         border: 1px solid #f0e6e2;
-        border-radius: 13px;
+        border-radius: 14px;
         background: #fffaf7;
         transition: border-color .2s ease, background .2s ease, transform .2s ease;
     }
 
+    .revisi-info:nth-child(4n + 1) {
+        background: linear-gradient(135deg, #fff8f7, #fffdfb);
+        border-color: #f0e0df;
+    }
+
+    .revisi-info:nth-child(4n + 2) {
+        background: linear-gradient(135deg, #faf6fc, #fffdfb);
+        border-color: #e9dfed;
+    }
+
+    .revisi-info:nth-child(4n + 3) {
+        background: linear-gradient(135deg, #fff8ef, #fffdfb);
+        border-color: #f0e5d4;
+    }
+
+    .revisi-info:nth-child(4n + 4) {
+        background: linear-gradient(135deg, #f6f8f3, #fffdfb);
+        border-color: #e2e9dd;
+    }
+
     .revisi-info:hover {
-        border-color: #e3c5c4;
-        background: #fff8f6;
+        border-color: #dcbabb;
         transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(73, 57, 54, .035);
     }
 
     .revisi-label {
@@ -338,16 +396,16 @@
         align-items: center;
         gap: 6px;
         margin-bottom: 8px;
-        color: #a18d87;
+        color: #9b8581;
         font-size: 10px;
-        font-weight: 600;
+        font-weight: 700;
     }
 
     .revisi-value {
         color: #594641;
         font-size: 12px;
-        font-weight: 700;
-        line-height: 1.6;
+        font-weight: 750;
+        line-height: 1.7;
         overflow-wrap: anywhere;
     }
 
@@ -359,7 +417,7 @@
         padding: 8px 12px;
         border-radius: 30px;
         font-size: 10px;
-        font-weight: 750;
+        font-weight: 800;
         line-height: 1.2;
     }
 
@@ -369,6 +427,7 @@
         height: 7px;
         border-radius: 50%;
         background: currentColor;
+        box-shadow: 0 0 0 3px rgba(255,255,255,.5);
     }
 
     .status-selesai {
@@ -391,17 +450,29 @@
 
     /* KETERANGAN */
     .revisi-keterangan {
-        padding: 18px;
+        position: relative;
+        overflow: hidden;
+        padding: 19px;
         margin-top: 22px;
-        border: 1px solid #f0e5df;
-        border-radius: 14px;
-        background: #fcf7f3;
+        border: 1px solid #eddfdf;
+        border-radius: 15px;
+        background: linear-gradient(120deg, #fff7f4 0%, #faf5fa 100%);
+    }
+
+    .revisi-keterangan::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+        background: linear-gradient(180deg, var(--pink), var(--mauve), var(--peach));
     }
 
     .revisi-keterangan-block + .revisi-keterangan-block {
         padding-top: 15px;
         margin-top: 15px;
-        border-top: 1px solid #eee3dc;
+        border-top: 1px solid #eee3e8;
     }
 
     .revisi-keterangan .revisi-value {
@@ -411,23 +482,23 @@
         white-space: pre-line;
     }
 
-    /* FOTO */
+    /* DOKUMENTASI FOTO */
     .foto-section {
-        margin-top: 25px;
+        margin-top: 26px;
     }
 
     .foto-section-heading {
         display: flex;
         align-items: center;
-        gap: 10px;
-        margin-bottom: 15px;
+        gap: 11px;
+        margin-bottom: 16px;
     }
 
     .foto-section-heading h6 {
         margin: 0;
         color: var(--ink);
         font-size: 13px;
-        font-weight: 750;
+        font-weight: 800;
     }
 
     .foto-section-heading p {
@@ -440,12 +511,13 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 35px;
-        height: 35px;
-        border-radius: 11px;
-        background: var(--pink-soft);
-        color: var(--pink-dark);
-        font-size: 15px;
+        width: 38px;
+        height: 38px;
+        border: 1px solid #ebdce8;
+        border-radius: 12px;
+        background: linear-gradient(145deg, #f6e8f1, #fff0e9);
+        color: var(--mauve);
+        font-size: 19px;
     }
 
     .foto-grid {
@@ -456,46 +528,53 @@
 
     .foto-card {
         min-width: 0;
-        padding: 13px;
+        padding: 14px;
         border: 1px solid #eee2dd;
-        border-radius: 15px;
+        border-radius: 16px;
         background: #fff;
         transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
     }
 
     .foto-card:hover {
         border-color: #dcbabb;
-        box-shadow: 0 7px 18px rgba(73, 57, 54, .05);
+        box-shadow: 0 7px 18px rgba(73, 57, 54, .06);
         transform: translateY(-2px);
     }
 
     .foto-card-title {
         display: flex;
         align-items: center;
-        gap: 8px;
-        margin-bottom: 12px;
+        gap: 9px;
+        margin-bottom: 13px;
         color: var(--ink);
         font-size: 11px;
-        font-weight: 750;
+        font-weight: 800;
     }
 
     .foto-card-title span {
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 25px;
-        height: 25px;
-        border-radius: 8px;
-        background: var(--pink-soft);
+        width: 27px;
+        height: 27px;
+        border-radius: 9px;
+        background: linear-gradient(145deg, #f8e7e9, #f1e8f4);
         color: var(--pink-dark);
         font-size: 12px;
+        font-weight: 800;
+    }
+
+    .foto-card:nth-child(2) .foto-card-title span {
+        background: linear-gradient(145deg, #fcebdc, #f9e9ed);
+        color: #a66d57;
     }
 
     .foto-preview-link {
         display: block;
         overflow: hidden;
-        border-radius: 11px;
+        border-radius: 12px;
         background: #f8eeee;
+        outline-offset: 3px;
     }
 
     .foto-preview {
@@ -521,8 +600,8 @@
         height: 250px;
         padding: 15px;
         border: 1px dashed #e7cbd1;
-        border-radius: 11px;
-        background: #fff8f8;
+        border-radius: 12px;
+        background: linear-gradient(145deg, #fff8f8, #faf5fa);
         color: #a18b90;
         text-align: center;
     }
@@ -531,12 +610,13 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 48px;
-        height: 48px;
+        width: 52px;
+        height: 52px;
         margin-bottom: 12px;
-        border-radius: 15px;
-        background: #f5e8e6;
-        font-size: 22px;
+        border-radius: 17px;
+        background: linear-gradient(145deg, #f5e5e8, #eee7f2);
+        color: var(--pink-dark);
+        font-size: 24px;
     }
 
     .foto-kosong strong {
@@ -547,6 +627,7 @@
     .foto-kosong small {
         margin-top: 5px;
         font-size: 9px;
+        line-height: 1.6;
     }
 
     /* EMPTY STATE */
@@ -555,10 +636,13 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        padding: 55px 22px;
+        padding: 58px 22px;
         border: 1px dashed #e5d5cf;
-        border-radius: 19px;
-        background: #fffdfb;
+        border-radius: 20px;
+        background:
+            radial-gradient(circle at 15% 10%, rgba(232,180,159,.10), transparent 30%),
+            radial-gradient(circle at 90% 90%, rgba(148,113,143,.09), transparent 30%),
+            #fffdfb;
         text-align: center;
         animation: revisiFade .6s ease both;
     }
@@ -567,20 +651,21 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 78px;
-        height: 78px;
+        width: 82px;
+        height: 82px;
         margin-bottom: 18px;
-        border-radius: 24px;
-        background: var(--pink-soft);
+        border: 1px solid #eddde7;
+        border-radius: 25px;
+        background: linear-gradient(145deg, #f8e7e9, #f0e9f4, #fff0e7);
         color: var(--pink-dark);
-        font-size: 34px;
+        font-size: 36px;
     }
 
     .revisi-empty h5 {
         margin: 0 0 9px;
         color: var(--ink);
         font-size: 16px;
-        font-weight: 750;
+        font-weight: 800;
     }
 
     .revisi-empty p {
@@ -595,23 +680,24 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 8px;
-        padding: 11px 19px;
+        gap: 9px;
+        padding: 12px 20px;
         border: 1px solid var(--pink);
-        border-radius: 10px;
-        background: var(--pink);
+        border-radius: 11px;
+        background: linear-gradient(120deg, var(--pink-dark), var(--mauve));
         color: #fff !important;
         font-size: 11px;
-        font-weight: 700;
+        font-weight: 750;
         text-decoration: none !important;
+        box-shadow: 0 6px 15px rgba(150, 105, 110, .15);
         transition: all .25s ease;
     }
 
     .btn-revisi:hover {
-        border-color: var(--pink-dark);
-        background: var(--pink-dark);
+        border-color: var(--pink-deep);
+        background: linear-gradient(120deg, var(--pink-deep), #80617f);
         transform: translateY(-2px);
-        box-shadow: 0 7px 16px rgba(150, 105, 110, .2);
+        box-shadow: 0 9px 19px rgba(150, 105, 110, .22);
     }
 
     /* RESPONSIVE */
@@ -649,10 +735,10 @@
         }
 
         .revisi-banner-icon {
-            width: 65px;
-            height: 65px;
+            width: 68px;
+            height: 68px;
             border-radius: 19px;
-            font-size: 29px;
+            font-size: 31px;
         }
 
         .revisi-intro h3 {
@@ -696,8 +782,8 @@
         }
 
         .revisi-card-icon {
-            width: 38px;
-            height: 38px;
+            width: 39px;
+            height: 39px;
         }
 
         .revisi-card-header h5 {
@@ -714,11 +800,11 @@
         }
 
         .revisi-info {
-            padding: 13px;
+            padding: 14px;
         }
 
         .revisi-total {
-            padding: 7px 10px;
+            padding: 8px 10px;
             font-size: 9px;
         }
     }
@@ -751,7 +837,7 @@
     <div class="revisi-banner">
         <div class="revisi-banner-content">
             <div class="revisi-eyebrow">
-                <span>✦</span>
+                <span class="material-symbols-rounded">auto_awesome</span>
                 <span>JAITIN CUSTOMER AREA</span>
             </div>
 
@@ -764,7 +850,9 @@
             </p>
         </div>
 
-        <div class="revisi-banner-icon">🧵</div>
+        <div class="revisi-banner-icon">
+            <span class="material-symbols-rounded">design_services</span>
+        </div>
     </div>
 
     @if(isset($revisi) && $revisi->count() > 0)
@@ -777,7 +865,7 @@
             </div>
 
             <div class="revisi-total">
-                <span>✦</span>
+                <span class="material-symbols-rounded">history</span>
                 {{ $revisi->count() }} Revisi
             </div>
         </div>
@@ -792,7 +880,9 @@
                     <div class="revisi-card-header">
 
                         <div class="revisi-card-title">
-                            <div class="revisi-card-icon">🪡</div>
+                            <div class="revisi-card-icon">
+                                <span class="material-symbols-rounded">content_cut</span>
+                            </div>
 
                             <div>
                                 <small>JENIS PESANAN</small>
@@ -812,21 +902,29 @@
 
                         {{-- INFORMASI REVISI --}}
                         <h6 class="revisi-subheading">
-                            <span class="revisi-subheading-icon">📋</span>
+                            <span class="revisi-subheading-icon">
+                                <span class="material-symbols-rounded">description</span>
+                            </span>
                             Informasi Revisi
                         </h6>
 
                         <div class="revisi-grid">
 
                             <div class="revisi-info">
-                                <div class="revisi-label">Nomor Pesanan</div>
+                                <div class="revisi-label">
+                                    <span class="material-symbols-rounded">receipt_long</span>
+                                    Nomor Pesanan
+                                </div>
                                 <div class="revisi-value">
                                     #{{ $item->id_pesanan }}
                                 </div>
                             </div>
 
                             <div class="revisi-info">
-                                <div class="revisi-label">Tanggal Revisi</div>
+                                <div class="revisi-label">
+                                    <span class="material-symbols-rounded">calendar_month</span>
+                                    Tanggal Revisi
+                                </div>
                                 <div class="revisi-value">
                                     {{ $item->tanggal_revisi
                                         ? \Carbon\Carbon::parse($item->tanggal_revisi)->format('d-m-Y H:i')
@@ -835,7 +933,10 @@
                             </div>
 
                             <div class="revisi-info">
-                                <div class="revisi-label">Biaya Revisi</div>
+                                <div class="revisi-label">
+                                    <span class="material-symbols-rounded">payments</span>
+                                    Biaya Revisi
+                                </div>
                                 <div class="revisi-value">
                                     {{ $item->biaya_revisi !== null
                                         ? 'Rp ' . number_format((float) $item->biaya_revisi, 0, ',', '.')
@@ -844,7 +945,10 @@
                             </div>
 
                             <div class="revisi-info">
-                                <div class="revisi-label">Batas Waktu Revisi</div>
+                                <div class="revisi-label">
+                                    <span class="material-symbols-rounded">event</span>
+                                    Batas Waktu Revisi
+                                </div>
                                 <div class="revisi-value">
                                     {{ $item->batas_waktu_revisi
                                         ? \Carbon\Carbon::parse($item->batas_waktu_revisi)->format('d-m-Y')
@@ -853,7 +957,10 @@
                             </div>
 
                             <div class="revisi-info">
-                                <div class="revisi-label">Status Revisi</div>
+                                <div class="revisi-label">
+                                    <span class="material-symbols-rounded">flag</span>
+                                    Status Revisi
+                                </div>
 
                                 @php
                                     $status = strtolower(trim($item->status_revisi ?? 'menunggu'));
@@ -876,7 +983,10 @@
                         <div class="revisi-keterangan">
 
                             <div class="revisi-keterangan-block">
-                                <div class="revisi-label">Keterangan Revisi</div>
+                                <div class="revisi-label">
+                                    <span class="material-symbols-rounded">edit_note</span>
+                                    Keterangan Revisi
+                                </div>
 
                                 <div class="revisi-value">
                                     {{ $item->keterangan ?: 'Belum ada keterangan revisi.' }}
@@ -885,7 +995,10 @@
 
                             @if(!empty($item->alasan_revisi))
                                 <div class="revisi-keterangan-block">
-                                    <div class="revisi-label">Alasan Revisi</div>
+                                    <div class="revisi-label">
+                                        <span class="material-symbols-rounded">info</span>
+                                        Alasan Revisi
+                                    </div>
 
                                     <div class="revisi-value">
                                         {{ $item->alasan_revisi }}
@@ -899,7 +1012,9 @@
                         <div class="foto-section">
 
                             <div class="foto-section-heading">
-                                <div class="foto-section-icon">📷</div>
+                                <div class="foto-section-icon">
+                                    <span class="material-symbols-rounded">photo_library</span>
+                                </div>
 
                                 <div>
                                     <h6>Dokumentasi Revisi</h6>
@@ -936,7 +1051,9 @@
                                     @else
 
                                         <div class="foto-kosong">
-                                            <div class="foto-kosong-icon">📷</div>
+                                            <div class="foto-kosong-icon">
+                                                <span class="material-symbols-rounded">image</span>
+                                            </div>
                                             <strong>Foto belum tersedia</strong>
                                             <small>Dokumentasi sebelum revisi belum diunggah.</small>
                                         </div>
@@ -972,7 +1089,9 @@
                                     @else
 
                                         <div class="foto-kosong">
-                                            <div class="foto-kosong-icon">📷</div>
+                                            <div class="foto-kosong-icon">
+                                                <span class="material-symbols-rounded">image</span>
+                                            </div>
                                             <strong>Foto belum tersedia</strong>
                                             <small>Dokumentasi sesudah revisi belum diunggah.</small>
                                         </div>
@@ -996,7 +1115,9 @@
         {{-- EMPTY STATE --}}
         <div class="revisi-empty">
 
-            <div class="revisi-empty-icon">🧵</div>
+            <div class="revisi-empty-icon">
+                <span class="material-symbols-rounded">content_cut</span>
+            </div>
 
             <h5>Belum Ada Riwayat Revisi</h5>
 
@@ -1010,7 +1131,7 @@
                 href="{{ route('pelanggan.pesanan.index') }}"
                 class="btn-revisi"
             >
-                <span>←</span>
+                <span class="material-symbols-rounded">arrow_back</span>
                 Lihat Pesanan Saya
             </a>
 

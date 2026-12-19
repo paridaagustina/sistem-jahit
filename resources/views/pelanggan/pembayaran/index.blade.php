@@ -14,7 +14,6 @@
         --pink-soft: #f5e5e3;
         --pink-pale: #fff2ef;
         --cream: #fffaf5;
-        --cream-dark: #f7eee7;
         --ink: #493936;
         --muted: #927f7b;
         --border: #eadbd2;
@@ -22,7 +21,7 @@
         width: 100%;
         min-width: 0;
         color: var(--ink);
-        animation: paymentEnter .65s ease both;
+        animation: paymentEnter .55s ease both;
     }
 
     .payment-page *,
@@ -31,27 +30,29 @@
         box-sizing: border-box;
     }
 
-    @keyframes paymentEnter {
-        from { opacity: 0; transform: translateY(15px); }
-        to { opacity: 1; transform: translateY(0); }
+    .payment-page .material-symbols-rounded {
+        font-size: inherit;
+        line-height: 1;
+        vertical-align: middle;
+        font-variation-settings:
+            'FILL' 0,
+            'wght' 500,
+            'GRAD' 0,
+            'opsz' 24;
     }
 
-    @keyframes paymentFadeUp {
-        from { opacity: 0; transform: translateY(20px); }
+    @keyframes paymentEnter {
+        from { opacity: 0; transform: translateY(14px); }
         to { opacity: 1; transform: translateY(0); }
     }
 
     @keyframes paymentFloat {
-        0%, 100% { transform: translateY(0) rotate(0); }
-        50% { transform: translateY(-8px) rotate(4deg); }
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-7px); }
     }
 
-    @keyframes paymentPulse {
-        0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,.16); }
-        50% { box-shadow: 0 0 0 9px rgba(255,255,255,0); }
-    }
+    /* HERO */
 
-    /* BANNER */
     .payment-hero {
         position: relative;
         isolation: isolate;
@@ -59,16 +60,14 @@
         align-items: center;
         justify-content: space-between;
         gap: 25px;
-        min-height: 195px;
-        padding: clamp(25px, 3vw, 36px);
+        min-height: 205px;
+        padding: clamp(25px, 4vw, 38px);
         margin-bottom: 30px;
         overflow: hidden;
-        border: 1px solid rgba(255,255,255,.25);
         border-radius: 24px;
-        background: linear-gradient(120deg, #a9747b 0%, #b8898d 48%, #d6a9a4 100%);
-        color: #fff;
-        box-shadow: 0 12px 30px rgba(184,137,141,.18);
-        animation: paymentFadeUp .65s ease both;
+        background: linear-gradient(120deg, #96696e, #b8898d 55%, #d6a9a4);
+        color: white;
+        box-shadow: 0 12px 30px rgba(184,137,141,.17);
     }
 
     .payment-hero::before,
@@ -81,19 +80,21 @@
     }
 
     .payment-hero::before {
-        width: 260px;
-        height: 260px;
-        top: -135px;
-        right: -45px;
-        background: rgba(255,255,255,.13);
+        width: 290px;
+        height: 290px;
+        top: -155px;
+        right: -50px;
+        border: 1px solid rgba(255,255,255,.2);
+        box-shadow: 0 0 0 35px rgba(255,255,255,.045),
+                    0 0 0 75px rgba(255,255,255,.035);
     }
 
     .payment-hero::after {
-        width: 175px;
-        height: 175px;
-        right: 180px;
-        bottom: -120px;
-        background: rgba(255,255,255,.09);
+        width: 180px;
+        height: 180px;
+        right: 28%;
+        bottom: -130px;
+        background: rgba(255,255,255,.08);
     }
 
     .payment-hero-content {
@@ -108,30 +109,34 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        padding: 7px 12px;
-        margin-bottom: 14px;
-        border: 1px solid rgba(255,255,255,.25);
+        padding: 8px 13px;
+        margin-bottom: 16px;
+        border: 1px solid rgba(255,255,255,.3);
         border-radius: 30px;
-        background: rgba(255,255,255,.15);
-        color: #fff;
-        font-size: 11px;
+        background: rgba(255,255,255,.14);
+        color: white;
+        font-size: 10px;
         font-weight: 800;
-        letter-spacing: .8px;
+        letter-spacing: 1.3px;
+    }
+
+    .payment-hero-label .material-symbols-rounded {
+        font-size: 16px;
     }
 
     .payment-hero h2 {
         margin: 0;
-        color: #fff;
+        color: white;
         font-family: 'Playfair Display', Georgia, serif;
-        font-size: clamp(26px, 3vw, 35px);
+        font-size: clamp(27px, 3vw, 37px);
         font-weight: 700;
         line-height: 1.3;
     }
 
     .payment-hero p {
-        max-width: 550px;
-        margin: 11px 0 0;
-        color: #fff8f6;
+        max-width: 540px;
+        margin: 12px 0 0;
+        color: #fff5f2;
         font-size: 13px;
         line-height: 1.9;
     }
@@ -144,36 +149,38 @@
         flex: 0 0 105px;
         width: 105px;
         height: 105px;
-        border: 1px solid rgba(255,255,255,.45);
-        border-radius: 28px;
-        background: rgba(255,255,255,.16);
-        box-shadow: 0 10px 25px rgba(72,43,45,.09);
-        font-size: 48px;
+        border: 1px solid rgba(255,255,255,.4);
+        border-radius: 30px;
+        background: rgba(255,255,255,.15);
+        color: white;
+        font-size: 49px;
+        box-shadow: 0 12px 25px rgba(72,43,45,.09);
         animation: paymentFloat 4s ease-in-out infinite;
     }
 
-    /* HEADING */
+    /* SECTION HEADING */
+
     .payment-toolbar {
         display: flex;
         align-items: flex-end;
         justify-content: space-between;
         flex-wrap: wrap;
         gap: 15px;
-        margin-bottom: 18px;
+        margin-bottom: 19px;
     }
 
     .payment-intro h2 {
         margin: 0;
         color: #59433d;
         font-size: 20px;
-        font-weight: 800;
-        letter-spacing: -.3px;
+        font-weight: 850;
+        letter-spacing: -.4px;
     }
 
     .payment-intro p {
         margin: 6px 0 0;
         color: var(--muted);
-        font-size: 13px;
+        font-size: 12px;
         line-height: 1.7;
     }
 
@@ -181,52 +188,47 @@
         display: inline-flex;
         align-items: center;
         gap: 9px;
-        padding: 9px 14px;
+        padding: 9px 13px;
         border: 1px solid var(--border);
         border-radius: 12px;
         background: var(--cream);
         color: var(--pink-dark);
-        font-size: 12px;
+        font-size: 11px;
         font-weight: 800;
         white-space: nowrap;
     }
 
-    .payment-total-badge span:first-child {
+    .payment-total-badge .material-symbols-rounded {
         display: grid;
         place-items: center;
         width: 30px;
         height: 30px;
         border-radius: 9px;
         background: var(--pink-soft);
+        font-size: 18px;
     }
 
     /* ALERT */
+
     .payment-alert {
         display: flex;
         align-items: flex-start;
         gap: 11px;
         padding: 14px 16px;
-        margin-bottom: 18px;
+        margin-bottom: 17px;
         border: 1px solid;
         border-radius: 13px;
-        font-size: 13px;
+        font-size: 12px;
         line-height: 1.7;
-        animation: paymentFadeUp .45s ease both;
     }
 
-    .payment-alert > span {
-        display: grid;
-        place-items: center;
-        flex: 0 0 24px;
-        width: 24px;
-        height: 24px;
-        border-radius: 50%;
-        background: rgba(255,255,255,.6);
-        font-weight: 900;
+    .payment-alert > .material-symbols-rounded {
+        flex: 0 0 23px;
+        font-size: 21px;
     }
 
     .payment-alert.success {
-        color: #875d64;
+        color: #76535a;
         background: #f9eceb;
         border-color: #ebd1d0;
     }
@@ -244,6 +246,7 @@
     }
 
     /* SUMMARY */
+
     .payment-summary {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -263,13 +266,8 @@
         border-radius: 19px;
         background: var(--cream);
         box-shadow: 0 5px 18px rgba(90,62,49,.035);
-        animation: paymentFadeUp .6s ease both;
         transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
     }
-
-    .payment-summary-card:nth-child(1) { animation-delay: .08s; }
-    .payment-summary-card:nth-child(2) { animation-delay: .16s; }
-    .payment-summary-card:nth-child(3) { animation-delay: .24s; }
 
     .payment-summary-card::after {
         position: absolute;
@@ -304,7 +302,7 @@
         border-radius: 16px;
         background: #f5e2e3;
         color: var(--pink-dark);
-        font-size: 23px;
+        font-size: 24px;
         transition: transform .3s ease;
     }
 
@@ -321,27 +319,27 @@
     .payment-summary-info p {
         margin: 0 0 7px;
         color: var(--muted);
-        font-size: 12px;
+        font-size: 11px;
         line-height: 1.5;
     }
 
     .payment-summary-info h3 {
         margin: 0;
         color: #59433d;
-        font-size: clamp(18px, 2vw, 23px);
+        font-size: clamp(17px, 2vw, 22px);
         font-weight: 850;
         line-height: 1.4;
         overflow-wrap: anywhere;
     }
 
     /* TABLE SECTION */
+
     .payment-section {
         overflow: hidden;
         border: 1px solid var(--border);
         border-radius: 20px;
-        background: #fff;
+        background: white;
         box-shadow: 0 8px 25px rgba(90,62,49,.045);
-        animation: paymentFadeUp .7s .2s ease both;
     }
 
     .payment-section-header {
@@ -361,21 +359,21 @@
         height: 46px;
         border-radius: 15px;
         background: #f5e2e3;
-        font-size: 22px;
-        animation: paymentPulse 3s ease infinite;
+        color: var(--pink-dark);
+        font-size: 23px;
     }
 
     .payment-section-header h3 {
         margin: 0;
         color: #59433d;
         font-size: 15px;
-        font-weight: 800;
+        font-weight: 850;
     }
 
     .payment-section-header p {
         margin: 5px 0 0;
         color: var(--muted);
-        font-size: 12px;
+        font-size: 11px;
         line-height: 1.6;
     }
 
@@ -399,10 +397,10 @@
         padding: 15px 16px;
         background: #f8eeeb;
         color: #795e59;
-        font-size: 11px;
+        font-size: 10px;
         font-weight: 850;
         text-transform: uppercase;
-        letter-spacing: .5px;
+        letter-spacing: .6px;
         white-space: nowrap;
     }
 
@@ -410,20 +408,13 @@
         padding: 17px 16px;
         border-bottom: 1px solid #f2e8e2;
         color: #604e48;
-        font-size: 12px;
+        font-size: 11px;
         vertical-align: middle;
     }
 
     .payment-table tbody tr {
         transition: background .2s ease;
-        animation: paymentFadeUp .45s ease both;
     }
-
-    .payment-table tbody tr:nth-child(1) { animation-delay: .04s; }
-    .payment-table tbody tr:nth-child(2) { animation-delay: .09s; }
-    .payment-table tbody tr:nth-child(3) { animation-delay: .14s; }
-    .payment-table tbody tr:nth-child(4) { animation-delay: .19s; }
-    .payment-table tbody tr:nth-child(5) { animation-delay: .24s; }
 
     .payment-table tbody tr:hover {
         background: #fff7f4;
@@ -433,14 +424,13 @@
         border-bottom: 0;
     }
 
-    /* BARIS TRANSAKSI YANG DISEMBUNYIKAN */
     .payment-table tbody tr.payment-hidden-row {
         display: none;
     }
 
     .transaction-id {
         color: var(--pink-dark);
-        font-weight: 800;
+        font-weight: 850;
         overflow-wrap: anywhere;
     }
 
@@ -453,7 +443,7 @@
         display: block;
         margin-top: 5px;
         color: var(--muted);
-        font-size: 11px;
+        font-size: 10px;
         white-space: normal;
     }
 
@@ -464,7 +454,7 @@
         border-radius: 9px;
         background: #f7e9e6;
         color: #895f65;
-        font-size: 11px;
+        font-size: 10px;
         font-weight: 800;
         white-space: nowrap;
     }
@@ -479,9 +469,9 @@
         display: inline-flex;
         align-items: center;
         gap: 7px;
-        padding: 7px 11px;
+        padding: 7px 10px;
         border-radius: 9px;
-        font-size: 11px;
+        font-size: 10px;
         font-weight: 800;
         line-height: 1.4;
         white-space: nowrap;
@@ -516,7 +506,8 @@
         background: #eee9e6;
     }
 
-    /* TOMBOL LIHAT SEMUA */
+    /* SHOW MORE */
+
     .payment-show-more-wrap {
         display: flex;
         justify-content: center;
@@ -530,14 +521,14 @@
         align-items: center;
         justify-content: center;
         gap: 10px;
-        min-width: 190px;
+        min-width: 200px;
         padding: 12px 20px;
         border: 1px solid #d9b9b9;
         border-radius: 11px;
         background: #f8eae8;
         color: #895f65;
-        font-size: 12px;
-        font-weight: 800;
+        font-size: 11px;
+        font-weight: 850;
         cursor: pointer;
         transition: .25s ease;
     }
@@ -546,13 +537,13 @@
         transform: translateY(-2px);
         border-color: var(--pink);
         background: var(--pink);
-        color: #fff;
+        color: white;
         box-shadow: 0 7px 16px rgba(184,137,141,.2);
     }
 
     .payment-show-more .show-more-arrow {
         display: inline-block;
-        font-size: 15px;
+        font-size: 17px;
         transition: transform .25s ease;
     }
 
@@ -561,6 +552,7 @@
     }
 
     /* EMPTY STATE */
+
     .payment-empty {
         padding: 55px 20px !important;
         text-align: center;
@@ -569,12 +561,13 @@
     .payment-empty-icon {
         display: grid;
         place-items: center;
-        width: 76px;
-        height: 76px;
-        margin: 0 auto 17px;
-        border-radius: 23px;
+        width: 78px;
+        height: 78px;
+        margin: 0 auto 18px;
+        border-radius: 24px;
         background: #f5e2e3;
-        font-size: 34px;
+        color: var(--pink-dark);
+        font-size: 35px;
         animation: paymentFloat 3.5s ease-in-out infinite;
     }
 
@@ -590,7 +583,7 @@
         max-width: 390px;
         margin: 0 auto;
         color: var(--muted);
-        font-size: 12px;
+        font-size: 11px;
         line-height: 1.8;
         white-space: normal;
     }
@@ -604,12 +597,12 @@
         padding: 12px 17px;
         border-radius: 11px;
         background: var(--pink);
-        color: #fff !important;
-        font-size: 12px;
-        font-weight: 800;
+        color: white !important;
+        font-size: 11px;
+        font-weight: 850;
         text-decoration: none !important;
         box-shadow: 0 5px 13px rgba(184,137,141,.2);
-        transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+        transition: .2s ease;
     }
 
     .payment-back-link:hover {
@@ -624,9 +617,16 @@
         border-top: 1px solid #f0e4dd;
         background: #fff8f5;
         color: var(--muted);
-        font-size: 11px;
+        font-size: 10px;
         line-height: 1.6;
     }
+
+    .payment-table-hint .material-symbols-rounded {
+        margin-right: 5px;
+        font-size: 16px;
+    }
+
+    /* RESPONSIVE */
 
     @media (max-width: 1000px) {
         .payment-summary {
@@ -647,7 +647,7 @@
 
     @media (max-width: 760px) {
         .payment-hero {
-            min-height: 160px;
+            min-height: 165px;
             padding: 25px;
         }
 
@@ -693,7 +693,7 @@
         }
 
         .payment-hero p {
-            font-size: 12px;
+            font-size: 11px;
         }
 
         .payment-hero-art {
@@ -705,7 +705,7 @@
         }
 
         .payment-hero-label {
-            font-size: 10px;
+            font-size: 9px;
         }
 
         .payment-toolbar {
@@ -718,12 +718,12 @@
         }
 
         .payment-intro p {
-            font-size: 12px;
+            font-size: 11px;
         }
 
         .payment-total-badge {
             padding: 8px 10px;
-            font-size: 11px;
+            font-size: 10px;
         }
 
         .payment-section-header {
@@ -738,7 +738,7 @@
         }
 
         .payment-section-header p {
-            font-size: 11px;
+            font-size: 10px;
         }
 
         .payment-show-more {
@@ -754,6 +754,217 @@
             transition: none !important;
         }
     }
+
+/* =========================================
+   JAITIN COLORFUL PREMIUM PAYMENT THEME
+========================================= */
+
+.payment-page {
+    --pink: #b87983;
+    --pink-dark: #965d6a;
+    --pink-deep: #794956;
+    --pink-soft: #f8e3e5;
+    --pink-pale: #fff1f0;
+    --cream: #fffaf5;
+    --ink: #493936;
+    --muted: #927f7b;
+    --border: #eadbd2;
+
+    --mauve: #94718f;
+    --peach: #e8b49f;
+    --gold: #d6b779;
+    --sage: #7b9b83;
+}
+
+/* BANNER */
+
+.payment-hero {
+    background:
+        radial-gradient(circle at 85% 20%, rgba(255,255,255,.23), transparent 25%),
+        radial-gradient(circle at 65% 100%, rgba(232,180,159,.42), transparent 30%),
+        linear-gradient(115deg, #895766 0%, #b87983 48%, #d39b98 100%);
+    box-shadow: 0 14px 35px rgba(150,93,106,.22);
+}
+
+.payment-hero-label {
+    background: rgba(255,255,255,.19);
+    border-color: rgba(255,255,255,.38);
+}
+
+.payment-hero-art {
+    background: linear-gradient(145deg, rgba(255,255,255,.25), rgba(255,255,255,.08));
+    box-shadow: 0 12px 30px rgba(74,42,51,.16);
+}
+
+/* SUMMARY CARDS */
+
+.payment-summary-card:nth-child(1) {
+    background: linear-gradient(135deg, #fff9f6, #fce8e9);
+    border-color: #efd4d5;
+}
+
+.payment-summary-card:nth-child(2) {
+    background: linear-gradient(135deg, #fffaf5, #f0e8f4);
+    border-color: #e3d6e9;
+}
+
+.payment-summary-card:nth-child(3) {
+    background: linear-gradient(135deg, #fffaf4, #fff0dc);
+    border-color: #efdfc2;
+}
+
+.payment-summary-card:nth-child(1) .payment-summary-icon {
+    background: #f2d5da;
+    color: #965d6a;
+}
+
+.payment-summary-card:nth-child(2) .payment-summary-icon {
+    background: #e7d8ed;
+    color: #80618b;
+}
+
+.payment-summary-card:nth-child(3) .payment-summary-icon {
+    background: #f5e3c5;
+    color: #a47a3e;
+}
+
+.payment-summary-card:nth-child(1) h3 {
+    color: #965d6a;
+}
+
+.payment-summary-card:nth-child(2) h3 {
+    color: #80618b;
+}
+
+.payment-summary-card:nth-child(3) h3 {
+    color: #a47a3e;
+}
+
+/* TABLE HEADER */
+
+.payment-section-header {
+    background: linear-gradient(110deg, #fff5f1, #f2e7f3);
+}
+
+.payment-section-icon {
+    background: linear-gradient(145deg, #f3d8dc, #ead9ed);
+    color: #895b72;
+}
+
+.payment-table th {
+    background: linear-gradient(110deg, #f6e8e9, #eee6f1);
+    color: #76536c;
+}
+
+.payment-table tbody tr:nth-child(even) {
+    background: #fffcfa;
+}
+
+.payment-table tbody tr:hover {
+    background: linear-gradient(90deg, #fff1ee, #faf1f8);
+}
+
+/* TRANSACTION BADGES */
+
+.payment-type {
+    background: #f4e8f2;
+    border-color: #e6d5e5;
+    color: #80618b;
+}
+
+/* PAYMENT STATUS */
+
+.payment-status.success {
+    background: #e6f2e8;
+    color: #487c55;
+}
+
+.payment-status.pending {
+    background: #fff0d7;
+    color: #a57527;
+}
+
+.payment-status.failed {
+    background: #fbe5e7;
+    color: #ad4d5b;
+}
+
+.payment-status.neutral {
+    background: #eee9e6;
+    color: #786761;
+}
+
+/* TOTAL TRANSACTION BADGE */
+
+.payment-total-badge {
+    background: linear-gradient(120deg, #fff7f2, #f9eaf0);
+    border-color: #ead4d8;
+    color: #965d6a;
+}
+
+.payment-total-badge .material-symbols-rounded {
+    background: #f1dce1;
+    color: #965d6a;
+}
+
+/* SHOW MORE BUTTON */
+
+.payment-show-more {
+    background: linear-gradient(110deg, #b87983, #94718f);
+    border-color: transparent;
+    color: white;
+    box-shadow: 0 6px 15px rgba(150,93,106,.17);
+}
+
+.payment-show-more:hover {
+    background: linear-gradient(110deg, #965d6a, #80618b);
+    color: white;
+}
+
+/* EMPTY STATE */
+
+.payment-empty-icon {
+    background: linear-gradient(145deg, #f5dfe2, #e9ddef);
+    color: #895b72;
+}
+
+.payment-back-link {
+    background: linear-gradient(110deg, #b87983, #94718f);
+    box-shadow: 0 6px 15px rgba(150,93,106,.2);
+}
+
+.payment-back-link:hover {
+    background: linear-gradient(110deg, #965d6a, #80618b);
+}
+
+/* ALERTS */
+
+.payment-alert.success {
+    background: #edf6ed;
+    border-color: #d3e7d5;
+    color: #487c55;
+}
+
+.payment-alert.warning {
+    background: #fff5e5;
+    border-color: #f0dfbd;
+    color: #98713a;
+}
+
+.payment-alert.error {
+    background: #fff0f0;
+    border-color: #efd0d3;
+    color: #a34e58;
+}
+
+/* MOBILE */
+
+@media (max-width: 760px) {
+    .payment-summary-card {
+        border-radius: 17px;
+    }
+}
+
 </style>
 @endsection
 
@@ -812,11 +1023,11 @@
 
 <div class="payment-page">
 
-    {{-- BANNER --}}
+    {{-- HERO --}}
     <section class="payment-hero">
         <div class="payment-hero-content">
             <div class="payment-hero-label">
-                <span>✦</span>
+                <span class="material-symbols-rounded">verified_user</span>
                 JAITIN PAYMENT CENTER
             </div>
 
@@ -830,7 +1041,7 @@
         </div>
 
         <div class="payment-hero-art" aria-hidden="true">
-            💳
+            <span class="material-symbols-rounded">account_balance_wallet</span>
         </div>
     </section>
 
@@ -842,7 +1053,7 @@
         </div>
 
         <div class="payment-total-badge">
-            <span aria-hidden="true">🧾</span>
+            <span class="material-symbols-rounded">receipt_long</span>
             <span>{{ $jumlahTransaksi }} transaksi</span>
         </div>
     </div>
@@ -850,21 +1061,21 @@
     {{-- ALERT --}}
     @if (session('success'))
         <div class="payment-alert success" role="status">
-            <span aria-hidden="true">✓</span>
+            <span class="material-symbols-rounded">check_circle</span>
             <div>{{ session('success') }}</div>
         </div>
     @endif
 
     @if (session('error'))
         <div class="payment-alert error" role="alert">
-            <span aria-hidden="true">!</span>
+            <span class="material-symbols-rounded">error</span>
             <div>{{ session('error') }}</div>
         </div>
     @endif
 
     @if (session('warning'))
         <div class="payment-alert warning" role="status">
-            <span aria-hidden="true">!</span>
+            <span class="material-symbols-rounded">warning</span>
             <div>{{ session('warning') }}</div>
         </div>
     @endif
@@ -873,7 +1084,9 @@
     <section class="payment-summary">
 
         <div class="payment-summary-card">
-            <div class="payment-summary-icon" aria-hidden="true">✓</div>
+            <div class="payment-summary-icon" aria-hidden="true">
+                <span class="material-symbols-rounded">payments</span>
+            </div>
 
             <div class="payment-summary-info">
                 <p>Total pembayaran berhasil</p>
@@ -882,7 +1095,9 @@
         </div>
 
         <div class="payment-summary-card">
-            <div class="payment-summary-icon" aria-hidden="true">🧾</div>
+            <div class="payment-summary-icon" aria-hidden="true">
+                <span class="material-symbols-rounded">receipt_long</span>
+            </div>
 
             <div class="payment-summary-info">
                 <p>Total transaksi</p>
@@ -891,7 +1106,9 @@
         </div>
 
         <div class="payment-summary-card">
-            <div class="payment-summary-icon" aria-hidden="true">⏳</div>
+            <div class="payment-summary-icon" aria-hidden="true">
+                <span class="material-symbols-rounded">schedule</span>
+            </div>
 
             <div class="payment-summary-info">
                 <p>Menunggu pembayaran/verifikasi</p>
@@ -906,7 +1123,7 @@
 
         <div class="payment-section-header">
             <div class="payment-section-icon" aria-hidden="true">
-                💳
+                <span class="material-symbols-rounded">account_balance_wallet</span>
             </div>
 
             <div>
@@ -919,7 +1136,7 @@
 
             <div class="payment-empty">
                 <div class="payment-empty-icon" aria-hidden="true">
-                    🧾
+                    <span class="material-symbols-rounded">receipt_long</span>
                 </div>
 
                 <strong>Belum Ada Riwayat Pembayaran</strong>
@@ -931,7 +1148,7 @@
 
                 <a href="{{ route('pelanggan.pesanan.index') }}" class="payment-back-link">
                     Lihat Pesanan Saya
-                    <span aria-hidden="true">→</span>
+                    <span class="material-symbols-rounded">arrow_forward</span>
                 </a>
             </div>
 
@@ -1030,13 +1247,11 @@
                 </table>
             </div>
 
-            {{-- PETUNJUK TABEL --}}
             <div class="payment-table-hint">
-                <span aria-hidden="true">↔</span>
+                <span class="material-symbols-rounded">swipe</span>
                 Geser tabel ke samping untuk melihat seluruh kolom transaksi.
             </div>
 
-            {{-- TOMBOL LIHAT SEMUA --}}
             @if ($jumlahTransaksi > $batasTampilan)
                 <div class="payment-show-more-wrap">
                     <button
@@ -1046,7 +1261,9 @@
                         aria-expanded="false"
                     >
                         <span id="paymentShowMoreText">Lihat Semua Riwayat</span>
-                        <span class="show-more-arrow" aria-hidden="true">⌄</span>
+                        <span class="material-symbols-rounded show-more-arrow" aria-hidden="true">
+                            keyboard_arrow_down
+                        </span>
                     </button>
                 </div>
             @endif
@@ -1056,8 +1273,9 @@
     </section>
 
 </div>
+@endsection
 
-{{-- JAVASCRIPT LIHAT SEMUA --}}
+@section('scripts')
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     const button = document.getElementById('paymentShowMore');
@@ -1080,7 +1298,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
 
         button.classList.toggle('expanded', isExpanded);
-        button.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
+        button.setAttribute('aria-expanded', String(isExpanded));
 
         buttonText.textContent = isExpanded
             ? 'Tampilkan Lebih Sedikit'

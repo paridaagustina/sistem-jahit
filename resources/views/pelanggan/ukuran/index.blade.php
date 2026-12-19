@@ -16,13 +16,15 @@
         --ink: #493936;
         --muted: #927f7b;
         --border: #eadbd2;
+        --green: #43845b;
+        --red: #b75b55;
 
         display: flex;
         flex-direction: column;
         gap: 24px;
-        padding-bottom: 25px;
+        padding-bottom: 28px;
         color: var(--ink);
-        animation: ukuranFade .5s ease;
+        animation: ukuranFade .45s ease both;
     }
 
     .ukuran-page *,
@@ -31,71 +33,31 @@
         box-sizing: border-box;
     }
 
+    .ukuran-page .material-symbols-rounded {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Material Symbols Rounded';
+        font-weight: normal;
+        font-style: normal;
+        font-size: 21px;
+        line-height: 1;
+        white-space: nowrap;
+        -webkit-font-smoothing: antialiased;
+        font-variation-settings: 'FILL' 0, 'wght' 450, 'GRAD' 0, 'opsz' 24;
+    }
+
     @keyframes ukuranFade {
-        from {
-            opacity: 0;
-            transform: translateY(12px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-
-    @keyframes ukuranHeroEnter {
-        from {
-            opacity: 0;
-            transform: translateY(18px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-
-    @keyframes ukuranTextEnter {
-        from {
-            opacity: 0;
-            transform: translateY(12px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-
-    @keyframes ukuranIconEnter {
-        from {
-            opacity: 0;
-            transform: translateY(15px) rotate(-12deg) scale(.85);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0) rotate(-5deg) scale(1);
-        }
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
     }
 
     @keyframes ukuranFloat {
-        0%, 100% {
-            transform: translateY(0) rotate(-5deg);
-        }
-        50% {
-            transform: translateY(-7px) rotate(-2deg);
-        }
+        0%, 100% { transform: translateY(0) rotate(-5deg); }
+        50% { transform: translateY(-6px) rotate(-2deg); }
     }
 
-    @keyframes ukuranCircle {
-        from {
-            transform: scale(.85);
-            opacity: .5;
-        }
-        to {
-            transform: scale(1.12);
-            opacity: 1;
-        }
-    }
-
-    /* BANNER */
+    /* HERO */
     .ukuran-hero {
         position: relative;
         isolation: isolate;
@@ -103,19 +65,14 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 25px;
-        min-height: 185px;
-        padding: 32px 36px;
-        border-radius: 22px;
-        background: linear-gradient(
-            115deg,
-            #a9747b 0%,
-            #b8898d 52%,
-            #d6a9a4 100%
-        );
+        gap: 28px;
+        min-height: 205px;
+        padding: 35px 38px;
+        border: 1px solid rgba(255,255,255,.15);
+        border-radius: 23px;
+        background: linear-gradient(115deg, #94676d 0%, #b8898d 55%, #d6aaa4 100%);
         color: #fff;
-        box-shadow: 0 12px 30px rgba(150, 105, 110, .16);
-        animation: ukuranHeroEnter .7s ease both;
+        box-shadow: 0 14px 35px rgba(150,105,110,.17);
     }
 
     .ukuran-hero::before,
@@ -123,68 +80,66 @@
         content: "";
         position: absolute;
         z-index: -1;
+        border: 1px solid rgba(255,255,255,.12);
         border-radius: 50%;
-        background: rgba(255,255,255,.09);
         pointer-events: none;
     }
 
     .ukuran-hero::before {
-        width: 240px;
-        height: 240px;
-        right: 70px;
-        top: -145px;
-        animation: ukuranCircle 5s ease-in-out infinite alternate;
+        width: 280px;
+        height: 280px;
+        top: -165px;
+        right: 80px;
     }
 
     .ukuran-hero::after {
-        width: 190px;
-        height: 190px;
-        right: -50px;
-        bottom: -120px;
-        animation: ukuranCircle 6s ease-in-out infinite alternate-reverse;
+        width: 210px;
+        height: 210px;
+        right: -65px;
+        bottom: -145px;
     }
 
     .ukuran-hero-content {
         position: relative;
         z-index: 1;
-        max-width: 650px;
+        max-width: 620px;
     }
 
     .ukuran-eyebrow {
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        margin-bottom: 13px;
-        padding: 7px 12px;
-        border: 1px solid rgba(255,255,255,.24);
+        margin-bottom: 15px;
+        padding: 8px 13px;
+        border: 1px solid rgba(255,255,255,.23);
         border-radius: 30px;
-        background: rgba(255,255,255,.13);
+        background: rgba(255,255,255,.12);
         color: #fff;
         font-size: 10px;
-        font-weight: 700;
-        letter-spacing: 1px;
-        animation: ukuranTextEnter .7s .2s ease both;
+        font-weight: 750;
+        letter-spacing: 1.2px;
+    }
+
+    .ukuran-eyebrow .material-symbols-rounded {
+        font-size: 17px;
     }
 
     .ukuran-hero h2 {
-        margin: 0 0 10px;
+        margin: 0 0 11px;
         color: #fffaf5;
-        font-family: inherit;
-        font-size: clamp(1.45rem, 3vw, 2rem);
-        font-weight: 900;
-        letter-spacing: -.04em;
-        line-height: 1.3;
-        animation: ukuranTextEnter .7s .4s ease both;
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: clamp(26px, 3vw, 36px);
+        font-weight: 700;
+        letter-spacing: -.7px;
+        line-height: 1.25;
     }
 
     .ukuran-hero p {
-        max-width: 550px;
+        max-width: 510px;
         margin: 0;
-        color: rgba(255,250,245,.91);
-        font-family: inherit;
-        font-size: .87rem;
-        line-height: 1.8;
-        animation: ukuranTextEnter .7s .5s ease both;
+        color: rgba(255,250,245,.88);
+        font-size: 12px;
+        line-height: 1.9;
     }
 
     .ukuran-hero-icon {
@@ -193,25 +148,28 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 100px;
-        height: 100px;
+        width: 112px;
+        height: 112px;
         flex-shrink: 0;
         border: 1px solid rgba(255,255,255,.28);
-        border-radius: 28px;
-        background: rgba(255,255,255,.15);
+        border-radius: 32px;
+        background: rgba(255,255,255,.13);
         color: #fff;
-        font-size: 44px;
+        box-shadow: 0 12px 30px rgba(91,56,61,.1);
         transform: rotate(-5deg);
-        box-shadow: 0 10px 25px rgba(91, 56, 61, .08);
-        animation: ukuranIconEnter .8s .35s ease both,
-                   ukuranFloat 4s 1.2s ease-in-out infinite;
+        animation: ukuranFloat 4s ease-in-out infinite;
+    }
+
+    .ukuran-hero-icon .material-symbols-rounded {
+        font-size: 53px;
+        font-variation-settings: 'FILL' 1, 'wght' 300, 'GRAD' 0, 'opsz' 48;
     }
 
     /* ALERT */
     .ukuran-alert {
         display: flex;
         align-items: flex-start;
-        gap: 11px;
+        gap: 12px;
         padding: 15px 17px;
         border-radius: 13px;
         font-size: 12px;
@@ -221,24 +179,28 @@
 
     .ukuran-alert.success {
         border: 1px solid #d5e9d8;
-        background: #edf7ee;
+        background: #eff8f0;
         color: #34794c;
     }
 
     .ukuran-alert.error {
         border: 1px solid #f0d4d1;
-        background: #fff0ee;
+        background: #fff1ef;
         color: #a34d48;
     }
 
     .ukuran-alert-icon {
         flex-shrink: 0;
-        font-size: 16px;
+        margin-top: 1px;
+    }
+
+    .ukuran-alert-icon .material-symbols-rounded {
+        font-size: 20px;
     }
 
     .ukuran-alert ul {
-        padding-left: 20px;
-        margin: 8px 0 0;
+        margin: 7px 0 0;
+        padding-left: 19px;
     }
 
     /* CARD */
@@ -247,22 +209,22 @@
         border: 1px solid var(--border);
         border-radius: 20px;
         background: #fffdfb;
-        box-shadow: 0 5px 20px rgba(73, 57, 54, .035);
-        transition: box-shadow .3s ease, transform .3s ease;
-        animation: ukuranFade .6s ease both;
+        box-shadow: 0 5px 22px rgba(73,57,54,.035);
+        transition: box-shadow .25s ease;
     }
 
     .ukuran-card:hover {
-        box-shadow: 0 10px 28px rgba(73, 57, 54, .07);
+        box-shadow: 0 10px 28px rgba(73,57,54,.065);
     }
 
-    .ukuran-card-header {
+    .ukuran-card-header,
+    .ukuran-history-top {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 20px;
+        gap: 18px;
         flex-wrap: wrap;
-        padding: 24px 26px;
+        padding: 24px 27px;
         border-bottom: 1px solid #f0e7e2;
         background: linear-gradient(110deg, #fffaf7, #fffdfb);
     }
@@ -270,7 +232,7 @@
     .ukuran-heading {
         display: flex;
         align-items: center;
-        gap: 13px;
+        gap: 14px;
         min-width: 0;
     }
 
@@ -278,18 +240,22 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 46px;
-        height: 46px;
+        width: 48px;
+        height: 48px;
         flex-shrink: 0;
-        border-radius: 14px;
+        border: 1px solid #eddbd9;
+        border-radius: 15px;
         background: var(--pink-soft);
         color: var(--pink-dark);
-        font-size: 20px;
-        transition: transform .3s ease;
+        transition: transform .25s ease;
     }
 
     .ukuran-card:hover .ukuran-heading-icon {
-        transform: rotate(-5deg) scale(1.05);
+        transform: rotate(-6deg) scale(1.05);
+    }
+
+    .ukuran-heading-icon .material-symbols-rounded {
+        font-size: 25px;
     }
 
     .ukuran-card-header h3,
@@ -297,7 +263,8 @@
         margin: 0;
         color: var(--ink);
         font-size: 15px;
-        font-weight: 750;
+        font-weight: 800;
+        letter-spacing: -.2px;
     }
 
     .ukuran-card-description {
@@ -310,7 +277,7 @@
     .ukuran-header-actions {
         display: flex;
         align-items: center;
-        gap: 11px;
+        gap: 10px;
         flex-wrap: wrap;
     }
 
@@ -329,39 +296,45 @@
         white-space: nowrap;
     }
 
+    .ukuran-count .material-symbols-rounded {
+        font-size: 17px;
+    }
+
     /* BUTTON */
     .btn-ukuran {
         display: inline-flex;
         align-items: center;
         justify-content: center;
         gap: 8px;
-        min-height: 38px;
+        min-height: 39px;
         padding: 10px 15px;
         border: 1px solid transparent;
         border-radius: 10px;
         cursor: pointer;
         font-family: inherit;
         font-size: 11px;
-        font-weight: 700;
+        font-weight: 750;
         text-decoration: none !important;
-        transition: all .25s ease;
+        transition: background .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease;
         white-space: nowrap;
     }
 
-    .btn-tambah,
+    .btn-ukuran .material-symbols-rounded {
+        font-size: 18px;
+    }
+
     .btn-primary-ukuran {
         border-color: var(--pink);
         background: var(--pink);
         color: #fff !important;
     }
 
-    .btn-tambah:hover,
     .btn-primary-ukuran:hover {
         border-color: var(--pink-dark);
         background: var(--pink-dark);
         color: #fff !important;
         transform: translateY(-2px);
-        box-shadow: 0 7px 16px rgba(150, 105, 110, .2);
+        box-shadow: 0 7px 16px rgba(150,105,110,.2);
     }
 
     .btn-edit {
@@ -402,19 +375,39 @@
     }
 
     .btn-ukuran:focus-visible {
-        outline: 3px solid rgba(184, 137, 141, .3);
+        outline: 3px solid rgba(184,137,141,.3);
         outline-offset: 3px;
     }
 
     /* FORM */
     .ukuran-form-container {
-        padding: 25px 26px;
+        padding: 27px;
+    }
+
+    .ukuran-form-intro {
+        display: flex;
+        align-items: flex-start;
+        gap: 11px;
+        margin-bottom: 23px;
+        padding: 13px 15px;
+        border: 1px solid #eee2db;
+        border-radius: 12px;
+        background: #fffaf6;
+        color: #8d7771;
+        font-size: 11px;
+        line-height: 1.7;
+    }
+
+    .ukuran-form-intro .material-symbols-rounded {
+        flex-shrink: 0;
+        color: var(--pink-dark);
+        font-size: 20px;
     }
 
     .ukuran-form-grid {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 20px;
+        grid-template-columns: repeat(2, minmax(0,1fr));
+        gap: 21px 20px;
     }
 
     .ukuran-field {
@@ -426,31 +419,44 @@
     }
 
     .ukuran-field label {
-        display: block;
-        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        margin-bottom: 9px;
         color: #66504b;
         font-size: 11px;
         font-weight: 750;
+    }
+
+    .ukuran-field label .material-symbols-rounded {
+        color: var(--pink-dark);
+        font-size: 17px;
     }
 
     .ukuran-field input {
         display: block;
         width: 100%;
         min-width: 0;
-        padding: 12px 14px;
+        min-height: 44px;
+        padding: 11px 14px;
         border: 1px solid #e8d9d3;
-        border-radius: 10px;
+        border-radius: 11px;
         outline: none;
         background: #fff;
         color: #493a37;
         font-family: inherit;
         font-size: 12px;
-        transition: .2s;
+        transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+
+    .ukuran-field input:hover {
+        border-color: #d8c2ba;
     }
 
     .ukuran-field input:focus {
         border-color: var(--pink);
-        box-shadow: 0 0 0 3px rgba(184, 137, 141, .13);
+        background: #fffdfc;
+        box-shadow: 0 0 0 3px rgba(184,137,141,.13);
     }
 
     .ukuran-field input::placeholder {
@@ -459,13 +465,15 @@
 
     .ukuran-field input.is-invalid {
         border-color: #dc6b73;
+        background: #fffafa;
     }
 
     .ukuran-field small {
         display: block;
-        margin-top: 6px;
+        margin-top: 7px;
         color: #a18c85;
         font-size: 10px;
+        line-height: 1.5;
     }
 
     .ukuran-error {
@@ -476,20 +484,30 @@
         display: flex;
         flex-wrap: wrap;
         gap: 10px;
-        margin-top: 25px;
-        padding-top: 20px;
+        margin-top: 26px;
+        padding-top: 21px;
         border-top: 1px solid #f0e7e2;
     }
 
     .ukuran-note {
-        margin-top: 19px;
-        padding: 13px 15px;
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-top: 20px;
+        padding: 14px 16px;
         border: 1px solid #eddfd4;
-        border-radius: 11px;
+        border-radius: 12px;
         background: #fffaf5;
         color: #927f7b;
         font-size: 10px;
         line-height: 1.8;
+    }
+
+    .ukuran-note .material-symbols-rounded {
+        flex-shrink: 0;
+        margin-top: 1px;
+        color: var(--pink-dark);
+        font-size: 19px;
     }
 
     .ukuran-note strong {
@@ -497,25 +515,15 @@
     }
 
     /* HISTORY */
-    .ukuran-history-top {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 15px;
-        flex-wrap: wrap;
-        padding: 24px 26px;
-        border-bottom: 1px solid #f0e7e2;
-        background: linear-gradient(110deg, #fffaf7, #fffdfb);
-    }
-
     .ukuran-history-top p {
         margin: 6px 0 0;
         color: var(--muted);
         font-size: 11px;
+        line-height: 1.6;
     }
 
     .ukuran-table-container {
-        padding: 22px 25px 25px;
+        padding: 24px 26px 26px;
     }
 
     .ukuran-table-heading {
@@ -523,18 +531,18 @@
         align-items: center;
         justify-content: space-between;
         gap: 10px;
-        margin-bottom: 15px;
+        margin-bottom: 16px;
     }
 
     .ukuran-table-heading h4 {
         margin: 0;
         color: var(--ink);
         font-size: 13px;
-        font-weight: 750;
+        font-weight: 800;
     }
 
     .ukuran-table-heading p {
-        margin: 4px 0 0;
+        margin: 5px 0 0;
         color: var(--muted);
         font-size: 10px;
     }
@@ -563,7 +571,7 @@
         text-align: left;
         font-size: 10px;
         font-weight: 800;
-        letter-spacing: .25px;
+        letter-spacing: .3px;
         white-space: nowrap;
     }
 
@@ -593,23 +601,24 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 27px;
-        height: 27px;
+        width: 28px;
+        height: 28px;
+        border: 1px solid #eddbd9;
         border-radius: 9px;
         background: #f8eeeb;
         color: var(--pink-dark);
         font-size: 10px;
-        font-weight: 750;
+        font-weight: 800;
     }
 
     .ukuran-date {
         color: #806b65;
-        font-weight: 600;
+        font-weight: 650;
     }
 
     .ukuran-measurement {
         color: var(--ink);
-        font-weight: 700;
+        font-weight: 750;
     }
 
     .ukuran-unit {
@@ -630,23 +639,29 @@
     }
 
     .ukuran-actions-table .btn-ukuran {
-        min-height: 32px;
+        min-height: 33px;
         padding: 7px 10px;
         font-size: 10px;
+    }
+
+    .ukuran-actions-table .material-symbols-rounded {
+        font-size: 16px;
     }
 
     .ukuran-table-footer {
         display: flex;
         align-items: center;
         gap: 8px;
-        margin-top: 13px;
+        margin-top: 14px;
         color: var(--muted);
         font-size: 10px;
         line-height: 1.6;
     }
 
-    .ukuran-table-footer i {
+    .ukuran-table-footer .material-symbols-rounded {
+        flex-shrink: 0;
         color: var(--pink-dark);
+        font-size: 17px;
     }
 
     /* EMPTY STATE */
@@ -655,7 +670,7 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        padding: 50px 20px;
+        padding: 55px 20px;
         text-align: center;
     }
 
@@ -663,25 +678,29 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 78px;
-        height: 78px;
-        margin-bottom: 18px;
-        border-radius: 24px;
+        width: 82px;
+        height: 82px;
+        margin-bottom: 19px;
+        border: 1px solid #eddbd9;
+        border-radius: 26px;
         background: var(--pink-soft);
         color: var(--pink-dark);
-        font-size: 34px;
+    }
+
+    .ukuran-empty-icon .material-symbols-rounded {
+        font-size: 39px;
     }
 
     .ukuran-empty h4 {
         margin: 0 0 9px;
         color: var(--ink);
         font-size: 16px;
-        font-weight: 750;
+        font-weight: 800;
     }
 
     .ukuran-empty p {
         max-width: 400px;
-        margin: 0 0 21px;
+        margin: 0;
         color: var(--muted);
         font-size: 11px;
         line-height: 1.9;
@@ -689,50 +708,34 @@
 
     /* RESPONSIVE */
     @media (max-width: 900px) {
-        .ukuran-hero {
-            padding: 28px;
-        }
-
+        .ukuran-hero { padding: 29px; }
         .ukuran-card-header,
-        .ukuran-history-top {
-            padding: 21px;
-        }
-
+        .ukuran-history-top { padding: 21px; }
         .ukuran-table-container,
-        .ukuran-form-container {
-            padding: 19px;
-        }
+        .ukuran-form-container { padding: 20px; }
     }
 
     @media (max-width: 650px) {
-        .ukuran-page {
-            gap: 19px;
-        }
+        .ukuran-page { gap: 19px; }
 
         .ukuran-hero {
             min-height: auto;
-            padding: 25px 22px;
+            padding: 26px 22px;
             border-radius: 18px;
         }
 
-        .ukuran-hero h2 {
-            font-size: 22px;
-        }
-
-        .ukuran-hero p {
-            font-size: 11px;
-        }
+        .ukuran-hero h2 { font-size: 25px; }
+        .ukuran-hero p { font-size: 11px; }
 
         .ukuran-hero-icon {
-            width: 65px;
-            height: 65px;
-            border-radius: 19px;
-            font-size: 29px;
+            width: 72px;
+            height: 72px;
+            border-radius: 21px;
         }
 
-        .ukuran-card {
-            border-radius: 17px;
-        }
+        .ukuran-hero-icon .material-symbols-rounded { font-size: 35px; }
+
+        .ukuran-card { border-radius: 17px; }
 
         .ukuran-card-header,
         .ukuran-history-top {
@@ -740,79 +743,43 @@
             padding: 18px;
         }
 
-        .ukuran-header-actions {
-            width: 100%;
-            justify-content: space-between;
-        }
-
         .ukuran-table-container,
-        .ukuran-form-container {
-            padding: 15px;
-        }
+        .ukuran-form-container { padding: 16px; }
 
-        .ukuran-form-grid {
-            gap: 16px 12px;
-        }
+        .ukuran-form-grid { gap: 17px 13px; }
     }
 
     @media (max-width: 420px) {
-        .ukuran-hero-icon {
-            display: none;
-        }
+        .ukuran-hero-icon { display: none; }
 
         .ukuran-heading-icon {
-            width: 40px;
-            height: 40px;
+            width: 41px;
+            height: 41px;
         }
 
         .ukuran-card-header h3,
-        .ukuran-history-top h3 {
-            font-size: 14px;
-        }
+        .ukuran-history-top h3 { font-size: 14px; }
 
-        .ukuran-card-description {
-            font-size: 10px;
-        }
+        .ukuran-card-description { font-size: 10px; }
 
-        .ukuran-header-actions {
-            align-items: stretch;
-            flex-direction: column;
-        }
+        .ukuran-form-grid { grid-template-columns: 1fr; }
 
-        .ukuran-header-actions .btn-ukuran {
-            width: 100%;
-        }
+        .ukuran-field.full { grid-column: auto; }
 
-        .ukuran-count {
-            justify-content: center;
-        }
+        .ukuran-actions { flex-direction: column; }
 
-        .ukuran-form-grid {
-            grid-template-columns: 1fr;
-        }
+        .ukuran-actions .btn-ukuran { width: 100%; }
 
-        .ukuran-field.full {
-            grid-column: auto;
-        }
-
-        .ukuran-actions .btn-ukuran {
-            flex: 1;
-        }
+        .ukuran-table-heading { align-items: flex-start; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .ukuran-page,
-        .ukuran-hero,
-        .ukuran-hero::before,
-        .ukuran-hero::after,
-        .ukuran-hero h2,
-        .ukuran-hero p,
-        .ukuran-eyebrow,
-        .ukuran-hero-icon,
-        .ukuran-table tbody tr,
-        .btn-ukuran {
+        .ukuran-page *,
+        .ukuran-page *::before,
+        .ukuran-page *::after {
             animation: none !important;
             transition: none !important;
+            scroll-behavior: auto !important;
         }
     }
 </style>
@@ -821,11 +788,11 @@
 @section('content')
 <div class="ukuran-page">
 
-    {{-- BANNER --}}
+    {{-- HERO --}}
     <div class="ukuran-hero">
         <div class="ukuran-hero-content">
             <div class="ukuran-eyebrow">
-                <span>✦</span>
+                <span class="material-symbols-rounded">content_cut</span>
                 <span>JAITIN CUSTOMER AREA</span>
             </div>
 
@@ -833,19 +800,21 @@
 
             <p>
                 Simpan dan kelola ukuran tubuh Anda dengan mudah.
-                Data ukuran yang tersimpan dapat membantu proses
-                pemesanan jahitan menjadi lebih praktis dan teratur.
+                Data ukuran yang tersimpan membantu proses pemesanan
+                jahitan menjadi lebih praktis, personal, dan teratur.
             </p>
         </div>
 
-        <div class="ukuran-hero-icon">📏</div>
+        <div class="ukuran-hero-icon" aria-hidden="true">
+            <span class="material-symbols-rounded">straighten</span>
+        </div>
     </div>
 
     {{-- ALERT SUCCESS --}}
     @if(session('success'))
-        <div class="ukuran-alert success">
+        <div class="ukuran-alert success" role="status">
             <span class="ukuran-alert-icon">
-                <i class="fas fa-check-circle"></i>
+                <span class="material-symbols-rounded">check_circle</span>
             </span>
             <div>{{ session('success') }}</div>
         </div>
@@ -853,9 +822,9 @@
 
     {{-- ALERT ERROR --}}
     @if(session('error'))
-        <div class="ukuran-alert error">
+        <div class="ukuran-alert error" role="alert">
             <span class="ukuran-alert-icon">
-                <i class="fas fa-exclamation-circle"></i>
+                <span class="material-symbols-rounded">error</span>
             </span>
             <div>{{ session('error') }}</div>
         </div>
@@ -863,12 +832,12 @@
 
     {{-- VALIDATION ERROR --}}
     @if($errors->any())
-        <div class="ukuran-alert error">
+        <div class="ukuran-alert error" role="alert">
             <span class="ukuran-alert-icon">
-                <i class="fas fa-exclamation-triangle"></i>
+                <span class="material-symbols-rounded">warning</span>
             </span>
             <div>
-                <strong>Terjadi kesalahan:</strong>
+                <strong>Mohon periksa kembali data yang Anda masukkan:</strong>
                 <ul>
                     @foreach($errors->all() as $error)
                         <li>{{ $error }}</li>
@@ -883,18 +852,27 @@
         <div class="ukuran-card-header">
             <div class="ukuran-heading">
                 <div class="ukuran-heading-icon">
-                    <i class="fas fa-ruler-combined"></i>
+                    <span class="material-symbols-rounded">straighten</span>
                 </div>
+
                 <div>
                     <h3 id="form-title">Tambah Ukuran Tubuh</h3>
                     <div class="ukuran-card-description">
-                        Isi ukuran tubuh untuk membantu proses pemesanan jahitan.
+                        Lengkapi informasi pengukuran tubuh Anda.
                     </div>
                 </div>
             </div>
         </div>
 
         <div class="ukuran-form-container">
+            <div class="ukuran-form-intro">
+                <span class="material-symbols-rounded">info</span>
+                <span>
+                    Masukkan ukuran dalam satuan sentimeter (cm).
+                    Anda dapat menyimpan satu atau beberapa ukuran sekaligus.
+                </span>
+            </div>
+
             <form
                 id="form-ukuran"
                 action="{{ route('pelanggan.ukuran.store') }}"
@@ -904,7 +882,11 @@
 
                 <div class="ukuran-form-grid">
                     <div class="ukuran-field full">
-                        <label for="tanggal">Tanggal pencatatan *</label>
+                        <label for="tanggal">
+                            <span class="material-symbols-rounded">calendar_month</span>
+                            Tanggal pencatatan *
+                        </label>
+
                         <input
                             type="date"
                             name="tanggal"
@@ -913,13 +895,18 @@
                             required
                             class="@error('tanggal') is-invalid @enderror"
                         >
+
                         @error('tanggal')
                             <small class="ukuran-error">{{ $message }}</small>
                         @enderror
                     </div>
 
                     <div class="ukuran-field">
-                        <label for="panjang_baju">Panjang baju (cm)</label>
+                        <label for="panjang_baju">
+                            <span class="material-symbols-rounded">height</span>
+                            Panjang baju (cm)
+                        </label>
+
                         <input
                             type="number"
                             step="0.01"
@@ -929,11 +916,20 @@
                             id="panjang_baju"
                             value="{{ old('panjang_baju') }}"
                             placeholder="Contoh: 70"
+                            class="@error('panjang_baju') is-invalid @enderror"
                         >
+
+                        @error('panjang_baju')
+                            <small class="ukuran-error">{{ $message }}</small>
+                        @enderror
                     </div>
 
                     <div class="ukuran-field">
-                        <label for="lebar_bahu">Lebar bahu (cm)</label>
+                        <label for="lebar_bahu">
+                            <span class="material-symbols-rounded">accessibility</span>
+                            Lebar bahu (cm)
+                        </label>
+
                         <input
                             type="number"
                             step="0.01"
@@ -943,11 +939,20 @@
                             id="lebar_bahu"
                             value="{{ old('lebar_bahu') }}"
                             placeholder="Contoh: 42"
+                            class="@error('lebar_bahu') is-invalid @enderror"
                         >
+
+                        @error('lebar_bahu')
+                            <small class="ukuran-error">{{ $message }}</small>
+                        @enderror
                     </div>
 
                     <div class="ukuran-field">
-                        <label for="lingkar_dada">Lingkar dada (cm)</label>
+                        <label for="lingkar_dada">
+                            <span class="material-symbols-rounded">monitor_heart</span>
+                            Lingkar dada (cm)
+                        </label>
+
                         <input
                             type="number"
                             step="0.01"
@@ -957,11 +962,20 @@
                             id="lingkar_dada"
                             value="{{ old('lingkar_dada') }}"
                             placeholder="Contoh: 92"
+                            class="@error('lingkar_dada') is-invalid @enderror"
                         >
+
+                        @error('lingkar_dada')
+                            <small class="ukuran-error">{{ $message }}</small>
+                        @enderror
                     </div>
 
                     <div class="ukuran-field">
-                        <label for="lingkar_pinggang">Lingkar pinggang (cm)</label>
+                        <label for="lingkar_pinggang">
+                            <span class="material-symbols-rounded">straighten</span>
+                            Lingkar pinggang (cm)
+                        </label>
+
                         <input
                             type="number"
                             step="0.01"
@@ -971,11 +985,20 @@
                             id="lingkar_pinggang"
                             value="{{ old('lingkar_pinggang') }}"
                             placeholder="Contoh: 78"
+                            class="@error('lingkar_pinggang') is-invalid @enderror"
                         >
+
+                        @error('lingkar_pinggang')
+                            <small class="ukuran-error">{{ $message }}</small>
+                        @enderror
                     </div>
 
                     <div class="ukuran-field full">
-                        <label for="lingkar_lengan">Lingkar lengan (cm)</label>
+                        <label for="lingkar_lengan">
+                            <span class="material-symbols-rounded">accessibility_new</span>
+                            Lingkar lengan (cm)
+                        </label>
+
                         <input
                             type="number"
                             step="0.01"
@@ -985,7 +1008,12 @@
                             id="lingkar_lengan"
                             value="{{ old('lingkar_lengan') }}"
                             placeholder="Contoh: 32"
+                            class="@error('lingkar_lengan') is-invalid @enderror"
                         >
+
+                        @error('lingkar_lengan')
+                            <small class="ukuran-error">{{ $message }}</small>
+                        @enderror
                     </div>
                 </div>
 
@@ -995,7 +1023,7 @@
                         class="btn-ukuran btn-primary-ukuran"
                         id="btn-submit"
                     >
-                        <i class="fas fa-save"></i>
+                        <span class="material-symbols-rounded">save</span>
                         Simpan Ukuran
                     </button>
 
@@ -1006,15 +1034,19 @@
                         onclick="resetFormUkuran()"
                         style="display: none;"
                     >
-                        <i class="fas fa-times"></i>
+                        <span class="material-symbols-rounded">close</span>
                         Batal Edit
                     </button>
                 </div>
             </form>
 
             <div class="ukuran-note">
-                💡 <strong>Tips:</strong> Ukur tubuh menggunakan pita ukur dan pastikan
-                pita tidak terlalu ketat. Isi setidaknya satu ukuran tubuh.
+                <span class="material-symbols-rounded">lightbulb</span>
+                <div>
+                    <strong>Tips pengukuran:</strong>
+                    Gunakan pita ukur dan pastikan posisinya tidak terlalu
+                    ketat maupun terlalu longgar. Isi setidaknya satu ukuran tubuh.
+                </div>
             </div>
         </div>
     </section>
@@ -1024,11 +1056,11 @@
         <div class="ukuran-history-top">
             <div>
                 <h3>Riwayat Ukuran Tubuh</h3>
-                <p>Daftar ukuran tubuh yang pernah Anda simpan.</p>
+                <p>Kelola dan lihat seluruh data pengukuran yang pernah disimpan.</p>
             </div>
 
             <span class="ukuran-count">
-                <i class="fas fa-database"></i>
+                <span class="material-symbols-rounded">database</span>
                 {{ $ukuran->count() }} Data Ukuran
             </span>
         </div>
@@ -1105,6 +1137,7 @@
                                                 type="button"
                                                 class="btn-ukuran btn-edit"
                                                 onclick="editUkuran(this)"
+                                                aria-label="Edit data ukuran tanggal {{ $item->tanggal }}"
                                                 data-id="{{ $item->id_ukuran }}"
                                                 data-tanggal="{{ $item->tanggal }}"
                                                 data-panjang_baju="{{ $item->panjang_baju }}"
@@ -1113,7 +1146,7 @@
                                                 data-lingkar_pinggang="{{ $item->lingkar_pinggang }}"
                                                 data-lingkar_lengan="{{ $item->lingkar_lengan }}"
                                             >
-                                                <i class="fas fa-edit"></i>
+                                                <span class="material-symbols-rounded">edit</span>
                                                 Edit
                                             </button>
 
@@ -1128,8 +1161,9 @@
                                                 <button
                                                     type="submit"
                                                     class="btn-ukuran btn-hapus"
+                                                    aria-label="Hapus data ukuran tanggal {{ $item->tanggal }}"
                                                 >
-                                                    <i class="fas fa-trash"></i>
+                                                    <span class="material-symbols-rounded">delete</span>
                                                     Hapus
                                                 </button>
                                             </form>
@@ -1142,22 +1176,22 @@
                 </div>
 
                 <div class="ukuran-table-footer">
-                    <i class="fas fa-info-circle"></i>
+                    <span class="material-symbols-rounded">swipe</span>
                     <span>Geser tabel ke samping untuk melihat seluruh informasi ukuran.</span>
                 </div>
             </div>
         @else
             <div class="ukuran-empty">
                 <div class="ukuran-empty-icon">
-                    <i class="fas fa-ruler"></i>
+                    <span class="material-symbols-rounded">straighten</span>
                 </div>
 
                 <h4>Belum Ada Data Ukuran</h4>
 
                 <p>
                     Anda belum memiliki data ukuran tubuh.
-                    Silakan tambahkan ukuran pertama Anda agar
-                    lebih mudah saat melakukan pemesanan jahit.
+                    Silakan tambahkan ukuran pertama Anda melalui formulir
+                    di atas agar lebih mudah saat melakukan pemesanan jahit.
                 </p>
             </div>
         @endif
@@ -1177,6 +1211,8 @@
     const resetButton = document.getElementById('btn-reset');
 
     function editUkuran(button) {
+        if (!formUkuran || !button) return;
+
         const data = button.dataset;
 
         formUkuran.action = formUkuranUpdateBase + '/' + encodeURIComponent(data.id);
@@ -1200,11 +1236,21 @@
             'lingkar_pinggang',
             'lingkar_lengan'
         ].forEach(function(field) {
-            document.getElementById(field).value = data[field] || '';
+            const input = document.getElementById(field);
+
+            if (input) {
+                input.value = data[field] || '';
+                input.classList.remove('is-invalid');
+            }
         });
 
         formTitle.textContent = 'Edit Ukuran Tubuh';
-        submitButton.innerHTML = '<i class="fas fa-save"></i> Perbarui Ukuran';
+
+        submitButton.innerHTML = `
+            <span class="material-symbols-rounded">save</span>
+            Perbarui Ukuran
+        `;
+
         resetButton.style.display = 'inline-flex';
 
         formTitle.scrollIntoView({
@@ -1214,6 +1260,8 @@
     }
 
     function resetFormUkuran() {
+        if (!formUkuran) return;
+
         formUkuran.action = formUkuranDefaultAction;
 
         const methodInput = formUkuran.querySelector('input[name="_method"]');
@@ -1232,8 +1280,17 @@
         document.getElementById('tanggal').value = localDate;
 
         formTitle.textContent = 'Tambah Ukuran Tubuh';
-        submitButton.innerHTML = '<i class="fas fa-save"></i> Simpan Ukuran';
+
+        submitButton.innerHTML = `
+            <span class="material-symbols-rounded">save</span>
+            Simpan Ukuran
+        `;
+
         resetButton.style.display = 'none';
+
+        formUkuran.querySelectorAll('.is-invalid').forEach(function(input) {
+            input.classList.remove('is-invalid');
+        });
     }
 </script>
 @endsection

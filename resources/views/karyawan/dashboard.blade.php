@@ -1,3 +1,4 @@
+
 @extends('layouts.karyawan')
 
 @section('title', 'Dashboard Karyawan - JAITIN')
@@ -7,742 +8,1005 @@
 @section('content')
 
 <style>
-    .dashboard-karyawan {
-        --pink: #b8898d;
-        --pink-dark: #96696e;
-        --pink-deep: #80575d;
-        --pink-light: #f8eeeb;
-        --pink-soft: #f3e4e3;
-        --cream: #fffaf6;
-        --text: #493936;
-        --muted: #927f7b;
-        --border: #eee1dc;
+.dashboard-karyawan {
+    --rose: #b8898d;
+    --rose-dark: #96696e;
+    --rose-deep: #80575d;
+    --rose-soft: #f8eeeb;
+    --rose-pale: #fcf7f5;
+    --ink: #493936;
+    --muted: #95817d;
+    --border: #eee3df;
 
-        color: var(--text);
-        animation: dashboardEnter .5s ease;
-    }
+    width: 100%;
+    min-width: 0;
+    color: var(--ink);
+    animation: jaitinDashboardEnter .45s ease both;
+}
 
-    .dashboard-karyawan *,
-    .dashboard-karyawan *::before,
-    .dashboard-karyawan *::after {
-        box-sizing: border-box;
-    }
+.dashboard-karyawan *,
+.dashboard-karyawan *::before,
+.dashboard-karyawan *::after {
+    box-sizing: border-box;
+}
 
-    @keyframes dashboardEnter {
-        from {
-            opacity: 0;
-            transform: translateY(12px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
+.dashboard-karyawan a {
+    -webkit-tap-highlight-color: transparent;
+}
 
-    /* WELCOME BANNER */
-    .dashboard-karyawan .welcome {
-        position: relative;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        overflow: hidden;
-        min-height: 205px;
-        padding: 32px 35px;
-        margin-bottom: 26px;
-        border: 1px solid #ead6d3;
-        border-radius: 20px;
-        background: linear-gradient(120deg, #b8898d 0%, #c99da0 55%, #d9b7b5 100%);
-        box-shadow: 0 10px 25px rgba(184, 137, 141, .16);
-    }
+@keyframes jaitinDashboardEnter {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
 
-    .dashboard-karyawan .welcome::before {
-        content: "";
-        position: absolute;
-        width: 250px;
-        height: 250px;
-        top: -140px;
-        right: 80px;
-        border-radius: 50%;
-        background: rgba(255,255,255,.10);
-    }
+/* =========================================
+   WELCOME BANNER
+========================================= */
 
-    .dashboard-karyawan .welcome::after {
-        content: "";
-        position: absolute;
-        width: 180px;
-        height: 180px;
-        bottom: -125px;
-        right: 230px;
-        border-radius: 50%;
-        background: rgba(255,255,255,.12);
-    }
+.dashboard-karyawan .welcome {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    min-height: 225px;
+    padding: 36px 42px;
+    margin-bottom: 32px;
+    overflow: hidden;
+    isolation: isolate;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 23px;
+    background:
+        radial-gradient(circle at 85% 15%, rgba(255,255,255,.22), transparent 27%),
+        linear-gradient(115deg, #986b70 0%, #b8898d 52%, #d2aaa8 100%);
+    box-shadow: 0 14px 35px rgba(145,94,99,.15);
+}
 
-    .dashboard-karyawan .welcome-content {
-        position: relative;
-        z-index: 2;
-        max-width: 690px;
-    }
+.dashboard-karyawan .welcome::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 310px;
+    height: 310px;
+    top: -190px;
+    right: 170px;
+    border: 1px solid rgba(255,255,255,.17);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 25px rgba(255,255,255,.035),
+        0 0 0 55px rgba(255,255,255,.025);
+}
 
-    .dashboard-karyawan .welcome-label {
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-        padding: 7px 12px;
-        margin-bottom: 13px;
-        border: 1px solid rgba(255,255,255,.3);
-        border-radius: 30px;
-        background: rgba(255,255,255,.17);
-        color: #fff;
-        font-size: 10px;
-        font-weight: 800;
-        letter-spacing: 1px;
-        text-transform: uppercase;
-    }
+.dashboard-karyawan .welcome::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 240px;
+    height: 240px;
+    right: 110px;
+    bottom: -180px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.11);
+}
 
-    .dashboard-karyawan .welcome-label .material-symbols-rounded {
-        font-size: 15px;
-    }
+.dashboard-karyawan .welcome-content {
+    position: relative;
+    z-index: 2;
+    max-width: 690px;
+}
 
-    .dashboard-karyawan .welcome h2 {
-        margin: 0 0 10px;
-        color: #fff;
-        font-size: clamp(21px, 2.3vw, 28px);
-        font-weight: 850;
-        letter-spacing: -.7px;
-        line-height: 1.3;
-    }
+.dashboard-karyawan .welcome-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 13px;
+    margin-bottom: 16px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 30px;
+    background: rgba(255,255,255,.14);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    backdrop-filter: blur(8px);
+}
 
-    .dashboard-karyawan .welcome p {
-        max-width: 620px;
-        margin: 0;
-        color: rgba(255,255,255,.9);
-        font-size: 12px;
-        line-height: 1.9;
-    }
+.dashboard-karyawan .welcome-label .material-symbols-rounded {
+    font-size: 16px;
+}
 
-    .dashboard-karyawan .welcome-illustration {
-        position: relative;
-        z-index: 1;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-        width: 145px;
-        height: 145px;
-        margin-right: 35px;
-        border: 1px solid rgba(255,255,255,.35);
-        border-radius: 35px;
-        background: rgba(255,255,255,.18);
-        box-shadow: 0 12px 30px rgba(120, 80, 80, .08);
-        transform: rotate(5deg);
-        transition: transform .3s ease;
-    }
+.dashboard-karyawan .welcome h2 {
+    margin: 0 0 12px;
+    color: #fff;
+    font-size: clamp(23px, 2.5vw, 32px);
+    font-weight: 850;
+    letter-spacing: -1px;
+    line-height: 1.3;
+}
 
-    .dashboard-karyawan .welcome:hover .welcome-illustration {
-        transform: rotate(0) scale(1.04);
-    }
+.dashboard-karyawan .welcome p {
+    max-width: 610px;
+    margin: 0;
+    color: rgba(255,255,255,.93);
+    font-size: 12px;
+    line-height: 1.95;
+}
 
-    .dashboard-karyawan .welcome-illustration .material-symbols-rounded {
-        color: white;
-        font-size: 83px;
-    }
+.dashboard-karyawan .welcome-illustration {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 145px;
+    height: 145px;
+    flex: 0 0 145px;
+    margin-right: 30px;
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 38px;
+    background: rgba(255,255,255,.15);
+    box-shadow: 0 15px 35px rgba(89,53,57,.1);
+    backdrop-filter: blur(10px);
+    transform: rotate(5deg);
+    transition: transform .35s ease, background .35s ease;
+}
 
-    .dashboard-karyawan .welcome-decoration {
-        position: absolute;
-        right: 25px;
-        top: 20px;
-        color: rgba(255,255,255,.4);
-        font-size: 23px;
-    }
+.dashboard-karyawan .welcome:hover .welcome-illustration {
+    transform: rotate(0) scale(1.04);
+    background: rgba(255,255,255,.22);
+}
 
-    /* SECTION HEADING */
-    .dashboard-karyawan .section-heading {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 15px;
-        margin-bottom: 17px;
-    }
+.dashboard-karyawan .welcome-illustration .material-symbols-rounded {
+    color: #fff;
+    font-size: 79px;
+    font-variation-settings: 'FILL' 1;
+}
 
-    .dashboard-karyawan .section-heading h2 {
-        margin: 0;
-        color: var(--text);
-        font-size: 16px;
-        font-weight: 850;
-        letter-spacing: -.2px;
-    }
+.dashboard-karyawan .welcome-decoration {
+    position: absolute;
+    top: 25px;
+    right: 30px;
+    color: rgba(255,255,255,.45);
+    font-size: 25px;
+}
 
-    .dashboard-karyawan .section-heading p {
-        margin: 5px 0 0;
-        color: var(--muted);
-        font-size: 11px;
-        line-height: 1.6;
-    }
+/* =========================================
+   SECTION HEADING
+========================================= */
 
-    .dashboard-karyawan .section-tag {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 7px 11px;
-        border: 1px solid #ead9d5;
-        border-radius: 9px;
-        background: var(--pink-light);
-        color: var(--pink-deep);
-        font-size: 10px;
-        font-weight: 800;
-        white-space: nowrap;
-    }
+.dashboard-karyawan .section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 19px;
+}
 
-    /* SECTION ICON */
-    .dashboard-karyawan .section-heading-main {
-        display: flex;
-        align-items: center;
-        gap: 11px;
-    }
+.dashboard-karyawan .section-heading-main {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+}
 
-    .dashboard-karyawan .section-heading-icon {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 40px;
-        height: 40px;
-        flex-shrink: 0;
-        border-radius: 12px;
-        background: var(--pink-light);
-        color: var(--pink-dark);
-        transition: .25s ease;
-    }
+.dashboard-karyawan .section-heading h2 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 850;
+    letter-spacing: -.35px;
+}
 
-    .dashboard-karyawan .section-heading-icon .material-symbols-rounded {
-        font-size: 21px;
-    }
+.dashboard-karyawan .section-heading p {
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
 
-    .dashboard-karyawan .section-heading-main:hover .section-heading-icon {
-        background: var(--pink);
-        color: #fff;
-        transform: rotate(-5deg);
-    }
+.dashboard-karyawan .section-heading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    flex: 0 0 43px;
+    border: 1px solid #d9e8fb;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #edf5ff, #dceaff);
+    color: #3976bd;
+    transition: .25s ease;
+}
 
-    /* SUMMARY */
-    .dashboard-karyawan .summary-heading {
-        margin-bottom: 15px;
-    }
+.dashboard-karyawan .section-heading-icon .material-symbols-rounded {
+    font-size: 22px;
+}
 
+.dashboard-karyawan .section-heading-main:hover .section-heading-icon {
+    transform: translateY(-2px) rotate(-5deg);
+}
+
+.dashboard-karyawan .section-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 32px;
+    padding: 7px 11px;
+    border: 1px solid #efdfdb;
+    border-radius: 9px;
+    background: var(--rose-pale);
+    color: var(--rose-deep);
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.dashboard-karyawan .section-tag .material-symbols-rounded {
+    font-size: 15px;
+}
+
+/* =========================================
+   SUMMARY CARDS
+========================================= */
+
+.dashboard-karyawan .summary-heading {
+    margin-bottom: 17px;
+}
+
+.dashboard-karyawan .summary-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 32px;
+}
+
+.dashboard-karyawan .summary-card {
+    --card-color: #3976bd;
+    --card-bg: #edf5ff;
+    --card-border: #d9e8fb;
+
+    position: relative;
+    min-width: 0;
+    padding: 22px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 5px 20px rgba(99,65,65,.035);
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+.dashboard-karyawan .summary-card:nth-child(1) {
+    --card-color: #3976bd;
+    --card-bg: #edf5ff;
+    --card-border: #d9e8fb;
+}
+
+.dashboard-karyawan .summary-card:nth-child(2) {
+    --card-color: #c17b32;
+    --card-bg: #fff5e8;
+    --card-border: #f6e3c9;
+}
+
+.dashboard-karyawan .summary-card:nth-child(3) {
+    --card-color: #39845d;
+    --card-bg: #eaf8ef;
+    --card-border: #d5eadb;
+}
+
+.dashboard-karyawan .summary-card:nth-child(4) {
+    --card-color: #8662b5;
+    --card-bg: #f4efff;
+    --card-border: #e7ddf5;
+}
+
+.dashboard-karyawan .summary-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 45px;
+    height: 3px;
+    border-radius: 0 0 5px 0;
+    background: var(--card-color);
+    transition: width .3s ease;
+}
+
+.dashboard-karyawan .summary-card::after {
+    content: "";
+    position: absolute;
+    right: -42px;
+    bottom: -55px;
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: var(--card-bg);
+    opacity: .75;
+    transition: transform .35s ease;
+}
+
+.dashboard-karyawan .summary-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--card-border);
+    box-shadow: 0 13px 30px rgba(99,65,65,.09);
+}
+
+.dashboard-karyawan .summary-card:hover::before {
+    width: 85px;
+}
+
+.dashboard-karyawan .summary-card:hover::after {
+    transform: scale(1.25);
+}
+
+.dashboard-karyawan .summary-card-top {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.dashboard-karyawan .summary-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    flex: 0 0 46px;
+    border: 1px solid var(--card-border);
+    border-radius: 15px;
+    background: var(--card-bg);
+    color: var(--card-color);
+    transition: transform .25s ease;
+}
+
+.dashboard-karyawan .summary-card:hover .summary-icon {
+    transform: rotate(-7deg) scale(1.07);
+}
+
+.dashboard-karyawan .summary-icon .material-symbols-rounded {
+    font-size: 24px;
+}
+
+.dashboard-karyawan .summary-number {
+    position: relative;
+    z-index: 1;
+    color: var(--card-color);
+    font-size: clamp(25px, 2.4vw, 33px);
+    font-weight: 900;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+
+.dashboard-karyawan .summary-card h3 {
+    position: relative;
+    z-index: 1;
+    margin: 0 0 7px;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 850;
+}
+
+.dashboard-karyawan .summary-card p {
+    position: relative;
+    z-index: 1;
+    max-width: 230px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   CONTENT SECTION
+========================================= */
+
+.dashboard-karyawan .content-section {
+    min-width: 0;
+    padding: 25px;
+    margin-bottom: 25px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 6px 23px rgba(99,65,65,.035);
+    transition: box-shadow .25s ease;
+}
+
+.dashboard-karyawan .content-section:hover {
+    box-shadow: 0 10px 28px rgba(99,65,65,.055);
+}
+
+/* Warna ikon judul menu */
+.dashboard-karyawan .content-section:has(.quick-menu) .section-heading-icon {
+    color: #268b83;
+    background: linear-gradient(145deg, #e9f8f5, #d5efea);
+    border-color: #d5ebe6;
+}
+
+/* Warna ikon judul pesanan terbaru */
+.dashboard-karyawan .content-section:has(.table-responsive) .section-heading-icon {
+    color: #c17b32;
+    background: linear-gradient(145deg, #fff5e8, #ffebd1);
+    border-color: #f6e3c9;
+}
+
+/* =========================================
+   QUICK MENU
+========================================= */
+
+.dashboard-karyawan .quick-menu {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.dashboard-karyawan .quick-menu a {
+    --quick-color: #268b83;
+    --quick-bg: #e9f8f5;
+    --quick-border: #d5ebe6;
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+    min-height: 105px;
+    padding: 17px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: linear-gradient(135deg, #fffdfb, #fff9f6);
+    color: var(--ink);
+    text-decoration: none;
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+
+.dashboard-karyawan .quick-menu a:nth-child(1) {
+    --quick-color: #268b83;
+    --quick-bg: #e9f8f5;
+    --quick-border: #d5ebe6;
+}
+
+.dashboard-karyawan .quick-menu a:nth-child(2) {
+    --quick-color: #8962b5;
+    --quick-bg: #f4efff;
+    --quick-border: #e7ddf5;
+}
+
+.dashboard-karyawan .quick-menu a:nth-child(3) {
+    --quick-color: #b66e86;
+    --quick-bg: #fff0f4;
+    --quick-border: #f0dce3;
+}
+
+.dashboard-karyawan .quick-menu a::after {
+    content: "";
+    position: absolute;
+    right: -38px;
+    bottom: -55px;
+    width: 115px;
+    height: 115px;
+    border-radius: 50%;
+    background: var(--quick-bg);
+    opacity: .75;
+    transition: transform .35s ease;
+}
+
+.dashboard-karyawan .quick-menu a:hover {
+    transform: translateY(-4px);
+    border-color: var(--quick-border);
+    box-shadow: 0 10px 24px rgba(99,65,65,.07);
+}
+
+.dashboard-karyawan .quick-menu a:hover::after {
+    transform: scale(1.35);
+}
+
+.dashboard-karyawan .quick-menu a:focus-visible {
+    outline: 3px solid rgba(184,137,141,.35);
+    outline-offset: 3px;
+}
+
+.dashboard-karyawan .quick-icon {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 49px;
+    height: 49px;
+    flex: 0 0 49px;
+    border: 1px solid var(--quick-border);
+    border-radius: 15px;
+    background: var(--quick-bg);
+    color: var(--quick-color);
+    transition: .25s ease;
+}
+
+.dashboard-karyawan .quick-menu a:hover .quick-icon {
+    transform: rotate(-6deg) scale(1.06);
+    border-color: transparent;
+    background: var(--quick-color);
+    color: #fff;
+}
+
+.dashboard-karyawan .quick-icon .material-symbols-rounded {
+    font-size: 25px;
+}
+
+.dashboard-karyawan .quick-text {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+    flex: 1;
+}
+
+.dashboard-karyawan .quick-text strong {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 850;
+    line-height: 1.4;
+}
+
+.dashboard-karyawan .quick-text span {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.dashboard-karyawan .quick-arrow {
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+    color: var(--quick-color);
+    font-size: 21px;
+    transition: transform .25s ease;
+}
+
+.dashboard-karyawan .quick-menu a:hover .quick-arrow {
+    transform: translateX(4px);
+}
+
+/* =========================================
+   TABLE
+========================================= */
+
+.dashboard-karyawan .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    scrollbar-width: thin;
+    scrollbar-color: #d8b7b7 #faf4f2;
+}
+
+.dashboard-karyawan .table-responsive:focus-visible {
+    outline: 3px solid rgba(184,137,141,.35);
+    outline-offset: 3px;
+}
+
+.dashboard-karyawan table {
+    width: 100%;
+    min-width: 740px;
+    border-collapse: separate;
+    border-spacing: 0;
+    text-align: left;
+}
+
+.dashboard-karyawan thead th {
+    padding: 16px 15px;
+    border-bottom: 1px solid #ecded9;
+    background: #faf4f1;
+    color: var(--rose-deep);
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: .45px;
+    white-space: nowrap;
+}
+
+.dashboard-karyawan tbody td {
+    padding: 15px;
+    border-bottom: 1px solid #f2e9e5;
+    color: #675656;
+    font-size: 11px;
+    vertical-align: middle;
+}
+
+.dashboard-karyawan tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.dashboard-karyawan tbody tr {
+    transition: background .2s ease;
+}
+
+.dashboard-karyawan tbody tr:hover {
+    background: #fffbf9;
+}
+
+.dashboard-karyawan .table-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border: 1px solid #d9e8fb;
+    border-radius: 10px;
+    background: #edf5ff;
+    color: #3976bd;
+    font-size: 11px;
+    font-weight: 850;
+}
+
+.dashboard-karyawan .customer-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 150px;
+}
+
+.dashboard-karyawan .customer-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    flex: 0 0 35px;
+    border: 1px solid #ead8d5;
+    border-radius: 11px;
+    background: linear-gradient(145deg, #f9eeeb, #eedbd9);
+    color: var(--rose-dark);
+    font-size: 12px;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.dashboard-karyawan .customer-name {
+    color: var(--ink);
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+.dashboard-karyawan .clothing-name {
+    color: #725c5b;
+    font-weight: 700;
+}
+
+.dashboard-karyawan .quantity {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    border: 1px solid #f0e2dd;
+    border-radius: 8px;
+    background: #faf3f0;
+    color: #866b65;
+    font-size: 10px;
+    font-weight: 850;
+    white-space: nowrap;
+}
+
+/* STATUS BADGES */
+
+.dashboard-karyawan .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 11px;
+    border: 1px solid #ead5d5;
+    border-radius: 30px;
+    background: #fbefef;
+    color: #8b5d63;
+    font-size: 10px;
+    font-weight: 850;
+    white-space: nowrap;
+}
+
+.dashboard-karyawan .status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    flex: 0 0 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.dashboard-karyawan .status.status-selesai {
+    border-color: #d5e9dc;
+    background: #edf7f0;
+    color: #39845d;
+}
+
+.dashboard-karyawan .status.status-proses {
+    border-color: #f0e0c9;
+    background: #fff6e9;
+    color: #a66b24;
+}
+
+.dashboard-karyawan .status.status-menunggu {
+    border-color: #ead5d5;
+    background: #fbefef;
+    color: #8b5d63;
+}
+
+.dashboard-karyawan .estimate {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #806e69;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.dashboard-karyawan .estimate .material-symbols-rounded {
+    color: #c17b32;
+    font-size: 17px;
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.dashboard-karyawan .empty {
+    padding: 48px 20px !important;
+    color: var(--muted);
+    text-align: center;
+}
+
+.dashboard-karyawan .empty .material-symbols-rounded {
+    display: block;
+    margin: 0 auto 13px;
+    color: #c6a3a5;
+    font-size: 43px;
+}
+
+.dashboard-karyawan .empty strong {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 850;
+}
+
+.dashboard-karyawan .empty span:last-child {
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1200px) {
     .dashboard-karyawan .summary-cards {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 17px;
-        margin-bottom: 29px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .dashboard-karyawan .summary-card {
-        position: relative;
-        overflow: hidden;
-        min-width: 0;
-        padding: 21px;
-        border: 1px solid var(--border);
-        border-radius: 17px;
-        background: #fff;
-        box-shadow: 0 7px 22px rgba(99, 65, 65, .045);
-        transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
-    }
-
-    .dashboard-karyawan .summary-card::after {
-        content: "";
-        position: absolute;
-        right: -32px;
-        bottom: -45px;
-        width: 105px;
-        height: 105px;
-        border-radius: 50%;
-        background: #f8eeeb;
-        transition: transform .3s ease;
-    }
-
-    .dashboard-karyawan .summary-card:hover {
-        transform: translateY(-5px);
-        border-color: #d9b5b6;
-        box-shadow: 0 13px 28px rgba(99, 65, 65, .09);
-    }
-
-    .dashboard-karyawan .summary-card:hover::after {
-        transform: scale(1.3);
-    }
-
-    .dashboard-karyawan .summary-card-top {
-        position: relative;
-        z-index: 1;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        margin-bottom: 18px;
-    }
-
-    .dashboard-karyawan .summary-icon {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 45px;
-        height: 45px;
-        flex-shrink: 0;
-        border-radius: 14px;
-        background: linear-gradient(145deg, #f8eeeb, #f0dddd);
-        color: var(--pink-dark);
-        transition: transform .25s ease;
-    }
-
-    .dashboard-karyawan .summary-card:hover .summary-icon {
-        transform: rotate(-7deg) scale(1.08);
-    }
-
-    .dashboard-karyawan .summary-icon .material-symbols-rounded {
-        font-size: 24px;
-    }
-
-    .dashboard-karyawan .summary-number {
-        color: var(--pink-dark);
-        font-size: 31px;
-        font-weight: 850;
-        line-height: 1.2;
-        overflow-wrap: anywhere;
-        font-variant-numeric: tabular-nums;
-    }
-
-    .dashboard-karyawan .summary-card h3 {
-        position: relative;
-        z-index: 1;
-        margin: 0 0 6px;
-        color: var(--text);
-        font-size: 13px;
-        font-weight: 800;
-    }
-
-    .dashboard-karyawan .summary-card p {
-        position: relative;
-        z-index: 1;
-        max-width: 220px;
-        margin: 0;
-        color: var(--muted);
-        font-size: 10px;
-        line-height: 1.8;
-    }
-
-    /* CONTENT SECTION */
-    .dashboard-karyawan .content-section {
-        padding: 24px;
-        margin-bottom: 25px;
-        border: 1px solid var(--border);
-        border-radius: 19px;
-        background: #fff;
-        box-shadow: 0 7px 23px rgba(99, 65, 65, .045);
-        transition: box-shadow .25s ease;
-    }
-
-    .dashboard-karyawan .content-section:hover {
-        box-shadow: 0 10px 27px rgba(99, 65, 65, .065);
-    }
-
-    /* QUICK MENU */
     .dashboard-karyawan .quick-menu {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 15px;
+        grid-template-columns: 1fr;
     }
 
     .dashboard-karyawan .quick-menu a {
-        position: relative;
-        display: flex;
-        align-items: center;
-        gap: 13px;
-        min-width: 0;
-        min-height: 100px;
-        padding: 17px;
-        overflow: hidden;
-        border: 1px solid var(--border);
-        border-radius: 15px;
-        background: linear-gradient(135deg, #fffdfb, #fff9f6);
-        color: var(--text);
-        text-decoration: none;
-        transition: all .25s ease;
+        min-height: 88px;
+    }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+    .dashboard-karyawan .welcome {
+        min-height: 205px;
+        padding: 25px 22px;
+        margin-bottom: 26px;
+        border-radius: 19px;
     }
 
-    .dashboard-karyawan .quick-menu a::after {
-        content: "";
+    .dashboard-karyawan .welcome-content {
+        max-width: 100%;
+    }
+
+    .dashboard-karyawan .welcome-label {
+        padding: 7px 10px;
+        margin-bottom: 13px;
+        font-size: 9px;
+    }
+
+    .dashboard-karyawan .welcome h2 {
+        max-width: 95%;
+        font-size: 22px;
+    }
+
+    .dashboard-karyawan .welcome p {
+        max-width: 100%;
+        font-size: 10px;
+        line-height: 1.85;
+    }
+
+    .dashboard-karyawan .welcome-illustration {
         position: absolute;
-        right: -35px;
-        bottom: -48px;
-        width: 100px;
-        height: 100px;
-        border-radius: 50%;
-        background: rgba(184, 137, 141, .09);
-        transition: transform .3s ease;
+        right: -15px;
+        bottom: -28px;
+        width: 110px;
+        height: 110px;
+        margin: 0;
+        opacity: .24;
     }
 
-    .dashboard-karyawan .quick-menu a:hover {
-        transform: translateY(-4px);
-        border-color: #d9b5b8;
-        background: #fff7f5;
-        box-shadow: 0 9px 20px rgba(99, 65, 65, .07);
+    .dashboard-karyawan .welcome-illustration .material-symbols-rounded {
+        font-size: 62px;
     }
 
-    .dashboard-karyawan .quick-menu a:hover::after {
-        transform: scale(1.4);
+    .dashboard-karyawan .welcome-decoration {
+        top: 15px;
+        right: 17px;
+        font-size: 19px;
     }
 
-    .dashboard-karyawan .quick-icon {
-        position: relative;
-        z-index: 1;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 48px;
-        height: 48px;
-        flex-shrink: 0;
-        border-radius: 14px;
-        background: linear-gradient(145deg, #f8eeeb, #f0dddd);
-        color: var(--pink-dark);
-        transition: transform .25s ease;
+    .dashboard-karyawan .section-heading {
+        gap: 9px;
+        margin-bottom: 15px;
     }
 
-    .dashboard-karyawan .quick-menu a:hover .quick-icon {
-        transform: rotate(-7deg) scale(1.05);
-        background: var(--pink);
-        color: white;
+    .dashboard-karyawan .section-heading-main {
+        gap: 10px;
     }
 
-    .dashboard-karyawan .quick-icon .material-symbols-rounded {
+    .dashboard-karyawan .section-heading-icon {
+        width: 38px;
+        height: 38px;
+        flex-basis: 38px;
+        border-radius: 11px;
+    }
+
+    .dashboard-karyawan .section-heading-icon .material-symbols-rounded {
+        font-size: 19px;
+    }
+
+    .dashboard-karyawan .section-heading h2 {
+        font-size: 13px;
+    }
+
+    .dashboard-karyawan .section-heading p {
+        font-size: 9px;
+    }
+
+    .dashboard-karyawan .section-tag {
+        min-height: 29px;
+        padding: 6px 8px;
+        font-size: 9px;
+    }
+
+    .dashboard-karyawan .summary-cards {
+        gap: 11px;
+        margin-bottom: 25px;
+    }
+
+    .dashboard-karyawan .summary-card {
+        padding: 16px;
+        border-radius: 15px;
+    }
+
+    .dashboard-karyawan .summary-card-top {
+        margin-bottom: 15px;
+    }
+
+    .dashboard-karyawan .summary-icon {
+        width: 37px;
+        height: 37px;
+        flex-basis: 37px;
+        border-radius: 11px;
+    }
+
+    .dashboard-karyawan .summary-icon .material-symbols-rounded {
+        font-size: 20px;
+    }
+
+    .dashboard-karyawan .summary-number {
         font-size: 25px;
     }
 
-    .dashboard-karyawan .quick-text {
-        position: relative;
-        z-index: 1;
-        min-width: 0;
-        flex: 1;
+    .dashboard-karyawan .summary-card h3 {
+        font-size: 11px;
     }
 
-    .dashboard-karyawan .quick-text strong {
-        display: block;
-        margin-bottom: 5px;
-        color: var(--text);
-        font-size: 12px;
-        font-weight: 800;
+    .dashboard-karyawan .summary-card p {
+        font-size: 9px;
+        line-height: 1.65;
     }
 
-    .dashboard-karyawan .quick-text span {
-        display: block;
-        color: var(--muted);
-        font-size: 10px;
-        line-height: 1.7;
+    .dashboard-karyawan .content-section {
+        padding: 18px 14px;
+        margin-bottom: 18px;
+        border-radius: 16px;
     }
 
-    .dashboard-karyawan .quick-arrow {
-        position: relative;
-        z-index: 1;
-        flex-shrink: 0;
-        color: #b89a9a;
-        font-size: 20px;
-        transition: transform .2s ease;
+    .dashboard-karyawan .quick-menu {
+        gap: 11px;
     }
 
-    .dashboard-karyawan .quick-menu a:hover .quick-arrow {
-        transform: translateX(4px);
-        color: var(--pink-dark);
-    }
-
-    /* TABLE */
-    .dashboard-karyawan .table-responsive {
-        width: 100%;
-        overflow-x: auto;
-        border: 1px solid var(--border);
+    .dashboard-karyawan .quick-menu a {
+        min-height: 80px;
+        padding: 13px;
         border-radius: 13px;
     }
 
-    .dashboard-karyawan table {
-        width: 100%;
-        min-width: 740px;
-        border-collapse: separate;
-        border-spacing: 0;
+    .dashboard-karyawan .quick-icon {
+        width: 42px;
+        height: 42px;
+        flex-basis: 42px;
+        border-radius: 12px;
     }
 
-    .dashboard-karyawan thead th {
-        padding: 15px;
-        background: #f8eeeb;
-        color: #80575d;
-        text-align: left;
-        font-size: 10px;
-        font-weight: 850;
-        letter-spacing: .35px;
-        white-space: nowrap;
+    .dashboard-karyawan .quick-icon .material-symbols-rounded {
+        font-size: 22px;
     }
 
-    .dashboard-karyawan tbody td {
-        padding: 15px;
-        border-bottom: 1px solid #f2e8e3;
-        color: #675656;
-        font-size: 11px;
-        vertical-align: middle;
-    }
-
-    .dashboard-karyawan tbody tr:last-child td {
-        border-bottom: none;
-    }
-
-    .dashboard-karyawan tbody tr {
-        transition: background .2s ease;
-    }
-
-    .dashboard-karyawan tbody tr:hover {
-        background: #fffaf8;
-    }
-
-    .dashboard-karyawan .table-number {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 29px;
-        height: 29px;
-        border-radius: 9px;
-        background: #f8eeeb;
-        color: var(--pink-dark);
-        font-size: 11px;
-        font-weight: 800;
-    }
-
-    .dashboard-karyawan .customer-cell {
-        display: flex;
-        align-items: center;
-        gap: 9px;
-        min-width: 150px;
-    }
-
-    .dashboard-karyawan .customer-avatar {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 32px;
-        height: 32px;
-        flex-shrink: 0;
-        border-radius: 10px;
-        background: #f3e4e3;
-        color: var(--pink-dark);
-        font-size: 11px;
-        font-weight: 850;
-        text-transform: uppercase;
-    }
-
-    .dashboard-karyawan .customer-name {
-        color: var(--text);
-        font-weight: 800;
-    }
-
-    .dashboard-karyawan .clothing-name {
-        color: #725c5b;
-        font-weight: 650;
-    }
-
-    .dashboard-karyawan .quantity {
-        display: inline-flex;
-        align-items: center;
-        padding: 5px 9px;
-        border-radius: 8px;
-        background: #f8eeeb;
-        color: #866b65;
-        font-size: 10px;
-        font-weight: 800;
-        white-space: nowrap;
-    }
-
-    .dashboard-karyawan .status {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 6px 10px;
-        border: 1px solid #ead5d5;
-        border-radius: 20px;
-        background: #fbefef;
-        color: #8b5d63;
-        font-size: 10px;
-        font-weight: 800;
-        white-space: nowrap;
-    }
-
-    .dashboard-karyawan .status::before {
-        content: '';
-        width: 6px;
-        height: 6px;
-        flex-shrink: 0;
-        border-radius: 50%;
-        background: currentColor;
-    }
-
-    .dashboard-karyawan .status.status-selesai {
-        border-color: #d5e9dc;
-        background: #edf7f0;
-        color: #528365;
-    }
-
-    .dashboard-karyawan .status.status-proses {
-        border-color: #f0e0c9;
-        background: #fff6e9;
-        color: #a47b42;
-    }
-
-    .dashboard-karyawan .status.status-menunggu {
-        border-color: #ead5d5;
-        background: #fbefef;
-        color: #8b5d63;
-    }
-
-    .dashboard-karyawan .estimate {
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-        color: #806e69;
-        font-size: 10px;
-        white-space: nowrap;
-    }
-
-    .dashboard-karyawan .estimate .material-symbols-rounded {
-        color: var(--pink);
-        font-size: 16px;
-    }
-
-    /* EMPTY STATE */
-    .dashboard-karyawan .empty {
-        padding: 42px 20px !important;
-        color: var(--muted);
-        text-align: center;
-    }
-
-    .dashboard-karyawan .empty .material-symbols-rounded {
-        display: block;
-        margin-bottom: 10px;
-        color: #c6a3a5;
-        font-size: 38px;
-    }
-
-    .dashboard-karyawan .empty strong {
-        display: block;
-        margin-bottom: 5px;
-        color: var(--text);
-        font-size: 12px;
-    }
-
-    .dashboard-karyawan .empty span:last-child {
+    .dashboard-karyawan .quick-text strong {
         font-size: 11px;
     }
 
-    /* RESPONSIVE */
-    @media (max-width: 1200px) {
-        .dashboard-karyawan .summary-cards {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-
-        .dashboard-karyawan .quick-menu {
-            grid-template-columns: 1fr;
-        }
-
-        .dashboard-karyawan .quick-menu a {
-            min-height: 85px;
-        }
+    .dashboard-karyawan .quick-text span {
+        font-size: 9px;
     }
 
-    @media (max-width: 650px) {
-        .dashboard-karyawan .welcome {
-            min-height: auto;
-            padding: 24px 21px;
-        }
-
-        .dashboard-karyawan .welcome-content {
-            max-width: 100%;
-        }
-
-        .dashboard-karyawan .welcome-illustration {
-            position: absolute;
-            right: -20px;
-            bottom: -25px;
-            width: 105px;
-            height: 105px;
-            margin: 0;
-            opacity: .25;
-        }
-
-        .dashboard-karyawan .welcome-illustration .material-symbols-rounded {
-            font-size: 62px;
-        }
-
-        .dashboard-karyawan .welcome h2 {
-            max-width: 95%;
-            font-size: 21px;
-        }
-
-        .dashboard-karyawan .welcome p {
-            max-width: 100%;
-            font-size: 11px;
-        }
-
-        .dashboard-karyawan .summary-cards {
-            gap: 11px;
-        }
-
-        .dashboard-karyawan .summary-card {
-            padding: 16px;
-        }
-
-        .dashboard-karyawan .summary-icon {
-            width: 37px;
-            height: 37px;
-        }
-
-        .dashboard-karyawan .summary-number {
-            font-size: 25px;
-        }
-
-        .dashboard-karyawan .summary-card h3 {
-            font-size: 11px;
-        }
-
-        .dashboard-karyawan .summary-card p {
-            font-size: 9px;
-        }
-
-        .dashboard-karyawan .content-section {
-            padding: 18px 14px;
-        }
-
-        .dashboard-karyawan .section-heading h2 {
-            font-size: 14px;
-        }
-
-        .dashboard-karyawan .section-heading p {
-            font-size: 10px;
-        }
-
-        .dashboard-karyawan .quick-menu a {
-            padding: 14px;
-        }
+    .dashboard-karyawan .quick-arrow {
+        font-size: 18px;
     }
 
-    @media (max-width: 360px) {
-        .dashboard-karyawan .summary-cards {
-            grid-template-columns: 1fr;
-        }
+    .dashboard-karyawan .table-responsive {
+        border-radius: 11px;
+    }
+}
 
-        .dashboard-karyawan .summary-card {
-            padding: 18px;
-        }
+@media (max-width: 380px) {
+    .dashboard-karyawan .summary-card {
+        padding: 13px;
     }
 
-    @media (prefers-reduced-motion: reduce) {
-        .dashboard-karyawan *,
-        .dashboard-karyawan *::before,
-        .dashboard-karyawan *::after {
-            animation-duration: .01ms !important;
-            transition-duration: .01ms !important;
-        }
+    .dashboard-karyawan .summary-number {
+        font-size: 22px;
     }
+
+    .dashboard-karyawan .summary-card h3 {
+        font-size: 10px;
+    }
+
+    .dashboard-karyawan .section-tag {
+        font-size: 8px;
+    }
+}
+
+@media (max-width: 320px) {
+    .dashboard-karyawan .summary-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-karyawan .summary-card {
+        padding: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dashboard-karyawan,
+    .dashboard-karyawan *,
+    .dashboard-karyawan *::before,
+    .dashboard-karyawan *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
 </style>
 
 <div class="dashboard-karyawan">
@@ -771,7 +1035,9 @@
             <span class="material-symbols-rounded">design_services</span>
         </div>
 
-        <span class="material-symbols-rounded welcome-decoration">auto_awesome</span>
+        <span class="material-symbols-rounded welcome-decoration">
+            auto_awesome
+        </span>
     </section>
 
     {{-- RINGKASAN DATA --}}
@@ -780,6 +1046,7 @@
             <div class="section-heading-icon">
                 <span class="material-symbols-rounded">analytics</span>
             </div>
+
             <div>
                 <h2>Ringkasan Aktivitas</h2>
                 <p>Gambaran umum aktivitas pesanan dan revisi.</p>
@@ -787,7 +1054,7 @@
         </div>
 
         <span class="section-tag">
-            <span class="material-symbols-rounded" style="font-size:14px;">monitoring</span>
+            <span class="material-symbols-rounded">monitoring</span>
             Statistik
         </span>
     </div>
@@ -908,12 +1175,12 @@
             </div>
 
             <span class="section-tag">
-                <span class="material-symbols-rounded" style="font-size:14px;">list_alt</span>
+                <span class="material-symbols-rounded">list_alt</span>
                 {{ isset($pesananTerbaru) ? $pesananTerbaru->count() : 0 }} Data
             </span>
         </div>
 
-        <div class="table-responsive">
+        <div class="table-responsive" tabindex="0" role="region" aria-label="Daftar pesanan terbaru">
             <table>
                 <thead>
                     <tr>
@@ -928,6 +1195,7 @@
 
                 <tbody>
                     @forelse(($pesananTerbaru ?? []) as $item)
+
                         @php
                             $status = $item->status_pengerjaan ?? $item->status ?? '-';
 
@@ -989,12 +1257,15 @@
                                 </span>
                             </td>
                         </tr>
+
                     @empty
                         <tr>
                             <td colspan="6" class="empty">
                                 <span class="material-symbols-rounded">inventory_2</span>
                                 <strong>Belum Ada Pesanan</strong>
-                                <span>Pesanan pelanggan yang masuk akan ditampilkan di sini.</span>
+                                <span>
+                                    Pesanan pelanggan yang masuk akan ditampilkan di sini.
+                                </span>
                             </td>
                         </tr>
                     @endforelse

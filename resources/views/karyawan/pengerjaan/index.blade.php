@@ -1223,6 +1223,264 @@
         scroll-behavior: auto !important;
     }
 }
+
+/* =========================================
+   MULTICOLOR ICON SYSTEM — JAITIN
+========================================= */
+
+/* SUMMARY ICON */
+.pengerjaan-page .icon-total {
+    background: #eaf2ff;
+    color: #3976bd;
+}
+
+.pengerjaan-page .icon-waiting {
+    background: #fff2e5;
+    color: #c17b32;
+}
+
+.pengerjaan-page .icon-process {
+    background: #f1eaff;
+    color: #8962bd;
+}
+
+.pengerjaan-page .icon-ready {
+    background: #e8f6ee;
+    color: #39845d;
+}
+
+.pengerjaan-page .icon-late {
+    background: #ffeded;
+    color: #d05252;
+}
+
+.pengerjaan-page .icon-tomorrow {
+    background: #e5f5f3;
+    color: #268b83;
+}
+
+/* SUMMARY ICON HOVER */
+.pengerjaan-page .summary-card:nth-child(1):hover {
+    border-color: #b9d3f5;
+}
+
+.pengerjaan-page .summary-card:nth-child(2):hover {
+    border-color: #f1d0aa;
+}
+
+.pengerjaan-page .summary-card:nth-child(3):hover {
+    border-color: #d4c1f2;
+}
+
+.pengerjaan-page .summary-card:nth-child(4):hover {
+    border-color: #b8e2c9;
+}
+
+.pengerjaan-page .summary-card:nth-child(5):hover {
+    border-color: #f1bcbc;
+}
+
+.pengerjaan-page .summary-card:nth-child(6):hover {
+    border-color: #b4e2dc;
+}
+
+/* HERO ICON */
+.pengerjaan-page .hero-icon {
+    background: rgba(255,255,255,.17);
+    box-shadow: inset 0 0 20px rgba(255,255,255,.08);
+}
+
+/* SECTION HEADING */
+.pengerjaan-page .heading-icon {
+    background: #eaf2ff;
+    color: #3976bd;
+}
+
+/* SEARCH ICON */
+.pengerjaan-page .search-box > span {
+    color: #3976bd;
+}
+
+/* FILTER INFO ICON */
+.pengerjaan-page .filter-info > span {
+    color: #268b83;
+}
+
+/* RESET ICON */
+.pengerjaan-page .btn-reset .material-symbols-rounded {
+    color: #8962bd;
+}
+
+/* EXPORT ICON */
+.pengerjaan-page .btn-export .material-symbols-rounded {
+    color: #fff;
+}
+
+/* STATUS BADGES */
+.pengerjaan-page .status-menunggu {
+    background: #fff2e5;
+    color: #b8752d;
+}
+
+.pengerjaan-page .status-proses {
+    background: #f1eaff;
+    color: #8962bd;
+}
+
+.pengerjaan-page .status-selesai {
+    background: #e8f6ee;
+    color: #39845d;
+}
+
+.pengerjaan-page .status-diambil {
+    background: #eaf2ff;
+    color: #3976bd;
+}
+
+/* PROGRESS BAR */
+.pengerjaan-page .progress-track span.active {
+    background: #39845d;
+}
+
+.pengerjaan-page .progress-track span.active:nth-child(2) {
+    background: #4d9b83;
+}
+
+.pengerjaan-page .progress-track span.active:nth-child(3) {
+    background: #5595bb;
+}
+
+.pengerjaan-page .progress-track span.active:nth-child(4) {
+    background: #8962bd;
+}
+
+.pengerjaan-page .progress-track span.active:nth-child(5) {
+    background: #b8898d;
+}
+
+.pengerjaan-page .progress-track span.active:nth-child(6) {
+    background: #39845d;
+}
+
+.pengerjaan-page .progress-track span.active:nth-child(7) {
+    background: #268b83;
+}
+
+/* PRIORITY ICONS */
+.pengerjaan-page .priority-urgent {
+    background: #ffeded;
+    color: #d05252;
+}
+
+.pengerjaan-page .priority-near {
+    background: #fff2e5;
+    color: #b8752d;
+}
+
+.pengerjaan-page .priority-none {
+    background: #f1eaff;
+    color: #8962bd;
+}
+
+.pengerjaan-page .priority-tomorrow {
+    background: #e5f5f3;
+    color: #268b83;
+    border-color: #b8e2dc;
+}
+
+/* ESTIMATE ALERT */
+.pengerjaan-page .estimate-alert-icon {
+    background: #e5f5f3;
+    color: #268b83;
+}
+
+.pengerjaan-page .estimate-alert-item .material-symbols-rounded {
+    color: #3976bd;
+}
+
+/* DETAIL BUTTON */
+.pengerjaan-page .btn-detail {
+    color: #3976bd;
+    border-color: #d5e4f6;
+    background: #f3f7ff;
+}
+
+.pengerjaan-page .btn-detail:hover {
+    color: #285d9a;
+    border-color: #b9d3f5;
+    background: #eaf2ff;
+}
+
+/* TIMELINE */
+.pengerjaan-page .detail-title:first-child span {
+    color: #8962bd;
+}
+
+.pengerjaan-page .timeline-item.completed .timeline-dot {
+    border-color: #39845d;
+    background: #39845d;
+}
+
+.pengerjaan-page .timeline-item.completed:not(:last-child):before {
+    background: #39845d;
+}
+
+.pengerjaan-page .timeline-item.current .timeline-dot {
+    border-color: #3976bd;
+    background: #eaf2ff;
+    color: #3976bd;
+    box-shadow: 0 0 0 4px rgba(57,118,189,.12);
+}
+
+.pengerjaan-page .timeline-item.current .timeline-text strong {
+    color: #3976bd;
+}
+
+/* HISTORY */
+.pengerjaan-page .history-item {
+    border-left: 3px solid #8962bd;
+}
+
+.pengerjaan-page .history-status .arrow {
+    color: #268b83;
+}
+
+.pengerjaan-page .history-note {
+    background: #f1eaff;
+    color: #765a9e;
+}
+
+/* EMPTY STATE */
+.pengerjaan-page .empty-icon {
+    background: #eaf2ff;
+    color: #3976bd;
+}
+
+/* TABLE QUANTITY */
+.pengerjaan-page .quantity {
+    background: #e5f5f3;
+    color: #268b83;
+}
+
+/* SAVE BUTTON */
+.pengerjaan-page .btn-save {
+    background: linear-gradient(135deg, #b8898d, #96696e);
+}
+
+.pengerjaan-page .btn-save:hover {
+    background: linear-gradient(135deg, #96696e, #80575d);
+}
+
+/* ACCESSIBILITY */
+.pengerjaan-page button:focus-visible,
+.pengerjaan-page a:focus-visible,
+.pengerjaan-page input:focus-visible,
+.pengerjaan-page select:focus-visible,
+.pengerjaan-page textarea:focus-visible {
+    outline: 3px solid rgba(57,118,189,.25);
+    outline-offset: 2px;
+}
+
 </style>
 @endpush
 

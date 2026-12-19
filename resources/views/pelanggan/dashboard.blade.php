@@ -8,33 +8,61 @@
 @section('styles')
 <style>
     .dashboard {
-        --pink: #b8898d;
+        --pink: #b87983;
         --pink-dark: #96696e;
         --pink-deep: #80575d;
-        --pink-soft: #f5e5e3;
-        --cream: #fffaf5;
+        --pink-soft: #f5e6e4;
+        --pink-pale: #fcf4f2;
+        --cream: #fffdfb;
         --ink: #493936;
-        --muted: #927f7b;
-        --border: #eadbd2;
+        --muted: #95817c;
+        --border: #eee3dd;
+        --green: #63896b;
+        --gold: #a1814c;
+        --shadow: 0 8px 28px rgba(80, 54, 48, .045);
+        --shadow-hover: 0 18px 38px rgba(80, 54, 48, .09);
 
         width: 100%;
-        max-width: 1400px;
+        max-width: 1500px;
         margin: 0 auto;
-        padding-bottom: 12px;
+        padding: 0 0 35px;
         color: var(--ink);
-        font-family: inherit;
+        font-family: 'DM Sans', sans-serif;
     }
 
-    .dashboard,
-    .dashboard * {
+    .dashboard *,
+    .dashboard *::before,
+    .dashboard *::after {
         box-sizing: border-box;
     }
 
-    /* ==============================
-       ANIMASI
-    ============================== */
+    .dashboard a {
+        -webkit-tap-highlight-color: transparent;
+    }
 
-    @keyframes dashboardFadeUp {
+    .dashboard .material-symbols-rounded {
+        font-family: 'Material Symbols Rounded';
+        font-weight: normal;
+        font-style: normal;
+        font-size: 24px;
+        line-height: 1;
+        letter-spacing: normal;
+        text-transform: none;
+        display: inline-block;
+        white-space: nowrap;
+        word-wrap: normal;
+        direction: ltr;
+        font-feature-settings: 'liga';
+        -webkit-font-feature-settings: 'liga';
+        -webkit-font-smoothing: antialiased;
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    /* =========================================
+       ANIMATION
+    ========================================= */
+
+    @keyframes jaitinFadeUp {
         from {
             opacity: 0;
             transform: translateY(18px);
@@ -45,7 +73,7 @@
         }
     }
 
-    @keyframes bannerFloat {
+    @keyframes jaitinFloat {
         0%, 100% {
             transform: translateY(0);
         }
@@ -54,33 +82,49 @@
         }
     }
 
-    @keyframes bannerGlow {
+    @keyframes jaitinPulse {
         0%, 100% {
-            opacity: .7;
+            opacity: .4;
             transform: scale(1);
         }
         50% {
-            opacity: 1;
+            opacity: .8;
             transform: scale(1.08);
         }
     }
 
-    .welcome-banner,
-    .stats-grid,
-    .services-section,
-    .progress-section,
-    .information-card {
-        animation: dashboardFadeUp .65s ease both;
+    @keyframes jaitinShimmer {
+        from {
+            background-position: 100% 0;
+        }
+        to {
+            background-position: -100% 0;
+        }
     }
 
-    .stats-grid { animation-delay: .08s; }
-    .progress-section { animation-delay: .14s; }
-    .services-section { animation-delay: .20s; }
-    .information-card { animation-delay: .26s; }
+    .dashboard .animate-in {
+        animation: jaitinFadeUp .65s cubic-bezier(.2,.7,.2,1) both;
+    }
 
-    /* ==============================
-       BANNER SAMBUTAN
-    ============================== */
+    .dashboard .stats-section {
+        animation-delay: .08s;
+    }
+
+    .dashboard .progress-section {
+        animation-delay: .15s;
+    }
+
+    .dashboard .services-section {
+        animation-delay: .22s;
+    }
+
+    .dashboard .information-card {
+        animation-delay: .29s;
+    }
+
+    /* =========================================
+       WELCOME BANNER
+    ========================================= */
 
     .welcome-banner {
         position: relative;
@@ -89,46 +133,71 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 28px;
-        padding: clamp(27px, 3vw, 38px);
-        margin-bottom: 34px;
+        gap: 30px;
+        min-height: 265px;
+        padding: clamp(27px, 4vw, 46px);
+        margin-bottom: 35px;
         border: 1px solid rgba(255,255,255,.25);
-        border-radius: 24px;
-        background: linear-gradient(
-            115deg,
-            #a9747b 0%,
-            #b8898d 52%,
-            #d6a9a4 100%
-        );
-        color: #fffaf5;
-        box-shadow: 0 12px 30px rgba(184,137,141,.18);
+        border-radius: 26px;
+        background:
+            radial-gradient(
+                circle at 90% 10%,
+                rgba(255,255,255,.22),
+                transparent 27%
+            ),
+            radial-gradient(
+                circle at 65% 100%,
+                rgba(255,221,209,.16),
+                transparent 35%
+            ),
+            linear-gradient(
+                118deg,
+                #795258 0%,
+                #95666d 34%,
+                #b8898d 68%,
+                #d4aaa1 100%
+            );
+        color: #fff;
+        box-shadow: 0 17px 40px rgba(128, 87, 93, .19);
     }
 
     .welcome-banner::before,
     .welcome-banner::after {
         position: absolute;
         z-index: -1;
+        border: 1px solid rgba(255,255,255,.15);
         border-radius: 50%;
         content: "";
         pointer-events: none;
     }
 
     .welcome-banner::before {
-        width: 260px;
-        height: 260px;
-        top: -135px;
-        right: -55px;
-        background: rgba(255,255,255,.12);
-        animation: bannerFloat 7s ease-in-out infinite;
+        width: 350px;
+        height: 350px;
+        top: -210px;
+        right: -65px;
+        background: rgba(255,255,255,.075);
+        animation: jaitinFloat 9s ease-in-out infinite;
     }
 
     .welcome-banner::after {
-        width: 165px;
-        height: 165px;
-        right: 175px;
-        bottom: -110px;
-        background: rgba(255,255,255,.09);
-        animation: bannerGlow 5s ease-in-out infinite;
+        width: 235px;
+        height: 235px;
+        right: 18%;
+        bottom: -170px;
+        background: rgba(255,255,255,.065);
+        animation: jaitinPulse 7s ease-in-out infinite;
+    }
+
+    .welcome-decoration {
+        position: absolute;
+        z-index: -1;
+        right: 31%;
+        top: 25px;
+        color: rgba(255,255,255,.075);
+        font-size: 175px;
+        transform: rotate(-15deg);
+        pointer-events: none;
     }
 
     .welcome-text {
@@ -136,211 +205,348 @@
         z-index: 1;
         flex: 1;
         min-width: 0;
-        max-width: 700px;
-        animation: dashboardFadeUp .75s ease both;
+        max-width: 720px;
     }
 
     .welcome-label {
         display: inline-flex;
         align-items: center;
-        gap: 8px;
-        padding: 7px 13px;
-        margin-bottom: 17px;
-        border: 1px solid rgba(255,255,255,.27);
+        gap: 9px;
+        padding: 9px 14px;
+        margin-bottom: 18px;
+        border: 1px solid rgba(255,255,255,.25);
         border-radius: 30px;
-        background: rgba(255,255,255,.14);
-        color: #fffaf5;
-        font-size: 11px;
+        background: rgba(255,255,255,.12);
+        color: #fff;
+        font-size: 10px;
         font-weight: 800;
-        letter-spacing: .8px;
+        letter-spacing: 1.5px;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+    }
+
+    .welcome-label .material-symbols-rounded {
+        font-size: 17px;
     }
 
     .welcome-banner h2 {
-        margin: 0 0 12px;
-        color: #fffaf5;
-        font-family: inherit;
-        font-size: clamp(1.55rem, 3vw, 2.1rem);
-        font-weight: 900;
-        letter-spacing: -.04em;
-        line-height: 1.35;
+        margin: 0 0 13px;
+        color: #fffaf7;
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(29px, 3.2vw, 42px);
+        font-weight: 700;
+        letter-spacing: -.9px;
+        line-height: 1.32;
         overflow-wrap: anywhere;
     }
 
+    .welcome-banner h2 .customer-name {
+        color: #ffe8d8;
+    }
+
     .welcome-banner p {
-        max-width: 590px;
+        max-width: 570px;
         margin: 0;
-        color: rgba(255,250,245,.92);
-        font-family: inherit;
-        font-size: .87rem;
-        line-height: 1.85;
+        color: rgba(255,250,247,.88);
+        font-size: 13px;
+        line-height: 1.95;
     }
 
     .welcome-action {
         position: relative;
-        z-index: 1;
+        z-index: 2;
         flex-shrink: 0;
-        animation: dashboardFadeUp .8s ease .12s both;
+        margin-top: 85px;
     }
 
     .btn-order {
+        position: relative;
+        overflow: hidden;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 10px;
-        min-height: 49px;
-        padding: 13px 19px;
-        border: 1px solid rgba(255,255,255,.65);
-        border-radius: 13px;
-        background: #fffaf5;
-        color: var(--pink-dark);
+        gap: 12px;
+        min-height: 53px;
+        padding: 15px 24px;
+        border: 1px solid rgba(255,255,255,.25);
+        border-radius: 14px;
+        background: linear-gradient(135deg, #fffdfb, #f8eae5);
+        color: #80575d !important;
         text-decoration: none;
-        font-family: inherit;
-        font-size: 13px;
+        font-size: 12px;
         font-weight: 800;
-        box-shadow: 0 5px 14px rgba(72,43,45,.08);
-        transition: background .25s ease, transform .25s ease, box-shadow .25s ease;
+        letter-spacing: .2px;
+        box-shadow: 0 9px 25px rgba(65,35,39,.18);
+        transition: transform .3s ease, box-shadow .3s ease, background .3s ease;
+    }
+
+    .btn-order::before {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            110deg,
+            transparent 25%,
+            rgba(255,255,255,.65) 48%,
+            transparent 70%
+        );
+        background-size: 200% 100%;
+        content: "";
+        opacity: 0;
+        transition: opacity .3s ease;
     }
 
     .btn-order:hover {
-        background: #f8eae5;
-        transform: translateY(-3px);
-        box-shadow: 0 10px 20px rgba(72,43,45,.15);
+        transform: translateY(-4px);
+        box-shadow: 0 15px 30px rgba(65,35,39,.24);
+        background: #fff;
     }
 
-    .btn-order:focus-visible,
-    .service-card:focus-visible,
-    .progress-empty a:focus-visible {
-        outline: 3px solid rgba(164,111,118,.45);
-        outline-offset: 3px;
+    .btn-order:hover::before {
+        opacity: 1;
+        animation: jaitinShimmer 1s ease;
     }
 
-    /* ==============================
-       JUDUL SECTION
-    ============================== */
+    .btn-order .material-symbols-rounded {
+        position: relative;
+        z-index: 1;
+        font-size: 21px;
+        color: #96696e;
+    }
+
+    .btn-order span {
+        position: relative;
+        z-index: 1;
+    }
+
+    .btn-order .material-symbols-rounded:last-child {
+        transition: transform .3s ease;
+    }
+
+    .btn-order:hover .material-symbols-rounded:last-child {
+        transform: translateX(5px);
+    }
+
+    /* =========================================
+       SECTION HEADINGS
+    ========================================= */
 
     .section-heading {
         display: flex;
         align-items: flex-end;
         justify-content: space-between;
-        gap: 14px;
-        margin-bottom: 18px;
+        gap: 15px;
+        margin-bottom: 19px;
     }
 
     .section-heading h2 {
         margin: 0;
         color: #59433d;
-        font-family: inherit;
-        font-size: 19px;
-        font-weight: 800;
+        font-family: 'Playfair Display', serif;
+        font-size: 22px;
+        font-weight: 700;
         letter-spacing: -.35px;
         line-height: 1.4;
     }
 
     .section-heading p {
-        margin: 6px 0 0;
+        margin: 5px 0 0;
         color: var(--muted);
-        font-family: inherit;
         font-size: 12px;
         line-height: 1.7;
     }
 
-    /* ==============================
-       STATISTIK
-    ============================== */
+    .section-kicker {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 7px;
+        color: var(--pink-dark);
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+    }
+
+    .section-kicker::before {
+        width: 19px;
+        height: 2px;
+        border-radius: 5px;
+        background: var(--pink);
+        content: "";
+    }
+
+    /* =========================================
+       STATISTICS
+    ========================================= */
+
+    .stats-section {
+        margin-bottom: 38px;
+    }
 
     .stats-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0,1fr));
-        gap: 18px;
-        margin-bottom: 36px;
+        gap: 17px;
     }
 
     .stat-card {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
         display: flex;
         align-items: center;
-        gap: 16px;
+        gap: 18px;
         min-width: 0;
+        min-height: 112px;
         padding: 23px;
         border: 1px solid var(--border);
-        border-radius: 19px;
-        background: var(--cream);
-        box-shadow: 0 5px 18px rgba(90,62,49,.035);
-        transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+        border-radius: 20px;
+        background: linear-gradient(145deg, #fffdfb, #fffaf7);
+        box-shadow: var(--shadow);
+        transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+    }
+
+    .stat-card::before {
+        position: absolute;
+        z-index: -1;
+        right: -30px;
+        bottom: -48px;
+        width: 125px;
+        height: 125px;
+        border-radius: 50%;
+        background: var(--stat-bg, #f5e7e5);
+        opacity: .55;
+        content: "";
+        transition: transform .4s ease;
+    }
+
+    .stat-card::after {
+        position: absolute;
+        top: 0;
+        left: 23px;
+        width: 38px;
+        height: 3px;
+        border-radius: 0 0 5px 5px;
+        background: var(--stat-color, var(--pink));
+        opacity: .7;
+        content: "";
     }
 
     .stat-card:hover {
-        transform: translateY(-4px);
+        transform: translateY(-5px);
         border-color: #dfc0bd;
-        box-shadow: 0 13px 27px rgba(90,62,49,.075);
+        box-shadow: var(--shadow-hover);
+    }
+
+    .stat-card:hover::before {
+        transform: scale(1.25);
     }
 
     .stat-icon {
+        position: relative;
+        z-index: 1;
         display: flex;
         align-items: center;
         justify-content: center;
-        flex: 0 0 53px;
-        width: 53px;
-        height: 53px;
-        border-radius: 16px;
-        font-size: 23px;
-        transition: transform .25s ease;
+        flex: 0 0 56px;
+        width: 56px;
+        height: 56px;
+        border: 1px solid rgba(255,255,255,.8);
+        border-radius: 18px;
+        background: var(--stat-bg, #f5e7e5);
+        color: var(--stat-color, var(--pink-dark));
+        box-shadow: 0 5px 14px rgba(80,54,48,.045);
+        transition: transform .3s ease;
+    }
+
+    .stat-icon .material-symbols-rounded {
+        font-size: 28px;
+        font-variation-settings: 'FILL' 1, 'wght' 450, 'GRAD' 0, 'opsz' 24;
     }
 
     .stat-card:hover .stat-icon {
-        transform: scale(1.07) rotate(-4deg);
+        transform: rotate(-7deg) scale(1.08);
     }
 
-    .stat-icon.pink { background: #f5e2e3; }
-    .stat-icon.cream { background: #f5ead8; }
-    .stat-icon.green { background: #e1eee2; }
+    .stat-icon.pink {
+        --stat-bg: #f5e4e5;
+        --stat-color: #a66e76;
+    }
 
-    .stat-info { min-width: 0; }
+    .stat-icon.cream {
+        --stat-bg: #f5eddd;
+        --stat-color: #a1814c;
+    }
+
+    .stat-icon.green {
+        --stat-bg: #e4eee5;
+        --stat-color: #63896b;
+    }
+
+    .stat-info {
+        position: relative;
+        z-index: 1;
+        min-width: 0;
+    }
 
     .stat-info p {
         margin: 0 0 7px;
         color: #89766f;
-        font-family: inherit;
-        font-size: 12px;
+        font-size: 11px;
+        font-weight: 600;
         line-height: 1.5;
     }
 
     .stat-info h3 {
         margin: 0;
         color: #59433d;
-        font-family: inherit;
-        font-size: clamp(24px,2.3vw,29px);
+        font-size: clamp(26px, 2.5vw, 34px);
         font-weight: 800;
+        letter-spacing: -1.2px;
         line-height: 1.2;
-        overflow-wrap: anywhere;
+        font-variant-numeric: tabular-nums;
     }
 
-    /* ==============================
-       PROGRES PESANAN
-    ============================== */
+    /* =========================================
+       ORDER PROGRESS
+    ========================================= */
 
     .progress-section {
-        margin-bottom: 36px;
+        margin-bottom: 39px;
     }
 
     .progress-list {
         display: flex;
         flex-direction: column;
-        gap: 16px;
+        gap: 15px;
     }
 
     .progress-card {
-        padding: 22px 24px;
+        position: relative;
+        overflow: hidden;
+        padding: 24px 26px;
         border: 1px solid var(--border);
-        border-radius: 19px;
-        background: var(--cream);
-        box-shadow: 0 5px 18px rgba(90,62,49,.035);
-        transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+        border-radius: 20px;
+        background: linear-gradient(145deg, #fffdfb, #fffaf7);
+        box-shadow: var(--shadow);
+        transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+    }
+
+    .progress-card::before {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 3px;
+        height: 100%;
+        background: linear-gradient(180deg, #b87983, #d7aaa2);
+        opacity: .65;
+        content: "";
     }
 
     .progress-card:hover {
         transform: translateY(-3px);
         border-color: #dfc2c0;
-        box-shadow: 0 12px 25px rgba(90,62,49,.07);
+        box-shadow: 0 14px 30px rgba(90,62,49,.075);
     }
 
     .progress-card-top {
@@ -348,42 +554,60 @@
         align-items: flex-start;
         justify-content: space-between;
         gap: 15px;
-        margin-bottom: 18px;
+        margin-bottom: 22px;
     }
 
-    .progress-order-info { min-width: 0; }
+    .progress-order-info {
+        min-width: 0;
+    }
 
     .progress-order-info h3 {
-        margin: 0 0 6px;
+        margin: 0 0 8px;
         color: #59433d;
-        font-family: inherit;
         font-size: 15px;
         font-weight: 800;
+        line-height: 1.5;
         overflow-wrap: anywhere;
     }
 
-    .progress-order-info p {
-        margin: 0;
+    .order-code {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
         color: var(--muted);
-        font-family: inherit;
-        font-size: 12px;
-        line-height: 1.6;
+        font-size: 11px;
+    }
+
+    .order-code .material-symbols-rounded {
+        font-size: 16px;
+        color: var(--pink-dark);
     }
 
     .progress-status {
         display: inline-flex;
         align-items: center;
         justify-content: center;
+        gap: 7px;
         flex-shrink: 0;
-        padding: 7px 12px;
+        max-width: 190px;
+        padding: 8px 13px;
         border: 1px solid #ead5d3;
         border-radius: 30px;
         background: #f8e9e7;
         color: #986b71;
-        font-family: inherit;
-        font-size: 11px;
+        font-size: 10px;
         font-weight: 800;
         text-align: center;
+    }
+
+    .progress-status::before {
+        width: 6px;
+        height: 6px;
+        flex: 0 0 6px;
+        border-radius: 50%;
+        background: currentColor;
+        content: "";
+        box-shadow: 0 0 0 3px rgba(152,107,113,.1);
     }
 
     .progress-status.status-dikerjakan,
@@ -408,21 +632,24 @@
 
     .progress-track {
         width: 100%;
-        height: 9px;
+        height: 10px;
         overflow: hidden;
         border-radius: 20px;
         background: #f0e6e1;
+        box-shadow: inset 0 1px 3px rgba(80,54,48,.06);
     }
 
     .progress-fill {
         height: 100%;
         border-radius: inherit;
-        background: linear-gradient(90deg,#b8898d,#d6a9a4);
-        transition: width .7s ease;
+        background: linear-gradient(90deg, #a96f78, #d9aaa5);
+        box-shadow: 0 1px 5px rgba(184,121,131,.2);
+        transition: width .9s cubic-bezier(.2,.7,.2,1);
     }
 
     .progress-fill.progress-complete {
-        background: linear-gradient(90deg,#b8898d,#d6a9a4);
+        background: linear-gradient(90deg, #729879, #a7c9a9);
+        box-shadow: 0 1px 5px rgba(99,137,107,.2);
     }
 
     .progress-fill.progress-cancelled {
@@ -439,33 +666,37 @@
 
     .progress-footer span {
         color: var(--muted);
-        font-family: inherit;
-        font-size: 11px;
+        font-size: 10px;
+        font-weight: 500;
     }
 
     .progress-footer strong {
         color: var(--pink-dark);
-        font-family: inherit;
         font-size: 12px;
         font-weight: 800;
+        font-variant-numeric: tabular-nums;
     }
 
     .progress-dates {
         display: flex;
         flex-wrap: wrap;
-        gap: 9px 26px;
-        margin-top: 18px;
-        padding-top: 15px;
+        gap: 12px 30px;
+        margin-top: 20px;
+        padding-top: 17px;
         border-top: 1px solid #f0e5df;
     }
 
     .progress-date-item {
         display: flex;
         align-items: center;
-        gap: 7px;
+        gap: 9px;
         color: #8c7770;
-        font-family: inherit;
         font-size: 11px;
+    }
+
+    .progress-date-item > .material-symbols-rounded {
+        color: var(--pink-dark);
+        font-size: 19px;
     }
 
     .progress-date-item strong {
@@ -473,13 +704,17 @@
         font-weight: 700;
     }
 
-    /* EMPTY STATE */
+    /* =========================================
+       EMPTY STATE
+    ========================================= */
 
     .progress-empty {
-        padding: 38px 22px;
+        padding: 48px 22px;
         border: 1px dashed #dfc8c0;
-        border-radius: 19px;
-        background: var(--cream);
+        border-radius: 21px;
+        background:
+            radial-gradient(circle at 50% 0, rgba(245,229,226,.65), transparent 55%),
+            #fffdfb;
         text-align: center;
     }
 
@@ -487,99 +722,156 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 57px;
-        height: 57px;
-        margin: 0 auto 14px;
-        border-radius: 17px;
+        width: 70px;
+        height: 70px;
+        margin: 0 auto 18px;
+        border: 1px solid #ead8d3;
+        border-radius: 21px;
         background: #f5e5e2;
-        font-size: 25px;
+        color: var(--pink-dark);
+        box-shadow: 0 7px 18px rgba(128,87,93,.08);
+    }
+
+    .progress-empty-icon .material-symbols-rounded {
+        font-size: 33px;
     }
 
     .progress-empty h3 {
-        margin: 0 0 8px;
+        margin: 0 0 9px;
         color: #59433d;
-        font-family: inherit;
-        font-size: 15px;
-        font-weight: 800;
+        font-family: 'Playfair Display', serif;
+        font-size: 21px;
+        font-weight: 700;
     }
 
     .progress-empty p {
-        max-width: 390px;
-        margin: 0 auto 18px;
+        max-width: 420px;
+        margin: 0 auto 22px;
         color: var(--muted);
-        font-family: inherit;
         font-size: 12px;
-        line-height: 1.8;
+        line-height: 1.9;
     }
 
     .progress-empty a {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 8px;
-        padding: 11px 16px;
-        border-radius: 11px;
-        background: var(--pink);
+        gap: 9px;
+        min-height: 45px;
+        padding: 12px 19px;
+        border: 1px solid transparent;
+        border-radius: 13px;
+        background: linear-gradient(135deg, #b87983, #96696e);
         color: #fff;
         text-decoration: none;
-        font-family: inherit;
-        font-size: 12px;
+        font-size: 11px;
         font-weight: 800;
-        transition: background .25s ease, transform .25s ease;
+        box-shadow: 0 7px 17px rgba(150,105,110,.17);
+        transition: .25s ease;
     }
 
     .progress-empty a:hover {
-        background: var(--pink-dark);
-        transform: translateY(-2px);
+        transform: translateY(-3px);
+        box-shadow: 0 12px 22px rgba(150,105,110,.25);
     }
 
-    /* ==============================
-       LAYANAN
-    ============================== */
+    .progress-empty a .material-symbols-rounded {
+        font-size: 19px;
+    }
+
+    /* =========================================
+       SERVICES
+    ========================================= */
 
     .services-section {
-        margin-bottom: 36px;
+        margin-bottom: 39px;
     }
 
     .services-grid {
         display: grid;
-        grid-template-columns: repeat(3,minmax(0,1fr));
-        gap: 18px;
+        grid-template-columns: repeat(3, minmax(0,1fr));
+        gap: 17px;
     }
 
     .service-card {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
         display: flex;
         flex-direction: column;
         min-width: 0;
-        min-height: 210px;
-        padding: 23px;
+        min-height: 235px;
+        padding: 24px;
         border: 1px solid var(--border);
-        border-radius: 19px;
-        background: var(--cream);
+        border-radius: 20px;
+        background: linear-gradient(145deg, #fffdfb, #fffaf7);
         color: var(--ink);
         text-decoration: none;
-        box-shadow: 0 4px 14px rgba(90,62,49,.025);
-        transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+        box-shadow: var(--shadow);
+        transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+    }
+
+    .service-card::before {
+        position: absolute;
+        z-index: -1;
+        right: -65px;
+        bottom: -80px;
+        width: 175px;
+        height: 175px;
+        border-radius: 50%;
+        background: #f5e8e4;
+        opacity: 0;
+        content: "";
+        transition: .4s ease;
+    }
+
+    .service-card::after {
+        position: absolute;
+        top: 0;
+        left: 24px;
+        width: 35px;
+        height: 3px;
+        border-radius: 0 0 5px 5px;
+        background: #c58c91;
+        opacity: .6;
+        content: "";
+        transition: width .3s ease;
     }
 
     .service-card:hover {
         transform: translateY(-5px);
         border-color: #d6a9a4;
-        box-shadow: 0 13px 27px rgba(90,62,49,.075);
+        box-shadow: var(--shadow-hover);
+    }
+
+    .service-card:hover::before {
+        opacity: .75;
+        transform: scale(1.2);
+    }
+
+    .service-card:hover::after {
+        width: 65px;
     }
 
     .service-icon {
         display: flex;
         align-items: center;
         justify-content: center;
-        flex: 0 0 49px;
-        width: 49px;
-        height: 49px;
-        margin-bottom: 18px;
-        border-radius: 15px;
-        background: #f4e4e1;
-        font-size: 22px;
-        transition: transform .25s ease, background .25s ease;
+        flex: 0 0 53px;
+        width: 53px;
+        height: 53px;
+        margin-bottom: 19px;
+        border: 1px solid #f0dfdb;
+        border-radius: 17px;
+        background: #f5e8e5;
+        color: var(--pink-dark);
+        box-shadow: 0 5px 12px rgba(128,87,93,.045);
+        transition: transform .3s ease, background .3s ease;
+    }
+
+    .service-icon .material-symbols-rounded {
+        font-size: 27px;
+        font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
     }
 
     .service-card:hover .service-icon {
@@ -590,18 +882,16 @@
     .service-card h3 {
         margin: 0 0 8px;
         color: #59433d;
-        font-family: inherit;
-        font-size: 15px;
+        font-size: 14px;
         font-weight: 800;
-        line-height: 1.45;
+        line-height: 1.5;
     }
 
     .service-card p {
         margin: 0;
         color: #8c7770;
-        font-family: inherit;
-        font-size: 12px;
-        line-height: 1.8;
+        font-size: 11px;
+        line-height: 1.9;
     }
 
     .service-arrow {
@@ -610,103 +900,155 @@
         justify-content: space-between;
         gap: 10px;
         margin-top: auto;
-        padding-top: 18px;
+        padding-top: 19px;
         color: #a46f76;
-        font-family: inherit;
-        font-size: 12px;
+        font-size: 11px;
         font-weight: 800;
     }
 
-    .service-arrow span:last-child {
+    .service-arrow .arrow-circle {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 28px;
-        height: 28px;
-        border-radius: 9px;
+        width: 33px;
+        height: 33px;
+        border: 1px solid #f0dfdb;
+        border-radius: 11px;
         background: #f7e9e6;
-        transition: transform .25s ease, background .25s ease;
+        transition: transform .3s ease, background .3s ease;
     }
 
-    .service-card:hover .service-arrow span:last-child {
-        transform: translateX(4px);
+    .service-arrow .arrow-circle .material-symbols-rounded {
+        font-size: 19px;
+    }
+
+    .service-card:hover .arrow-circle {
+        transform: translateX(5px);
         background: #f0dcda;
     }
 
-    /* ==============================
-       INFORMASI
-    ============================== */
+    .service-card:active {
+        transform: scale(.985);
+    }
+
+    /* =========================================
+       INFORMATION
+    ========================================= */
 
     .information-card {
+        position: relative;
+        overflow: hidden;
         display: flex;
         align-items: flex-start;
-        gap: 17px;
-        padding: 24px;
+        gap: 18px;
+        padding: 26px;
         border: 1px solid #ead8cc;
-        border-radius: 19px;
-        background: linear-gradient(120deg,#f3e4d8,#fff7ef);
+        border-radius: 21px;
+        background:
+            radial-gradient(circle at 100% 0, rgba(255,255,255,.75), transparent 36%),
+            linear-gradient(120deg, #f3e5da, #fff8f0);
+        box-shadow: 0 5px 18px rgba(90,62,49,.025);
+    }
+
+    .information-card::after {
+        position: absolute;
+        right: -40px;
+        bottom: -90px;
+        width: 180px;
+        height: 180px;
+        border: 1px solid rgba(193,158,126,.17);
+        border-radius: 50%;
+        content: "";
+        pointer-events: none;
     }
 
     .information-icon {
+        position: relative;
+        z-index: 1;
         display: flex;
         align-items: center;
         justify-content: center;
-        flex: 0 0 47px;
-        width: 47px;
-        height: 47px;
+        flex: 0 0 51px;
+        width: 51px;
+        height: 51px;
         border: 1px solid rgba(234,216,204,.8);
-        border-radius: 14px;
+        border-radius: 16px;
         background: #fffaf5;
-        font-size: 21px;
+        color: #a1814c;
+        box-shadow: 0 5px 12px rgba(90,62,49,.05);
+    }
+
+    .information-icon .material-symbols-rounded {
+        font-size: 27px;
+        font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    .information-content {
+        position: relative;
+        z-index: 1;
+        min-width: 0;
     }
 
     .information-card h3 {
         margin: 1px 0 8px;
         color: #59433d;
-        font-family: inherit;
-        font-size: 15px;
+        font-size: 14px;
         font-weight: 800;
     }
 
     .information-card p {
         margin: 0;
         color: #806e69;
-        font-family: inherit;
-        font-size: 12px;
-        line-height: 1.9;
+        font-size: 11px;
+        line-height: 2;
     }
 
-    /* ==============================
+    .information-card strong {
+        color: #71504f;
+        font-weight: 800;
+    }
+
+    /* =========================================
+       ACCESSIBILITY
+    ========================================= */
+
+    .dashboard a:focus-visible {
+        outline: 3px solid rgba(164,111,118,.55);
+        outline-offset: 4px;
+    }
+
+    /* =========================================
        RESPONSIVE
-    ============================== */
+    ========================================= */
 
     @media (max-width: 1100px) {
         .services-grid {
-            grid-template-columns: repeat(2,minmax(0,1fr));
+            grid-template-columns: repeat(2, minmax(0,1fr));
         }
 
         .welcome-banner {
             align-items: flex-start;
             flex-direction: column;
+            gap: 23px;
         }
 
         .welcome-action {
             width: 100%;
+            margin-top: 0;
         }
 
         .btn-order {
-            max-width: 100%;
+            width: fit-content;
         }
     }
 
     @media (max-width: 800px) {
         .welcome-banner {
-            margin-bottom: 27px;
+            margin-bottom: 29px;
         }
 
         .stats-grid {
-            gap: 13px;
-            margin-bottom: 30px;
+            gap: 12px;
         }
 
         .stat-card {
@@ -718,39 +1060,43 @@
         }
 
         .service-card {
-            min-height: 200px;
-            padding: 19px;
+            min-height: 215px;
+            padding: 20px;
         }
 
         .progress-card {
-            padding: 19px;
-        }
-
-        .progress-section,
-        .services-section {
-            margin-bottom: 30px;
+            padding: 21px;
         }
     }
 
     @media (max-width: 560px) {
         .welcome-banner {
             gap: 20px;
-            padding: 24px 19px;
-            border-radius: 19px;
+            min-height: auto;
+            padding: 25px 20px;
+            border-radius: 21px;
+        }
+
+        .welcome-decoration {
+            right: 3%;
+            top: 35px;
+            font-size: 115px;
         }
 
         .welcome-label {
-            margin-bottom: 13px;
-            font-size: 10px;
+            margin-bottom: 14px;
+            padding: 8px 11px;
+            font-size: 9px;
         }
 
         .welcome-banner h2 {
-            font-size: 1.5rem;
+            font-size: 28px;
+            line-height: 1.36;
         }
 
         .welcome-banner p {
-            font-size: 12px;
-            line-height: 1.8;
+            font-size: 11px;
+            line-height: 1.9;
         }
 
         .welcome-action,
@@ -759,8 +1105,9 @@
         }
 
         .btn-order {
-            padding: 13px 12px;
-            font-size: 12px;
+            min-height: 49px;
+            padding: 12px;
+            font-size: 11px;
         }
 
         .section-heading {
@@ -768,124 +1115,166 @@
         }
 
         .section-heading h2 {
-            font-size: 17px;
+            font-size: 20px;
         }
 
         .section-heading p {
             font-size: 11px;
         }
 
+        .stats-section,
+        .progress-section,
+        .services-section {
+            margin-bottom: 30px;
+        }
+
         .stats-grid {
             grid-template-columns: 1fr;
-            gap: 11px;
-            margin-bottom: 29px;
+            gap: 10px;
         }
 
         .stat-card {
-            padding: 16px;
-            border-radius: 16px;
+            min-height: 91px;
+            padding: 15px;
+            border-radius: 17px;
         }
 
         .stat-icon {
-            flex-basis: 47px;
-            width: 47px;
-            height: 47px;
-            border-radius: 14px;
-            font-size: 21px;
-        }
-
-        .stat-info p {
-            margin-bottom: 4px;
+            flex-basis: 49px;
+            width: 49px;
+            height: 49px;
+            border-radius: 15px;
         }
 
         .stat-info h3 {
-            font-size: 25px;
+            font-size: 26px;
         }
 
         .services-grid {
             grid-template-columns: 1fr;
-            gap: 12px;
+            gap: 11px;
         }
 
         .service-card {
             display: grid;
-            grid-template-columns: 47px minmax(0,1fr);
+            grid-template-columns: 49px minmax(0,1fr);
             column-gap: 14px;
             min-height: 0;
             padding: 17px;
-            border-radius: 16px;
+            border-radius: 17px;
         }
 
         .service-icon {
             grid-column: 1;
             grid-row: 1 / span 2;
-            width: 47px;
-            height: 47px;
+            width: 49px;
+            height: 49px;
             margin: 0;
-            border-radius: 14px;
-            font-size: 21px;
+            border-radius: 15px;
         }
 
         .service-card h3 {
             grid-column: 2;
             margin: 1px 0 5px;
-            font-size: 14px;
+            font-size: 13px;
         }
 
         .service-card p {
             grid-column: 2;
-            font-size: 12px;
-            line-height: 1.7;
+            font-size: 11px;
+            line-height: 1.8;
         }
 
         .service-arrow {
             grid-column: 2;
-            padding-top: 13px;
+            padding-top: 12px;
         }
 
         .progress-card {
-            padding: 16px;
-            border-radius: 16px;
+            padding: 17px;
+            border-radius: 17px;
         }
 
         .progress-card-top {
-            gap: 9px;
+            gap: 10px;
+            margin-bottom: 17px;
         }
 
         .progress-order-info h3 {
-            font-size: 14px;
+            font-size: 13px;
         }
 
         .progress-status {
-            padding: 6px 9px;
-            font-size: 10px;
+            max-width: 135px;
+            padding: 7px 9px;
+            font-size: 9px;
         }
 
         .progress-dates {
             flex-direction: column;
-            gap: 10px;
-        }
-
-        .information-card {
             gap: 12px;
-            padding: 18px;
-            border-radius: 16px;
+            margin-top: 17px;
         }
 
-        .information-icon {
-            flex-basis: 40px;
-            width: 40px;
-            height: 40px;
+        .progress-date-item {
+            font-size: 10px;
+        }
+
+        .progress-empty {
+            padding: 37px 17px;
+        }
+
+        .progress-empty h3 {
             font-size: 19px;
         }
 
+        .information-card {
+            gap: 13px;
+            padding: 19px;
+            border-radius: 17px;
+        }
+
+        .information-icon {
+            flex-basis: 43px;
+            width: 43px;
+            height: 43px;
+            border-radius: 13px;
+        }
+
         .information-card h3 {
-            font-size: 14px;
+            font-size: 13px;
         }
 
         .information-card p {
-            font-size: 12px;
-            line-height: 1.8;
+            font-size: 10px;
+            line-height: 1.95;
+        }
+    }
+
+    @media (max-width: 380px) {
+        .welcome-banner {
+            padding: 21px 16px;
+        }
+
+        .welcome-banner h2 {
+            font-size: 25px;
+        }
+
+        .welcome-banner p {
+            font-size: 10px;
+        }
+
+        .progress-card-top {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .progress-status {
+            max-width: 100%;
+        }
+
+        .progress-footer span {
+            font-size: 9px;
         }
     }
 
@@ -906,12 +1295,20 @@
 <div class="dashboard">
 
     {{-- BANNER SAMBUTAN --}}
-    <section class="welcome-banner">
+    <section class="welcome-banner animate-in">
+        <span class="material-symbols-rounded welcome-decoration" aria-hidden="true">
+            content_cut
+        </span>
+
         <div class="welcome-text">
-            <span class="welcome-label">✦ RUANG PERSONAL JAITIN</span>
+            <span class="welcome-label">
+                <span class="material-symbols-rounded" aria-hidden="true">auto_awesome</span>
+                RUANG PERSONAL JAITIN
+            </span>
 
             <h2>
-                Halo, {{ Auth::user()->nama ?? 'Pelanggan' }}! 👋
+                Halo,
+                <span class="customer-name">{{ Auth::user()->nama ?? 'Pelanggan' }}!</span>
                 <br>Mau jahit apa hari ini?
             </h2>
 
@@ -925,55 +1322,63 @@
 
         <div class="welcome-action">
             <a href="{{ route('pelanggan.pesanan.create') }}" class="btn-order">
-                <span aria-hidden="true">✂️</span>
+                <span class="material-symbols-rounded" aria-hidden="true">content_cut</span>
                 <span>Pesan Jahitan Sekarang</span>
-                <span aria-hidden="true">→</span>
+                <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
             </a>
         </div>
     </section>
 
     {{-- STATISTIK --}}
-    <section aria-labelledby="summary-heading">
+    <section class="stats-section animate-in" aria-labelledby="summary-heading">
         <div class="section-heading">
             <div>
+                <div class="section-kicker">Ringkasan aktivitas</div>
                 <h2 id="summary-heading">Ringkasan Pesanan</h2>
-                <p>Pantau aktivitas pesanan jahitmu di sini.</p>
+                <p>Pantau aktivitas dan status pesanan jahitmu.</p>
             </div>
         </div>
 
         <div class="stats-grid">
-            <div class="stat-card">
-                <div class="stat-icon pink" aria-hidden="true">🧵</div>
+            <article class="stat-card">
+                <div class="stat-icon pink" aria-hidden="true">
+                    <span class="material-symbols-rounded">apparel</span>
+                </div>
                 <div class="stat-info">
                     <p>Pesanan Aktif</p>
                     <h3>{{ $pesananAktif ?? 0 }}</h3>
                 </div>
-            </div>
+            </article>
 
-            <div class="stat-card">
-                <div class="stat-icon cream" aria-hidden="true">💳</div>
+            <article class="stat-card">
+                <div class="stat-icon cream" aria-hidden="true">
+                    <span class="material-symbols-rounded">account_balance_wallet</span>
+                </div>
                 <div class="stat-info">
                     <p>Menunggu Pembayaran</p>
                     <h3>{{ $menungguPembayaran ?? 0 }}</h3>
                 </div>
-            </div>
+            </article>
 
-            <div class="stat-card">
-                <div class="stat-icon green" aria-hidden="true">📦</div>
+            <article class="stat-card">
+                <div class="stat-icon green" aria-hidden="true">
+                    <span class="material-symbols-rounded">inventory_2</span>
+                </div>
                 <div class="stat-info">
                     <p>Siap Diambil</p>
                     <h3>{{ $siapDiambil ?? 0 }}</h3>
                 </div>
-            </div>
+            </article>
         </div>
     </section>
 
-    {{-- PROGRES PENGERJAAN PESANAN TERBARU --}}
-    <section class="progress-section" aria-labelledby="progress-heading">
+    {{-- PROGRES PESANAN --}}
+    <section class="progress-section animate-in" aria-labelledby="progress-heading">
         <div class="section-heading">
             <div>
-                <h2 id="progress-heading">Progres Pengerjaan Pesanan Terbaru</h2>
-                <p>Pantau perkembangan pesanan jahitmu.</p>
+                <div class="section-kicker">Pantau pengerjaan</div>
+                <h2 id="progress-heading">Progres Pesanan Terbaru</h2>
+                <p>Lihat perkembangan pesanan jahitmu secara ringkas.</p>
             </div>
         </div>
 
@@ -1014,9 +1419,10 @@
                                     {{ $pesanan->model_pakaian ?: $pesanan->jenis_pakaian }}
                                 </h3>
 
-                                <p>
+                                <span class="order-code">
+                                    <span class="material-symbols-rounded" aria-hidden="true">tag</span>
                                     Kode Pesanan: #{{ $pesanan->id_pesanan }}
-                                </p>
+                                </span>
                             </div>
 
                             <span class="progress-status {{ $statusClass }}">
@@ -1043,7 +1449,7 @@
 
                         <div class="progress-dates">
                             <div class="progress-date-item">
-                                <span aria-hidden="true">📅</span>
+                                <span class="material-symbols-rounded" aria-hidden="true">calendar_month</span>
                                 <span>
                                     Tanggal pesan:
                                     <strong>
@@ -1055,7 +1461,7 @@
                             </div>
 
                             <div class="progress-date-item">
-                                <span aria-hidden="true">🗓️</span>
+                                <span class="material-symbols-rounded" aria-hidden="true">event_available</span>
                                 <span>
                                     Estimasi selesai:
                                     <strong>
@@ -1071,7 +1477,9 @@
             </div>
         @else
             <div class="progress-empty">
-                <div class="progress-empty-icon" aria-hidden="true">🧵</div>
+                <div class="progress-empty-icon">
+                    <span class="material-symbols-rounded" aria-hidden="true">apparel</span>
+                </div>
 
                 <h3>Belum Ada Pesanan</h3>
 
@@ -1081,7 +1489,7 @@
                 </p>
 
                 <a href="{{ route('pelanggan.pesanan.create') }}">
-                    <span aria-hidden="true">✂️</span>
+                    <span class="material-symbols-rounded" aria-hidden="true">add_circle</span>
                     Buat Pesanan
                 </a>
             </div>
@@ -1089,11 +1497,12 @@
     </section>
 
     {{-- LAYANAN --}}
-    <section class="services-section" aria-labelledby="services-heading">
+    <section class="services-section animate-in" aria-labelledby="services-heading">
         <div class="section-heading">
             <div>
+                <div class="section-kicker">Jelajahi layanan</div>
                 <h2 id="services-heading">Layanan untukmu</h2>
-                <p>Semua kebutuhan jahitmu, praktis dalam satu klik.</p>
+                <p>Semua kebutuhan jahitmu, praktis dalam satu tempat.</p>
             </div>
         </div>
 
@@ -1101,67 +1510,91 @@
 
             {{-- PESAN JASA JAHIT --}}
             <a href="{{ route('pelanggan.pesanan.create') }}" class="service-card">
-                <div class="service-icon" aria-hidden="true">✂️</div>
+                <div class="service-icon" aria-hidden="true">
+                    <span class="material-symbols-rounded">content_cut</span>
+                </div>
                 <h3>Pesan Jasa Jahit</h3>
                 <p>Mulai pesanan baru dan pilih model pakaian sesuai keinginanmu.</p>
                 <div class="service-arrow">
                     <span>Buat pesanan</span>
-                    <span aria-hidden="true">→</span>
+                    <span class="arrow-circle">
+                        <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+                    </span>
                 </div>
             </a>
 
             {{-- PESANAN SAYA --}}
             <a href="{{ route('pelanggan.pesanan.index') }}" class="service-card">
-                <div class="service-icon" aria-hidden="true">📋</div>
+                <div class="service-icon" aria-hidden="true">
+                    <span class="material-symbols-rounded">receipt_long</span>
+                </div>
                 <h3>Pesanan Saya</h3>
                 <p>Lihat daftar pesanan dan pantau perkembangan pengerjaannya.</p>
                 <div class="service-arrow">
                     <span>Lihat pesanan</span>
-                    <span aria-hidden="true">→</span>
+                    <span class="arrow-circle">
+                        <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+                    </span>
                 </div>
             </a>
 
             {{-- UKURAN SAYA --}}
             <a href="{{ route('pelanggan.ukuran.index') }}" class="service-card">
-                <div class="service-icon" aria-hidden="true">📏</div>
+                <div class="service-icon" aria-hidden="true">
+                    <span class="material-symbols-rounded">straighten</span>
+                </div>
                 <h3>Ukuran Saya</h3>
                 <p>Kelola informasi ukuran tubuh untuk kebutuhan jahitan.</p>
                 <div class="service-arrow">
                     <span>Kelola ukuran</span>
-                    <span aria-hidden="true">→</span>
+                    <span class="arrow-circle">
+                        <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+                    </span>
                 </div>
             </a>
 
             {{-- PEMBAYARAN --}}
             <a href="{{ route('pelanggan.pembayaran.index') }}" class="service-card">
-                <div class="service-icon" aria-hidden="true">💳</div>
+                <div class="service-icon" aria-hidden="true">
+                    <span class="material-symbols-rounded">payments</span>
+                </div>
                 <h3>Pembayaran</h3>
                 <p>Periksa informasi pembayaran dan status transaksi pesanan.</p>
                 <div class="service-arrow">
                     <span>Lihat pembayaran</span>
-                    <span aria-hidden="true">→</span>
+                    <span class="arrow-circle">
+                        <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+                    </span>
                 </div>
             </a>
 
             {{-- RIWAYAT REVISI --}}
             <a href="{{ route('pelanggan.revisi.index') }}" class="service-card">
-                <div class="service-icon" aria-hidden="true">🪡</div>
+                <div class="service-icon" aria-hidden="true">
+                    <span class="material-symbols-rounded">design_services</span>
+                </div>
                 <h3>Riwayat Revisi</h3>
                 <p>Lihat catatan perubahan atau revisi pada pesanan jahitmu.</p>
                 <div class="service-arrow">
                     <span>Lihat revisi</span>
-                    <span aria-hidden="true">→</span>
+                    <span class="arrow-circle">
+                        <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+                    </span>
                 </div>
             </a>
 
             {{-- PENGAMBILAN --}}
             <a href="{{ route('pelanggan.pengambilan.index') }}" class="service-card">
-                <div class="service-icon" aria-hidden="true">🎁</div>
+                <div class="service-icon" aria-hidden="true">
+                    <span class="material-symbols-rounded">local_mall</span>
+                </div>
                 <h3>Pengambilan</h3>
                 <p>Periksa informasi penyelesaian dan pengambilan pakaian.</p>
                 <div class="service-arrow">
                     <span>Info pengambilan</span>
-                    <span aria-hidden="true">→</span>
+                    <span class="arrow-circle">
+                        <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+                    </span>
                 </div>
             </a>
 
@@ -1169,10 +1602,12 @@
     </section>
 
     {{-- INFORMASI --}}
-    <section class="information-card" aria-labelledby="tips-heading">
-        <div class="information-icon" aria-hidden="true">💡</div>
+    <section class="information-card animate-in" aria-labelledby="tips-heading">
+        <div class="information-icon" aria-hidden="true">
+            <span class="material-symbols-rounded">lightbulb</span>
+        </div>
 
-        <div>
+        <div class="information-content">
             <h3 id="tips-heading">Tips menggunakan JAITIN</h3>
             <p>
                 Mulailah dengan memilih <strong>Pesan Jasa Jahit</strong>.

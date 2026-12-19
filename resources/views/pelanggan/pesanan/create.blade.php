@@ -12,15 +12,17 @@
         --pink-dark: #96696e;
         --pink-deep: #80575d;
         --pink-soft: #f5e5e3;
-        --cream: #fffaf5;
+        --pink-pale: #fcf3f0;
+        --cream: #fffaf7;
         --ink: #493936;
         --muted: #927f7b;
         --border: #eadbd2;
+        --white: #fff;
 
         width: 100%;
-        max-width: 1400px;
+        max-width: 1450px;
         margin: 0 auto;
-        padding-bottom: 30px;
+        padding: 0 0 42px;
         color: var(--ink);
         font-family: inherit;
     }
@@ -31,18 +33,46 @@
         box-sizing: border-box;
     }
 
-    /* HERO BANNER */
+    .pesanan-page .material-symbols-rounded {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Material Symbols Rounded';
+        font-weight: normal;
+        font-style: normal;
+        line-height: 1;
+        letter-spacing: normal;
+        text-transform: none;
+        white-space: nowrap;
+        direction: ltr;
+        -webkit-font-feature-settings: 'liga';
+        -webkit-font-smoothing: antialiased;
+        font-variation-settings: 'FILL' 0, 'wght' 450, 'GRAD' 0, 'opsz' 24;
+    }
+
+    /* =========================================
+       HERO
+    ========================================= */
+
     .pesanan-hero {
         position: relative;
         isolation: isolate;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 30px;
+        min-height: 250px;
+        margin-bottom: 28px;
+        padding: clamp(30px, 4.5vw, 54px);
         overflow: hidden;
-        padding: clamp(28px, 4vw, 43px);
-        margin-bottom: 30px;
         border: 1px solid rgba(255,255,255,.16);
-        border-radius: 23px;
-        background: linear-gradient(115deg, #a9747b 0%, #b8898d 52%, #d6a9a4 100%);
-        box-shadow: 0 12px 30px rgba(150, 105, 110, .13);
-        animation: pesananHeroEnter .65s ease both;
+        border-radius: 27px;
+        background:
+            radial-gradient(ellipse at 85% 12%, rgba(255,255,255,.18), transparent 30%),
+            radial-gradient(ellipse at 15% 100%, rgba(70,35,45,.17), transparent 42%),
+            linear-gradient(118deg, #765057 0%, #96676e 43%, #bd898d 100%);
+        box-shadow: 0 18px 42px rgba(105, 65, 72, .17);
+        animation: pesananEnter .65s ease both;
     }
 
     .pesanan-hero::before,
@@ -50,118 +80,110 @@
         content: "";
         position: absolute;
         z-index: -1;
+        border: 1px solid rgba(255,255,255,.16);
         border-radius: 50%;
         pointer-events: none;
     }
 
     .pesanan-hero::before {
-        width: 270px;
-        height: 270px;
-        top: -145px;
-        right: 8%;
-        background: rgba(255,255,255,.09);
-        animation: pesananFloat 8s ease-in-out infinite;
+        width: 370px;
+        height: 370px;
+        top: -225px;
+        right: 12%;
+        background: rgba(255,255,255,.045);
+        box-shadow: 0 0 0 30px rgba(255,255,255,.025),
+                    0 0 0 65px rgba(255,255,255,.018);
     }
 
     .pesanan-hero::after {
-        width: 200px;
-        height: 200px;
-        right: -55px;
-        bottom: -120px;
-        background: rgba(255,255,255,.12);
-        animation: pesananFloat 9s ease-in-out infinite reverse;
+        width: 270px;
+        height: 270px;
+        right: -95px;
+        bottom: -185px;
+        background: rgba(255,255,255,.07);
     }
 
-    .pesanan-eyebrow {
-        position: relative;
-        z-index: 1;
-        display: inline-flex;
-        align-items: center;
-        gap: 9px;
-        margin-bottom: 13px;
-        color: rgba(255,255,255,.88);
-        font-size: 11px;
-        font-weight: 800;
-        letter-spacing: .15em;
-        text-transform: uppercase;
-        animation: pesananTextEnter .65s .08s ease both;
-    }
-
-    .pesanan-eyebrow::before {
-        content: "";
-        width: 23px;
-        height: 2px;
-        border-radius: 5px;
-        background: rgba(255,255,255,.85);
-    }
-
-    .pesanan-title {
-        position: relative;
-        z-index: 1;
-        margin: 0 0 12px;
-        color: #fffaf5;
-        font-family: inherit;
-        font-size: clamp(1.45rem, 3vw, 2rem);
-        font-weight: 900;
-        line-height: 1.3;
-        letter-spacing: -.04em;
-        animation: pesananTextEnter .65s .16s ease both;
-    }
-
-    .pesanan-subtitle {
+    .pesanan-hero-content {
         position: relative;
         z-index: 1;
         max-width: 760px;
+    }
+
+    .pesanan-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 17px;
+        color: rgba(255,255,255,.88);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: .19em;
+        text-transform: uppercase;
+    }
+
+    .pesanan-eyebrow .material-symbols-rounded {
+        font-size: 19px;
+    }
+
+    .pesanan-title {
+        margin: 0 0 13px;
+        color: #fffaf5;
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: clamp(30px, 4.2vw, 46px);
+        font-weight: 700;
+        line-height: 1.2;
+        letter-spacing: -.04em;
+    }
+
+    .pesanan-subtitle {
+        max-width: 620px;
         margin: 0;
-        color: rgba(255,250,245,.91);
-        font-family: inherit;
-        font-size: .87rem;
-        line-height: 1.8;
-        animation: pesananTextEnter .65s .24s ease both;
+        color: rgba(255,250,245,.86);
+        font-size: 13px;
+        line-height: 1.95;
     }
 
-    @keyframes pesananHeroEnter {
-        from {
-            opacity: 0;
-            transform: translateY(16px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
+    .pesanan-hero-icon {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex: 0 0 116px;
+        align-items: center;
+        justify-content: center;
+        width: 116px;
+        height: 116px;
+        border: 1px solid rgba(255,255,255,.29);
+        border-radius: 34px;
+        background: rgba(255,255,255,.12);
+        color: #fff;
+        box-shadow: 0 15px 35px rgba(65,35,42,.12);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
     }
 
-    @keyframes pesananTextEnter {
-        from {
-            opacity: 0;
-            transform: translateY(10px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
+    .pesanan-hero-icon .material-symbols-rounded {
+        font-size: 57px;
+        font-variation-settings: 'FILL' 1, 'wght' 350, 'GRAD' 0, 'opsz' 48;
     }
 
-    @keyframes pesananFloat {
-        0%, 100% {
-            transform: translate3d(0, 0, 0);
-        }
-        50% {
-            transform: translate3d(-12px, 12px, 0);
-        }
-    }
+    /* =========================================
+       MAIN CARD
+    ========================================= */
 
-    /* MAIN CARD */
     .pesanan-card {
-        padding: clamp(21px, 3vw, 35px);
-        border: 1px solid var(--border);
-        border-radius: 22px;
-        background: var(--cream);
-        box-shadow: 0 8px 28px rgba(104, 63, 76, .055);
-        animation: pesananCardEnter .7s .12s ease both;
+        position: relative;
+        padding: clamp(23px, 3.5vw, 43px);
+        border: 1px solid rgba(234,219,210,.95);
+        border-radius: 25px;
+        background:
+            linear-gradient(145deg, rgba(255,255,255,.98), rgba(255,250,247,.98));
+        box-shadow:
+            0 12px 35px rgba(104,63,76,.055),
+            0 2px 7px rgba(104,63,76,.025);
+        animation: pesananEnter .7s .08s ease both;
     }
 
-    @keyframes pesananCardEnter {
+    @keyframes pesananEnter {
         from {
             opacity: 0;
             transform: translateY(15px);
@@ -173,41 +195,45 @@
     }
 
     .pesanan-section + .pesanan-section {
-        margin-top: 40px;
-        padding-top: 34px;
-        border-top: 1px solid #eee1dc;
+        margin-top: 45px;
+        padding-top: 39px;
+        border-top: 1px solid #eee3de;
     }
 
-    /* SECTION HEADING */
+    /* =========================================
+       SECTION HEADING
+    ========================================= */
+
     .section-heading {
         display: flex;
         align-items: flex-start;
-        gap: 15px;
-        margin-bottom: 26px;
+        gap: 16px;
+        margin-bottom: 29px;
     }
 
     .section-number {
-        display: inline-flex;
-        flex: 0 0 43px;
+        display: flex;
+        flex: 0 0 49px;
         align-items: center;
         justify-content: center;
-        width: 43px;
-        height: 43px;
-        border: 1px solid #ecd8d5;
-        border-radius: 14px;
-        background: var(--pink-soft);
+        width: 49px;
+        height: 49px;
+        border: 1px solid #e9d1ce;
+        border-radius: 16px;
+        background: linear-gradient(145deg, #fbefec, #f1deda);
         color: var(--pink-dark);
-        font-size: 14px;
-        font-weight: 800;
-        box-shadow: 0 4px 10px rgba(150,105,110,.06);
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 19px;
+        font-weight: 700;
+        box-shadow: 0 5px 14px rgba(150,105,110,.08);
     }
 
     .section-title {
-        margin: 0 0 6px;
+        margin: 1px 0 6px;
         color: var(--ink);
-        font-family: inherit;
-        font-size: 18px;
-        font-weight: 850;
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 22px;
+        font-weight: 700;
         line-height: 1.4;
         letter-spacing: -.02em;
     }
@@ -215,16 +241,18 @@
     .section-description {
         margin: 0;
         color: var(--muted);
-        font-family: inherit;
-        font-size: 13px;
-        line-height: 1.7;
+        font-size: 12.5px;
+        line-height: 1.8;
     }
 
-    /* FORM */
+    /* =========================================
+       FORM
+    ========================================= */
+
     .form-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 24px 23px;
+        gap: 24px 26px;
     }
 
     .form-group {
@@ -236,16 +264,17 @@
     }
 
     .pesanan-page .form-label {
-        display: block;
-        margin-bottom: 9px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 10px;
         color: #59433f;
-        font-family: inherit;
-        font-size: 13px;
+        font-size: 12.5px;
         font-weight: 750;
     }
 
     .required {
-        color: #b65d70;
+        color: #bd6875;
     }
 
     .pesanan-page .form-control,
@@ -253,23 +282,24 @@
     .pesanan-page textarea {
         display: block;
         width: 100%;
-        min-height: 49px;
-        padding: 12px 15px;
-        border: 1px solid #e6d4cc;
-        border-radius: 12px;
+        min-height: 51px;
+        padding: 13px 16px;
+        border: 1px solid #e7d9d1;
+        border-radius: 13px;
         outline: none;
         background: #fff;
         color: var(--ink);
         font-family: inherit;
         font-size: 13px;
         line-height: 1.7;
+        box-shadow: 0 2px 5px rgba(80,50,50,.018);
         transition: border-color .22s ease, box-shadow .22s ease, background .22s ease;
     }
 
     .pesanan-page .form-control:hover,
     .pesanan-page .form-select:hover,
     .pesanan-page textarea:hover {
-        border-color: #d4b3ad;
+        border-color: #cda9a2;
     }
 
     .pesanan-page .form-control:focus,
@@ -277,7 +307,7 @@
     .pesanan-page textarea:focus {
         border-color: var(--pink);
         background: #fff;
-        box-shadow: 0 0 0 4px rgba(184, 137, 141, .13);
+        box-shadow: 0 0 0 4px rgba(184,137,141,.13);
     }
 
     .pesanan-page textarea {
@@ -288,111 +318,149 @@
     .pesanan-page .form-control::placeholder,
     .pesanan-page textarea::placeholder {
         color: #b4a19a;
+        opacity: 1;
+    }
+
+    .pesanan-page .form-select {
+        cursor: pointer;
     }
 
     .form-help {
         display: block;
         margin-top: 8px;
         color: #998780;
-        font-family: inherit;
-        font-size: 11.5px;
-        line-height: 1.7;
+        font-size: 11px;
+        line-height: 1.75;
     }
 
-    /* ERROR MESSAGE */
+    /* =========================================
+       ERROR
+    ========================================= */
+
     .error-box {
-        margin-bottom: 28px;
-        padding: 19px 21px;
+        display: flex;
+        align-items: flex-start;
+        gap: 13px;
+        margin-bottom: 29px;
+        padding: 18px 20px;
         border: 1px solid #efc4c8;
-        border-radius: 14px;
-        background: #fff3f2;
+        border-radius: 15px;
+        background: linear-gradient(120deg, #fff5f3, #fff0ef);
         color: #984c55;
-        font-size: 13px;
-        animation: pesananTextEnter .35s ease both;
+        font-size: 12.5px;
+        animation: pesananEnter .35s ease both;
+    }
+
+    .error-box > .material-symbols-rounded {
+        flex: 0 0 auto;
+        font-size: 24px;
     }
 
     .error-box strong {
         display: block;
-        margin-bottom: 9px;
-        font-size: 14px;
+        margin-bottom: 7px;
+        font-size: 13px;
     }
 
     .error-box ul {
         margin: 0;
-        padding-left: 20px;
+        padding-left: 18px;
         line-height: 1.9;
     }
 
-    /* REFERENSI MODEL */
+    /* =========================================
+       REFERENCE INTRO
+    ========================================= */
+
     .referensi-info {
-        margin: -5px 0 22px;
-        color: var(--muted);
-        font-size: 13px;
-        line-height: 1.8;
+        display: flex;
+        align-items: flex-start;
+        gap: 11px;
+        margin: -5px 0 25px;
+        padding: 15px 17px;
+        border: 1px solid #eddfd9;
+        border-radius: 13px;
+        background: linear-gradient(120deg, #fff8f4, #fcf1ed);
+        color: #806c65;
+        font-size: 12px;
+        line-height: 1.85;
+    }
+
+    .referensi-info .material-symbols-rounded {
+        flex: 0 0 auto;
+        margin-top: 1px;
+        color: var(--pink-dark);
+        font-size: 21px;
     }
 
     .referensi-subcategory-title,
     .referensi-gallery-title {
-        margin: 28px 0 15px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 29px 0 16px;
         color: #59433f;
-        font-size: 14px;
-        font-weight: 850;
+        font-size: 13px;
+        font-weight: 800;
     }
 
-    /* KATEGORI REFERENSI */
+    .referensi-subcategory-title::before,
+    .referensi-gallery-title::before {
+        content: "";
+        width: 4px;
+        height: 19px;
+        border-radius: 5px;
+        background: linear-gradient(180deg, #c99799, #96696e);
+    }
+
+    /* =========================================
+       CATEGORY CARDS
+    ========================================= */
+
     .referensi-category-menu {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 20px;
-        margin: 24px 0 32px;
+        gap: 17px;
+        margin: 19px 0 30px;
     }
 
     .referensi-category-btn {
         position: relative;
+        isolation: isolate;
         display: flex;
         flex-direction: column;
         align-items: flex-start;
         width: 100%;
-        min-height: 220px;
-        padding: 24px;
+        min-height: 215px;
+        padding: 23px;
         overflow: hidden;
         border: 1px solid #eee0dc;
-        border-radius: 20px;
+        border-radius: 19px;
         background: linear-gradient(145deg, #fff 0%, #fff8f5 100%);
-        color: #493b3b;
+        color: var(--ink);
         text-align: left;
         cursor: pointer;
-        box-shadow: 0 4px 14px rgba(90, 60, 60, .04);
+        box-shadow: 0 5px 16px rgba(90,60,60,.035);
         transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, background .25s ease;
     }
 
     .referensi-category-btn::before {
         content: "";
         position: absolute;
-        width: 145px;
-        height: 145px;
-        top: -55px;
-        right: -45px;
+        z-index: -1;
+        width: 165px;
+        height: 165px;
+        top: -76px;
+        right: -57px;
         border-radius: 50%;
-        background: rgba(184, 137, 141, .08);
-        transition: transform .3s ease;
-    }
-
-    .referensi-category-btn::after {
-        content: "";
-        position: absolute;
-        width: 80px;
-        height: 80px;
-        right: 25px;
-        bottom: -48px;
-        border-radius: 50%;
-        background: rgba(184, 137, 141, .06);
+        background: rgba(184,137,141,.085);
+        transition: transform .35s ease;
     }
 
     .referensi-category-btn:hover {
-        transform: translateY(-5px);
+        transform: translateY(-4px);
         border-color: #c99b9e;
-        box-shadow: 0 12px 28px rgba(120, 75, 75, .12);
+        box-shadow: 0 14px 28px rgba(120,75,75,.10);
     }
 
     .referensi-category-btn:hover::before {
@@ -400,14 +468,10 @@
     }
 
     .referensi-category-btn.active {
-        padding: 23px;
-        border: 2px solid #b8898d;
-        background: linear-gradient(145deg, #fff3f0 0%, #fce9e6 100%);
-        box-shadow: 0 10px 26px rgba(217, 184, 184, .13);
-    }
-
-    .referensi-category-btn.active::before {
-        background: rgba(184, 137, 141, .15);
+        border: 2px solid var(--pink);
+        padding: 22px;
+        background: linear-gradient(145deg, #fff7f3, #f9e9e6);
+        box-shadow: 0 9px 25px rgba(184,137,141,.15);
     }
 
     .category-icon {
@@ -416,16 +480,20 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 66px;
-        height: 66px;
-        margin-bottom: 20px;
-        border: 1px solid #f0dcd7;
-        border-radius: 19px;
-        background: #f5e7e3;
-        font-size: 34px;
-        line-height: 1;
-        box-shadow: 0 5px 12px rgba(120, 75, 75, .06);
-        transition: transform .25s ease;
+        width: 59px;
+        height: 59px;
+        margin-bottom: 17px;
+        border: 1px solid #efdcd7;
+        border-radius: 18px;
+        background: #f7eae6;
+        color: var(--pink-dark);
+        box-shadow: 0 5px 12px rgba(120,75,75,.055);
+        transition: transform .25s ease, background .25s ease;
+    }
+
+    .category-icon .material-symbols-rounded {
+        font-size: 31px;
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 32;
     }
 
     .referensi-category-btn:hover .category-icon {
@@ -433,8 +501,8 @@
     }
 
     .referensi-category-btn.active .category-icon {
-        border-color: #dfbfba;
         background: #ead0cc;
+        color: #80575d;
     }
 
     .category-card-content {
@@ -444,64 +512,70 @@
         flex-direction: column;
         align-items: flex-start;
         width: 100%;
-        gap: 7px;
+        gap: 6px;
     }
 
     .category-card-content strong {
         color: #563f40;
-        font-size: 17px;
+        font-size: 15px;
         font-weight: 800;
-        line-height: 1.4;
+        line-height: 1.45;
     }
 
     .category-card-content small {
-        max-width: 270px;
-        min-height: 36px;
+        min-height: 38px;
         color: #927e7d;
-        font-size: 12px;
-        line-height: 1.7;
+        font-size: 11.5px;
+        line-height: 1.75;
     }
 
     .category-total {
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        margin-top: 8px;
-        padding: 7px 12px;
-        border: 1px solid #f0dcd7;
+        margin-top: 9px;
+        padding: 7px 11px;
+        border: 1px solid #ead8d3;
         border-radius: 30px;
         background: #f7e9e6;
         color: #a16f73;
-        font-size: 11px;
-        font-weight: 700;
+        font-size: 10.5px;
+        font-weight: 750;
+    }
+
+    .category-total .material-symbols-rounded {
+        font-size: 15px;
     }
 
     .referensi-category-btn.active .category-total {
-        border-color: #b8898d;
-        background: #b8898d;
+        border-color: var(--pink-dark);
+        background: var(--pink-dark);
         color: #fff;
     }
 
     .category-arrow {
         position: absolute;
         z-index: 2;
-        right: 22px;
-        bottom: 23px;
+        right: 17px;
+        bottom: 18px;
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 34px;
-        height: 34px;
+        width: 32px;
+        height: 32px;
         border-radius: 50%;
         background: #f7e9e6;
         color: #a7797d;
-        font-size: 19px;
         transition: all .25s ease;
+    }
+
+    .category-arrow .material-symbols-rounded {
+        font-size: 19px;
     }
 
     .referensi-category-btn:hover .category-arrow,
     .referensi-category-btn.active .category-arrow {
-        background: #b8898d;
+        background: var(--pink-dark);
         color: #fff;
     }
 
@@ -509,44 +583,64 @@
         transform: translateX(3px);
     }
 
-    /* SUBKATEGORI */
+    /* =========================================
+       SUBCATEGORY
+    ========================================= */
+
     .referensi-subcategory-menu {
         display: flex;
         flex-wrap: wrap;
-        gap: 10px;
-        margin: 16px 0 24px;
+        gap: 9px;
+        margin: 15px 0 21px;
     }
 
     .referensi-subcategory-btn {
-        padding: 11px 19px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 39px;
+        padding: 10px 16px;
         border: 1px solid #eadbd7;
         border-radius: 30px;
         background: #fff;
         color: #745d5d;
         font-family: inherit;
-        font-size: 12px;
-        font-weight: 650;
+        font-size: 11.5px;
+        font-weight: 700;
         cursor: pointer;
         transition: all .2s ease;
     }
 
+    .referensi-subcategory-btn::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #c9aaa5;
+        transition: background .2s ease;
+    }
+
     .referensi-subcategory-btn:hover {
-        border-color: #b8898d;
+        border-color: var(--pink);
         background: #fff4f1;
-        color: #a16f73;
+        color: var(--pink-dark);
     }
 
     .referensi-subcategory-btn.active {
-        border-color: #b8898d;
-        background: #b8898d;
+        border-color: var(--pink-dark);
+        background: var(--pink-dark);
         color: #fff;
-        box-shadow: 0 4px 10px rgba(120, 75, 75, .15);
+        box-shadow: 0 4px 12px rgba(150,105,110,.19);
+    }
+
+    .referensi-subcategory-btn.active::before {
+        background: #fff;
     }
 
     .referensi-category-description {
-        margin: -8px 0 18px;
+        margin: -5px 0 18px;
         color: #998780;
-        font-size: 12px;
+        font-size: 11.5px;
         line-height: 1.7;
     }
 
@@ -554,16 +648,18 @@
         display: none !important;
     }
 
-    /* GALERI REFERENSI */
+    /* =========================================
+       REFERENCE GALLERY
+    ========================================= */
+
     .referensi-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 20px;
-        margin-top: 17px;
+        gap: 19px;
+        margin-top: 16px;
     }
 
     .referensi-option {
-        position: relative;
         min-width: 0;
         animation: referenceFade .3s ease both;
     }
@@ -593,26 +689,27 @@
         flex-direction: column;
         overflow: hidden;
         border: 2px solid #eee0d9;
-        border-radius: 17px;
+        border-radius: 18px;
         background: #fff;
         cursor: pointer;
-        transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+        box-shadow: 0 4px 13px rgba(90,60,60,.025);
+        transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease;
     }
 
     .referensi-card:hover {
         transform: translateY(-4px);
         border-color: #d3aaa5;
-        box-shadow: 0 10px 24px rgba(104, 63, 76, .09);
+        box-shadow: 0 12px 27px rgba(104,63,76,.11);
     }
 
     .referensi-radio:focus-visible + .referensi-card {
-        outline: 3px solid rgba(184, 137, 141, .4);
+        outline: 3px solid rgba(184,137,141,.4);
         outline-offset: 3px;
     }
 
     .referensi-radio:checked + .referensi-card {
         border-color: var(--pink);
-        box-shadow: 0 0 0 3px rgba(184, 137, 141, .14);
+        box-shadow: 0 0 0 3px rgba(184,137,141,.14);
     }
 
     .referensi-image-wrap {
@@ -624,9 +721,9 @@
     .referensi-image {
         display: block;
         width: 100%;
-        height: 205px;
+        height: 230px;
         object-fit: cover;
-        transition: transform .3s ease;
+        transition: transform .4s ease;
     }
 
     .referensi-card:hover .referensi-image {
@@ -640,18 +737,22 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 32px;
-        height: 32px;
+        width: 35px;
+        height: 35px;
         border: 2px solid rgba(255,255,255,.9);
         border-radius: 50%;
-        background: #fff;
+        background: rgba(255,255,255,.95);
         color: transparent;
-        font-size: 15px;
-        font-weight: 800;
-        box-shadow: 0 2px 8px rgba(55, 30, 38, .12);
+        box-shadow: 0 3px 10px rgba(55,30,38,.13);
+        transition: all .2s ease;
+    }
+
+    .referensi-check .material-symbols-rounded {
+        font-size: 20px;
     }
 
     .referensi-radio:checked + .referensi-card .referensi-check {
+        border-color: var(--pink-dark);
         background: var(--pink-dark);
         color: #fff;
     }
@@ -660,7 +761,7 @@
         display: flex;
         flex: 1;
         flex-direction: column;
-        padding: 16px;
+        padding: 17px;
     }
 
     .referensi-name {
@@ -668,41 +769,74 @@
         color: #51403c;
         font-size: 13px;
         font-weight: 850;
-        line-height: 1.5;
+        line-height: 1.55;
     }
 
     .referensi-desc {
         flex: 1;
         margin: 0;
         color: #8e7b75;
-        font-size: 12px;
-        line-height: 1.7;
+        font-size: 11.5px;
+        line-height: 1.8;
     }
 
+    .referensi-content .form-help {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-top: 13px;
+        color: var(--pink-dark);
+        font-weight: 700;
+    }
+
+    .referensi-content .form-help::before {
+        content: "style";
+        font-family: 'Material Symbols Rounded';
+        font-size: 15px;
+    }
+
+    /* =========================================
+       EMPTY STATE
+    ========================================= */
+
     .referensi-empty {
-        padding: 21px;
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 19px;
         border: 1px dashed #d9bdb5;
         border-radius: 14px;
         background: #fffaf6;
         color: #856f67;
-        font-size: 13px;
-        line-height: 1.8;
+        font-size: 12px;
+        line-height: 1.85;
     }
 
-    /* MODEL TERPILIH */
+    .referensi-empty::before {
+        content: "info";
+        flex: 0 0 auto;
+        font-family: 'Material Symbols Rounded';
+        color: var(--pink-dark);
+        font-size: 22px;
+    }
+
+    /* =========================================
+       SELECTED MODEL
+    ========================================= */
+
     .selected-reference {
         display: none;
         align-items: center;
-        gap: 12px;
-        margin-top: 21px;
+        gap: 13px;
+        margin-top: 23px;
         padding: 16px 18px;
         border: 1px solid #e7d1c9;
-        border-radius: 13px;
-        background: #f8efea;
+        border-radius: 15px;
+        background: linear-gradient(110deg, #fbf0eb, #f8e9e5);
         color: #765951;
-        font-size: 13px;
-        line-height: 1.7;
-        animation: pesananTextEnter .3s ease both;
+        font-size: 12px;
+        line-height: 1.75;
+        animation: pesananEnter .3s ease both;
     }
 
     .selected-reference.show {
@@ -710,83 +844,91 @@
     }
 
     .selected-reference-icon {
-        display: inline-flex;
-        flex: 0 0 31px;
+        display: flex;
+        flex: 0 0 39px;
         align-items: center;
         justify-content: center;
-        width: 31px;
-        height: 31px;
-        border-radius: 10px;
+        width: 39px;
+        height: 39px;
+        border-radius: 13px;
         background: #ead5cc;
         color: var(--pink-dark);
-        font-weight: 800;
     }
 
-    /* TOMBOL FORM */
+    .selected-reference-icon .material-symbols-rounded {
+        font-size: 22px;
+    }
+
+    .selected-reference strong {
+        color: #67464b;
+    }
+
+    /* =========================================
+       ACTION BUTTONS
+    ========================================= */
+
     .pesanan-page .button-area {
         display: flex;
         flex-wrap: wrap;
         justify-content: flex-end;
         align-items: center;
-        gap: 13px;
-        margin-top: 40px;
+        gap: 12px;
+        margin-top: 42px;
         padding-top: 29px;
-        border-top: 1px solid #eee1dc;
+        border-top: 1px solid #eee3de;
     }
 
     .pesanan-page .btn-action {
         display: inline-flex !important;
         align-items: center;
         justify-content: center;
-        gap: 10px;
-        min-height: 49px;
-        padding: 13px 25px;
+        gap: 9px;
+        min-height: 50px;
+        padding: 13px 24px;
         border: 1px solid transparent;
-        border-radius: 12px;
+        border-radius: 13px;
         font-family: inherit;
-        font-size: 13px;
+        font-size: 12.5px;
         font-weight: 800;
-        line-height: 1.4;
         text-align: center;
         text-decoration: none !important;
         white-space: nowrap;
         cursor: pointer;
-        visibility: visible !important;
-        opacity: 1 !important;
-        transition: .22s ease;
+        transition: transform .22s ease, box-shadow .22s ease, background .22s ease, border-color .22s ease;
+    }
+
+    .pesanan-page .btn-action .material-symbols-rounded {
+        font-size: 19px;
     }
 
     .pesanan-page .btn-submit {
-        min-width: 190px;
+        min-width: 195px;
         border-color: var(--pink-dark) !important;
-        background: var(--pink-dark) !important;
+        background: linear-gradient(135deg, #a7757b, #8e6269) !important;
         color: #fff !important;
-        box-shadow: 0 5px 14px rgba(150, 105, 110, .22);
-    }
-
-    .pesanan-page .btn-submit span {
-        color: #fff !important;
-        transition: transform .2s ease;
+        box-shadow: 0 6px 16px rgba(150,105,110,.22);
     }
 
     .pesanan-page .btn-submit:hover {
         transform: translateY(-2px);
-        border-color: #80575d !important;
-        background: #80575d !important;
-        color: #fff !important;
-        box-shadow: 0 8px 19px rgba(128, 87, 93, .25);
+        border-color: var(--pink-deep) !important;
+        background: linear-gradient(135deg, #96696e, #80575d) !important;
+        box-shadow: 0 10px 23px rgba(128,87,93,.25);
     }
 
-    .pesanan-page .btn-submit:hover span {
+    .pesanan-page .btn-submit .material-symbols-rounded:last-child {
+        transition: transform .2s ease;
+    }
+
+    .pesanan-page .btn-submit:hover .material-symbols-rounded:last-child {
         transform: translateX(4px);
     }
 
     .pesanan-page .btn-cancel {
-        min-width: 115px;
+        min-width: 120px;
         border-color: #dfcec5;
         background: #fff;
         color: #79615a !important;
-        box-shadow: 0 2px 6px rgba(75, 52, 58, .035);
     }
 
     .pesanan-page .btn-cancel:hover {
@@ -796,29 +938,45 @@
         color: var(--pink-dark) !important;
     }
 
-    .pesanan-page .btn-submit:focus-visible,
-    .pesanan-page .btn-cancel:focus-visible {
-        outline: 3px solid #d6a0a2;
-        outline-offset: 4px;
+    .pesanan-page .btn-action:focus-visible,
+    .pesanan-page button:focus-visible {
+        outline: 3px solid rgba(184,137,141,.45);
+        outline-offset: 3px;
     }
 
-    .pesanan-page .btn-action:active {
-        transform: translateY(0);
-    }
+    /* =========================================
+       RESPONSIVE
+    ========================================= */
 
-    /* RESPONSIVE TABLET */
     @media (max-width: 1050px) {
-        .referensi-category-menu {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-
+        .referensi-category-menu,
         .referensi-grid {
             grid-template-columns: repeat(2, minmax(0, 1fr));
         }
+
+        .pesanan-hero {
+            min-height: 225px;
+        }
     }
 
-    /* RESPONSIVE */
     @media (max-width: 700px) {
+        .pesanan-hero {
+            min-height: auto;
+            padding: 30px 24px;
+            border-radius: 21px;
+        }
+
+        .pesanan-hero-icon {
+            flex-basis: 78px;
+            width: 78px;
+            height: 78px;
+            border-radius: 23px;
+        }
+
+        .pesanan-hero-icon .material-symbols-rounded {
+            font-size: 40px;
+        }
+
         .form-grid {
             grid-template-columns: minmax(0, 1fr);
             gap: 20px;
@@ -829,45 +987,74 @@
         }
 
         .pesanan-card {
-            padding: 21px 17px;
-            border-radius: 17px;
-        }
-
-        .pesanan-hero {
-            padding: 27px 22px;
-            margin-bottom: 22px;
-            border-radius: 18px;
+            padding: 25px 19px;
+            border-radius: 20px;
         }
 
         .pesanan-section + .pesanan-section {
-            margin-top: 31px;
-            padding-top: 27px;
+            margin-top: 34px;
+            padding-top: 29px;
         }
 
         .section-heading {
             gap: 12px;
-            margin-bottom: 21px;
+            margin-bottom: 22px;
         }
 
         .section-number {
-            flex-basis: 39px;
-            width: 39px;
-            height: 39px;
+            flex-basis: 43px;
+            width: 43px;
+            height: 43px;
+            border-radius: 14px;
+            font-size: 17px;
         }
 
         .section-title {
-            font-size: 16px;
+            font-size: 19px;
         }
     }
 
     @media (max-width: 560px) {
-        .referensi-category-menu {
-            grid-template-columns: 1fr;
-            gap: 13px;
+        .pesanan-page {
+            padding-bottom: 25px;
         }
 
+        .pesanan-hero {
+            align-items: flex-start;
+            gap: 12px;
+            padding: 27px 20px;
+            margin-bottom: 20px;
+        }
+
+        .pesanan-title {
+            font-size: 29px;
+        }
+
+        .pesanan-subtitle {
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .pesanan-hero-icon {
+            flex-basis: 48px;
+            width: 48px;
+            height: 48px;
+            border-radius: 15px;
+        }
+
+        .pesanan-hero-icon .material-symbols-rounded {
+            font-size: 26px;
+        }
+
+        .pesanan-eyebrow {
+            margin-bottom: 12px;
+            font-size: 9px;
+        }
+
+        .referensi-category-menu,
         .referensi-grid {
             grid-template-columns: 1fr;
+            gap: 13px;
         }
 
         .referensi-category-btn {
@@ -880,29 +1067,22 @@
         }
 
         .category-icon {
-            width: 57px;
-            height: 57px;
-            margin-bottom: 14px;
-            border-radius: 16px;
-            font-size: 30px;
+            width: 51px;
+            height: 51px;
+            margin-bottom: 13px;
+            border-radius: 15px;
         }
 
-        .category-card-content strong {
-            font-size: 16px;
+        .category-icon .material-symbols-rounded {
+            font-size: 28px;
         }
 
         .category-card-content small {
             min-height: auto;
-            font-size: 12px;
-        }
-
-        .category-arrow {
-            right: 17px;
-            bottom: 18px;
         }
 
         .referensi-image {
-            height: 225px;
+            height: 245px;
         }
 
         .referensi-subcategory-menu {
@@ -910,24 +1090,55 @@
         }
 
         .referensi-subcategory-btn {
-            padding: 10px 14px;
-            font-size: 12px;
+            padding: 9px 13px;
+            font-size: 11px;
         }
 
         .pesanan-page .button-area {
             flex-direction: column-reverse;
             align-items: stretch;
-            gap: 11px;
+            gap: 10px;
         }
 
         .pesanan-page .btn-action {
             width: 100%;
             min-width: 0;
-            min-height: 49px;
         }
 
-        .section-heading {
-            gap: 10px;
+        .selected-reference {
+            align-items: flex-start;
+        }
+    }
+
+    @media (max-width: 380px) {
+        .pesanan-hero {
+            padding: 23px 16px;
+        }
+
+        .pesanan-title {
+            font-size: 25px;
+        }
+
+        .pesanan-hero-icon {
+            flex-basis: 42px;
+            width: 42px;
+            height: 42px;
+        }
+
+        .pesanan-hero-icon .material-symbols-rounded {
+            font-size: 23px;
+        }
+
+        .pesanan-card {
+            padding: 21px 15px;
+        }
+
+        .section-title {
+            font-size: 17px;
+        }
+
+        .section-description {
+            font-size: 11.5px;
         }
     }
 
@@ -937,6 +1148,7 @@
         .pesanan-page *::after {
             transition: none !important;
             animation: none !important;
+            scroll-behavior: auto !important;
         }
     }
 </style>
@@ -945,47 +1157,58 @@
 @section('content')
 <div class="pesanan-page">
 
+    {{-- HERO --}}
     <header class="pesanan-hero">
-        <div class="pesanan-eyebrow">Layanan JAITIN</div>
+        <div class="pesanan-hero-content">
+            <div class="pesanan-eyebrow">
+                <span class="material-symbols-rounded" aria-hidden="true">design_services</span>
+                Layanan JAITIN
+            </div>
 
-        <h1 class="pesanan-title">Pesan Jasa Jahit</h1>
+            <h1 class="pesanan-title">Wujudkan Pakaian Impian Anda</h1>
 
-        <p class="pesanan-subtitle">
-            Lengkapi detail pakaian, ukuran, dan tanggal penyelesaian yang
-            diharapkan. Anda juga dapat memilih referensi model untuk membantu
-            penjahit memahami kebutuhan Anda.
-        </p>
+            <p class="pesanan-subtitle">
+                Lengkapi detail pakaian, ukuran, dan tanggal penyelesaian yang
+                diharapkan. Pilih referensi model untuk membantu penjahit
+                memahami desain yang Anda inginkan.
+            </p>
+        </div>
+
+        <div class="pesanan-hero-icon" aria-hidden="true">
+            <span class="material-symbols-rounded">content_cut</span>
+        </div>
     </header>
 
     <div class="pesanan-card">
 
         @if ($errors->any())
             <div class="error-box" role="alert" aria-live="polite">
-                <strong>Periksa kembali data pesanan Anda:</strong>
-                <ul>
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
+                <span class="material-symbols-rounded" aria-hidden="true">error</span>
+                <div>
+                    <strong>Periksa kembali data pesanan Anda:</strong>
+                    <ul>
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
             </div>
         @endif
 
         <form action="{{ route('pelanggan.pesanan.store') }}" method="POST">
             @csrf
 
-            {{-- BAGIAN 1: INFORMASI PESANAN --}}
+            {{-- BAGIAN 1 --}}
             <section class="pesanan-section" aria-labelledby="informasi-pesanan-title">
 
                 <div class="section-heading">
                     <span class="section-number">01</span>
-
                     <div>
                         <h2 class="section-title" id="informasi-pesanan-title">
                             Informasi Pesanan
                         </h2>
-
                         <p class="section-description">
-                            Lengkapi jenis pakaian dan detail pengerjaan.
+                            Ceritakan kebutuhan pakaian dan detail pengerjaan yang Anda inginkan.
                         </p>
                     </div>
                 </div>
@@ -997,12 +1220,7 @@
                             Jenis Pakaian <span class="required">*</span>
                         </label>
 
-                        <select
-                            id="jenis_pakaian"
-                            name="jenis_pakaian"
-                            class="form-select"
-                            required
-                        >
+                        <select id="jenis_pakaian" name="jenis_pakaian" class="form-select" required>
                             <option value="">Pilih jenis pakaian</option>
 
                             @foreach ([
@@ -1012,10 +1230,7 @@
                                 'Perbaikan Pakaian',
                                 'Permak'
                             ] as $jenis)
-                                <option
-                                    value="{{ $jenis }}"
-                                    @selected(old('jenis_pakaian') === $jenis)
-                                >
+                                <option value="{{ $jenis }}" @selected(old('jenis_pakaian') === $jenis)>
                                     {{ $jenis === 'Permak' ? 'Permak / Penyesuaian Ukuran' : $jenis }}
                                 </option>
                             @endforeach
@@ -1110,27 +1325,25 @@
                 </div>
             </section>
 
-            {{-- BAGIAN 2: REFERENSI MODEL --}}
+            {{-- BAGIAN 2 --}}
             <section class="pesanan-section" aria-labelledby="referensi-title">
 
                 <div class="section-heading">
                     <span class="section-number">02</span>
-
                     <div>
                         <h2 class="section-title" id="referensi-title">
                             Referensi Model dari Penjahit
                         </h2>
-
                         <p class="section-description">
-                            Pilih kategori, jenis model, kemudian pilih foto pakaian
-                            yang Anda inginkan.
+                            Temukan inspirasi model pakaian melalui katalog JAITIN.
                         </p>
                     </div>
                 </div>
 
                 <p class="referensi-info">
-                    Pilih kategori pakaian terlebih dahulu. Setelah itu,
-                    pilih jenis model untuk melihat koleksi foto yang tersedia.
+                    <span class="material-symbols-rounded" aria-hidden="true">lightbulb</span>
+                    Pilih kategori pakaian terlebih dahulu, kemudian pilih jenis model
+                    untuk melihat koleksi foto yang tersedia.
                 </p>
 
                 @php
@@ -1174,11 +1387,11 @@
 
                             @php
                                 $iconKategori = match ($kategori) {
-                                    'dress' => '👗',
-                                    'kebaya' => '🌸',
-                                    'perbaikan', 'perbaikan pakaian', 'permak' => '🧵',
-                                    'pakaian' => '👚',
-                                    default => '✂️',
+                                    'dress' => 'checkroom',
+                                    'kebaya' => 'styler',
+                                    'perbaikan', 'perbaikan pakaian', 'permak' => 'handyman',
+                                    'pakaian' => 'apparel',
+                                    default => 'content_cut',
                                 };
 
                                 $deskripsiKategori = match ($kategori) {
@@ -1194,9 +1407,12 @@
                                 type="button"
                                 class="referensi-category-btn"
                                 data-kategori-key="{{ md5($kategori) }}"
+                                aria-pressed="false"
                             >
                                 <span class="category-icon">
-                                    {{ $iconKategori }}
+                                    <span class="material-symbols-rounded" aria-hidden="true">
+                                        {{ $iconKategori }}
+                                    </span>
                                 </span>
 
                                 <span class="category-card-content">
@@ -1204,16 +1420,17 @@
                                         {{ $namaKategori[$kategori] ?? ucwords($kategori) }}
                                     </strong>
 
-                                    <small>
-                                        {{ $deskripsiKategori }}
-                                    </small>
+                                    <small>{{ $deskripsiKategori }}</small>
 
                                     <span class="category-total">
+                                        <span class="material-symbols-rounded" aria-hidden="true">collections</span>
                                         {{ $modelsDalamKategori->count() }} Model tersedia
                                     </span>
                                 </span>
 
-                                <span class="category-arrow">→</span>
+                                <span class="category-arrow" aria-hidden="true">
+                                    <span class="material-symbols-rounded">arrow_forward</span>
+                                </span>
                             </button>
 
                         @endforeach
@@ -1224,10 +1441,7 @@
                         2. Pilih Jenis Model
                     </h3>
 
-                    <div
-                        class="referensi-subcategory-menu"
-                        id="referensiSubcategoryMenu"
-                    >
+                    <div class="referensi-subcategory-menu" id="referensiSubcategoryMenu">
 
                         @foreach ($kategoriGroups as $kategori => $modelsDalamKategori)
 
@@ -1245,6 +1459,7 @@
                                     class="referensi-subcategory-btn referensi-hidden"
                                     data-kategori-key="{{ $kategoriKey }}"
                                     data-subkategori-key="{{ md5($subkategori) }}"
+                                    aria-pressed="false"
                                 >
                                     {{ $subkategori }}
                                 </button>
@@ -1255,8 +1470,7 @@
                     </div>
 
                     <p class="referensi-category-description">
-                        Pilih salah satu jenis model untuk menampilkan foto-foto
-                        referensi yang tersedia.
+                        Pilih salah satu jenis model untuk menampilkan foto-foto referensi yang tersedia.
                     </p>
 
                     <h3 class="referensi-gallery-title">
@@ -1324,7 +1538,7 @@
                                             >
 
                                             <span class="referensi-check" aria-hidden="true">
-                                                ✓
+                                                <span class="material-symbols-rounded">check</span>
                                             </span>
                                         </div>
 
@@ -1351,10 +1565,7 @@
 
                     </div>
 
-                    <div
-                        id="referensiEmpty"
-                        class="referensi-empty referensi-hidden"
-                    >
+                    <div id="referensiEmpty" class="referensi-empty referensi-hidden">
                         Belum ada foto untuk jenis model ini. Silakan pilih jenis
                         model lainnya atau hubungi admin JAITIN.
                     </div>
@@ -1379,7 +1590,7 @@
                     aria-live="polite"
                 >
                     <span class="selected-reference-icon" aria-hidden="true">
-                        ✓
+                        <span class="material-symbols-rounded">check_circle</span>
                     </span>
 
                     <span>
@@ -1390,15 +1601,18 @@
 
             </section>
 
-            {{-- TOMBOL FORM --}}
+            {{-- BUTTONS --}}
             <div class="button-area">
 
                 <a href="{{ route('dashboard') }}" class="btn-action btn-cancel">
+                    <span class="material-symbols-rounded" aria-hidden="true">close</span>
                     Batal
                 </a>
 
                 <button type="submit" class="btn-action btn-submit">
-                    Kirim Pesanan <span aria-hidden="true">→</span>
+                    <span class="material-symbols-rounded" aria-hidden="true">send</span>
+                    Kirim Pesanan
+                    <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
                 </button>
 
             </div>
@@ -1412,27 +1626,14 @@
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 
-    const categoryButtons = document.querySelectorAll(
-        '.referensi-category-btn'
-    );
-
-    const subcategoryButtons = document.querySelectorAll(
-        '.referensi-subcategory-btn'
-    );
-
-    const referenceCards = document.querySelectorAll(
-        '.referensi-option'
-    );
-
-    const referenceRadios = document.querySelectorAll(
-        '.referensi-radio'
-    );
+    const categoryButtons = document.querySelectorAll('.referensi-category-btn');
+    const subcategoryButtons = document.querySelectorAll('.referensi-subcategory-btn');
+    const referenceCards = document.querySelectorAll('.referensi-option');
+    const referenceRadios = document.querySelectorAll('.referensi-radio');
 
     const modelKatalogId = document.getElementById('model_katalog_id');
-
     const selectedReference = document.getElementById('selectedReference');
     const selectedReferenceName = document.getElementById('selectedReferenceName');
-
     const emptyMessage = document.getElementById('referensiEmpty');
 
     const jenisPakaian = document.getElementById('jenis_pakaian');
@@ -1453,10 +1654,10 @@ document.addEventListener('DOMContentLoaded', function () {
         activeSubcategory = null;
 
         categoryButtons.forEach(function (button) {
-            button.classList.toggle(
-                'active',
-                button.dataset.kategoriKey === categoryKey
-            );
+            const isActive = button.dataset.kategoriKey === categoryKey;
+
+            button.classList.toggle('active', isActive);
+            button.setAttribute('aria-pressed', isActive ? 'true' : 'false');
         });
 
         const availableSubcategories = [];
@@ -1467,6 +1668,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             button.classList.toggle('referensi-hidden', !isMatch);
             button.classList.remove('active');
+            button.setAttribute('aria-pressed', 'false');
 
             if (isMatch) {
                 availableSubcategories.push(button);
@@ -1504,6 +1706,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 button.dataset.subkategoriKey === subcategoryKey;
 
             button.classList.toggle('active', isMatch);
+            button.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
         });
 
         showGallery(categoryKey, subcategoryKey);
@@ -1531,34 +1734,25 @@ document.addEventListener('DOMContentLoaded', function () {
         });
 
         if (emptyMessage) {
-            emptyMessage.classList.toggle(
-                'referensi-hidden',
-                visibleCount > 0
-            );
+            emptyMessage.classList.toggle('referensi-hidden', visibleCount > 0);
         }
     }
 
     // Klik kategori.
     categoryButtons.forEach(function (button) {
-
         button.addEventListener('click', function () {
             showCategory(button.dataset.kategoriKey);
         });
-
     });
 
     // Klik jenis model.
     subcategoryButtons.forEach(function (button) {
-
         button.addEventListener('click', function () {
-
             showSubcategory(
                 button.dataset.kategoriKey,
                 button.dataset.subkategoriKey
             );
-
         });
-
     });
 
     // Sinkronisasi pilihan model.
@@ -1583,11 +1777,10 @@ document.addEventListener('DOMContentLoaded', function () {
         const jenis = radio.dataset.jenisPakaian || '';
         const subkategori = radio.dataset.jenisModel || '';
 
-        // ID katalog yang akan dikirim ke controller.
+        // ID katalog yang dikirim ke controller.
         modelKatalogId.value = id;
 
         if (selectedReferenceName && selectedReference) {
-
             selectedReferenceName.textContent =
                 nama + (subkategori ? ' - ' + subkategori : '');
 
@@ -1613,17 +1806,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Ketika foto dipilih.
     referenceRadios.forEach(function (radio) {
-
         radio.addEventListener('change', function () {
             syncReferenceSelection(radio);
         });
-
     });
 
     // Pulihkan pilihan lama jika validasi gagal.
-    const selectedRadio = document.querySelector(
-        '.referensi-radio:checked'
-    );
+    const selectedRadio = document.querySelector('.referensi-radio:checked');
 
     if (selectedRadio) {
 
