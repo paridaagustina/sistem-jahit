@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -9,82 +8,39 @@ return new class extends Migration
 {
     public function up(): void
     {
-        /*
-        |--------------------------------------------------------------------------
-        | MENAMBAHKAN KOLOM FITUR REVISI
-        |--------------------------------------------------------------------------
-        */
-
+        // Menambahkan fitur revisi
         Schema::table('revisi', function (Blueprint $table) {
-
-            // Status pengerjaan revisi
-            $table->string('status_revisi')
-                ->default('Menunggu');
-
-            // Kategori atau alasan revisi
-            $table->string('alasan_revisi')
-                ->nullable();
-
-            // Foto kondisi sebelum revisi
-            $table->string('foto_sebelum')
-                ->nullable();
-
-            // Foto kondisi setelah revisi
-            $table->string('foto_sesudah')
-                ->nullable();
-
-            // Status konfirmasi pelanggan
-            $table->string('konfirmasi_pelanggan')
-                ->default('Menunggu');
-
-            // Waktu pelanggan melakukan konfirmasi
-            $table->dateTime('tanggal_konfirmasi')
-                ->nullable();
-
-            // Penanda notifikasi mendekati batas waktu
-            $table->dateTime('notifikasi_mendekati_terkirim_at')
-                ->nullable();
-
-            // Penanda notifikasi keterlambatan
-            $table->dateTime('notifikasi_terlambat_terkirim_at')
-                ->nullable();
+            $table->string('status_revisi')->default('Menunggu');
+            $table->string('alasan_revisi')->nullable();
+            $table->string('foto_sebelum')->nullable();
+            $table->string('foto_sesudah')->nullable();
+            $table->string('konfirmasi_pelanggan')->default('Menunggu');
+            $table->dateTime('tanggal_konfirmasi')->nullable();
+            $table->dateTime('notifikasi_mendekati_terkirim_at')->nullable();
+            $table->dateTime('notifikasi_terlambat_terkirim_at')->nullable();
         });
 
-
-        /*
-        |--------------------------------------------------------------------------
-        | MEMBUAT TABEL RIWAYAT PERUBAHAN REVISI
-        |--------------------------------------------------------------------------
-        */
-
+        // Membuat tabel riwayat perubahan revisi
         Schema::create('riwayat_perubahan_revisi', function (Blueprint $table) {
-
             $table->bigIncrements('id_riwayat');
 
-            // Mengikuti tipe int pada revisi.id_revisi
-            $table->integer('id_revisi');
+            // BIGINT UNSIGNED sesuai tabel revisi
+            $table->unsignedBigInteger('id_revisi');
 
-            // Mengikuti tipe int pada users.id_user
-            $table->integer('id_user')->nullable();
+            // BIGINT UNSIGNED sesuai tabel users
+            $table->unsignedBigInteger('id_user')->nullable();
 
-            // Jenis aktivitas yang dilakukan
             $table->string('aksi');
-
-            // Detail perubahan dalam format JSON
             $table->json('detail_perubahan')->nullable();
-
-            // Waktu perubahan dilakukan
             $table->timestamp('created_at')->useCurrent();
 
-
-            // Relasi ke tabel revisi
+            // Foreign key revisi
             $table->foreign('id_revisi')
                 ->references('id_revisi')
                 ->on('revisi')
                 ->cascadeOnDelete();
 
-
-            // Relasi ke tabel users
+            // Foreign key users
             $table->foreign('id_user')
                 ->references('id_user')
                 ->on('users')
@@ -92,19 +48,11 @@ return new class extends Migration
         });
     }
 
-
-    /*
-    |--------------------------------------------------------------------------
-    | MENGEMBALIKAN STRUKTUR SEBELUM MIGRATION
-    |--------------------------------------------------------------------------
-    */
-
     public function down(): void
     {
         Schema::dropIfExists('riwayat_perubahan_revisi');
 
         Schema::table('revisi', function (Blueprint $table) {
-
             $table->dropColumn([
                 'status_revisi',
                 'alasan_revisi',
@@ -115,7 +63,6 @@ return new class extends Migration
                 'notifikasi_mendekati_terkirim_at',
                 'notifikasi_terlambat_terkirim_at',
             ]);
-
         });
     }
 };

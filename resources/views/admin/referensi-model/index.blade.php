@@ -1020,8 +1020,8 @@
             <article class="category-card category-kebaya">
                 <div class="category-card-top">
                     <div class="category-icon">
-                        <i class="fa-solid fa-spool"></i>
-                    </div>
+    <i class="fa-solid fa-person-dress"></i>
+</div>
                     <span class="category-number">01</span>
                 </div>
 
