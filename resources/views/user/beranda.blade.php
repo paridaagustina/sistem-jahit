@@ -1,4 +1,3 @@
-
 @extends('layouts.user')
 
 @section('title', 'Beranda - JAITIN')
@@ -41,13 +40,10 @@
         grid-template-columns: 1.05fr .95fr;
         align-items: center;
         gap: 55px;
-
         min-height: 570px;
         padding: 75px max(7%, calc((100% - 1300px) / 2));
-
         overflow: hidden;
         isolation: isolate;
-
         background:
             radial-gradient(circle at 85% 15%, rgba(255,255,255,.75), transparent 28%),
             linear-gradient(120deg, #fcf3ef 0%, #f4e5e1 53%, #f9eee8 100%);
@@ -58,10 +54,8 @@
         z-index: -1;
         top: -190px;
         right: -95px;
-
         width: 460px;
         height: 460px;
-
         border: 1px solid rgba(150,103,109,.13);
         border-radius: 50%;
         content: "";
@@ -72,10 +66,8 @@
         z-index: -1;
         bottom: -220px;
         left: 30%;
-
         width: 380px;
         height: 380px;
-
         border: 1px solid rgba(150,103,109,.1);
         border-radius: 50%;
         content: "";
@@ -91,16 +83,12 @@
         display: inline-flex;
         align-items: center;
         gap: 9px;
-
         padding: 10px 16px;
         margin-bottom: 25px;
-
         border: 1px solid #e8d2ce;
         border-radius: 30px;
-
         background: rgba(255,255,255,.76);
         color: var(--home-rose-dark);
-
         font-size: 10px;
         font-weight: 800;
         letter-spacing: 1.2px;
@@ -113,10 +101,8 @@
 
     .hero-title {
         margin: 0 0 20px;
-
         color: var(--home-brown);
         font-family: 'Playfair Display', serif;
-
         font-size: clamp(39px, 4.5vw, 62px);
         font-weight: 700;
         line-height: 1.17;
@@ -131,7 +117,6 @@
     .hero-description {
         max-width: 480px;
         margin-bottom: 30px;
-
         color: #806c67;
         font-size: 14px;
         line-height: 1.95;
@@ -149,40 +134,34 @@
         align-items: center;
         justify-content: center;
         gap: 10px;
-
         min-height: 49px;
         padding: 13px 21px;
-
         border: 1px solid transparent;
         border-radius: 12px;
-
         font-size: 12px;
         font-weight: 800;
-
         transition: .25s ease;
     }
 
-    
-.hero-btn-primary {
-    color: #ffffff !important;
-    background: #96696e !important;
-    border: 1px solid #96696e !important;
-    box-shadow: 0 6px 16px rgba(150, 105, 110, 0.20);
-}
+    .hero-btn-primary {
+        color: #ffffff !important;
+        background: #96696e !important;
+        border: 1px solid #96696e !important;
+        box-shadow: 0 6px 16px rgba(150, 105, 110, 0.20);
+    }
 
-.hero-btn-primary:hover {
-    color: #ffffff !important;
-    background: #80575d !important;
-    border-color: #80575d !important;
-    box-shadow: 0 9px 22px rgba(128, 87, 93, 0.25);
-    transform: translateY(-3px);
-}
+    .hero-btn-primary:hover {
+        color: #ffffff !important;
+        background: #80575d !important;
+        border-color: #80575d !important;
+        box-shadow: 0 9px 22px rgba(128, 87, 93, 0.25);
+        transform: translateY(-3px);
+    }
 
-.hero-btn-primary:focus-visible {
-    outline: 3px solid rgba(184, 137, 141, 0.35);
-    outline-offset: 4px;
-}
-
+    .hero-btn-primary:focus-visible {
+        outline: 3px solid rgba(184, 137, 141, 0.35);
+        outline-offset: 4px;
+    }
 
     .hero-btn-secondary {
         color: var(--home-rose-dark);
@@ -204,7 +183,6 @@
         display: flex;
         align-items: center;
         justify-content: center;
-
         min-height: 400px;
     }
 
@@ -213,15 +191,11 @@
         width: 100%;
         max-width: 435px;
         height: 390px;
-
         padding: 10px;
-
         border: 1px solid rgba(255,255,255,.9);
         border-radius: 48% 48% 25px 25px;
-
         background: rgba(255,255,255,.52);
         box-shadow: 0 22px 50px rgba(120,90,80,.14);
-
         transform: rotate(2deg);
     }
 
@@ -236,7 +210,6 @@
     .hero-image-overlay {
         position: absolute;
         inset: 10px;
-
         border-radius: 48% 48% 19px 19px;
         background: linear-gradient(180deg, transparent 60%, rgba(54,35,34,.13));
         pointer-events: none;
@@ -246,20 +219,15 @@
         position: absolute;
         right: -5px;
         bottom: 24px;
-
         display: flex;
         align-items: center;
         gap: 12px;
-
         max-width: 245px;
         padding: 15px 18px;
-
         border: 1px solid var(--home-border);
         border-radius: 15px;
-
         background: #fff;
         box-shadow: 0 13px 30px rgba(73,57,54,.12);
-
         transform: rotate(-2deg);
     }
 
@@ -267,11 +235,9 @@
         display: flex;
         align-items: center;
         justify-content: center;
-
         width: 44px;
         height: 44px;
         flex-shrink: 0;
-
         border-radius: 13px;
         background: #f8e9ed;
         color: #b56c83;
@@ -300,9 +266,7 @@
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         gap: 18px;
-
         padding: 30px 7%;
-
         border-bottom: 1px solid var(--home-border);
         background: #fff;
     }
@@ -312,7 +276,6 @@
         align-items: center;
         justify-content: center;
         gap: 14px;
-
         padding: 10px;
     }
 
@@ -320,11 +283,9 @@
         display: flex;
         align-items: center;
         justify-content: center;
-
         width: 48px;
         height: 48px;
         flex-shrink: 0;
-
         border-radius: 14px;
         font-size: 19px;
     }
@@ -375,9 +336,7 @@
         display: inline-flex;
         align-items: center;
         gap: 9px;
-
         margin-bottom: 12px;
-
         color: var(--home-rose-dark);
         font-size: 10px;
         font-weight: 800;
@@ -395,10 +354,8 @@
 
     .section-heading h2 {
         margin: 0 0 13px;
-
         color: var(--home-brown);
         font-family: 'Playfair Display', serif;
-
         font-size: clamp(28px, 3vw, 38px);
         line-height: 1.3;
     }
@@ -406,7 +363,6 @@
     .section-heading p {
         max-width: 560px;
         margin: 0 auto;
-
         color: var(--home-muted);
         font-size: 13px;
         line-height: 1.9;
@@ -420,7 +376,6 @@
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 24px;
-
         max-width: 1120px;
         margin: 0 auto;
     }
@@ -428,13 +383,10 @@
     .category-card {
         position: relative;
         overflow: hidden;
-
         border: 1px solid var(--home-border);
         border-radius: 19px;
-
         background: #fff;
         box-shadow: 0 5px 20px rgba(120,90,80,.04);
-
         transition: transform .3s ease, box-shadow .3s ease;
     }
 
@@ -477,14 +429,11 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
-
         padding: 6px 10px;
         margin-bottom: 11px;
-
         border-radius: 20px;
         background: #f8eded;
         color: var(--home-rose-dark);
-
         font-size: 9px;
         font-weight: 800;
         letter-spacing: .6px;
@@ -493,7 +442,6 @@
 
     .category-body h3 {
         margin: 0 0 9px;
-
         color: var(--home-brown);
         font-family: 'Playfair Display', serif;
         font-size: 21px;
@@ -502,7 +450,6 @@
     .category-body p {
         min-height: 65px;
         margin: 0 0 18px;
-
         color: var(--home-muted);
         font-size: 12px;
         line-height: 1.85;
@@ -512,11 +459,9 @@
         display: inline-flex;
         align-items: center;
         gap: 9px;
-
         color: var(--home-rose-dark);
         font-size: 12px;
         font-weight: 800;
-
         transition: gap .2s ease, color .2s ease;
     }
 
@@ -551,7 +496,6 @@
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         gap: 23px;
-
         max-width: 1120px;
         margin: 0 auto;
     }
@@ -559,13 +503,10 @@
     .step-card {
         position: relative;
         padding: 28px 25px;
-
         border: 1px solid #ead8d1;
         border-radius: 17px;
-
         background: rgba(255,255,255,.8);
         box-shadow: 0 5px 17px rgba(120,90,80,.035);
-
         transition: transform .25s ease, box-shadow .25s ease;
     }
 
@@ -585,14 +526,11 @@
         display: flex;
         align-items: center;
         justify-content: center;
-
         width: 48px;
         height: 48px;
-
         border-radius: 15px;
         background: linear-gradient(135deg, var(--home-rose), var(--home-rose-dark));
         color: #fff;
-
         font-family: 'Playfair Display', serif;
         font-size: 20px;
         font-weight: 800;
@@ -602,10 +540,8 @@
         display: flex;
         align-items: center;
         justify-content: center;
-
         width: 42px;
         height: 42px;
-
         border-radius: 13px;
         font-size: 18px;
     }
@@ -640,6 +576,227 @@
     }
 
     /* =================================
+       RATING DAN ULASAN PELANGGAN
+    ================================= */
+
+    .home-testimonials {
+        position: relative;
+        overflow: hidden;
+        padding: 82px 7%;
+        background:
+            radial-gradient(circle at 5% 10%, rgba(184,137,141,.08), transparent 25%),
+            linear-gradient(135deg, #fffdfb 0%, #fff8f4 100%);
+    }
+
+    .home-testimonials::before {
+        position: absolute;
+        top: -150px;
+        right: -100px;
+        width: 350px;
+        height: 350px;
+        border: 1px solid rgba(184,137,141,.13);
+        border-radius: 50%;
+        content: "";
+        pointer-events: none;
+    }
+
+    .testimonial-summary {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 30px;
+        max-width: 750px;
+        padding: 25px 30px;
+        margin: 0 auto 38px;
+        border: 1px solid var(--home-border);
+        border-radius: 19px;
+        background: #fff;
+        box-shadow: 0 8px 25px rgba(120,90,80,.045);
+    }
+
+    .testimonial-average {
+        min-width: 125px;
+        text-align: center;
+    }
+
+    .testimonial-average strong {
+        display: block;
+        color: var(--home-rose-dark);
+        font-family: 'Playfair Display', serif;
+        font-size: 48px;
+        line-height: 1.1;
+    }
+
+    .testimonial-average-stars {
+        margin-top: 7px;
+        color: #e5aa42;
+        font-size: 19px;
+        letter-spacing: 2px;
+        white-space: nowrap;
+    }
+
+    .testimonial-average-label {
+        display: block;
+        margin-top: 5px;
+        color: var(--home-muted);
+        font-size: 11px;
+    }
+
+    .testimonial-summary-divider {
+        width: 1px;
+        height: 75px;
+        background: var(--home-border);
+    }
+
+    .testimonial-total strong {
+        display: block;
+        color: var(--home-brown);
+        font-size: 25px;
+        font-weight: 900;
+    }
+
+    .testimonial-total span {
+        display: block;
+        margin-top: 5px;
+        color: var(--home-muted);
+        font-size: 12px;
+    }
+
+    .testimonial-grid {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+        max-width: 1120px;
+        margin: 0 auto;
+    }
+
+    .testimonial-card {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        min-height: 225px;
+        padding: 24px;
+        border: 1px solid var(--home-border);
+        border-radius: 18px;
+        background: #fff;
+        box-shadow: 0 6px 20px rgba(120,90,80,.035);
+        transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .testimonial-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 13px 28px rgba(120,90,80,.085);
+    }
+
+    .testimonial-card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 17px;
+    }
+
+    .testimonial-avatar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 43px;
+        height: 43px;
+        flex-shrink: 0;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #f8e9e7, #f0d9d7);
+        color: var(--home-rose-dark);
+        font-family: 'Playfair Display', serif;
+        font-size: 19px;
+        font-weight: 800;
+    }
+
+    .testimonial-customer {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .testimonial-customer strong {
+        display: block;
+        overflow: hidden;
+        color: var(--home-brown);
+        font-size: 12px;
+        font-weight: 850;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .testimonial-customer span {
+        display: block;
+        margin-top: 4px;
+        color: var(--home-muted);
+        font-size: 10px;
+    }
+
+    .testimonial-stars {
+        color: #e5aa42;
+        font-size: 15px;
+        letter-spacing: 1px;
+        white-space: nowrap;
+    }
+
+    .testimonial-review {
+        flex: 1;
+        margin: 0;
+        color: #806c67;
+        font-size: 12px;
+        line-height: 1.9;
+        overflow-wrap: anywhere;
+    }
+
+    .testimonial-quote {
+        margin-top: 17px;
+        color: #d5b6b2;
+        font-size: 23px;
+        text-align: right;
+    }
+
+    .testimonial-empty {
+        max-width: 650px;
+        padding: 40px 25px;
+        margin: 0 auto;
+        border: 1px dashed #dfc8c2;
+        border-radius: 18px;
+        background: rgba(255,255,255,.8);
+        text-align: center;
+    }
+
+    .testimonial-empty-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 65px;
+        height: 65px;
+        margin: 0 auto 17px;
+        border-radius: 20px;
+        background: var(--home-rose-light);
+        color: var(--home-rose-dark);
+        font-size: 27px;
+    }
+
+    .testimonial-empty h3 {
+        margin: 0 0 8px;
+        color: var(--home-brown);
+        font-family: 'Playfair Display', serif;
+        font-size: 21px;
+    }
+
+    .testimonial-empty p {
+        max-width: 430px;
+        margin: 0 auto;
+        color: var(--home-muted);
+        font-size: 12px;
+        line-height: 1.9;
+    }
+
+    /* =================================
        CTA
     ================================= */
 
@@ -654,16 +811,12 @@
         align-items: center;
         justify-content: space-between;
         gap: 30px;
-
         max-width: 1120px;
         padding: 43px 45px;
         margin: 0 auto;
-
         overflow: hidden;
-
         border: 1px solid #ead7d2;
         border-radius: 22px;
-
         background:
             radial-gradient(circle at 90% 15%, rgba(255,255,255,.75), transparent 30%),
             linear-gradient(115deg, #f4e2df, #fbf1ed);
@@ -678,9 +831,7 @@
         display: inline-flex;
         align-items: center;
         gap: 7px;
-
         margin-bottom: 12px;
-
         color: var(--home-rose-dark);
         font-size: 10px;
         font-weight: 800;
@@ -690,7 +841,6 @@
 
     .cta-inner h2 {
         margin: 0 0 10px;
-
         color: var(--home-brown);
         font-family: 'Playfair Display', serif;
         font-size: clamp(24px, 3vw, 35px);
@@ -700,7 +850,6 @@
     .cta-inner p {
         max-width: 570px;
         margin: 0;
-
         color: #806c67;
         font-size: 12px;
         line-height: 1.9;
@@ -805,6 +954,14 @@
             padding: 21px 18px;
         }
 
+        .home-testimonials {
+            padding: 65px 5%;
+        }
+
+        .testimonial-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
         .home-cta {
             padding: 60px 5%;
         }
@@ -892,6 +1049,36 @@
             padding: 25px;
         }
 
+        .home-testimonials {
+            padding: 53px 6%;
+        }
+
+        .testimonial-summary {
+            gap: 18px;
+            padding: 22px 15px;
+        }
+
+        .testimonial-average strong {
+            font-size: 39px;
+        }
+
+        .testimonial-average-stars {
+            font-size: 15px;
+        }
+
+        .testimonial-total strong {
+            font-size: 21px;
+        }
+
+        .testimonial-grid {
+            grid-template-columns: 1fr;
+            max-width: 430px;
+        }
+
+        .testimonial-card {
+            min-height: 190px;
+        }
+
         .home-cta {
             padding: 45px 6%;
         }
@@ -929,6 +1116,19 @@
             right: -3px;
             padding: 10px;
         }
+
+        .testimonial-summary {
+            gap: 12px;
+            padding: 18px 10px;
+        }
+
+        .testimonial-average {
+            min-width: 105px;
+        }
+
+        .testimonial-average strong {
+            font-size: 34px;
+        }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -954,6 +1154,11 @@
             default => url('/')
         }
         : route('login');
+
+    $daftarRating = collect($ratings ?? []);
+
+    $nilaiRataRata = (float) ($rataRataRating ?? 0);
+    $totalRating = (int) ($jumlahRating ?? 0);
 @endphp
 
 <div class="home-page">
@@ -1320,6 +1525,159 @@
             </article>
 
         </div>
+
+    </section>
+
+
+    {{-- =================================
+         RATING DAN ULASAN PELANGGAN
+    ================================= --}}
+    <section class="home-testimonials" id="ulasan-pelanggan">
+
+        <div class="section-heading">
+
+            <span class="section-eyebrow">
+                Cerita Pelanggan
+            </span>
+
+            <h2>Apa Kata Pelanggan JAITIN?</h2>
+
+            <p>
+                Pengalaman dan penilaian pelanggan menjadi bagian penting
+                bagi kami untuk terus memberikan layanan jahit yang lebih baik.
+            </p>
+
+        </div>
+
+        {{-- RINGKASAN RATING --}}
+        @if ($totalRating > 0)
+
+            <div class="testimonial-summary">
+
+                <div class="testimonial-average">
+
+                    <strong>{{ number_format($nilaiRataRata, 1, ',', '.') }}</strong>
+
+                    <div class="testimonial-average-stars"
+                         aria-label="Rata-rata {{ number_format($nilaiRataRata, 1) }} dari 5 bintang">
+
+                        @for ($bintang = 1; $bintang <= 5; $bintang++)
+                            {{ $bintang <= round($nilaiRataRata) ? '★' : '☆' }}
+                        @endfor
+
+                    </div>
+
+                    <span class="testimonial-average-label">
+                        Rata-rata penilaian
+                    </span>
+
+                </div>
+
+                <div class="testimonial-summary-divider"></div>
+
+                <div class="testimonial-total">
+
+                    <strong>{{ number_format($totalRating, 0, ',', '.') }}</strong>
+
+                    <span>
+                        Total penilaian pelanggan
+                    </span>
+
+                </div>
+
+            </div>
+
+            {{-- DAFTAR ULASAN --}}
+            @if ($daftarRating->isNotEmpty())
+
+                <div class="testimonial-grid">
+
+                    @foreach ($daftarRating as $ratingItem)
+
+                        @php
+                            $namaPelanggan = $ratingItem->user->nama
+                                ?? 'Pelanggan JAITIN';
+
+                            $inisialPelanggan = mb_strtoupper(
+                                mb_substr(trim($namaPelanggan), 0, 1)
+                            );
+
+                            $tanggalRating = $ratingItem->tanggal_rating
+                                ? \Illuminate\Support\Carbon::parse(
+                                    $ratingItem->tanggal_rating
+                                )->translatedFormat('d F Y')
+                                : '-';
+
+                            $nilaiRating = (int) $ratingItem->rating;
+                        @endphp
+
+                        <article class="testimonial-card">
+
+                            <div class="testimonial-card-top">
+
+                                <div class="testimonial-avatar" aria-hidden="true">
+                                    {{ $inisialPelanggan }}
+                                </div>
+
+                                <div class="testimonial-customer">
+
+                                    <strong>
+                                        {{ $namaPelanggan }}
+                                    </strong>
+
+                                    <span>
+                                        {{ $tanggalRating }}
+                                    </span>
+
+                                </div>
+
+                                <div class="testimonial-stars"
+                                     aria-label="{{ $nilaiRating }} dari 5 bintang">
+
+                                    @for ($bintang = 1; $bintang <= 5; $bintang++)
+                                        {{ $bintang <= $nilaiRating ? '★' : '☆' }}
+                                    @endfor
+
+                                </div>
+
+                            </div>
+
+                            <p class="testimonial-review">
+                                {{ $ratingItem->ulasan ?: 'Pelanggan memberikan penilaian untuk layanan JAITIN.' }}
+                            </p>
+
+                            <div class="testimonial-quote" aria-hidden="true">
+                                <i class="fa-solid fa-quote-right"></i>
+                            </div>
+
+                        </article>
+
+                    @endforeach
+
+                </div>
+
+            @endif
+
+        @else
+
+            {{-- KONDISI BELUM ADA RATING --}}
+            <div class="testimonial-empty">
+
+                <div class="testimonial-empty-icon" aria-hidden="true">
+                    <i class="fa-regular fa-star"></i>
+                </div>
+
+                <h3>Belum Ada Ulasan Pelanggan</h3>
+
+                <p>
+                    Jadilah salah satu pelanggan pertama yang memberikan
+                    penilaian dan ulasan setelah pesanan jahitan selesai
+                    dan pakaian diterima.
+                </p>
+
+            </div>
+
+        @endif
 
     </section>
 

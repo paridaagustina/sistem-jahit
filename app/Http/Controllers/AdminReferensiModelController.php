@@ -10,8 +10,7 @@ use Illuminate\Validation\Rule;
 class AdminReferensiModelController extends Controller
 {
     /**
-     * Daftar jenis model untuk setiap kategori.
-     * Alias digunakan agar data lama tetap dapat ditampilkan.
+     * Daftar jenis model untuk kategori Kebaya dan Dress.
      */
     private function daftarJenisModel(): array
     {
@@ -45,107 +44,18 @@ class AdminReferensiModelController extends Controller
                     'alias' => ['Dress Casual'],
                 ],
             ],
-
-            'perbaikan' => [
-                'perbaikan-kerusakan-robekan' => [
-                    'nama' => 'Perbaikan Kerusakan & Robekan (Mending)',
-                    'alias' => [
-                        'Perbaikan Kerusakan & Robekan (Mending)',
-                        'Memperbaiki Jahitan',
-                    ],
-                ],
-
-                'penyesuaian-ukuran-model' => [
-                    'nama' => 'Penyesuaian Ukuran & Model (Alteration / Vermak)',
-                    'alias' => [
-                        'Penyesuaian Ukuran & Model (Alteration / Vermak)',
-                        'Mengecilkan Pakaian',
-                        'Memendekkan Pakaian',
-                        'Mengganti Resleting',
-                        'Mengecilkan Ukuran',
-                        'Memperbesar Ukuran',
-                    ],
-                ],
-            ],
         ];
     }
 
     /**
-     * Mengambil daftar nama jenis model yang diizinkan
-     * berdasarkan kategori.
+     * Daftar seluruh kategori.
      */
-    private function jenisYangDiizinkan(): array
-    {
-        $hasil = [];
-
-        foreach ($this->daftarJenisModel() as $kategori => $jenis) {
-            foreach ($jenis as $dataJenis) {
-                $hasil[$kategori] = array_merge(
-                    $hasil[$kategori] ?? [],
-                    $dataJenis['alias']
-                );
-            }
-
-            $hasil[$kategori] = array_values(
-                array_unique($hasil[$kategori] ?? [])
-            );
-        }
-
-        return $hasil;
-    }
-
-    /**
-     * Memeriksa apakah jenis model sesuai dengan kategori.
-     */
-    private function jenisSesuaiKategori(
-        string $kategori,
-        string $jenisModel
-    ): bool {
-        $daftarJenis = $this->jenisYangDiizinkan();
-
-        return isset($daftarJenis[$kategori])
-            && in_array($jenisModel, $daftarJenis[$kategori], true);
-    }
-
-    /**
-     * Aturan validasi untuk menyimpan dan memperbarui referensi.
-     */
-    private function aturanValidasi(bool $fotoWajib): array
+    private function daftarKategori(): array
     {
         return [
-            'nama_model' => [
-                'required',
-                'string',
-                'max:255',
-            ],
-
-            'kategori' => [
-                'required',
-                Rule::in(array_keys($this->daftarJenisModel())),
-            ],
-
-            'jenis_model' => [
-                'required',
-                'string',
-                'max:100',
-            ],
-
-            'deskripsi' => [
-                'nullable',
-                'string',
-            ],
-
-            'foto' => [
-                $fotoWajib ? 'required' : 'nullable',
-                'image',
-                'mimes:jpg,jpeg,png,webp',
-                'max:2048',
-            ],
-
-            'aktif' => [
-                'sometimes',
-                'boolean',
-            ],
+            'kebaya',
+            'dress',
+            'perbaikan',
         ];
     }
 
@@ -172,11 +82,14 @@ class AdminReferensiModelController extends Controller
 
     /**
      * Menampilkan referensi berdasarkan kategori.
+     *
+     * Untuk Perbaikan Pakaian, seluruh referensi aktif
+     * langsung ditampilkan tanpa memilih jenis model.
      */
     public function kategori(string $kategori)
     {
         abort_unless(
-            array_key_exists($kategori, $this->daftarJenisModel()),
+            in_array($kategori, $this->daftarKategori(), true),
             404
         );
 
@@ -192,8 +105,8 @@ class AdminReferensiModelController extends Controller
     }
 
     /**
-     * Menampilkan galeri referensi berdasarkan jenis model.
-     * Data dengan nama jenis lama tetap ditampilkan melalui alias.
+     * Menampilkan galeri berdasarkan jenis model.
+     * Hanya berlaku untuk Kebaya dan Dress.
      */
     public function jenis(string $kategori, string $jenis)
     {
@@ -224,13 +137,73 @@ class AdminReferensiModelController extends Controller
     }
 
     /**
-     * Memvalidasi bahwa jenis model sesuai dengan kategori.
+     * Aturan validasi penyimpanan dan pembaruan.
+     */
+    private function aturanValidasi(Request $request, bool $fotoWajib): array
+    {
+        $kategori = $request->input('kategori');
+
+        return [
+            'nama_model' => [
+                'required',
+                'string',
+                'max:255',
+            ],
+
+            'kategori' => [
+                'required',
+                Rule::in($this->daftarKategori()),
+            ],
+
+            'jenis_model' => [
+                $kategori === 'perbaikan' ? 'nullable' : 'required',
+                'string',
+                'max:100',
+            ],
+
+            'deskripsi' => [
+                'nullable',
+                'string',
+            ],
+
+            'foto' => [
+                $fotoWajib ? 'required' : 'nullable',
+                'image',
+                'mimes:jpg,jpeg,png,webp',
+                'max:2048',
+            ],
+
+            'aktif' => [
+                'sometimes',
+                'boolean',
+            ],
+        ];
+    }
+
+    /**
+     * Memeriksa kesesuaian jenis model dengan kategori.
      */
     private function validasiJenisModel(
         string $kategori,
-        string $jenisModel
+        ?string $jenisModel
     ): void {
-        if (! $this->jenisSesuaiKategori($kategori, $jenisModel)) {
+        // Perbaikan Pakaian tidak menggunakan pilihan jenis model.
+        if ($kategori === 'perbaikan') {
+            return;
+        }
+
+        $daftarJenis = $this->daftarJenisModel();
+
+        $jenisDiizinkan = [];
+
+        foreach ($daftarJenis[$kategori] ?? [] as $dataJenis) {
+            $jenisDiizinkan = array_merge(
+                $jenisDiizinkan,
+                $dataJenis['alias']
+            );
+        }
+
+        if (! in_array($jenisModel, $jenisDiizinkan, true)) {
             throw \Illuminate\Validation\ValidationException::withMessages([
                 'jenis_model' => 'Jenis model tidak sesuai dengan kategori yang dipilih.',
             ]);
@@ -243,12 +216,17 @@ class AdminReferensiModelController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate(
-            $this->aturanValidasi(true)
+            $this->aturanValidasi($request, true)
         );
+
+        // Isi otomatis jenis_model untuk Perbaikan Pakaian.
+        if ($validated['kategori'] === 'perbaikan') {
+            $validated['jenis_model'] = 'Perbaikan Pakaian';
+        }
 
         $this->validasiJenisModel(
             $validated['kategori'],
-            $validated['jenis_model']
+            $validated['jenis_model'] ?? null
         );
 
         $fotoBaru = $request->file('foto')
@@ -278,12 +256,17 @@ class AdminReferensiModelController extends Controller
         ReferensiModel $referensiModel
     ) {
         $validated = $request->validate(
-            $this->aturanValidasi(false)
+            $this->aturanValidasi($request, false)
         );
+
+        // Isi otomatis jenis_model untuk Perbaikan Pakaian.
+        if ($validated['kategori'] === 'perbaikan') {
+            $validated['jenis_model'] = 'Perbaikan Pakaian';
+        }
 
         $this->validasiJenisModel(
             $validated['kategori'],
-            $validated['jenis_model']
+            $validated['jenis_model'] ?? null
         );
 
         $fotoLama = $referensiModel->foto;
@@ -308,7 +291,7 @@ class AdminReferensiModelController extends Controller
             throw $e;
         }
 
-        // Hapus foto lama hanya setelah pembaruan berhasil.
+        // Hapus foto lama setelah pembaruan berhasil.
         if ($fotoBaru && $fotoLama) {
             Storage::disk('public')->delete($fotoLama);
         }

@@ -220,56 +220,6 @@ class AdminUkuranController extends Controller
     }
 
     /**
-     * Export data ukuran ke CSV yang dapat dibuka di Excel.
-     */
-    public function exportExcel()
-    {
-        $ukuran = Ukuran::with('user')
-            ->orderBy('tanggal', 'desc')
-            ->get();
-
-        $namaFile = 'Data-Ukuran-JAITIN-' . now()->format('Y-m-d') . '.csv';
-
-        return response()->streamDownload(function () use ($ukuran) {
-            $output = fopen('php://output', 'w');
-
-            // BOM UTF-8 agar teks terbaca dengan baik di Excel.
-            fwrite($output, "\xEF\xBB\xBF");
-
-            // Menggunakan koma sebagai pemisah kolom.
-            fputcsv($output, [
-                'No',
-                'Nama Pelanggan',
-                'Panjang Baju (cm)',
-                'Lebar Bahu (cm)',
-                'Lingkar Dada (cm)',
-                'Lingkar Pinggang (cm)',
-                'Lingkar Lengan (cm)',
-                'Tanggal Catatan',
-            ]);
-
-            foreach ($ukuran as $index => $item) {
-                fputcsv($output, [
-                    $index + 1,
-                    $item->user->nama ?? $item->user->name ?? '-',
-                    $item->panjang_baju ?? '-',
-                    $item->lebar_bahu ?? '-',
-                    $item->lingkar_dada ?? '-',
-                    $item->lingkar_pinggang ?? '-',
-                    $item->lingkar_lengan ?? '-',
-                    $item->tanggal
-                        ? $item->tanggal->format('d-m-Y')
-                        : '-',
-                ]);
-            }
-
-            fclose($output);
-        }, $namaFile, [
-            'Content-Type' => 'text/csv; charset=UTF-8',
-        ]);
-    }
-
-    /**
      * Export data ukuran ke PDF.
      */
     public function exportPdf()

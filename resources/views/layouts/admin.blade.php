@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -240,13 +239,18 @@
             transform: scale(1.045);
         }
 
+        /* BRAND CAPTION - DISESUAIKAN DENGAN PELANGGAN */
+
         .brand-caption {
-            margin-top: 12px;
+            margin-top: 13px;
 
             color: #aa8983;
+
             font-size: 9px;
             font-weight: 800;
-            letter-spacing: 2.1px;
+            letter-spacing: 2px;
+
+            text-align: center;
             text-transform: uppercase;
         }
 
@@ -696,8 +700,6 @@
             min-width: 0;
         }
 
-        /* LABEL KECIL */
-
         .page-eyebrow {
             display: flex;
             align-items: center;
@@ -727,8 +729,6 @@
             content: "";
         }
 
-        /* JUDUL HALAMAN */
-
         .topbar h1 {
             position: relative;
 
@@ -744,8 +744,6 @@
 
             overflow-wrap: anywhere;
         }
-
-        /* DESKRIPSI */
 
         .topbar p {
             display: flex;
@@ -971,10 +969,6 @@
                 display: block;
             }
 
-            .sidebar > * {
-                flex-shrink: 0;
-            }
-
             .main,
             .layout.sidebar-collapsed .main {
                 margin-left: 0;
@@ -1152,9 +1146,7 @@
 
 <div class="layout" id="adminLayout">
 
-    {{-- ========================================
-         SIDEBAR ADMIN
-    ======================================== --}}
+    {{-- SIDEBAR ADMIN --}}
 
     <aside class="sidebar" id="adminSidebar">
 
@@ -1298,10 +1290,7 @@
     {{-- MOBILE OVERLAY --}}
     <div class="sidebar-overlay" id="adminSidebarOverlay"></div>
 
-    {{-- ========================================
-         MAIN CONTENT
-    ======================================== --}}
-
+    {{-- MAIN CONTENT --}}
     <main class="main">
 
         <header class="topbar">
@@ -1361,9 +1350,7 @@
 
 </div>
 
-{{-- ========================================
-     SIDEBAR INTERACTION
-======================================== --}}
+{{-- SIDEBAR INTERACTION --}}
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {

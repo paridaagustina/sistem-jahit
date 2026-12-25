@@ -1,4 +1,3 @@
-
 @extends('layouts.admin')
 
 @section('title', 'Data Ukuran - JAITIN')
@@ -58,12 +57,7 @@
         min-height: 195px;
         padding: 34px 38px;
         border-radius: 22px;
-        background: linear-gradient(
-            115deg,
-            #a9747b 0%,
-            #b8898d 52%,
-            #d6a9a4 100%
-        );
+        background: linear-gradient(115deg, #a9747b 0%, #b8898d 52%, #d6a9a4 100%);
         color: #fffaf5;
         box-shadow: 0 15px 35px rgba(153,103,109,.17);
         isolation: isolate;
@@ -532,11 +526,6 @@
 
     .size-btn:active {
         transform: translateY(0);
-    }
-
-    .btn-excel {
-        background: #e9f3e8;
-        color: #537c56;
     }
 
     .btn-pdf {
@@ -1066,8 +1055,6 @@
             scroll-behavior: auto !important;
         }
     }
-
-    
 </style>
 @endsection
 
@@ -1234,13 +1221,7 @@
                     <option value="belum-lengkap">Belum Lengkap</option>
                 </select>
 
-                {{-- EXPORT --}}
-                <a href="{{ route('admin.ukuran.export.excel') }}"
-                   class="size-btn btn-excel">
-                    <i class="fa-solid fa-file-excel"></i>
-                    Excel
-                </a>
-
+                {{-- EXPORT PDF --}}
                 <a href="{{ route('admin.ukuran.export.pdf') }}"
                    class="size-btn btn-pdf"
                    target="_blank"

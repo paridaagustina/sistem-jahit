@@ -35,6 +35,13 @@ class Pesanan extends Model
         'tanggal_pengambilan',
     ];
 
+    protected $casts = [
+        'total_harga' => 'decimal:2',
+        'besaran_dp' => 'decimal:2',
+        'tanggal_pesan' => 'datetime',
+        'tanggal_pengambilan' => 'datetime',
+    ];
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(
@@ -71,7 +78,15 @@ class Pesanan extends Model
         );
     }
 
-    // Riwayat perubahan status pengerjaan.
+    public function pembayaran(): HasMany
+    {
+        return $this->hasMany(
+            Pembayaran::class,
+            'id_pesanan',
+            'id_pesanan'
+        );
+    }
+
     public function riwayatStatus(): HasMany
     {
         return $this->hasMany(
@@ -79,5 +94,41 @@ class Pesanan extends Model
             'id_pesanan',
             'id_pesanan'
         )->orderByDesc('tanggal_status');
+    }
+
+    /**
+     * Total seluruh transaksi pembayaran yang berhasil.
+     */
+    public function totalPembayaranBerhasil(): float
+    {
+        return (float) $this->pembayaran()
+            ->where('status_pembayaran', 'Berhasil')
+            ->sum('jumlah');
+    }
+
+    /**
+     * Menghitung sisa tagihan pesanan.
+     */
+    public function sisaPembayaran(): float
+    {
+        $totalHarga = (float) ($this->total_harga ?? 0);
+
+        $totalTerbayar = $this->totalPembayaranBerhasil();
+
+        return max(0, $totalHarga - $totalTerbayar);
+    }
+
+    /**
+     * Memeriksa apakah seluruh tagihan sudah dibayar.
+     */
+    public function sudahLunas(): bool
+    {
+        $totalHarga = (float) ($this->total_harga ?? 0);
+
+        if ($totalHarga <= 0) {
+            return false;
+        }
+
+        return $this->totalPembayaranBerhasil() >= $totalHarga;
     }
 }

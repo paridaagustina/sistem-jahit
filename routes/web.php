@@ -25,6 +25,8 @@ use App\Http\Controllers\AdminStatusPengerjaanController;
 use App\Http\Controllers\PelangganPengambilanController;
 use App\Http\Controllers\UserKatalogController;
 use App\Http\Controllers\KontakController;
+use App\Http\Controllers\UserBerandaController;
+use App\Http\Controllers\PelangganRatingController;
 
 /*
 |--------------------------------------------------------------------------
@@ -90,8 +92,11 @@ Route::post('/midtrans/webhook', [
 |--------------------------------------------------------------------------
 */
 
-Route::view('/', 'user.beranda')
-    ->name('user.beranda');
+// Beranda menampilkan data rating dan ulasan pelanggan.
+Route::get('/', [
+    UserBerandaController::class,
+    'index',
+])->name('user.beranda');
 
 Route::get('/katalog-model', [
     UserKatalogController::class,
@@ -257,6 +262,18 @@ Route::middleware('auth')->group(function () {
 
         /*
         |--------------------------------------------------------------------------
+        | RATING DAN ULASAN PELANGGAN
+        |--------------------------------------------------------------------------
+        */
+
+        Route::post('/pesanan-saya/{id}/rating', [
+            PelangganRatingController::class,
+            'store',
+        ])->whereNumber('id')
+          ->name('pelanggan.rating.store');
+
+        /*
+        |--------------------------------------------------------------------------
         | PEMBAYARAN PELANGGAN
         |--------------------------------------------------------------------------
         */
@@ -416,15 +433,11 @@ Route::middleware('auth')->group(function () {
         'index',
     ])->name('admin.laporan.index');
 
+    // Ekspor PDF tetap tersedia.
     Route::get('/admin/laporan/pdf', [
         LaporanController::class,
         'exportPdf',
     ])->name('admin.laporan.pdf');
-
-    Route::get('/admin/laporan/excel', [
-        LaporanController::class,
-        'exportExcel',
-    ])->name('admin.laporan.excel');
 
     /*
     |--------------------------------------------------------------------------
@@ -470,11 +483,7 @@ Route::middleware('auth')->group(function () {
                     'store',
                 ])->name('store');
 
-                Route::get('/export/excel', [
-                    UkuranController::class,
-                    'exportExcel',
-                ])->name('export.excel');
-
+                // Ekspor PDF tetap tersedia.
                 Route::get('/export/pdf', [
                     UkuranController::class,
                     'exportPdf',
@@ -483,22 +492,26 @@ Route::middleware('auth')->group(function () {
                 Route::get('/{id}', [
                     UkuranController::class,
                     'show',
-                ])->whereNumber('id')->name('show');
+                ])->whereNumber('id')
+                  ->name('show');
 
                 Route::get('/{id}/riwayat', [
                     UkuranController::class,
                     'riwayat',
-                ])->whereNumber('id')->name('riwayat');
+                ])->whereNumber('id')
+                  ->name('riwayat');
 
                 Route::get('/{id}/edit', [
                     UkuranController::class,
                     'edit',
-                ])->whereNumber('id')->name('edit');
+                ])->whereNumber('id')
+                  ->name('edit');
 
                 Route::put('/{id}', [
                     UkuranController::class,
                     'update',
-                ])->whereNumber('id')->name('update');
+                ])->whereNumber('id')
+                  ->name('update');
             });
 
         /*
@@ -547,11 +560,6 @@ Route::middleware('auth')->group(function () {
             KaryawanStatusPengerjaanController::class,
             'index',
         ])->name('karyawan.pengerjaan.index');
-
-        Route::get('/karyawan/pengerjaan/export/excel', [
-            KaryawanStatusPengerjaanController::class,
-            'exportExcel',
-        ])->name('karyawan.pengerjaan.export.excel');
 
         Route::put('/karyawan/pengerjaan/{id}', [
             KaryawanStatusPengerjaanController::class,
@@ -607,11 +615,7 @@ Route::middleware('auth')->group(function () {
         'destroy',
     ])->name('admin.ukuran.destroy');
 
-    Route::get('/admin/ukuran/export/excel', [
-        AdminUkuranController::class,
-        'exportExcel',
-    ])->name('admin.ukuran.export.excel');
-
+    // Ekspor PDF tetap tersedia.
     Route::get('/admin/ukuran/export/pdf', [
         AdminUkuranController::class,
         'exportPdf',

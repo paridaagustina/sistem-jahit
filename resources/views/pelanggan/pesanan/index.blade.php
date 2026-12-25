@@ -1,5 +1,4 @@
-
-@extends('layouts.pelanggan')
+ @extends('layouts.pelanggan')
 
 @section('title', 'Pesanan Saya - JAITIN')
 @section('page-title', 'Pesanan Saya')
@@ -491,7 +490,7 @@
 
     .orders-table {
         width: 100%;
-        min-width: 1060px;
+        min-width: 1240px;
         border-collapse: separate;
         border-spacing: 0;
         text-align: left;
@@ -607,6 +606,158 @@
         background: #f1eeec;
         border-color: #e6ded9;
         color: #786761;
+    }
+
+    /* =========================================
+       RATING
+    ========================================= */
+
+    .rating-cell {
+        min-width: 230px;
+        max-width: 270px;
+        white-space: normal !important;
+    }
+
+    .rating-form {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        min-width: 205px;
+    }
+
+    .rating-form p {
+        margin: 0;
+        color: #806c67;
+        font-size: .76rem;
+        font-weight: 700;
+        line-height: 1.5;
+    }
+
+    .rating-options {
+        display: flex;
+        flex-direction: row-reverse;
+        justify-content: flex-end;
+        gap: 4px;
+    }
+
+    .rating-options input {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .rating-options label {
+        color: #d8ccc5;
+        font-size: 25px;
+        line-height: 1;
+        cursor: pointer;
+        transition: color .2s ease, transform .2s ease;
+    }
+
+    .rating-options label:hover,
+    .rating-options label:hover ~ label,
+    .rating-options input:checked ~ label {
+        color: #e5aa42;
+    }
+
+    .rating-options label:hover {
+        transform: scale(1.12);
+    }
+
+    .rating-options input:focus-visible + label {
+        outline: 2px solid #b87983;
+        outline-offset: 3px;
+        border-radius: 3px;
+    }
+
+    .rating-form textarea {
+        width: 100%;
+        min-height: 65px;
+        padding: 9px 11px;
+        border: 1px solid #ead8d2;
+        border-radius: 9px;
+        outline: none;
+        resize: vertical;
+        color: #493936;
+        background: #fffdfb;
+        font: inherit;
+        font-size: .76rem;
+        line-height: 1.6;
+    }
+
+    .rating-form textarea:focus {
+        border-color: #b87983;
+        box-shadow: 0 0 0 3px rgba(184,121,131,.12);
+    }
+
+    .rating-submit {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        width: 100%;
+        padding: 9px 12px;
+        border: 0;
+        border-radius: 9px;
+        background: linear-gradient(135deg, #b87983, #96696e);
+        color: #fff;
+        font-family: inherit;
+        font-size: .76rem;
+        font-weight: 800;
+        cursor: pointer;
+        transition: .2s ease;
+    }
+
+    .rating-submit:hover {
+        background: #80575d;
+        transform: translateY(-1px);
+    }
+
+    .rating-submit:focus-visible {
+        outline: 3px solid #d6a9ae;
+        outline-offset: 3px;
+    }
+
+    .rating-submit .material-symbols-rounded {
+        font-size: 17px;
+    }
+
+    .rating-submitted {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        min-width: 190px;
+        white-space: normal;
+    }
+
+    .rating-submitted-stars {
+        color: #e5aa42;
+        font-size: 19px;
+        letter-spacing: 2px;
+    }
+
+    .rating-submitted-label {
+        color: #4d8058;
+        font-size: .75rem;
+        font-weight: 800;
+    }
+
+    .rating-submitted-review {
+        color: #806c67;
+        font-size: .74rem;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+    }
+
+    .rating-waiting {
+        display: block;
+        max-width: 210px;
+        color: #95817c;
+        font-size: .75rem;
+        line-height: 1.6;
+        white-space: normal;
     }
 
     /* =========================================
@@ -1316,6 +1467,7 @@
                         <th scope="col">Tanggal Harapan</th>
                         <th scope="col">Estimasi Selesai</th>
                         <th scope="col">Status Pengerjaan</th>
+                        <th scope="col">Rating</th>
                         <th scope="col">Total Harga</th>
                         <th scope="col">Pembayaran</th>
                     </tr>
@@ -1396,6 +1548,13 @@
                                 'canceled',
                             ], true);
 
+                            $sudahDiambil = in_array($statusLower, [
+                                'sudah diambil',
+                                'diambil',
+                            ], true);
+
+                            $ratingPesanan = $item->rating;
+
                             $formatTanggal = function ($tanggal) {
                                 if (empty($tanggal)) {
                                     return '-';
@@ -1446,6 +1605,76 @@
                                 </span>
                             </td>
 
+                            {{-- RATING PESANAN --}}
+                            <td class="rating-cell">
+                                @if ($ratingPesanan)
+                                    <div class="rating-submitted">
+                                        <div
+                                            class="rating-submitted-stars"
+                                            aria-label="{{ $ratingPesanan->rating }} dari 5 bintang"
+                                        >
+                                            @for ($bintang = 1; $bintang <= 5; $bintang++)
+                                                {{ $bintang <= $ratingPesanan->rating ? '★' : '☆' }}
+                                            @endfor
+                                        </div>
+
+                                        <span class="rating-submitted-label">
+                                            Rating sudah diberikan
+                                        </span>
+
+                                        @if ($ratingPesanan->ulasan)
+                                            <span class="rating-submitted-review">
+                                                "{{ $ratingPesanan->ulasan }}"
+                                            </span>
+                                        @endif
+                                    </div>
+
+                                @elseif ($sudahDiambil)
+                                    <form
+                                        action="{{ route('pelanggan.rating.store', ['id' => $item->id_pesanan]) }}"
+                                        method="POST"
+                                        class="rating-form"
+                                    >
+                                        @csrf
+
+                                        <p>Bagaimana pengalaman jahitan Anda?</p>
+
+                                        <div class="rating-options" role="radiogroup" aria-label="Pilih rating bintang">
+                                            @for ($bintang = 5; $bintang >= 1; $bintang--)
+                                                <input
+                                                    type="radio"
+                                                    id="rating-{{ $item->id_pesanan }}-{{ $bintang }}"
+                                                    name="rating"
+                                                    value="{{ $bintang }}"
+                                                    required
+                                                >
+                                                <label
+                                                    for="rating-{{ $item->id_pesanan }}-{{ $bintang }}"
+                                                    title="{{ $bintang }} bintang"
+                                                >★</label>
+                                            @endfor
+                                        </div>
+
+                                        <textarea
+                                            name="ulasan"
+                                            maxlength="2000"
+                                            placeholder="Tuliskan pengalaman Anda (opsional)..."
+                                            aria-label="Ulasan pesanan (opsional)"
+                                        ></textarea>
+
+                                        <button type="submit" class="rating-submit">
+                                            <span class="material-symbols-rounded" aria-hidden="true">star</span>
+                                            Kirim Rating
+                                        </button>
+                                    </form>
+
+                                @else
+                                    <span class="rating-waiting">
+                                        Rating tersedia setelah pesanan diambil.
+                                    </span>
+                                @endif
+                            </td>
+
                             <td class="order-price">
                                 Rp {{ number_format(
                                     (float) ($item->total_harga ?? 0),
@@ -1481,7 +1710,7 @@
 
                     @empty
                         <tr>
-                            <td colspan="9" class="orders-empty">
+                            <td colspan="10" class="orders-empty">
                                 <div class="empty-icon" aria-hidden="true">
                                     <span class="material-symbols-rounded">content_cut</span>
                                 </div>

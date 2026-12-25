@@ -1,4 +1,3 @@
-
 @extends('layouts.pelanggan')
 
 @section('title', 'Pesan Jasa Jahit - JAITIN')
@@ -50,9 +49,7 @@
         font-variation-settings: 'FILL' 0, 'wght' 450, 'GRAD' 0, 'opsz' 24;
     }
 
-    /* =========================================
-       HERO
-    ========================================= */
+    /* HERO */
 
     .pesanan-hero {
         position: relative;
@@ -71,7 +68,7 @@
             radial-gradient(ellipse at 85% 12%, rgba(255,255,255,.18), transparent 30%),
             radial-gradient(ellipse at 15% 100%, rgba(70,35,45,.17), transparent 42%),
             linear-gradient(118deg, #765057 0%, #96676e 43%, #bd898d 100%);
-        box-shadow: 0 18px 42px rgba(105, 65, 72, .17);
+        box-shadow: 0 18px 42px rgba(105,65,72,.17);
         animation: pesananEnter .65s ease both;
     }
 
@@ -158,7 +155,6 @@
         color: #fff;
         box-shadow: 0 15px 35px rgba(65,35,42,.12);
         backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
     }
 
     .pesanan-hero-icon .material-symbols-rounded {
@@ -166,32 +162,22 @@
         font-variation-settings: 'FILL' 1, 'wght' 350, 'GRAD' 0, 'opsz' 48;
     }
 
-    /* =========================================
-       MAIN CARD
-    ========================================= */
+    /* MAIN CARD */
 
     .pesanan-card {
         position: relative;
         padding: clamp(23px, 3.5vw, 43px);
         border: 1px solid rgba(234,219,210,.95);
         border-radius: 25px;
-        background:
-            linear-gradient(145deg, rgba(255,255,255,.98), rgba(255,250,247,.98));
-        box-shadow:
-            0 12px 35px rgba(104,63,76,.055),
-            0 2px 7px rgba(104,63,76,.025);
+        background: linear-gradient(145deg, rgba(255,255,255,.98), rgba(255,250,247,.98));
+        box-shadow: 0 12px 35px rgba(104,63,76,.055),
+                    0 2px 7px rgba(104,63,76,.025);
         animation: pesananEnter .7s .08s ease both;
     }
 
     @keyframes pesananEnter {
-        from {
-            opacity: 0;
-            transform: translateY(15px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
+        from { opacity: 0; transform: translateY(15px); }
+        to { opacity: 1; transform: translateY(0); }
     }
 
     .pesanan-section + .pesanan-section {
@@ -200,9 +186,7 @@
         border-top: 1px solid #eee3de;
     }
 
-    /* =========================================
-       SECTION HEADING
-    ========================================= */
+    /* SECTION HEADING */
 
     .section-heading {
         display: flex;
@@ -245,9 +229,7 @@
         line-height: 1.8;
     }
 
-    /* =========================================
-       FORM
-    ========================================= */
+    /* FORM */
 
     .form-grid {
         display: grid;
@@ -333,9 +315,99 @@
         line-height: 1.75;
     }
 
-    /* =========================================
-       ERROR
-    ========================================= */
+    /* DETAIL UKURAN */
+
+    .ukuran-wrapper {
+        padding: 22px;
+        border: 1px solid #eadbd2;
+        border-radius: 16px;
+        background: linear-gradient(145deg, #fffaf7, #fff5f1);
+    }
+
+    .ukuran-heading {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 8px;
+        color: #59433f;
+        font-size: 13px;
+        font-weight: 800;
+    }
+
+    .ukuran-heading .material-symbols-rounded {
+        color: var(--pink-dark);
+        font-size: 21px;
+    }
+
+    .ukuran-description {
+        margin: 0 0 20px;
+        color: #998780;
+        font-size: 11.5px;
+        line-height: 1.8;
+    }
+
+    .ukuran-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 19px 22px;
+    }
+
+    .ukuran-input-group {
+        min-width: 0;
+    }
+
+    .ukuran-input-group label {
+        display: block;
+        margin-bottom: 8px;
+        color: #59433f;
+        font-size: 12px;
+        font-weight: 750;
+    }
+
+    .ukuran-input-wrap {
+        position: relative;
+    }
+
+    .ukuran-input-wrap input {
+        display: block;
+        width: 100%;
+        min-height: 48px;
+        padding: 12px 48px 12px 14px;
+        border: 1px solid #e7d9d1;
+        border-radius: 12px;
+        outline: none;
+        background: #fff;
+        color: var(--ink);
+        font-family: inherit;
+        font-size: 13px;
+        transition: border-color .2s ease, box-shadow .2s ease;
+    }
+
+    .ukuran-input-wrap input:hover {
+        border-color: #cda9a2;
+    }
+
+    .ukuran-input-wrap input:focus {
+        border-color: var(--pink);
+        box-shadow: 0 0 0 4px rgba(184,137,141,.13);
+    }
+
+    .ukuran-input-wrap input::placeholder {
+        color: #b4a19a;
+    }
+
+    .ukuran-satuan {
+        position: absolute;
+        top: 50%;
+        right: 14px;
+        transform: translateY(-50%);
+        color: #a18b84;
+        font-size: 11px;
+        font-weight: 700;
+        pointer-events: none;
+    }
+
+    /* ERROR */
 
     .error-box {
         display: flex;
@@ -368,9 +440,7 @@
         line-height: 1.9;
     }
 
-    /* =========================================
-       REFERENCE INTRO
-    ========================================= */
+    /* REFERENCE INTRO */
 
     .referensi-info {
         display: flex;
@@ -413,9 +483,7 @@
         background: linear-gradient(180deg, #c99799, #96696e);
     }
 
-    /* =========================================
-       CATEGORY CARDS
-    ========================================= */
+    /* CATEGORY CARDS */
 
     .referensi-category-menu {
         display: grid;
@@ -493,7 +561,6 @@
 
     .category-icon .material-symbols-rounded {
         font-size: 31px;
-        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 32;
     }
 
     .referensi-category-btn:hover .category-icon {
@@ -583,9 +650,7 @@
         transform: translateX(3px);
     }
 
-    /* =========================================
-       SUBCATEGORY
-    ========================================= */
+    /* SUBCATEGORY */
 
     .referensi-subcategory-menu {
         display: flex;
@@ -617,7 +682,6 @@
         height: 6px;
         border-radius: 50%;
         background: #c9aaa5;
-        transition: background .2s ease;
     }
 
     .referensi-subcategory-btn:hover {
@@ -648,9 +712,7 @@
         display: none !important;
     }
 
-    /* =========================================
-       REFERENCE GALLERY
-    ========================================= */
+    /* REFERENCE GALLERY */
 
     .referensi-grid {
         display: grid;
@@ -665,14 +727,8 @@
     }
 
     @keyframes referenceFade {
-        from {
-            opacity: 0;
-            transform: translateY(8px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
+        from { opacity: 0; transform: translateY(8px); }
+        to { opacity: 1; transform: translateY(0); }
     }
 
     .referensi-radio {
@@ -795,9 +851,7 @@
         font-size: 15px;
     }
 
-    /* =========================================
-       EMPTY STATE
-    ========================================= */
+    /* EMPTY STATE */
 
     .referensi-empty {
         display: flex;
@@ -820,9 +874,7 @@
         font-size: 22px;
     }
 
-    /* =========================================
-       SELECTED MODEL
-    ========================================= */
+    /* SELECTED MODEL */
 
     .selected-reference {
         display: none;
@@ -863,9 +915,7 @@
         color: #67464b;
     }
 
-    /* =========================================
-       ACTION BUTTONS
-    ========================================= */
+    /* BUTTONS */
 
     .pesanan-page .button-area {
         display: flex;
@@ -944,9 +994,7 @@
         outline-offset: 3px;
     }
 
-    /* =========================================
-       RESPONSIVE
-    ========================================= */
+    /* RESPONSIVE */
 
     @media (max-width: 1050px) {
         .referensi-category-menu,
@@ -1092,6 +1140,15 @@
         .referensi-subcategory-btn {
             padding: 9px 13px;
             font-size: 11px;
+        }
+
+        .ukuran-wrapper {
+            padding: 16px;
+        }
+
+        .ukuran-grid {
+            grid-template-columns: 1fr;
+            gap: 15px;
         }
 
         .pesanan-page .button-area {
@@ -1293,21 +1350,70 @@
                         </small>
                     </div>
 
+                    {{-- INPUT UKURAN TERPISAH --}}
                     <div class="form-group full">
-                        <label class="form-label" for="ukuran">
-                            Ukuran <span class="required">*</span>
-                        </label>
+                        <div class="ukuran-wrapper">
 
-                        <textarea
-                            id="ukuran"
-                            name="ukuran"
-                            placeholder="Contoh: Lingkar dada 90 cm, panjang baju 65 cm, panjang lengan 55 cm"
-                            required
-                        >{{ old('ukuran') }}</textarea>
+                            <div class="ukuran-heading">
+                                <span class="material-symbols-rounded" aria-hidden="true">
+                                    straighten
+                                </span>
+                                Detail Ukuran Pakaian
+                                <span class="required">*</span>
+                            </div>
 
-                        <small class="form-help">
-                            Cantumkan ukuran dalam sentimeter bila memungkinkan.
-                        </small>
+                            <p class="ukuran-description">
+                                Masukkan ukuran pakaian dalam satuan sentimeter (cm).
+                                Isi ukuran yang sesuai dengan kebutuhan pakaian Anda.
+                                Minimal satu ukuran harus diisi.
+                            </p>
+
+                            @php
+                                $daftarUkuran = [
+                                    'lingkar_dada' => 'Lingkar Dada',
+                                    'lingkar_pinggang' => 'Lingkar Pinggang',
+                                    'lingkar_pinggul' => 'Lingkar Pinggul',
+                                    'lebar_bahu' => 'Lebar Bahu',
+                                    'panjang_baju' => 'Panjang Baju',
+                                    'panjang_lengan' => 'Panjang Lengan',
+                                    'panjang_rok_celana' => 'Panjang Rok / Celana',
+                                ];
+                            @endphp
+
+                            <div class="ukuran-grid">
+
+                                @foreach ($daftarUkuran as $key => $label)
+                                    <div class="ukuran-input-group">
+
+                                        <label for="ukuran_{{ $key }}">
+                                            {{ $label }}
+                                        </label>
+
+                                        <div class="ukuran-input-wrap">
+                                            <input
+                                                type="number"
+                                                id="ukuran_{{ $key }}"
+                                                name="ukuran[{{ $key }}]"
+                                                value="{{ old('ukuran.' . $key) }}"
+                                                min="0"
+                                                step="0.1"
+                                                placeholder="Masukkan ukuran"
+                                            >
+
+                                            <span class="ukuran-satuan">cm</span>
+                                        </div>
+
+                                        @error('ukuran.' . $key)
+                                            <small class="form-help" style="color:#bd6875;">
+                                                {{ $message }}
+                                            </small>
+                                        @enderror
+
+                                    </div>
+                                @endforeach
+
+                            </div>
+                        </div>
                     </div>
 
                     <div class="form-group full">
@@ -1342,8 +1448,9 @@
 
                 <p class="referensi-info">
                     <span class="material-symbols-rounded" aria-hidden="true">lightbulb</span>
-                    Pilih kategori pakaian terlebih dahulu, kemudian pilih jenis model
-                    untuk melihat koleksi foto yang tersedia.
+                    Pilih kategori pakaian terlebih dahulu. Untuk Kebaya dan Dress,
+                    pilih jenis model sebelum melihat foto. Untuk Perbaikan Pakaian,
+                    seluruh foto referensi akan langsung ditampilkan.
                 </p>
 
                 @php
@@ -1365,6 +1472,12 @@
                         'perbaikan' => 'Perbaikan Pakaian',
                         'perbaikan pakaian' => 'Perbaikan Pakaian',
                         'permak' => 'Permak',
+                    ];
+
+                    $kategoriPerbaikan = [
+                        'perbaikan',
+                        'perbaikan pakaian',
+                        'permak',
                     ];
                 @endphp
 
@@ -1401,12 +1514,19 @@
                                     'pakaian' => 'Berbagai pilihan model pakaian.',
                                     default => 'Lihat koleksi model pakaian tersedia.',
                                 };
+
+                                $isKategoriPerbaikan = in_array(
+                                    $kategori,
+                                    $kategoriPerbaikan,
+                                    true
+                                );
                             @endphp
 
                             <button
                                 type="button"
                                 class="referensi-category-btn"
                                 data-kategori-key="{{ md5($kategori) }}"
+                                data-is-repair="{{ $isKategoriPerbaikan ? '1' : '0' }}"
                                 aria-pressed="false"
                             >
                                 <span class="category-icon">
@@ -1437,43 +1557,49 @@
 
                     </div>
 
-                    <h3 class="referensi-subcategory-title">
-                        2. Pilih Jenis Model
-                    </h3>
+                    {{-- PILIH JENIS MODEL --}}
+                    <div id="referensiSubcategorySection">
 
-                    <div class="referensi-subcategory-menu" id="referensiSubcategoryMenu">
+                        <h3 class="referensi-subcategory-title">
+                            2. Pilih Jenis Model
+                        </h3>
 
-                        @foreach ($kategoriGroups as $kategori => $modelsDalamKategori)
+                        <div class="referensi-subcategory-menu" id="referensiSubcategoryMenu">
 
-                            @php
-                                $kategoriKey = md5($kategori);
+                            @foreach ($kategoriGroups as $kategori => $modelsDalamKategori)
 
-                                $subkategoriGroups = $modelsDalamKategori->groupBy(
-                                    fn ($item) => trim($item->jenis_model ?: 'Lainnya')
-                                );
-                            @endphp
+                                @php
+                                    $kategoriKey = md5($kategori);
 
-                            @foreach ($subkategoriGroups as $subkategori => $modelsDalamSubkategori)
-                                <button
-                                    type="button"
-                                    class="referensi-subcategory-btn referensi-hidden"
-                                    data-kategori-key="{{ $kategoriKey }}"
-                                    data-subkategori-key="{{ md5($subkategori) }}"
-                                    aria-pressed="false"
-                                >
-                                    {{ $subkategori }}
-                                </button>
+                                    $subkategoriGroups = $modelsDalamKategori->groupBy(
+                                        fn ($item) => trim($item->jenis_model ?: 'Lainnya')
+                                    );
+                                @endphp
+
+                                @foreach ($subkategoriGroups as $subkategori => $modelsDalamSubkategori)
+                                    <button
+                                        type="button"
+                                        class="referensi-subcategory-btn referensi-hidden"
+                                        data-kategori-key="{{ $kategoriKey }}"
+                                        data-subkategori-key="{{ md5($subkategori) }}"
+                                        aria-pressed="false"
+                                    >
+                                        {{ $subkategori }}
+                                    </button>
+                                @endforeach
+
                             @endforeach
 
-                        @endforeach
+                        </div>
+
+                        <p class="referensi-category-description">
+                            Pilih salah satu jenis model untuk menampilkan foto-foto referensi yang tersedia.
+                        </p>
 
                     </div>
 
-                    <p class="referensi-category-description">
-                        Pilih salah satu jenis model untuk menampilkan foto-foto referensi yang tersedia.
-                    </p>
-
-                    <h3 class="referensi-gallery-title">
+                    {{-- GALERI MODEL --}}
+                    <h3 class="referensi-gallery-title" id="referensiGalleryTitle">
                         3. Pilih Foto Model
                     </h3>
 
@@ -1483,6 +1609,12 @@
 
                             @php
                                 $kategoriKey = md5($kategori);
+
+                                $isKategoriPerbaikan = in_array(
+                                    $kategori,
+                                    $kategoriPerbaikan,
+                                    true
+                                );
 
                                 $kategoriPakaian = match ($kategori) {
                                     'kebaya' => 'Kebaya',
@@ -1518,10 +1650,11 @@
                                         data-id="{{ $model->id }}"
                                         data-nama="{{ $model->nama_model }}"
                                         data-kategori="{{ $kategori }}"
-                                        data-jenis-model="{{ $subkategori }}"
+                                        data-jenis-model="{{ $isKategoriPerbaikan ? '' : $subkategori }}"
                                         data-jenis-pakaian="{{ $kategoriPakaian }}"
                                         data-kategori-key="{{ $kategoriKey }}"
                                         data-subkategori-key="{{ $subkategoriKey }}"
+                                        data-is-repair="{{ $isKategoriPerbaikan ? '1' : '0' }}"
                                         @checked($isSelected)
                                     >
 
@@ -1552,7 +1685,7 @@
                                             </p>
 
                                             <small class="form-help">
-                                                {{ $subkategori }}
+                                                {{ $isKategoriPerbaikan ? 'Perbaikan Pakaian' : $subkategori }}
                                             </small>
                                         </div>
                                     </label>
@@ -1566,8 +1699,8 @@
                     </div>
 
                     <div id="referensiEmpty" class="referensi-empty referensi-hidden">
-                        Belum ada foto untuk jenis model ini. Silakan pilih jenis
-                        model lainnya atau hubungi admin JAITIN.
+                        Belum ada foto untuk kategori ini. Silakan pilih kategori
+                        lainnya atau hubungi admin JAITIN.
                     </div>
 
                     <small class="form-help">
@@ -1636,6 +1769,9 @@ document.addEventListener('DOMContentLoaded', function () {
     const selectedReferenceName = document.getElementById('selectedReferenceName');
     const emptyMessage = document.getElementById('referensiEmpty');
 
+    const subcategorySection = document.getElementById('referensiSubcategorySection');
+    const galleryTitle = document.getElementById('referensiGalleryTitle');
+
     const jenisPakaian = document.getElementById('jenis_pakaian');
     const modelPakaian = document.getElementById('model_pakaian');
     const dateInput = document.getElementById('tanggal_harapan');
@@ -1647,7 +1783,12 @@ document.addEventListener('DOMContentLoaded', function () {
     let activeCategory = null;
     let activeSubcategory = null;
 
-    // Menampilkan submenu sesuai kategori.
+    /*
+    |--------------------------------------------------------------------------
+    | TAMPILKAN KATEGORI
+    |--------------------------------------------------------------------------
+    */
+
     function showCategory(categoryKey, preferredSubcategory = null) {
 
         activeCategory = categoryKey;
@@ -1659,6 +1800,37 @@ document.addEventListener('DOMContentLoaded', function () {
             button.classList.toggle('active', isActive);
             button.setAttribute('aria-pressed', isActive ? 'true' : 'false');
         });
+
+        const selectedCategoryButton = Array.from(categoryButtons).find(
+            button => button.dataset.kategoriKey === categoryKey
+        );
+
+        const isRepair = selectedCategoryButton?.dataset.isRepair === '1';
+
+        if (subcategorySection) {
+            subcategorySection.classList.toggle('referensi-hidden', isRepair);
+        }
+
+        if (galleryTitle) {
+            galleryTitle.textContent = isRepair
+                ? '2. Pilih Foto Referensi Perbaikan'
+                : '3. Pilih Foto Model';
+        }
+
+        if (isRepair) {
+
+            subcategoryButtons.forEach(function (button) {
+                button.classList.add('referensi-hidden');
+                button.classList.remove('active');
+                button.setAttribute('aria-pressed', 'false');
+            });
+
+            activeSubcategory = null;
+
+            showGallery(categoryKey, null);
+
+            return;
+        }
 
         const availableSubcategories = [];
 
@@ -1693,7 +1865,12 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    // Menampilkan foto sesuai jenis model.
+    /*
+    |--------------------------------------------------------------------------
+    | TAMPILKAN SUBKATEGORI
+    |--------------------------------------------------------------------------
+    */
+
     function showSubcategory(categoryKey, subcategoryKey) {
 
         activeCategory = categoryKey;
@@ -1712,7 +1889,12 @@ document.addEventListener('DOMContentLoaded', function () {
         showGallery(categoryKey, subcategoryKey);
     }
 
-    // Filter galeri.
+    /*
+    |--------------------------------------------------------------------------
+    | FILTER GALERI
+    |--------------------------------------------------------------------------
+    */
+
     function showGallery(categoryKey, subcategoryKey) {
 
         let visibleCount = 0;
@@ -1738,14 +1920,24 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    // Klik kategori.
+    /*
+    |--------------------------------------------------------------------------
+    | KLIK KATEGORI
+    |--------------------------------------------------------------------------
+    */
+
     categoryButtons.forEach(function (button) {
         button.addEventListener('click', function () {
             showCategory(button.dataset.kategoriKey);
         });
     });
 
-    // Klik jenis model.
+    /*
+    |--------------------------------------------------------------------------
+    | KLIK JENIS MODEL
+    |--------------------------------------------------------------------------
+    */
+
     subcategoryButtons.forEach(function (button) {
         button.addEventListener('click', function () {
             showSubcategory(
@@ -1755,7 +1947,12 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    // Sinkronisasi pilihan model.
+    /*
+    |--------------------------------------------------------------------------
+    | SINKRONISASI PILIHAN MODEL
+    |--------------------------------------------------------------------------
+    */
+
     function syncReferenceSelection(radio) {
 
         if (!radio) {
@@ -1777,7 +1974,6 @@ document.addEventListener('DOMContentLoaded', function () {
         const jenis = radio.dataset.jenisPakaian || '';
         const subkategori = radio.dataset.jenisModel || '';
 
-        // ID katalog yang dikirim ke controller.
         modelKatalogId.value = id;
 
         if (selectedReferenceName && selectedReference) {
@@ -1787,7 +1983,6 @@ document.addEventListener('DOMContentLoaded', function () {
             selectedReference.classList.add('show');
         }
 
-        // Isi jenis pakaian otomatis berdasarkan kategori katalog.
         if (jenisPakaian && jenis) {
 
             const tersedia = Array.from(jenisPakaian.options)
@@ -1798,20 +1993,29 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         }
 
-        // Isi nama model otomatis.
         if (modelPakaian) {
             modelPakaian.value = nama;
         }
     }
 
-    // Ketika foto dipilih.
+    /*
+    |--------------------------------------------------------------------------
+    | PILIH FOTO REFERENSI
+    |--------------------------------------------------------------------------
+    */
+
     referenceRadios.forEach(function (radio) {
         radio.addEventListener('change', function () {
             syncReferenceSelection(radio);
         });
     });
 
-    // Pulihkan pilihan lama jika validasi gagal.
+    /*
+    |--------------------------------------------------------------------------
+    | PULIHKAN PILIHAN JIKA VALIDASI GAGAL
+    |--------------------------------------------------------------------------
+    */
+
     const selectedRadio = document.querySelector('.referensi-radio:checked');
 
     if (selectedRadio) {
@@ -1829,7 +2033,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
     }
 
-    // Tanggal minimal hari ini.
+    /*
+    |--------------------------------------------------------------------------
+    | TANGGAL MINIMAL HARI INI
+    |--------------------------------------------------------------------------
+    */
+
     if (dateInput) {
 
         const today = new Date();

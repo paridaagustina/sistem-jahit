@@ -14,11 +14,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-<!-- Bootstrap Icons -->
-<link
-    rel="stylesheet"
-    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
->
+
+    <!-- Bootstrap Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    >
+
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0" rel="stylesheet">
 
     <style>
@@ -280,6 +282,19 @@
 
         .logo-circle:hover img {
             transform: scale(1.035);
+        }
+
+        /* BRAND CAPTION */
+
+        .brand-caption {
+            margin-top: 13px;
+            color: #aa8983;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            line-height: 1.6;
+            text-align: center;
+            text-transform: uppercase;
         }
 
         /* NAVIGATION LABEL */
@@ -1694,12 +1709,19 @@
 
         {{-- LOGO --}}
         <div class="logo-area">
-            <div class="logo-circle">
-                <img
-                    src="{{ asset('storage/logo-jaitin.png') }}"
-                    alt="Logo JAITIN"
-                    onerror="this.onerror=null; this.src='{{ asset('images/logo-jaitin.png') }}';"
-                >
+            <div>
+                <div class="logo-circle">
+                    <img
+                        src="{{ asset('storage/logo-jaitin.png') }}"
+                        alt="Logo JAITIN"
+                        onerror="this.onerror=null; this.src='{{ asset('images/logo-jaitin.png') }}';"
+                    >
+                </div>
+
+                <div class="brand-caption">
+    FASHION & TAILORING<br>
+    MANAGEMENT
+</div>
             </div>
         </div>
 

@@ -1,4 +1,3 @@
-
 @extends('layouts.karyawan')
 
 @section('title', 'Ukuran Pelanggan - JAITIN')
@@ -473,12 +472,6 @@
 
 .btn-export-ukuran:hover {
     transform: translateY(-3px);
-}
-
-.btn-export-excel:hover {
-    background: #e8f3eb;
-    border-color: #c8dfce;
-    color: #56846a !important;
 }
 
 .btn-export-pdf:hover {
@@ -1248,16 +1241,8 @@
             </div>
 
 
-            {{-- TOMBOL EXPORT DAN TAMBAH --}}
+            {{-- TOMBOL PDF DAN TAMBAH --}}
             <div class="ukuran-header-actions">
-
-                <a href="{{ route('karyawan.ukuran.export.excel') }}"
-                   class="btn-export-ukuran btn-export-excel">
-
-                    <span class="material-symbols-rounded">description</span>
-                    Export Excel
-
-                </a>
 
                 <a href="{{ route('karyawan.ukuran.export.pdf') }}"
                    class="btn-export-ukuran btn-export-pdf">

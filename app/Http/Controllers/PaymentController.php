@@ -9,133 +9,285 @@ use Illuminate\Support\Facades\DB;
 use Midtrans\Config;
 use Midtrans\Snap;
 use Throwable;
+use DomainException;
 
 class PaymentController extends Controller
 {
+    /**
+     * Membuat transaksi pembayaran DP atau pelunasan.
+     */
     public function pay($id)
     {
         $user = Auth::user();
 
-        // Pastikan pesanan milik pelanggan yang sedang login.
-        $pesanan = Pesanan::with('user')
-            ->where('id_pesanan', $id)
+        $pesanan = Pesanan::where('id_pesanan', $id)
             ->where('id_user', $user->id_user)
             ->firstOrFail();
 
-        // Tentukan jumlah pembayaran.
-        $totalHarga = (float) ($pesanan->total_harga ?? 0);
-        $jumlahBayar = (float) ($pesanan->besaran_dp ?? 0);
+        $serverKey = config('services.midtrans.server_key');
 
-        if ($jumlahBayar <= 0) {
-            $jumlahBayar = $totalHarga;
-        }
-
-        if ($jumlahBayar <= 0) {
+        if (empty($serverKey)) {
             return redirect()
-                ->route('pelanggan.pesanan.index')
-                ->with('error', 'Jumlah pembayaran belum ditentukan.');
+                ->route('pelanggan.pembayaran.index')
+                ->with('error', 'Konfigurasi pembayaran Midtrans belum tersedia.');
         }
 
-        // Konfigurasi Midtrans.
-        Config::$serverKey = config('services.midtrans.server_key');
-        Config::$isProduction = (bool) config(
-            'services.midtrans.is_production',
-            false
-        );
-        Config::$isSanitized = true;
-        Config::$is3ds = true;
-
-        $orderId = 'JTN-' . $pesanan->id_pesanan . '-' . time();
-
-        $customerName = $pesanan->user->name
-            ?? $user->name
-            ?? 'Pelanggan';
-
-        $customerEmail = $pesanan->user->email
-            ?? $user->email
-            ?? null;
-
-        $customerPhone = $pesanan->user->no_hp
-            ?? $user->no_hp
-            ?? null;
-
-        $jenisPembayaran = $jumlahBayar < $totalHarga
-            ? 'DP'
-            : 'Pelunasan';
-
-        // Siapkan URL tujuan dari route JAITIN yang sudah tersedia.
-        $finishUrl = route('pelanggan.pembayaran.index');
-
-        $params = [
-            'transaction_details' => [
-                'order_id' => $orderId,
-                'gross_amount' => (int) $jumlahBayar,
-            ],
-
-            'customer_details' => [
-                'first_name' => $customerName,
-                'email' => $customerEmail,
-                'phone' => $customerPhone,
-            ],
-
-            'item_details' => [
-                [
-                    'id' => 'PESANAN-' . $pesanan->id_pesanan,
-                    'price' => (int) $jumlahBayar,
-                    'quantity' => 1,
-                    'name' => 'Pembayaran Pesanan Jahit #'
-                        . $pesanan->id_pesanan,
-                ],
-            ],
-
-            // Arahkan kembali ke JAITIN setelah pembayaran selesai.
-            'callbacks' => [
-                'finish' => $finishUrl,
-            ],
-        ];
+        $transaksiId = 'JTN-' .
+            $pesanan->id_pesanan . '-' .
+            strtoupper(bin2hex(random_bytes(6)));
 
         try {
-            $snapToken = Snap::getSnapToken($params);
-
-            DB::transaction(function () use (
+            /*
+             * Buat transaksi Pending setelah memeriksa
+             * kondisi pesanan dan pembayaran terbaru.
+             */
+            $hasilPembayaran = DB::transaction(function () use (
                 $pesanan,
-                $orderId,
-                $jumlahBayar,
-                $jenisPembayaran
+                $transaksiId
             ) {
-                Pembayaran::create([
-                    'id_pesanan' => $pesanan->id_pesanan,
-                    'transaksi_id' => $orderId,
+                $pesananTerkunci = Pesanan::where(
+                    'id_pesanan',
+                    $pesanan->id_pesanan
+                )
+                    ->lockForUpdate()
+                    ->firstOrFail();
+
+                // Gunakan harga terbaru dari pesanan yang terkunci.
+                $totalHarga = (int) round(
+                    (float) $pesananTerkunci->total_harga
+                );
+
+                if ($totalHarga <= 0) {
+                    throw new DomainException(
+                        'Total harga pesanan belum ditentukan admin.'
+                    );
+                }
+
+                // Hitung seluruh pembayaran yang sudah berhasil.
+                $totalTerbayar = (int) round(
+                    (float) Pembayaran::where(
+                        'id_pesanan',
+                        $pesananTerkunci->id_pesanan
+                    )
+                        ->where('status_pembayaran', 'Berhasil')
+                        ->sum('jumlah')
+                );
+
+                if ($totalTerbayar > $totalHarga) {
+                    throw new DomainException(
+                        'Total pembayaran melebihi harga pesanan. Silakan hubungi admin untuk pemeriksaan.'
+                    );
+                }
+
+                $sisaPembayaran = $totalHarga - $totalTerbayar;
+
+                if ($sisaPembayaran <= 0) {
+                    throw new DomainException(
+                        'Pesanan ini sudah lunas. Tidak ada tagihan yang perlu dibayar.'
+                    );
+                }
+
+                /*
+                 * Cegah transaksi pembayaran ganda
+                 * selama masih ada transaksi Pending.
+                 */
+                $transaksiPending = Pembayaran::where(
+                    'id_pesanan',
+                    $pesananTerkunci->id_pesanan
+                )
+                    ->where('status_pembayaran', 'Pending')
+                    ->exists();
+
+                if ($transaksiPending) {
+                    throw new DomainException(
+                        'Masih terdapat transaksi pembayaran yang menunggu konfirmasi. Silakan selesaikan atau tunggu status transaksi sebelumnya.'
+                    );
+                }
+
+                $statusProduksi = [
+                    'Sedang Dipotong',
+                    'Sedang Menjahit',
+                    'Finishing',
+                    'Quality Check',
+                    'Siap Diambil',
+                ];
+
+                /*
+                 * PEMBAYARAN DP
+                 *
+                 * DP dibayar ketika pesanan sudah mulai
+                 * dikerjakan oleh karyawan.
+                 */
+                if ($totalTerbayar <= 0) {
+
+                    if (!in_array(
+                        $pesananTerkunci->status_pengerjaan,
+                        $statusProduksi,
+                        true
+                    )) {
+                        throw new DomainException(
+                            'Pembayaran DP dapat dilakukan setelah pesanan mulai dikerjakan.'
+                        );
+                    }
+
+                    $jumlahDP = (int) round(
+                        (float) $pesananTerkunci->besaran_dp
+                    );
+
+                    if ($jumlahDP <= 0) {
+                        throw new DomainException(
+                            'Nominal DP belum ditentukan oleh admin.'
+                        );
+                    }
+
+                    if ($jumlahDP > $totalHarga) {
+                        throw new DomainException(
+                            'Nominal DP melebihi total harga pesanan. Silakan hubungi admin.'
+                        );
+                    }
+
+                    $jumlahBayar = min(
+                        $jumlahDP,
+                        $sisaPembayaran
+                    );
+
+                    $jenisPembayaran = 'DP';
+
+                } else {
+
+                    /*
+                     * PEMBAYARAN PELUNASAN
+                     *
+                     * Pelunasan hanya dapat dilakukan
+                     * setelah pakaian siap diambil.
+                     */
+                    if (
+                        $pesananTerkunci->status_pengerjaan !== 'Siap Diambil'
+                    ) {
+                        throw new DomainException(
+                            'Pelunasan dapat dilakukan setelah pesanan selesai dan siap diambil.'
+                        );
+                    }
+
+                    $jumlahBayar = $sisaPembayaran;
+                    $jenisPembayaran = 'Pelunasan';
+                }
+
+                if ($jumlahBayar <= 0) {
+                    throw new DomainException(
+                        'Nominal pembayaran tidak valid.'
+                    );
+                }
+
+                // Simpan transaksi pembayaran dengan status Pending.
+                $pembayaran = Pembayaran::create([
+                    'id_pesanan' => $pesananTerkunci->id_pesanan,
+                    'transaksi_id' => $transaksiId,
                     'jumlah' => $jumlahBayar,
                     'jenis_pembayaran' => $jenisPembayaran,
                     'tanggal_pembayaran' => now(),
                     'metode_pembayaran' => 'Midtrans',
                     'status_pembayaran' => 'Pending',
                 ]);
+
+                return [
+                    'pesanan' => $pesananTerkunci,
+                    'pembayaran' => $pembayaran,
+                    'jumlah_bayar' => $jumlahBayar,
+                    'jenis_pembayaran' => $jenisPembayaran,
+                ];
             });
 
-            return response()
-                ->view('pelanggan.pembayaran.bayar', [
-                    'pesanan' => $pesanan,
-                    'snapToken' => $snapToken,
-                    'jumlahBayar' => $jumlahBayar,
-                    'orderId' => $orderId,
-                    'isProduction' => Config::$isProduction,
-                    'clientKey' => config('services.midtrans.client_key'),
-                ])
-                ->header(
-                    'Cache-Control',
-                    'no-store, no-cache, must-revalidate, private'
-                );
+            $pesanan = $hasilPembayaran['pesanan'];
+            $jumlahBayar = $hasilPembayaran['jumlah_bayar'];
+            $jenisPembayaran = $hasilPembayaran['jenis_pembayaran'];
+
+            /*
+             * Konfigurasi Midtrans.
+             */
+            Config::$serverKey = $serverKey;
+            Config::$isProduction = (bool) config(
+                'services.midtrans.is_production',
+                false
+            );
+            Config::$isSanitized = true;
+            Config::$is3ds = true;
+
+            $namaPelanggan = $user->nama
+                ?? $user->name
+                ?? 'Pelanggan';
+
+            $emailPelanggan = $user->email
+                ?? 'customer@example.com';
+
+            $nomorTelepon = $user->no_hp ?? '';
+
+            $params = [
+                'transaction_details' => [
+                    'order_id' => $transaksiId,
+                    'gross_amount' => $jumlahBayar,
+                ],
+
+                'item_details' => [
+                    [
+                        'id' => (string) $pesanan->id_pesanan,
+                        'price' => $jumlahBayar,
+                        'quantity' => 1,
+                        'name' => $jenisPembayaran .
+                            ' Pesanan JAITIN #' .
+                            $pesanan->id_pesanan,
+                    ],
+                ],
+
+                'customer_details' => [
+                    'first_name' => $namaPelanggan,
+                    'email' => $emailPelanggan,
+                    'phone' => $nomorTelepon,
+                ],
+
+                'callbacks' => [
+                    'finish' => route('pelanggan.pembayaran.index'),
+                ],
+            ];
+
+            /*
+             * Meminta Snap Token dari Midtrans.
+             */
+            $snapToken = Snap::getSnapToken($params);
+
+            return view('pelanggan.pembayaran.bayar', [
+                'pesanan' => $pesanan,
+                'snapToken' => $snapToken,
+                'jumlahBayar' => $jumlahBayar,
+                'jenisPembayaran' => $jenisPembayaran,
+            ]);
+
+        } catch (DomainException $e) {
+
+            return redirect()
+                ->route('pelanggan.pembayaran.index')
+                ->with('error', $e->getMessage());
 
         } catch (Throwable $e) {
+
+            /*
+             * Jika pembuatan Snap Token gagal, tandai transaksi
+             * yang masih Pending sebagai Gagal agar tidak
+             * terus mengunci pesanan.
+             */
+            Pembayaran::where('transaksi_id', $transaksiId)
+                ->where('status_pembayaran', 'Pending')
+                ->update([
+                    'status_pembayaran' => 'Gagal',
+                ]);
+
             report($e);
 
             return redirect()
-                ->route('pelanggan.pesanan.index')
+                ->route('pelanggan.pembayaran.index')
                 ->with(
                     'error',
-                    'Gagal membuat pembayaran. Silakan coba kembali.'
+                    'Terjadi kesalahan saat membuat transaksi pembayaran. Silakan coba kembali.'
                 );
         }
     }

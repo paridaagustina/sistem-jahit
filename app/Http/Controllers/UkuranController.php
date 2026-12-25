@@ -226,10 +226,8 @@ class UkuranController extends Controller
                 ]);
         }
 
-        // Simpan data lama sebelum diperbarui.
         $sebelum = $this->dataUkuran($ukuran->toArray());
 
-        // Ambil data ukuran terbaru dari form.
         $sesudah = $this->dataUkuran($validated);
 
         $tanggalLama = $ukuran->tanggal
@@ -245,7 +243,6 @@ class UkuranController extends Controller
 
         $ukuran->update($validated);
 
-        // Catat riwayat jika terdapat perubahan.
         if ($berubah) {
             $this->simpanRiwayat(
                 $ukuran,
@@ -302,74 +299,6 @@ class UkuranController extends Controller
             'karyawan.ukuran.riwayat',
             compact('ukuran', 'riwayat')
         );
-    }
-
-    /*
-    |--------------------------------------------------------------------------
-    | EXPORT EXCEL KARYAWAN
-    |--------------------------------------------------------------------------
-    */
-
-    public function exportExcel()
-    {
-        $ukuran = Ukuran::with([
-            'user',
-            'riwayat',
-        ])
-            ->orderBy('tanggal', 'desc')
-            ->get();
-
-        $namaFile = 'data-ukuran-pelanggan-'
-            . now()->format('Ymd-His')
-            . '.csv';
-
-        return response()->streamDownload(function () use ($ukuran) {
-
-            $output = fopen('php://output', 'w');
-
-            // BOM agar karakter Indonesia terbaca dengan baik di Excel.
-            fwrite($output, "\xEF\xBB\xBF");
-
-            fputcsv($output, [
-                'No',
-                'Nama Pelanggan',
-                'Panjang Baju (cm)',
-                'Lebar Bahu (cm)',
-                'Lingkar Dada (cm)',
-                'Lingkar Pinggang (cm)',
-                'Lingkar Lengan (cm)',
-                'Tanggal Pengukuran',
-                'Terakhir Diperbarui',
-                'Status',
-            ], ';');
-
-            foreach ($ukuran as $index => $item) {
-
-                $lengkap = collect($this->kolomUkuran())
-                    ->every(function ($kolom) use ($item) {
-                        return $item->{$kolom} !== null
-                            && $item->{$kolom} !== '';
-                    });
-
-                fputcsv($output, [
-                    $index + 1,
-                    $item->user->nama ?? '-',
-                    $item->panjang_baju,
-                    $item->lebar_bahu,
-                    $item->lingkar_dada,
-                    $item->lingkar_pinggang,
-                    $item->lingkar_lengan,
-                    $item->tanggal?->format('d/m/Y') ?? '-',
-                    $item->tanggal_diperbarui?->format('d/m/Y H:i') ?? '-',
-                    $lengkap ? 'Lengkap' : 'Belum Lengkap',
-                ], ';');
-            }
-
-            fclose($output);
-
-        }, $namaFile, [
-            'Content-Type' => 'text/csv; charset=UTF-8',
-        ]);
     }
 
     /*

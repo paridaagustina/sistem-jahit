@@ -39,9 +39,6 @@
         margin-top: 0;
     }
 
-    /* =========================
-       ANIMATION
-    ========================= */
     @keyframes refPageEnter {
         from {
             opacity: 0;
@@ -93,9 +90,7 @@
         }
     }
 
-    /* =========================
-       BANNER
-    ========================= */
+    /* BANNER */
     .reference-intro {
         position: relative;
         display: flex;
@@ -204,9 +199,7 @@
         animation: refIconFloat 4s ease-in-out infinite;
     }
 
-    /* =========================
-       SHARED CARD
-    ========================= */
+    /* SHARED CARD */
     .reference-card {
         min-width: 0;
         padding: 28px;
@@ -260,9 +253,7 @@
         background: #f0e6e0;
     }
 
-    /* =========================
-       FLASH MESSAGE
-    ========================= */
+    /* FLASH MESSAGE */
     .form-message {
         display: flex;
         align-items: flex-start;
@@ -297,9 +288,7 @@
         padding-left: 19px;
     }
 
-    /* =========================
-       FORM
-    ========================= */
+    /* FORM */
     .upload-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -376,9 +365,7 @@
         line-height: 1.6;
     }
 
-    /* =========================
-       FILE UPLOAD
-    ========================= */
+    /* FILE UPLOAD */
     .file-upload-box {
         position: relative;
         display: flex;
@@ -464,9 +451,7 @@
         font-size: 11px;
     }
 
-    /* =========================
-       BUTTON
-    ========================= */
+    /* BUTTON */
     .reference-actions {
         display: flex;
         justify-content: flex-end;
@@ -516,9 +501,7 @@
         outline-offset: 3px;
     }
 
-    /* =========================
-       CATEGORY
-    ========================= */
+    /* CATEGORY */
     .category-section {
         animation: refCardEnter .7s ease both;
         animation-delay: .2s;
@@ -685,9 +668,7 @@
         --category-soft: #eee9f7;
     }
 
-    /* =========================
-       INFORMATION NOTE
-    ========================= */
+    /* INFORMATION NOTE */
     .reference-note {
         display: flex;
         align-items: flex-start;
@@ -714,9 +695,7 @@
         font-weight: 850;
     }
 
-    /* =========================
-       RESPONSIVE
-    ========================= */
+    /* RESPONSIVE */
     @media (max-width: 1100px) {
         .category-grid {
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -905,6 +884,8 @@
             @csrf
 
             <div class="upload-grid">
+
+                {{-- NAMA REFERENSI --}}
                 <div class="upload-group">
                     <label for="nama_model">
                         Nama Referensi <span class="required-mark">*</span>
@@ -922,6 +903,7 @@
                     >
                 </div>
 
+                {{-- KATEGORI UTAMA --}}
                 <div class="upload-group">
                     <label for="kategori">
                         Kategori Utama <span class="required-mark">*</span>
@@ -929,19 +911,23 @@
 
                     <select id="kategori" name="kategori" required>
                         <option value="">Pilih kategori</option>
+
                         <option value="kebaya" @selected(old('kategori') === 'kebaya')>
                             Kebaya
                         </option>
+
                         <option value="dress" @selected(old('kategori') === 'dress')>
                             Dress
                         </option>
+
                         <option value="perbaikan" @selected(old('kategori') === 'perbaikan')>
                             Perbaikan Pakaian
                         </option>
                     </select>
                 </div>
 
-                <div class="upload-group">
+                {{-- JENIS MODEL: HANYA UNTUK KEBAYA DAN DRESS --}}
+                <div class="upload-group" id="jenisModelGroup">
                     <label for="jenis_model">
                         Jenis Model <span class="required-mark">*</span>
                     </label>
@@ -950,9 +936,21 @@
                         <option value="">Pilih kategori terlebih dahulu</option>
                     </select>
 
-                    <small>Pilihan jenis model menyesuaikan kategori utama.</small>
+                    <small>
+                        Pilihan jenis model menyesuaikan kategori utama.
+                    </small>
                 </div>
 
+                {{-- NILAI OTOMATIS UNTUK PERBAIKAN PAKAIAN --}}
+                <input
+                    type="hidden"
+                    id="jenis_model_perbaikan"
+                    name="jenis_model"
+                    value="Perbaikan Pakaian"
+                    disabled
+                >
+
+                {{-- FOTO REFERENSI --}}
                 <div class="upload-group">
                     <label for="foto">
                         Foto Referensi <span class="required-mark">*</span>
@@ -961,7 +959,9 @@
                     <div class="file-upload-box" id="fileUploadBox">
                         <i class="fa-regular fa-image"></i>
 
-                        <div class="file-upload-title">Pilih foto referensi</div>
+                        <div class="file-upload-title">
+                            Pilih foto referensi
+                        </div>
 
                         <div class="file-upload-caption">
                             JPG, JPEG, PNG, atau WEBP. Maksimal 2 MB.
@@ -976,14 +976,25 @@
                         >
 
                         <div class="file-preview" id="filePreview">
-                            <img src="" alt="Pratinjau foto referensi" id="previewImage">
-                            <span class="file-preview-name" id="filePreviewName"></span>
+                            <img
+                                src=""
+                                alt="Pratinjau foto referensi"
+                                id="previewImage"
+                            >
+
+                            <span
+                                class="file-preview-name"
+                                id="filePreviewName"
+                            ></span>
                         </div>
                     </div>
                 </div>
 
+                {{-- DESKRIPSI --}}
                 <div class="upload-group upload-group-full">
-                    <label for="deskripsi">Deskripsi Model</label>
+                    <label for="deskripsi">
+                        Deskripsi Model
+                    </label>
 
                     <textarea
                         id="deskripsi"
@@ -992,8 +1003,11 @@
                         placeholder="Jelaskan detail model, potongan pakaian, bahan, atau inspirasi desain..."
                     >{{ old('deskripsi') }}</textarea>
 
-                    <small>Opsional. Maksimal 1.000 karakter.</small>
+                    <small>
+                        Opsional. Maksimal 1.000 karakter.
+                    </small>
                 </div>
+
             </div>
 
             <input type="hidden" name="aktif" value="1">
@@ -1017,11 +1031,14 @@
         </div>
 
         <div class="category-grid">
+
+            {{-- KEBAYA --}}
             <article class="category-card category-kebaya">
                 <div class="category-card-top">
                     <div class="category-icon">
-    <i class="fa-solid fa-person-dress"></i>
-</div>
+                        <i class="fa-solid fa-person-dress"></i>
+                    </div>
+
                     <span class="category-number">01</span>
                 </div>
 
@@ -1042,11 +1059,13 @@
                 </a>
             </article>
 
+            {{-- DRESS --}}
             <article class="category-card category-dress">
                 <div class="category-card-top">
                     <div class="category-icon">
                         <i class="fa-solid fa-person-dress"></i>
                     </div>
+
                     <span class="category-number">02</span>
                 </div>
 
@@ -1067,19 +1086,22 @@
                 </a>
             </article>
 
+            {{-- PERBAIKAN PAKAIAN --}}
             <article class="category-card category-perbaikan">
                 <div class="category-card-top">
                     <div class="category-icon">
                         <i class="fa-solid fa-scissors"></i>
                     </div>
+
                     <span class="category-number">03</span>
                 </div>
 
                 <h3>Perbaikan Pakaian</h3>
 
                 <p>
-                    Kelola referensi layanan mengecilkan atau memendekkan
-                    pakaian serta mengganti resleting.
+                    Kelola seluruh foto referensi layanan perbaikan pakaian,
+                    seperti mengecilkan, memendekkan, dan mengganti resleting
+                    dalam satu galeri.
                 </p>
 
                 <a
@@ -1091,6 +1113,7 @@
                     <i class="fa-solid fa-arrow-right"></i>
                 </a>
             </article>
+
         </div>
     </section>
 
@@ -1100,9 +1123,10 @@
 
         <div>
             <strong>Tips pengelolaan katalog</strong><br>
-            Kamu dapat menambahkan beberapa foto dengan kategori dan jenis model
-            yang sama. Setiap foto disimpan sebagai data referensi tersendiri
-            sesuai dukungan controller dan database.
+
+            Kamu dapat menambahkan beberapa foto dengan kategori dan jenis
+            model yang sama. Untuk Perbaikan Pakaian, seluruh foto referensi
+            dikelompokkan dalam satu kategori galeri.
         </div>
     </div>
 
@@ -1112,36 +1136,98 @@
 @section('scripts')
 <script>
 document.addEventListener('DOMContentLoaded', function () {
+
+    /*
+    |--------------------------------------------------------------------------
+    | DATA JENIS MODEL
+    |--------------------------------------------------------------------------
+    | Kebaya dan Dress tetap memiliki pilihan jenis model.
+    | Perbaikan Pakaian tidak menggunakan dropdown jenis model.
+    */
+
     const jenisPerKategori = {
         kebaya: [
-            { value: 'Kebaya Klasik', label: 'Kebaya Klasik' },
-            { value: 'Kebaya Modern', label: 'Kebaya Modern' },
-            { value: 'Kebaya Minimalis', label: 'Kebaya Minimalis' }
+            {
+                value: 'Kebaya Klasik',
+                label: 'Kebaya Klasik'
+            },
+            {
+                value: 'Kebaya Modern',
+                label: 'Kebaya Modern'
+            },
+            {
+                value: 'Kebaya Minimalis',
+                label: 'Kebaya Minimalis'
+            }
         ],
+
         dress: [
-            { value: 'Dress Pesta', label: 'Dress Pesta' },
-            { value: 'Dress Formal', label: 'Dress Formal' },
-            { value: 'Dress Casual', label: 'Dress Casual' }
-        ],
-        perbaikan: [
-            { value: 'Mengecilkan Pakaian', label: 'Mengecilkan Pakaian' },
-            { value: 'Memendekkan Pakaian', label: 'Memendekkan Pakaian' },
-            { value: 'Mengganti Resleting', label: 'Mengganti Resleting' }
+            {
+                value: 'Dress Pesta',
+                label: 'Dress Pesta'
+            },
+            {
+                value: 'Dress Formal',
+                label: 'Dress Formal'
+            },
+            {
+                value: 'Dress Casual',
+                label: 'Dress Casual'
+            }
         ]
     };
 
     const kategoriSelect = document.getElementById('kategori');
     const jenisSelect = document.getElementById('jenis_model');
+    const jenisModelGroup = document.getElementById('jenisModelGroup');
+    const jenisPerbaikan = document.getElementById('jenis_model_perbaikan');
+
     const jenisLama = @json(old('jenis_model'));
+
+    /*
+    |--------------------------------------------------------------------------
+    | PERBARUI JENIS MODEL BERDASARKAN KATEGORI
+    |--------------------------------------------------------------------------
+    */
 
     function perbaruiJenisModel() {
         const kategori = kategoriSelect.value;
+
+        // Jika kategori Perbaikan Pakaian dipilih.
+        if (kategori === 'perbaikan') {
+
+            // Sembunyikan dropdown Jenis Model.
+            jenisModelGroup.style.display = 'none';
+
+            // Nonaktifkan dropdown agar tidak ikut terkirim.
+            jenisSelect.disabled = true;
+            jenisSelect.required = false;
+
+            // Aktifkan input hidden dengan nilai otomatis.
+            jenisPerbaikan.disabled = false;
+            jenisPerbaikan.value = 'Perbaikan Pakaian';
+
+            jenisSelect.replaceChildren();
+
+            return;
+        }
+
+        // Jika kategori Kebaya atau Dress dipilih.
+        jenisModelGroup.style.display = '';
+
+        jenisSelect.disabled = false;
+        jenisSelect.required = true;
+
+        jenisPerbaikan.disabled = true;
+
         const daftarJenis = jenisPerKategori[kategori] || [];
 
         jenisSelect.replaceChildren();
 
         const pilihanAwal = document.createElement('option');
+
         pilihanAwal.value = '';
+
         pilihanAwal.textContent = daftarJenis.length
             ? 'Pilih jenis model'
             : 'Pilih kategori terlebih dahulu';
@@ -1150,9 +1236,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
         daftarJenis.forEach(function (jenis) {
             const option = document.createElement('option');
+
             option.value = jenis.value;
             option.textContent = jenis.label;
+
             option.selected = jenis.value === jenisLama;
+
             jenisSelect.appendChild(option);
         });
     }
@@ -1161,9 +1250,16 @@ document.addEventListener('DOMContentLoaded', function () {
         perbaruiJenisModel();
     });
 
+    // Jalankan saat halaman pertama kali dibuka.
     perbaruiJenisModel();
 
-    /* Pratinjau foto sebelum dikirim ke server */
+
+    /*
+    |--------------------------------------------------------------------------
+    | PRATINJAU FOTO SEBELUM DIUNGGAH
+    |--------------------------------------------------------------------------
+    */
+
     const fotoInput = document.getElementById('foto');
     const previewBox = document.getElementById('filePreview');
     const previewImage = document.getElementById('previewImage');
@@ -1173,6 +1269,7 @@ document.addEventListener('DOMContentLoaded', function () {
     let previewUrl = null;
 
     fotoInput.addEventListener('change', function () {
+
         const file = this.files && this.files[0];
 
         if (previewUrl) {
@@ -1184,50 +1281,86 @@ document.addEventListener('DOMContentLoaded', function () {
             previewBox.classList.remove('is-visible');
             previewImage.removeAttribute('src');
             previewName.textContent = '';
+
             return;
         }
 
-        const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+        const allowedTypes = [
+            'image/jpeg',
+            'image/png',
+            'image/webp'
+        ];
+
         const maxSize = 2 * 1024 * 1024;
 
+        // Validasi format foto.
         if (!allowedTypes.includes(file.type)) {
+
             alert('Format foto harus JPG, JPEG, PNG, atau WEBP.');
+
             this.value = '';
+
             previewBox.classList.remove('is-visible');
             previewImage.removeAttribute('src');
             previewName.textContent = '';
+
             return;
         }
 
+        // Validasi ukuran foto.
         if (file.size > maxSize) {
+
             alert('Ukuran foto maksimal 2 MB.');
+
             this.value = '';
+
             previewBox.classList.remove('is-visible');
             previewImage.removeAttribute('src');
             previewName.textContent = '';
+
             return;
         }
 
+        // Tampilkan pratinjau.
         previewUrl = URL.createObjectURL(file);
+
         previewImage.src = previewUrl;
         previewName.textContent = file.name;
+
         previewBox.classList.add('is-visible');
     });
 
-    /* Efek visual saat file diseret ke area unggah */
+
+    /*
+    |--------------------------------------------------------------------------
+    | EFEK DRAG AND DROP
+    |--------------------------------------------------------------------------
+    */
+
     ['dragenter', 'dragover'].forEach(function (eventName) {
+
         uploadBox.addEventListener(eventName, function (event) {
+
             event.preventDefault();
+
             uploadBox.classList.add('is-dragging');
+
         });
+
     });
 
     ['dragleave', 'drop'].forEach(function (eventName) {
+
         uploadBox.addEventListener(eventName, function (event) {
+
             event.preventDefault();
+
             uploadBox.classList.remove('is-dragging');
+
         });
+
     });
+
 });
 </script>
 @endsection

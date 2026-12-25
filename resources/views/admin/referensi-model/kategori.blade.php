@@ -21,7 +21,7 @@
     @endif
 @endsection
 
-@section('page-description', 'Pilih jenis model untuk melihat kumpulan foto referensi JAITIN.')
+@section('page-description', 'Pilih referensi model dan lihat inspirasi jahitan JAITIN.')
 
 @section('styles')
 <style>
@@ -48,7 +48,6 @@
         box-sizing: border-box;
     }
 
-    /* ANIMASI */
     @keyframes katalogFadeUp {
         from {
             opacity: 0;
@@ -61,12 +60,8 @@
     }
 
     @keyframes katalogFloat {
-        0%, 100% {
-            transform: translateY(0);
-        }
-        50% {
-            transform: translateY(-12px);
-        }
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-12px); }
     }
 
     @keyframes katalogPulse {
@@ -79,15 +74,10 @@
     }
 
     @keyframes katalogShine {
-        from {
-            transform: translateX(-150%) skewX(-20deg);
-        }
-        to {
-            transform: translateX(250%) skewX(-20deg);
-        }
+        from { transform: translateX(-150%) skewX(-20deg); }
+        to { transform: translateX(250%) skewX(-20deg); }
     }
 
-    /* NAVIGASI */
     .katalog-top {
         display: flex;
         align-items: center;
@@ -140,7 +130,6 @@
         color: var(--pink-dark);
     }
 
-    /* HERO */
     .katalog-hero {
         position: relative;
         display: flex;
@@ -247,7 +236,6 @@
         animation: katalogPulse 4s ease-in-out infinite;
     }
 
-    /* NOTICE */
     .katalog-notice {
         position: relative;
         display: flex;
@@ -289,7 +277,6 @@
         line-height: 1.9;
     }
 
-    /* SECTION */
     .katalog-section-heading {
         display: flex;
         align-items: flex-end;
@@ -341,7 +328,6 @@
         font-weight: 850;
     }
 
-    /* GRID */
     .katalog-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -358,23 +344,8 @@
         border-radius: 19px;
         background: white;
         box-shadow: 0 5px 18px rgba(91,61,58,.045);
-        transition:
-            transform .3s ease,
-            box-shadow .3s ease,
-            border-color .3s ease;
+        transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
         animation: katalogFadeUp .65s ease both;
-    }
-
-    .katalog-card:nth-child(1) {
-        animation-delay: .25s;
-    }
-
-    .katalog-card:nth-child(2) {
-        animation-delay: .36s;
-    }
-
-    .katalog-card:nth-child(3) {
-        animation-delay: .47s;
     }
 
     .katalog-card:hover {
@@ -397,7 +368,6 @@
         outline-offset: 3px;
     }
 
-    /* AREA IKON */
     .katalog-placeholder {
         position: relative;
         display: flex;
@@ -408,12 +378,7 @@
         min-height: 195px;
         overflow: hidden;
         padding: 25px;
-        background: linear-gradient(
-            145deg,
-            #f8eaea,
-            #f2e1df 55%,
-            #ead3d1
-        );
+        background: linear-gradient(145deg, #f8eaea, #f2e1df 55%, #ead3d1);
         color: var(--pink-dark);
         text-align: center;
         transition: .35s ease;
@@ -479,7 +444,26 @@
         line-height: 1.6;
     }
 
-    /* ISI KARTU */
+    .katalog-photo {
+        position: relative;
+        width: 100%;
+        height: 260px;
+        overflow: hidden;
+        background: #f5e5e3;
+    }
+
+    .katalog-photo img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform .45s ease;
+    }
+
+    .katalog-card:hover .katalog-photo img {
+        transform: scale(1.06);
+    }
+
     .katalog-card-content {
         display: flex;
         flex: 1;
@@ -531,7 +515,6 @@
         background: var(--pink);
     }
 
-    /* TOMBOL */
     .katalog-action {
         position: relative;
         display: flex;
@@ -584,7 +567,6 @@
         transform: translateX(4px);
     }
 
-    /* EMPTY */
     .katalog-empty {
         padding: 45px 25px;
         border: 1px dashed #d8b7b8;
@@ -620,7 +602,6 @@
         font-size: 12px;
     }
 
-    /* FOOTER */
     .katalog-footer {
         display: flex;
         align-items: center;
@@ -640,7 +621,6 @@
         letter-spacing: .6px;
     }
 
-    /* RESPONSIVE */
     @media (max-width: 1100px) {
         .katalog-grid {
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -727,6 +707,10 @@
             min-height: 175px;
         }
 
+        .katalog-photo {
+            height: 230px;
+        }
+
         .katalog-card-content {
             padding: 19px;
         }
@@ -794,29 +778,14 @@
                 'ikon' => '🌸',
             ],
         ],
-
-        'perbaikan' => [
-            [
-                'slug' => 'perbaikan-kerusakan-robekan',
-                'nama' => 'Perbaikan Kerusakan & Robekan (Mending)',
-                'deskripsi' => 'Layanan untuk memperbaiki pakaian yang rusak, sobek, jahitan terlepas, atau bagian pakaian yang perlu diperbaiki.',
-                'ikon' => '🪡',
-            ],
-            [
-                'slug' => 'penyesuaian-ukuran-model',
-                'nama' => 'Penyesuaian Ukuran & Model (Alteration / Vermak)',
-                'deskripsi' => 'Layanan untuk menyesuaikan ukuran dan model pakaian, seperti mengecilkan, memperbesar, memendekkan, atau mengganti resleting.',
-                'ikon' => '✂️',
-            ],
-        ],
     ];
 
     $pilihanJenis = $daftarJenis[$kategori] ?? [];
+    $isPerbaikan = $kategori === 'perbaikan';
 @endphp
 
 <div class="katalog-page">
 
-    {{-- NAVIGASI --}}
     <div class="katalog-top">
         <a class="katalog-back" href="{{ route('admin.referensi-model.index') }}">
             <span class="katalog-back-icon">&larr;</span>
@@ -837,10 +806,8 @@
         </div>
     </div>
 
-    {{-- BANNER --}}
     <header class="katalog-hero">
         <div class="katalog-hero-content">
-
             <div class="katalog-label">
                 <span>✦</span>
                 JAITIN · MODEL COLLECTION
@@ -852,144 +819,208 @@
                 @elseif ($kategori === 'dress')
                     Katalog Dress
                 @else
-                    Layanan Perbaikan Pakaian
+                    Galeri Perbaikan Pakaian
                 @endif
             </h2>
 
             <p>
-                Temukan inspirasi model dan pilihan layanan jahit JAITIN.
-                Pilih kategori yang sesuai untuk melihat galeri referensi lebih lanjut.
+                @if ($isPerbaikan)
+                    Lihat berbagai foto referensi perbaikan pakaian yang tersedia
+                    sebagai inspirasi layanan jahit JAITIN.
+                @else
+                    Temukan inspirasi model {{ $kategori }} JAITIN.
+                    Pilih jenis model untuk melihat galeri referensi lebih lanjut.
+                @endif
             </p>
         </div>
 
         <div class="katalog-brand">JAITIN</div>
     </header>
 
-    {{-- INFORMASI KATEGORI --}}
     <section class="katalog-notice">
         <div class="katalog-notice-icon">✧</div>
 
         <div class="katalog-notice-content">
             <h3>
-                @if ($kategori === 'kebaya')
+                @if ($isPerbaikan)
+                    Referensi Perbaikan Pakaian
+                @elseif ($kategori === 'kebaya')
                     Pilihan Jenis Kebaya
-                @elseif ($kategori === 'dress')
-                    Pilihan Jenis Dress
                 @else
-                    Pilihan Layanan Perbaikan
+                    Pilihan Jenis Dress
                 @endif
             </h3>
 
             <p>
-                @if ($kategori === 'kebaya')
+                @if ($isPerbaikan)
+                    Seluruh foto referensi perbaikan pakaian ditampilkan langsung
+                    dalam satu galeri. Referensi dapat berupa mengecilkan pakaian,
+                    memendekkan pakaian, mengganti resleting, dan jenis perbaikan lainnya.
+                @elseif ($kategori === 'kebaya')
                     Pilih Kebaya Klasik, Kebaya Modern, atau Kebaya Minimalis.
                     Setiap pilihan membuka galeri foto khusus untuk jenis tersebut.
-                @elseif ($kategori === 'dress')
+                @else
                     Pilih Dress Pesta, Dress Formal, atau Dress Casual untuk
                     melihat kumpulan foto referensi masing-masing.
-                @else
-                    Pilih salah satu dari dua kelompok layanan, yaitu Perbaikan
-                    Kerusakan & Robekan (Mending) atau Penyesuaian Ukuran & Model
-                    (Alteration / Vermak). Setiap pilihan membuka galeri referensi
-                    layanan yang sesuai.
                 @endif
             </p>
         </div>
     </section>
 
-    {{-- JUDUL DAFTAR --}}
-    <div class="katalog-section-heading">
-        <div>
-            <h3 class="katalog-section-title">
-                @if ($kategori === 'kebaya')
-                    Pilihan Model Kebaya
-                @elseif ($kategori === 'dress')
-                    Pilihan Model Dress
-                @else
-                    Jenis Layanan Perbaikan
-                @endif
-            </h3>
+    @if ($isPerbaikan)
 
-            <p class="katalog-section-description">
-                Klik salah satu kartu atau tombol di bawahnya untuk membuka halaman
-                jenis model atau layanan yang dipilih.
-            </p>
+        {{-- GALERI LANGSUNG PERBAIKAN PAKAIAN --}}
+
+        <div class="katalog-section-heading">
+            <div>
+                <h3 class="katalog-section-title">
+                    Galeri Referensi Perbaikan Pakaian
+                </h3>
+
+                <p class="katalog-section-description">
+                    Seluruh foto referensi perbaikan pakaian ditampilkan di bawah ini.
+                </p>
+            </div>
+
+            <span class="katalog-count">
+                ✦ {{ $referensiModels->count() }} Referensi
+            </span>
         </div>
 
-        <span class="katalog-count">
-            ✦
-            {{ count($pilihanJenis) }}
-            {{ $kategori === 'perbaikan' ? 'Pilihan Layanan' : 'Pilihan Model' }}
-        </span>
-    </div>
+        @if ($referensiModels->count() > 0)
 
-    {{-- DAFTAR KARTU --}}
-    @if (count($pilihanJenis) > 0)
+            <div class="katalog-grid">
 
-        <div class="katalog-grid">
+                @foreach ($referensiModels as $referensi)
+                    <article class="katalog-card">
 
-            @foreach ($pilihanJenis as $jenis)
-                <article class="katalog-card">
-
-                    <a
-                        class="katalog-card-link"
-                        href="{{ route('admin.referensi-model.jenis', [
-                            'kategori' => $kategori,
-                            'jenis' => $jenis['slug']
-                        ]) }}"
-                    >
-                        <div class="katalog-placeholder">
-                            <span class="katalog-icon">
-                                {{ $jenis['ikon'] }}
-                            </span>
-
-                            <span class="katalog-placeholder-text">
-                                Galeri {{ $jenis['nama'] }}
-                            </span>
+                        <div class="katalog-photo">
+                            <img
+                                src="{{ asset('storage/' . $referensi->foto) }}"
+                                alt="{{ $referensi->nama_model }}"
+                                loading="lazy"
+                            >
                         </div>
 
                         <div class="katalog-card-content">
-                            <h3>{{ $jenis['nama'] }}</h3>
+                            <h3>{{ $referensi->nama_model }}</h3>
 
-                            <p>{{ $jenis['deskripsi'] }}</p>
+                            <p>
+                                {{ $referensi->deskripsi ?: 'Referensi perbaikan pakaian JAITIN.' }}
+                            </p>
 
                             <span class="katalog-tag">
-                                {{ $kategori === 'perbaikan' ? 'Layanan JAITIN' : 'Referensi Model' }}
+                                Perbaikan Pakaian
                             </span>
                         </div>
-                    </a>
 
-                    <a
-                        class="katalog-action"
-                        href="{{ route('admin.referensi-model.jenis', [
-                            'kategori' => $kategori,
-                            'jenis' => $jenis['slug']
-                        ]) }}"
-                    >
-                        Lihat Galeri
-                        <span>&rarr;</span>
-                    </a>
+                    </article>
+                @endforeach
 
-                </article>
-            @endforeach
+            </div>
 
-        </div>
+        @else
+
+            <div class="katalog-empty">
+                <div class="katalog-empty-icon">✧</div>
+
+                <strong>Belum Ada Referensi Perbaikan Pakaian</strong>
+
+                <p>
+                    Referensi foto perbaikan pakaian yang aktif akan ditampilkan
+                    di halaman ini setelah ditambahkan oleh admin.
+                </p>
+            </div>
+
+        @endif
 
     @else
 
-        <div class="katalog-empty">
-            <div class="katalog-empty-icon">✧</div>
+        {{-- PILIHAN JENIS KEBAYA DAN DRESS --}}
 
-            <strong>Kategori tidak ditemukan.</strong>
+        <div class="katalog-section-heading">
+            <div>
+                <h3 class="katalog-section-title">
+                    {{ $kategori === 'kebaya' ? 'Pilihan Model Kebaya' : 'Pilihan Model Dress' }}
+                </h3>
 
-            <p>
-                Silakan kembali ke halaman Referensi Model dan pilih kategori yang tersedia.
-            </p>
+                <p class="katalog-section-description">
+                    Klik salah satu kartu untuk membuka galeri jenis model yang dipilih.
+                </p>
+            </div>
+
+            <span class="katalog-count">
+                ✦ {{ count($pilihanJenis) }} Pilihan Model
+            </span>
         </div>
+
+        @if (count($pilihanJenis) > 0)
+
+            <div class="katalog-grid">
+
+                @foreach ($pilihanJenis as $jenis)
+                    <article class="katalog-card">
+
+                        <a
+                            class="katalog-card-link"
+                            href="{{ route('admin.referensi-model.jenis', [
+                                'kategori' => $kategori,
+                                'jenis' => $jenis['slug']
+                            ]) }}"
+                        >
+                            <div class="katalog-placeholder">
+                                <span class="katalog-icon">
+                                    {{ $jenis['ikon'] }}
+                                </span>
+
+                                <span class="katalog-placeholder-text">
+                                    Galeri {{ $jenis['nama'] }}
+                                </span>
+                            </div>
+
+                            <div class="katalog-card-content">
+                                <h3>{{ $jenis['nama'] }}</h3>
+
+                                <p>{{ $jenis['deskripsi'] }}</p>
+
+                                <span class="katalog-tag">
+                                    Referensi Model
+                                </span>
+                            </div>
+                        </a>
+
+                        <a
+                            class="katalog-action"
+                            href="{{ route('admin.referensi-model.jenis', [
+                                'kategori' => $kategori,
+                                'jenis' => $jenis['slug']
+                            ]) }}"
+                        >
+                            Lihat Galeri
+                            <span>&rarr;</span>
+                        </a>
+
+                    </article>
+                @endforeach
+
+            </div>
+
+        @else
+
+            <div class="katalog-empty">
+                <div class="katalog-empty-icon">✧</div>
+
+                <strong>Kategori tidak ditemukan.</strong>
+
+                <p>
+                    Silakan kembali ke halaman Referensi Model dan pilih kategori yang tersedia.
+                </p>
+            </div>
+
+        @endif
 
     @endif
 
-    {{-- FOOTER --}}
     <footer class="katalog-footer">
         <span>
             © {{ date('Y') }} <strong>JAITIN</strong> · Sistem Manajemen Jahit

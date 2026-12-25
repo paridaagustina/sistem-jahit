@@ -3,7 +3,7 @@
 
 @section('title', 'Edit Harga Pesanan - JAITIN')
 @section('page-title', 'Edit Harga Pesanan')
-@section('page-description', 'Perbarui total harga pesanan pelanggan.')
+@section('page-description', 'Perbarui total harga dan besaran DP pesanan pelanggan.')
 
 @section('styles')
 <style>
@@ -33,7 +33,6 @@
         box-sizing: border-box;
     }
 
-    /* Hero */
     .edit-order-hero {
         position: relative;
         display: flex;
@@ -43,12 +42,7 @@
         overflow: hidden;
         padding: 30px 32px;
         border-radius: 20px;
-        background: linear-gradient(
-            115deg,
-            #a9747b 0%,
-            #b8898d 52%,
-            #d6a9a4 100%
-        );
+        background: linear-gradient(115deg, #a9747b 0%, #b8898d 52%, #d6a9a4 100%);
         color: #fff;
         box-shadow: 0 9px 24px rgba(150, 105, 110, .16);
     }
@@ -126,7 +120,6 @@
         backdrop-filter: blur(5px);
     }
 
-    /* Alerts */
     .edit-order-alert {
         display: flex;
         align-items: flex-start;
@@ -164,7 +157,6 @@
         padding-left: 18px;
     }
 
-    /* Card */
     .edit-order-card {
         overflow: hidden;
         border: 1px solid var(--border);
@@ -213,7 +205,6 @@
         padding: 28px;
     }
 
-    /* Section heading */
     .edit-order-section-heading {
         display: flex;
         align-items: center;
@@ -250,7 +241,6 @@
         font-size: 11px;
     }
 
-    /* Information grid */
     .edit-order-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -314,7 +304,6 @@
         background: currentColor;
     }
 
-    /* Price section */
     .edit-order-price-section {
         padding: 23px;
         margin-top: 30px;
@@ -327,7 +316,7 @@
         display: flex;
         align-items: flex-start;
         gap: 12px;
-        margin-bottom: 20px;
+        margin-bottom: 22px;
     }
 
     .edit-order-price-icon {
@@ -355,6 +344,16 @@
         color: #927f7b;
         font-size: 11px;
         line-height: 1.6;
+    }
+
+    .edit-order-price-fields {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .edit-order-price-box {
+        min-width: 0;
     }
 
     .edit-order-price-box label {
@@ -428,7 +427,65 @@
         color: var(--pink-dark);
     }
 
-    /* Admin note */
+    .edit-order-summary {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 22px;
+    }
+
+    .edit-order-summary-item {
+        padding: 15px;
+        border: 1px solid #eadbd7;
+        border-radius: 12px;
+        background: rgba(255,255,255,.75);
+    }
+
+    .edit-order-summary-item span {
+        display: block;
+        margin-bottom: 7px;
+        color: #927f7b;
+        font-size: 10px;
+        font-weight: 650;
+    }
+
+    .edit-order-summary-item strong {
+        display: block;
+        color: #79575a;
+        font-size: 15px;
+        font-weight: 800;
+        overflow-wrap: anywhere;
+    }
+
+    .edit-order-payment-info {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 16px 18px;
+        margin-top: 18px;
+        border: 1px solid #eadbd7;
+        border-radius: 12px;
+        background: #fffaf7;
+    }
+
+    .edit-order-payment-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        color: #927e80;
+        font-size: 11px;
+        line-height: 1.7;
+    }
+
+    .edit-order-payment-row i {
+        margin-top: 3px;
+        color: var(--pink-dark);
+    }
+
+    .edit-order-payment-row strong {
+        color: #76575b;
+    }
+
     .edit-order-note {
         display: flex;
         align-items: flex-start;
@@ -457,7 +514,6 @@
         color: #76575b;
     }
 
-    /* Actions */
     .edit-order-actions {
         display: flex;
         justify-content: space-between;
@@ -530,7 +586,6 @@
         transform: scale(.98);
     }
 
-    /* Responsive */
     @media (max-width: 768px) {
         .edit-order-hero {
             padding: 25px;
@@ -543,6 +598,10 @@
 
         .edit-order-price-section {
             padding: 19px;
+        }
+
+        .edit-order-summary {
+            grid-template-columns: 1fr;
         }
     }
 
@@ -572,7 +631,8 @@
             padding: 19px;
         }
 
-        .edit-order-grid {
+        .edit-order-grid,
+        .edit-order-price-fields {
             grid-template-columns: 1fr;
             gap: 17px;
         }
@@ -636,10 +696,9 @@
             <h2>Edit Harga Pesanan</h2>
 
             <p>
-                Perbarui total harga untuk pesanan
+                Perbarui total harga dan besaran DP untuk pesanan
                 <strong>#{{ $pesanan->id_pesanan }}</strong>.
-                Admin hanya dapat mengubah total harga, sedangkan status
-                pengerjaan dikelola oleh karyawan.
+                Status pengerjaan tetap dikelola oleh karyawan.
             </p>
         </div>
 
@@ -674,7 +733,6 @@
         </div>
     @endif
 
-    {{-- Main Card --}}
     <section class="edit-order-card">
 
         <div class="edit-order-card-header">
@@ -692,7 +750,7 @@
 
         <div class="edit-order-card-body">
 
-            {{-- Informasi Pesanan --}}
+            {{-- Detail Pesanan --}}
             <div class="edit-order-section-heading">
                 <div class="edit-order-section-number">01</div>
                 <div>
@@ -719,9 +777,7 @@
                         Pelanggan
                     </label>
                     <div class="edit-order-value">
-                        {{ $pesanan->user->nama
-                            ?? $pesanan->user->name
-                            ?? 'Pelanggan' }}
+                        {{ $pesanan->user->nama ?? $pesanan->user->name ?? 'Pelanggan' }}
                     </div>
                 </div>
 
@@ -795,10 +851,11 @@
 
             </div>
 
-            {{-- Form Edit Harga --}}
+            {{-- Form Harga --}}
             <form
                 action="{{ route('admin.pesanan.update', $pesanan->id_pesanan) }}"
                 method="POST"
+                id="formEditHarga"
             >
                 @csrf
                 @method('PUT')
@@ -811,46 +868,120 @@
                         </div>
 
                         <div>
-                            <h4>Perbarui Total Harga</h4>
+                            <h4>Perbarui Harga dan Pembayaran</h4>
                             <p>
-                                Masukkan nominal biaya keseluruhan pesanan pelanggan.
+                                Tentukan total biaya pesanan dan nominal DP yang harus dibayarkan pelanggan.
                             </p>
                         </div>
                     </div>
 
-                    <div class="edit-order-price-box">
-                        <label for="total_harga">
-                            Total Harga Pesanan <span style="color:#c45e68;">*</span>
-                        </label>
+                    <div class="edit-order-price-fields">
 
-                        <div class="edit-order-price-input">
-                            <span class="edit-order-price-prefix">Rp</span>
+                        {{-- Total Harga --}}
+                        <div class="edit-order-price-box">
+                            <label for="total_harga">
+                                Total Harga Pesanan <span style="color:#c45e68;">*</span>
+                            </label>
 
-                            <input
-                                type="number"
-                                name="total_harga"
-                                id="total_harga"
-                                value="{{ old('total_harga', $pesanan->total_harga) }}"
-                                min="0"
-                                step="1"
-                                placeholder="Masukkan total harga"
-                                required
-                                autofocus
-                            >
+                            <div class="edit-order-price-input">
+                                <span class="edit-order-price-prefix">Rp</span>
+                                <input
+                                    type="number"
+                                    name="total_harga"
+                                    id="total_harga"
+                                    value="{{ old('total_harga', $pesanan->total_harga) }}"
+                                    min="0"
+                                    step="1"
+                                    placeholder="Masukkan total harga"
+                                    required
+                                >
+                            </div>
+
+                            <p class="edit-order-help">
+                                <i class="fas fa-info-circle"></i>
+                                Masukkan seluruh biaya pesanan dalam rupiah.
+                            </p>
                         </div>
 
-                        <p class="edit-order-help">
-                            <i class="fas fa-info-circle"></i>
-                            Masukkan total biaya pesanan dalam rupiah tanpa tanda titik atau koma.
-                        </p>
+                        {{-- Besaran DP --}}
+                        <div class="edit-order-price-box">
+                            <label for="besaran_dp">
+                                Besaran DP <span style="color:#c45e68;">*</span>
+                            </label>
+
+                            <div class="edit-order-price-input">
+                                <span class="edit-order-price-prefix">Rp</span>
+                                <input
+                                    type="number"
+                                    name="besaran_dp"
+                                    id="besaran_dp"
+                                    value="{{ old('besaran_dp', $pesanan->besaran_dp ?? 0) }}"
+                                    min="0"
+                                    step="1"
+                                    placeholder="Masukkan besaran DP"
+                                    required
+                                >
+                            </div>
+
+                            <p class="edit-order-help">
+                                <i class="fas fa-info-circle"></i>
+                                DP tidak boleh lebih besar daripada total harga pesanan.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    {{-- Ringkasan Harga --}}
+                    <div class="edit-order-summary">
+                        <div class="edit-order-summary-item">
+                            <span>Total Harga</span>
+                            <strong id="summaryTotal">Rp0</strong>
+                        </div>
+
+                        <div class="edit-order-summary-item">
+                            <span>DP</span>
+                            <strong id="summaryDp">Rp0</strong>
+                        </div>
+
+                        <div class="edit-order-summary-item">
+                            <span>Sisa Pelunasan</span>
+                            <strong id="summarySisa">Rp0</strong>
+                        </div>
+                    </div>
+
+                    {{-- Alur Pembayaran --}}
+                    <div class="edit-order-payment-info">
+                        <div class="edit-order-payment-row">
+                            <i class="fas fa-circle-check"></i>
+                            <div>
+                                <strong>Pembayaran DP:</strong>
+                                Pelanggan membayar DP ketika pesanan mulai dikerjakan.
+                            </div>
+                        </div>
+
+                        <div class="edit-order-payment-row">
+                            <i class="fas fa-bell"></i>
+                            <div>
+                                <strong>Pelunasan:</strong>
+                                Ketika pakaian selesai dan status menjadi Siap Diambil, pelanggan menerima pemberitahuan untuk melunasi sisa pembayaran.
+                            </div>
+                        </div>
+
+                        <div class="edit-order-payment-row">
+                            <i class="fas fa-lock"></i>
+                            <div>
+                                <strong>Pengambilan:</strong>
+                                Pesanan hanya dapat diambil setelah seluruh pembayaran dinyatakan berhasil atau lunas.
+                            </div>
+                        </div>
                     </div>
 
                     <div class="edit-order-note">
-                        <i class="fas fa-lock"></i>
+                        <i class="fas fa-shield-heart"></i>
                         <p>
-                            <strong>Batasan pengelolaan:</strong>
-                            Halaman ini hanya digunakan untuk memperbarui total harga.
-                            Informasi lain dan status pengerjaan tidak diubah melalui formulir ini.
+                            <strong>Informasi:</strong>
+                            Halaman ini hanya digunakan untuk memperbarui total harga dan besaran DP.
+                            Status pengerjaan dan status pengambilan tetap dikelola melalui proses masing-masing.
                         </p>
                     </div>
 
@@ -883,6 +1014,64 @@
 
         </div>
     </section>
-
 </div>
+@endsection
+
+@section('scripts')
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const totalInput = document.getElementById('total_harga');
+    const dpInput = document.getElementById('besaran_dp');
+
+    const summaryTotal = document.getElementById('summaryTotal');
+    const summaryDp = document.getElementById('summaryDp');
+    const summarySisa = document.getElementById('summarySisa');
+
+    const form = document.getElementById('formEditHarga');
+
+    const formatRupiah = function (angka) {
+        return 'Rp' + new Intl.NumberFormat('id-ID', {
+            maximumFractionDigits: 0
+        }).format(angka);
+    };
+
+    function updateSummary() {
+        const total = Math.max(0, Number(totalInput.value) || 0);
+        const dp = Math.max(0, Number(dpInput.value) || 0);
+        const sisa = Math.max(0, total - dp);
+
+        summaryTotal.textContent = formatRupiah(total);
+        summaryDp.textContent = formatRupiah(dp);
+        summarySisa.textContent = formatRupiah(sisa);
+
+        dpInput.max = total;
+
+        if (dp > total) {
+            dpInput.setCustomValidity('Besaran DP tidak boleh melebihi total harga.');
+        } else {
+            dpInput.setCustomValidity('');
+        }
+
+        if (total > 0 && dp > 0 && dp === total) {
+            summarySisa.textContent = formatRupiah(0);
+        }
+    }
+
+    totalInput.addEventListener('input', updateSummary);
+    dpInput.addEventListener('input', updateSummary);
+
+    form.addEventListener('submit', function (event) {
+        const total = Number(totalInput.value);
+        const dp = Number(dpInput.value);
+
+        if (total < 0 || dp < 0 || dp > total) {
+            event.preventDefault();
+            updateSummary();
+            dpInput.reportValidity();
+        }
+    });
+
+    updateSummary();
+});
+</script>
 @endsection

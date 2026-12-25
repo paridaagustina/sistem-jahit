@@ -1,4 +1,3 @@
-
 @extends('layouts.karyawan')
 
 @section('title', 'Status Pengerjaan - JAITIN')
@@ -26,9 +25,7 @@
     box-sizing: border-box;
 }
 
-/* =========================
-   HERO BANNER
-========================= */
+/* HERO BANNER */
 .pengerjaan-page .progress-hero {
     position: relative;
     overflow: hidden;
@@ -128,9 +125,7 @@
     color: #fffaf5;
 }
 
-/* =========================
-   ANIMASI
-========================= */
+/* ANIMASI */
 @keyframes pengerjaanFadeUp {
     from {
         opacity: 0;
@@ -151,9 +146,7 @@
     }
 }
 
-/* =========================
-   SUMMARY
-========================= */
+/* SUMMARY */
 .pengerjaan-page .summary-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -203,33 +196,33 @@
 }
 
 .pengerjaan-page .icon-total {
-    background: #f5e7e7;
-    color: #96696e;
+    background: #eaf2ff;
+    color: #3976bd;
 }
 
 .pengerjaan-page .icon-waiting {
-    background: #f8eee8;
-    color: #a77b62;
+    background: #fff2e5;
+    color: #c17b32;
 }
 
 .pengerjaan-page .icon-process {
-    background: #f0e9ef;
-    color: #8b7086;
+    background: #f1eaff;
+    color: #8962bd;
 }
 
 .pengerjaan-page .icon-ready {
-    background: #f1e9e8;
-    color: #80575d;
+    background: #e8f6ee;
+    color: #39845d;
 }
 
 .pengerjaan-page .icon-late {
-    background: #faeaea;
-    color: #a45f65;
+    background: #ffeded;
+    color: #d05252;
 }
 
 .pengerjaan-page .icon-tomorrow {
-    background: #f7ece9;
-    color: #a87572;
+    background: #e5f5f3;
+    color: #268b83;
 }
 
 .pengerjaan-page .summary-info small {
@@ -247,9 +240,7 @@
     font-weight: 800;
 }
 
-/* =========================
-   CONTENT CARD
-========================= */
+/* CONTENT CARD */
 .pengerjaan-page .content-card {
     padding: 25px;
     border: 1px solid var(--border);
@@ -281,8 +272,8 @@
     width: 43px;
     height: 43px;
     border-radius: 13px;
-    background: var(--pink-soft);
-    color: var(--pink-dark);
+    background: #eaf2ff;
+    color: #3976bd;
 }
 
 .pengerjaan-page .heading-icon span {
@@ -311,9 +302,7 @@
     font-weight: 700;
 }
 
-/* =========================
-   NOTIFICATION
-========================= */
+/* NOTIFICATION */
 .pengerjaan-page .notice {
     display: flex;
     align-items: flex-start;
@@ -347,9 +336,7 @@
     padding: 0;
 }
 
-/* =========================
-   ESTIMATE ALERT
-========================= */
+/* ESTIMATE ALERT */
 .pengerjaan-page .estimate-alert {
     display: flex;
     align-items: flex-start;
@@ -370,8 +357,8 @@
     height: 40px;
     flex-shrink: 0;
     border-radius: 12px;
-    background: #f2dfdc;
-    color: #96696e;
+    background: #e5f5f3;
+    color: #268b83;
 }
 
 .pengerjaan-page .estimate-alert-icon span {
@@ -420,14 +407,16 @@
     font-size: 13px;
 }
 
+.pengerjaan-page .estimate-alert-item .material-symbols-rounded {
+    color: #3976bd;
+}
+
 .pengerjaan-page .estimate-alert-empty {
     font-size: 11px;
     color: #9b7976;
 }
 
-/* =========================
-   FILTER
-========================= */
+/* FILTER */
 .pengerjaan-page .filter-panel {
     display: grid;
     grid-template-columns: minmax(220px, 1.5fr) repeat(3, minmax(145px, 1fr));
@@ -445,7 +434,7 @@
     top: 50%;
     left: 13px;
     transform: translateY(-50%);
-    color: #a58d89;
+    color: #3976bd;
     font-size: 19px;
 }
 
@@ -473,12 +462,10 @@
     box-shadow: 0 0 0 3px rgba(184, 137, 141, .13);
 }
 
-/* =========================
-   DATE FILTER
-========================= */
+/* DATE FILTER */
 .pengerjaan-page .date-filter-panel {
     display: grid;
-    grid-template-columns: 1fr 1fr auto auto;
+    grid-template-columns: 1fr 1fr auto;
     gap: 11px;
     align-items: end;
     margin-bottom: 18px;
@@ -496,8 +483,7 @@
     font-weight: 700;
 }
 
-.pengerjaan-page .btn-reset,
-.pengerjaan-page .btn-export {
+.pengerjaan-page .btn-reset {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -524,18 +510,8 @@
     transform: translateY(-2px);
 }
 
-.pengerjaan-page .btn-export {
-    background: var(--pink-dark);
-    border-color: var(--pink-dark);
-    color: #fffaf5;
-}
-
-.pengerjaan-page .btn-export:hover {
-    background: var(--pink-deep);
-    border-color: var(--pink-deep);
-    color: #fff;
-    transform: translateY(-2px);
-    box-shadow: 0 5px 13px rgba(150, 105, 110, .2);
+.pengerjaan-page .btn-reset .material-symbols-rounded {
+    color: #8962bd;
 }
 
 .pengerjaan-page .filter-info {
@@ -547,9 +523,11 @@
     font-size: 11px;
 }
 
-/* =========================
-   TABLE
-========================= */
+.pengerjaan-page .filter-info > span {
+    color: #268b83;
+}
+
+/* TABLE */
 .pengerjaan-page .table-wrapper {
     width: 100%;
     overflow-x: auto;
@@ -619,16 +597,14 @@
     display: inline-flex;
     padding: 6px 9px;
     border-radius: 8px;
-    background: var(--pink-soft);
-    color: var(--pink-dark);
+    background: #e5f5f3;
+    color: #268b83;
     font-size: 11px;
     font-weight: 700;
     white-space: nowrap;
 }
 
-/* =========================
-   STATUS BADGE
-========================= */
+/* STATUS BADGE */
 .pengerjaan-page .status-badge {
     display: inline-flex;
     align-items: center;
@@ -649,28 +625,26 @@
 }
 
 .pengerjaan-page .status-menunggu {
-    background: #f8eee8;
-    color: #a77b62;
+    background: #fff2e5;
+    color: #b8752d;
 }
 
 .pengerjaan-page .status-proses {
-    background: #f0e9ef;
-    color: #8b7086;
+    background: #f1eaff;
+    color: #8962bd;
 }
 
 .pengerjaan-page .status-selesai {
-    background: #f1e9e8;
-    color: #80575d;
+    background: #e8f6ee;
+    color: #39845d;
 }
 
 .pengerjaan-page .status-diambil {
-    background: #f3edf1;
-    color: #8b7180;
+    background: #eaf2ff;
+    color: #3976bd;
 }
 
-/* =========================
-   PROGRESS
-========================= */
+/* PROGRESS */
 .pengerjaan-page .progress-track {
     display: flex;
     align-items: center;
@@ -688,7 +662,31 @@
 }
 
 .pengerjaan-page .progress-track span.active {
-    background: var(--pink);
+    background: #39845d;
+}
+
+.pengerjaan-page .progress-track span.active:nth-child(2) {
+    background: #4d9b83;
+}
+
+.pengerjaan-page .progress-track span.active:nth-child(3) {
+    background: #5595bb;
+}
+
+.pengerjaan-page .progress-track span.active:nth-child(4) {
+    background: #8962bd;
+}
+
+.pengerjaan-page .progress-track span.active:nth-child(5) {
+    background: #b8898d;
+}
+
+.pengerjaan-page .progress-track span.active:nth-child(6) {
+    background: #39845d;
+}
+
+.pengerjaan-page .progress-track span.active:nth-child(7) {
+    background: #268b83;
 }
 
 .pengerjaan-page .progress-label {
@@ -698,9 +696,7 @@
     font-size: 9px;
 }
 
-/* =========================
-   ESTIMATE
-========================= */
+/* ESTIMATE */
 .pengerjaan-page .estimate-date {
     display: block;
     color: #604d4a;
@@ -746,29 +742,27 @@
 }
 
 .pengerjaan-page .priority-urgent {
-    background: #faeaea;
-    color: #a45f65;
+    background: #ffeded;
+    color: #d05252;
 }
 
 .pengerjaan-page .priority-near {
-    background: #f8eee8;
-    color: #a77b62;
+    background: #fff2e5;
+    color: #b8752d;
 }
 
 .pengerjaan-page .priority-none {
-    background: #f0e9ef;
-    color: #8b7086;
+    background: #f1eaff;
+    color: #8962bd;
 }
 
 .pengerjaan-page .priority-tomorrow {
-    background: #f5e7e7;
-    color: #96696e;
-    border: 1px solid #e8d1d0;
+    background: #e5f5f3;
+    color: #268b83;
+    border: 1px solid #b8e2dc;
 }
 
-/* =========================
-   FORM STATUS
-========================= */
+/* FORM STATUS */
 .pengerjaan-page .status-form {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -821,7 +815,7 @@
     padding: 8px 12px;
     border: 0;
     border-radius: 9px;
-    background: var(--pink);
+    background: linear-gradient(135deg, #b8898d, #96696e);
     color: #fff;
     font-family: inherit;
     font-size: 11px;
@@ -831,7 +825,7 @@
 }
 
 .pengerjaan-page .btn-save:hover {
-    background: var(--pink-dark);
+    background: linear-gradient(135deg, #96696e, #80575d);
     transform: translateY(-2px);
     box-shadow: 0 5px 12px rgba(150, 105, 110, .2);
 }
@@ -848,10 +842,10 @@
     min-height: 33px;
     padding: 7px 10px;
     margin-top: 7px;
-    border: 1px solid #e8dcd7;
+    border: 1px solid #d5e4f6;
     border-radius: 8px;
-    background: #fffaf6;
-    color: var(--pink-dark);
+    background: #f3f7ff;
+    color: #3976bd;
     font-size: 10px;
     font-weight: 700;
     cursor: pointer;
@@ -859,14 +853,13 @@
 }
 
 .pengerjaan-page .btn-detail:hover {
-    background: var(--pink-soft);
-    border-color: #d9b9b8;
+    color: #285d9a;
+    border-color: #b9d3f5;
+    background: #eaf2ff;
     transform: translateY(-1px);
 }
 
-/* =========================
-   DETAIL & HISTORY
-========================= */
+/* DETAIL & HISTORY */
 .pengerjaan-page .detail-row {
     display: none;
     background: #fffaf8;
@@ -904,7 +897,7 @@
 }
 
 .pengerjaan-page .detail-title span {
-    color: var(--pink);
+    color: #8962bd;
     font-size: 20px;
 }
 
@@ -932,7 +925,7 @@
 }
 
 .pengerjaan-page .timeline-item.completed:not(:last-child):before {
-    background: var(--pink);
+    background: #39845d;
 }
 
 .pengerjaan-page .timeline-dot {
@@ -952,16 +945,16 @@
 }
 
 .pengerjaan-page .timeline-item.completed .timeline-dot {
-    border-color: var(--pink);
-    background: var(--pink);
+    border-color: #39845d;
+    background: #39845d;
     color: #fff;
 }
 
 .pengerjaan-page .timeline-item.current .timeline-dot {
-    border-color: var(--pink-dark);
-    background: var(--pink-soft);
-    color: var(--pink-dark);
-    box-shadow: 0 0 0 4px rgba(184, 137, 141, .12);
+    border-color: #3976bd;
+    background: #eaf2ff;
+    color: #3976bd;
+    box-shadow: 0 0 0 4px rgba(57,118,189,.12);
 }
 
 .pengerjaan-page .timeline-text {
@@ -975,7 +968,7 @@
 }
 
 .pengerjaan-page .timeline-item.current .timeline-text strong {
-    color: var(--pink-dark);
+    color: #3976bd;
 }
 
 .pengerjaan-page .timeline-text small {
@@ -994,6 +987,7 @@
 .pengerjaan-page .history-item {
     padding: 12px;
     border: 1px solid #f0e6e1;
+    border-left: 3px solid #8962bd;
     border-radius: 10px;
     background: #fffaf8;
 }
@@ -1009,7 +1003,7 @@
 }
 
 .pengerjaan-page .history-status .arrow {
-    color: var(--pink);
+    color: #268b83;
 }
 
 .pengerjaan-page .history-meta {
@@ -1023,8 +1017,8 @@
     margin-top: 8px;
     padding: 9px;
     border-radius: 8px;
-    background: var(--pink-soft);
-    color: #76585b;
+    background: #f1eaff;
+    color: #765a9e;
     font-size: 10px;
     line-height: 1.6;
 }
@@ -1038,9 +1032,7 @@
     font-size: 11px;
 }
 
-/* =========================
-   EMPTY STATE & FOOTER
-========================= */
+/* EMPTY STATE & FOOTER */
 .pengerjaan-page .empty-state {
     padding: 55px 20px;
     text-align: center;
@@ -1055,8 +1047,8 @@
     height: 65px;
     margin: 0 auto 15px;
     border-radius: 20px;
-    background: var(--pink-soft);
-    color: var(--pink);
+    background: #eaf2ff;
+    color: #3976bd;
 }
 
 .pengerjaan-page .empty-icon span {
@@ -1098,9 +1090,7 @@
     color: var(--pink-dark);
 }
 
-/* =========================
-   RESPONSIVE
-========================= */
+/* RESPONSIVE */
 @media(max-width: 1100px) {
     .pengerjaan-page .summary-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1163,8 +1153,7 @@
         grid-template-columns: 1fr 1fr;
     }
 
-    .pengerjaan-page .date-filter-panel .btn-reset,
-    .pengerjaan-page .date-filter-panel .btn-export {
+    .pengerjaan-page .date-filter-panel .btn-reset {
         width: 100%;
     }
 
@@ -1224,253 +1213,6 @@
     }
 }
 
-/* =========================================
-   MULTICOLOR ICON SYSTEM — JAITIN
-========================================= */
-
-/* SUMMARY ICON */
-.pengerjaan-page .icon-total {
-    background: #eaf2ff;
-    color: #3976bd;
-}
-
-.pengerjaan-page .icon-waiting {
-    background: #fff2e5;
-    color: #c17b32;
-}
-
-.pengerjaan-page .icon-process {
-    background: #f1eaff;
-    color: #8962bd;
-}
-
-.pengerjaan-page .icon-ready {
-    background: #e8f6ee;
-    color: #39845d;
-}
-
-.pengerjaan-page .icon-late {
-    background: #ffeded;
-    color: #d05252;
-}
-
-.pengerjaan-page .icon-tomorrow {
-    background: #e5f5f3;
-    color: #268b83;
-}
-
-/* SUMMARY ICON HOVER */
-.pengerjaan-page .summary-card:nth-child(1):hover {
-    border-color: #b9d3f5;
-}
-
-.pengerjaan-page .summary-card:nth-child(2):hover {
-    border-color: #f1d0aa;
-}
-
-.pengerjaan-page .summary-card:nth-child(3):hover {
-    border-color: #d4c1f2;
-}
-
-.pengerjaan-page .summary-card:nth-child(4):hover {
-    border-color: #b8e2c9;
-}
-
-.pengerjaan-page .summary-card:nth-child(5):hover {
-    border-color: #f1bcbc;
-}
-
-.pengerjaan-page .summary-card:nth-child(6):hover {
-    border-color: #b4e2dc;
-}
-
-/* HERO ICON */
-.pengerjaan-page .hero-icon {
-    background: rgba(255,255,255,.17);
-    box-shadow: inset 0 0 20px rgba(255,255,255,.08);
-}
-
-/* SECTION HEADING */
-.pengerjaan-page .heading-icon {
-    background: #eaf2ff;
-    color: #3976bd;
-}
-
-/* SEARCH ICON */
-.pengerjaan-page .search-box > span {
-    color: #3976bd;
-}
-
-/* FILTER INFO ICON */
-.pengerjaan-page .filter-info > span {
-    color: #268b83;
-}
-
-/* RESET ICON */
-.pengerjaan-page .btn-reset .material-symbols-rounded {
-    color: #8962bd;
-}
-
-/* EXPORT ICON */
-.pengerjaan-page .btn-export .material-symbols-rounded {
-    color: #fff;
-}
-
-/* STATUS BADGES */
-.pengerjaan-page .status-menunggu {
-    background: #fff2e5;
-    color: #b8752d;
-}
-
-.pengerjaan-page .status-proses {
-    background: #f1eaff;
-    color: #8962bd;
-}
-
-.pengerjaan-page .status-selesai {
-    background: #e8f6ee;
-    color: #39845d;
-}
-
-.pengerjaan-page .status-diambil {
-    background: #eaf2ff;
-    color: #3976bd;
-}
-
-/* PROGRESS BAR */
-.pengerjaan-page .progress-track span.active {
-    background: #39845d;
-}
-
-.pengerjaan-page .progress-track span.active:nth-child(2) {
-    background: #4d9b83;
-}
-
-.pengerjaan-page .progress-track span.active:nth-child(3) {
-    background: #5595bb;
-}
-
-.pengerjaan-page .progress-track span.active:nth-child(4) {
-    background: #8962bd;
-}
-
-.pengerjaan-page .progress-track span.active:nth-child(5) {
-    background: #b8898d;
-}
-
-.pengerjaan-page .progress-track span.active:nth-child(6) {
-    background: #39845d;
-}
-
-.pengerjaan-page .progress-track span.active:nth-child(7) {
-    background: #268b83;
-}
-
-/* PRIORITY ICONS */
-.pengerjaan-page .priority-urgent {
-    background: #ffeded;
-    color: #d05252;
-}
-
-.pengerjaan-page .priority-near {
-    background: #fff2e5;
-    color: #b8752d;
-}
-
-.pengerjaan-page .priority-none {
-    background: #f1eaff;
-    color: #8962bd;
-}
-
-.pengerjaan-page .priority-tomorrow {
-    background: #e5f5f3;
-    color: #268b83;
-    border-color: #b8e2dc;
-}
-
-/* ESTIMATE ALERT */
-.pengerjaan-page .estimate-alert-icon {
-    background: #e5f5f3;
-    color: #268b83;
-}
-
-.pengerjaan-page .estimate-alert-item .material-symbols-rounded {
-    color: #3976bd;
-}
-
-/* DETAIL BUTTON */
-.pengerjaan-page .btn-detail {
-    color: #3976bd;
-    border-color: #d5e4f6;
-    background: #f3f7ff;
-}
-
-.pengerjaan-page .btn-detail:hover {
-    color: #285d9a;
-    border-color: #b9d3f5;
-    background: #eaf2ff;
-}
-
-/* TIMELINE */
-.pengerjaan-page .detail-title:first-child span {
-    color: #8962bd;
-}
-
-.pengerjaan-page .timeline-item.completed .timeline-dot {
-    border-color: #39845d;
-    background: #39845d;
-}
-
-.pengerjaan-page .timeline-item.completed:not(:last-child):before {
-    background: #39845d;
-}
-
-.pengerjaan-page .timeline-item.current .timeline-dot {
-    border-color: #3976bd;
-    background: #eaf2ff;
-    color: #3976bd;
-    box-shadow: 0 0 0 4px rgba(57,118,189,.12);
-}
-
-.pengerjaan-page .timeline-item.current .timeline-text strong {
-    color: #3976bd;
-}
-
-/* HISTORY */
-.pengerjaan-page .history-item {
-    border-left: 3px solid #8962bd;
-}
-
-.pengerjaan-page .history-status .arrow {
-    color: #268b83;
-}
-
-.pengerjaan-page .history-note {
-    background: #f1eaff;
-    color: #765a9e;
-}
-
-/* EMPTY STATE */
-.pengerjaan-page .empty-icon {
-    background: #eaf2ff;
-    color: #3976bd;
-}
-
-/* TABLE QUANTITY */
-.pengerjaan-page .quantity {
-    background: #e5f5f3;
-    color: #268b83;
-}
-
-/* SAVE BUTTON */
-.pengerjaan-page .btn-save {
-    background: linear-gradient(135deg, #b8898d, #96696e);
-}
-
-.pengerjaan-page .btn-save:hover {
-    background: linear-gradient(135deg, #96696e, #80575d);
-}
-
 /* ACCESSIBILITY */
 .pengerjaan-page button:focus-visible,
 .pengerjaan-page a:focus-visible,
@@ -1480,7 +1222,6 @@
     outline: 3px solid rgba(57,118,189,.25);
     outline-offset: 2px;
 }
-
 </style>
 @endpush
 
@@ -1537,7 +1278,6 @@
                 && !in_array($item->status_pengerjaan, $statusSelesai);
         })->count();
 
-        // Pesanan yang estimasinya tepat besok (H-1).
         $pesananBesok = $pesanan->filter(function($item) use ($statusSelesai, $besok) {
             return $item->estimasi_selesai
                 && \Carbon\Carbon::parse($item->estimasi_selesai)->startOfDay()->equalTo($besok)
@@ -1546,7 +1286,6 @@
 
         $totalBesok = $pesananBesok->count();
 
-        // Pesanan yang estimasinya jatuh tempo hari ini.
         $totalHariIni = $pesanan->filter(function($item) use ($statusSelesai, $hariIni) {
             return $item->estimasi_selesai
                 && \Carbon\Carbon::parse($item->estimasi_selesai)->startOfDay()->equalTo($hariIni)
@@ -1745,12 +1484,6 @@
                 <span class="material-symbols-rounded" style="font-size:17px;">restart_alt</span>
                 Reset Filter
             </button>
-
-            <a href="{{ route('karyawan.pengerjaan.export.excel') }}"
-               class="btn-export" id="btnExportExcel">
-                <span class="material-symbols-rounded" style="font-size:17px;">file_download</span>
-                Export Excel
-            </a>
         </div>
 
         <div class="filter-info">
@@ -2090,7 +1823,6 @@ document.addEventListener('DOMContentLoaded', function () {
     const resetButton = document.getElementById('resetFilter');
     const visibleCount = document.getElementById('visibleCount');
     const noResult = document.getElementById('noFilterResult');
-    const exportButton = document.getElementById('btnExportExcel');
     const tableWrapper = document.querySelector('.table-wrapper');
 
     const rows = Array.from(tbody.querySelectorAll('.pengerjaan-row'));
@@ -2184,29 +1916,11 @@ document.addEventListener('DOMContentLoaded', function () {
         applyFilters();
     }
 
-    function updateExportLink() {
-        const params = new URLSearchParams();
-
-        if (startDate.value) {
-            params.set('tanggal_mulai', startDate.value);
-        }
-
-        if (endDate.value) {
-            params.set('tanggal_akhir', endDate.value);
-        }
-
-        exportButton.href = '{{ route("karyawan.pengerjaan.export.excel") }}' +
-            (params.toString() ? '?' + params.toString() : '');
-    }
-
     [searchInput, statusFilter, priorityFilter, lateFilter, startDate, endDate]
         .forEach(function (element) {
             element.addEventListener(
                 element.tagName === 'INPUT' ? 'input' : 'change',
-                function () {
-                    applyFilters();
-                    updateExportLink();
-                }
+                applyFilters
             );
         });
 
@@ -2222,12 +1936,10 @@ document.addEventListener('DOMContentLoaded', function () {
         sortSelect.value = 'newest';
 
         sortRows();
-        updateExportLink();
 
         if (tableWrapper) tableWrapper.scrollLeft = 0;
     });
 
-    updateExportLink();
     applyFilters();
 });
 </script>

@@ -7,7 +7,7 @@
 
 @section('styles')
 <style>
-    .payment-page {
+.payment-page {
     --pay-primary: #b8898d;
     --pay-primary-dark: #96696e;
     --pay-primary-deep: #80575d;
@@ -17,1188 +17,852 @@
     --pay-text: #493936;
     --pay-muted: #927f7b;
     --pay-border: #eadbd2;
-    --pay-shadow: 0 10px 30px rgba(103, 75, 66, .065);
+    --pay-shadow: 0 10px 30px rgba(103,75,66,.065);
 
-    display: flex;
-    flex-direction: column;
-    gap: 30px;
-    min-width: 0;
-    padding: 12px 0 24px;
-    color: var(--pay-text);
-    animation: paymentPageEnter .55s ease both;
+    display:flex;
+    flex-direction:column;
+    gap:30px;
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    overflow-x:clip;
+    padding:12px 0 24px;
+    color:var(--pay-text);
+    animation:paymentPageEnter .55s ease both;
 }
 
 .payment-page *,
 .payment-page *::before,
 .payment-page *::after {
-    box-sizing: border-box;
+    box-sizing:border-box;
 }
 
 @keyframes paymentPageEnter {
-    from {
-        opacity: 0;
-        transform: translateY(12px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes paymentHeroEnter {
-    from {
-        opacity: 0;
-        transform: translateY(16px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity:0; transform:translateY(12px); }
+    to { opacity:1; transform:translateY(0); }
 }
 
 @keyframes paymentFloat {
-    0%, 100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-10px);
-    }
+    0%,100% { transform:translateY(0); }
+    50% { transform:translateY(-9px); }
 }
 
 @keyframes paymentCardEnter {
-    from {
-        opacity: 0;
-        transform: translateY(16px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity:0; transform:translateY(15px); }
+    to { opacity:1; transform:translateY(0); }
 }
 
 /* HERO */
 .payment-hero {
-    position: relative;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 28px;
-    min-height: 190px;
-    overflow: hidden;
-    padding: 38px 40px;
-    border: 1px solid rgba(255,255,255,.35);
-    border-radius: 24px;
-    background: linear-gradient(115deg, #a9747b 0%, #b8898d 52%, #d6a9a4 100%);
-    color: #fffaf5;
-    box-shadow: 0 14px 34px rgba(145, 100, 107, .15);
-    animation: paymentHeroEnter .65s ease both;
+    position:relative;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:28px;
+    min-height:190px;
+    overflow:hidden;
+    padding:38px 40px;
+    border:1px solid rgba(255,255,255,.35);
+    border-radius:24px;
+    background:linear-gradient(115deg,#a9747b 0%,#b8898d 52%,#d6a9a4 100%);
+    color:#fffaf5;
+    box-shadow:0 14px 34px rgba(145,100,107,.15);
+    animation:paymentCardEnter .65s ease both;
 }
 
 .payment-hero::before,
 .payment-hero::after {
-    position: absolute;
-    content: "";
-    pointer-events: none;
-    border: 1px solid rgba(255,255,255,.15);
-    border-radius: 50%;
+    position:absolute;
+    content:"";
+    pointer-events:none;
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:50%;
 }
 
 .payment-hero::before {
-    width: 250px;
-    height: 250px;
-    right: 100px;
-    top: -155px;
-    box-shadow:
-        0 0 0 22px rgba(255,255,255,.035),
-        0 0 0 48px rgba(255,255,255,.025);
-    animation: paymentFloat 7s ease-in-out infinite;
+    width:250px;
+    height:250px;
+    right:100px;
+    top:-155px;
+    box-shadow:0 0 0 22px rgba(255,255,255,.035),
+               0 0 0 48px rgba(255,255,255,.025);
+    animation:paymentFloat 7s ease-in-out infinite;
 }
 
 .payment-hero::after {
-    width: 190px;
-    height: 190px;
-    right: -60px;
-    bottom: -125px;
-    background: rgba(255,255,255,.07);
-    animation: paymentFloat 8s ease-in-out infinite reverse;
+    width:190px;
+    height:190px;
+    right:-60px;
+    bottom:-125px;
+    background:rgba(255,255,255,.07);
+    animation:paymentFloat 8s ease-in-out infinite reverse;
 }
 
 .payment-hero-content {
-    position: relative;
-    z-index: 1;
-    max-width: 720px;
+    position:relative;
+    z-index:1;
+    max-width:720px;
 }
 
 .payment-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 16px;
-    padding: 8px 14px;
-    border: 1px solid rgba(255,255,255,.25);
-    border-radius: 30px;
-    background: rgba(255,255,255,.12);
-    color: #fffaf5;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1.1px;
-    text-transform: uppercase;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:16px;
+    padding:8px 14px;
+    border:1px solid rgba(255,255,255,.25);
+    border-radius:30px;
+    background:rgba(255,255,255,.12);
+    color:#fffaf5;
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:1.1px;
+    text-transform:uppercase;
 }
 
 .payment-hero h2 {
-    margin: 0 0 11px;
-    color: #fffaf5;
-    font-family: inherit;
-    font-size: clamp(1.55rem, 3vw, 2.15rem);
-    font-weight: 900;
-    letter-spacing: -.04em;
-    line-height: 1.3;
+    margin:0 0 11px;
+    color:#fffaf5;
+    font-size:clamp(1.55rem,3vw,2.15rem);
+    font-weight:900;
+    letter-spacing:-.04em;
+    line-height:1.3;
 }
 
 .payment-hero p {
-    max-width: 610px;
-    margin: 0;
-    color: rgba(255,250,245,.91);
-    font-family: inherit;
-    font-size: .9rem;
-    line-height: 1.9;
+    max-width:610px;
+    margin:0;
+    color:rgba(255,250,245,.91);
+    font-size:.9rem;
+    line-height:1.9;
 }
 
 .payment-hero-icon {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    width: 88px;
-    height: 88px;
-    margin-right: 14px;
-    border: 1px solid rgba(255,255,255,.3);
-    border-radius: 25px;
-    background: rgba(255,255,255,.13);
-    color: #fffaf5;
-    font-size: 36px;
-    animation: paymentFloat 4s ease-in-out infinite;
+    position:relative;
+    z-index:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    width:88px;
+    height:88px;
+    margin-right:14px;
+    border:1px solid rgba(255,255,255,.3);
+    border-radius:25px;
+    background:rgba(255,255,255,.13);
+    color:#fffaf5;
+    font-size:36px;
+    animation:paymentFloat 4s ease-in-out infinite;
 }
 
 /* ALERT */
 .payment-alert {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 16px 19px;
-    margin-bottom: 0;
-    border: 1px solid transparent;
-    border-radius: 14px;
-    font-size: 13px;
-    line-height: 1.8;
-    animation: paymentCardEnter .45s ease both;
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    padding:16px 19px;
+    border:1px solid transparent;
+    border-radius:14px;
+    font-size:13px;
+    line-height:1.8;
+    animation:paymentCardEnter .45s ease both;
 }
 
-.payment-alert i {
-    margin-top: 3px;
-    font-size: 17px;
-}
+.payment-alert i { margin-top:3px; font-size:17px; }
 
 .payment-alert-success {
-    color: #416b4a;
-    background: #edf7ee;
-    border-color: #d4ead6;
+    color:#416b4a;
+    background:#edf7ee;
+    border-color:#d4ead6;
 }
 
 .payment-alert-error {
-    color: #944f55;
-    background: #fff0f0;
-    border-color: #f0d2d3;
+    color:#944f55;
+    background:#fff0f0;
+    border-color:#f0d2d3;
 }
 
-.payment-alert ul {
-    padding-left: 18px;
-    margin: 6px 0 0;
-}
+.payment-alert ul { padding-left:18px; margin:6px 0 0; }
 
 /* SUMMARY */
 .payment-summary {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 20px;
-    margin-bottom: 0;
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:20px;
+    width:100%;
+    min-width:0;
 }
 
 .payment-summary-card {
-    position: relative;
-    min-width: 0;
-    overflow: hidden;
-    padding: 25px;
-    border: 1px solid var(--pay-border);
-    border-radius: 20px;
-    background: #fffdfb;
-    box-shadow: var(--pay-shadow);
-    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
-    animation: paymentCardEnter .6s ease both;
+    position:relative;
+    min-width:0;
+    overflow:hidden;
+    padding:25px;
+    border:1px solid var(--pay-border);
+    border-radius:20px;
+    background:#fffdfb;
+    box-shadow:var(--pay-shadow);
+    transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+    animation:paymentCardEnter .6s ease both;
 }
 
-.payment-summary-card:nth-child(1) {
-    animation-delay: .08s;
-}
-
-.payment-summary-card:nth-child(2) {
-    animation-delay: .15s;
-}
-
-.payment-summary-card:nth-child(3) {
-    animation-delay: .22s;
-}
-
-.payment-summary-card:nth-child(4) {
-    animation-delay: .29s;
-}
+.payment-summary-card:nth-child(1) { animation-delay:.08s; --summary-soft:#f5e5e3; }
+.payment-summary-card:nth-child(2) { animation-delay:.15s; --summary-soft:#e9f3e9; }
+.payment-summary-card:nth-child(3) { animation-delay:.22s; --summary-soft:#f8eddb; }
+.payment-summary-card:nth-child(4) { animation-delay:.29s; --summary-soft:#eee8f4; }
 
 .payment-summary-card::after {
-    position: absolute;
-    right: -35px;
-    bottom: -48px;
-    width: 125px;
-    height: 125px;
-    border-radius: 50%;
-    background: var(--summary-soft, #f5e5e3);
-    content: "";
-    opacity: .5;
-    pointer-events: none;
-    transition: transform .3s ease;
+    position:absolute;
+    right:-35px;
+    bottom:-48px;
+    width:125px;
+    height:125px;
+    border-radius:50%;
+    background:var(--summary-soft);
+    content:"";
+    opacity:.5;
+    pointer-events:none;
+    transition:transform .3s ease;
 }
 
 .payment-summary-card:hover {
-    transform: translateY(-5px);
-    border-color: #d9b9b6;
-    box-shadow: 0 15px 30px rgba(103,75,66,.1);
+    transform:translateY(-5px);
+    border-color:#d9b9b6;
+    box-shadow:0 15px 30px rgba(103,75,66,.1);
 }
 
-.payment-summary-card:hover::after {
-    transform: scale(1.15);
-}
+.payment-summary-card:hover::after { transform:scale(1.15); }
 
 .payment-summary-top {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 22px;
+    position:relative;
+    z-index:1;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:22px;
 }
 
 .payment-summary-label {
-    margin: 0;
-    color: var(--pay-muted);
-    font-size: 12px;
-    font-weight: 750;
-    line-height: 1.7;
+    margin:0;
+    color:var(--pay-muted);
+    font-size:12px;
+    font-weight:750;
+    line-height:1.7;
 }
 
 .payment-summary-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    width: 46px;
-    height: 46px;
-    border: 1px solid #eedcdd;
-    border-radius: 15px;
-    background: #f5e5e3;
-    color: #96696e;
-    font-size: 19px;
-    transition: transform .25s ease;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    width:46px;
+    height:46px;
+    border:1px solid #eedcdd;
+    border-radius:15px;
+    background:#f5e5e3;
+    color:#96696e;
+    font-size:19px;
+    transition:transform .25s ease;
 }
 
 .payment-summary-card:hover .payment-summary-icon {
-    transform: rotate(-7deg) scale(1.06);
-}
-
-.payment-summary-card:nth-child(1) {
-    --summary-soft: #f5e5e3;
-}
-
-.payment-summary-card:nth-child(2) {
-    --summary-soft: #e9f3e9;
-}
-
-.payment-summary-card:nth-child(3) {
-    --summary-soft: #f8eddb;
-}
-
-.payment-summary-card:nth-child(4) {
-    --summary-soft: #eee8f4;
+    transform:rotate(-7deg) scale(1.06);
 }
 
 .payment-summary-card:nth-child(2) .payment-summary-icon {
-    border-color: #d8e9d9;
-    background: #edf6ed;
-    color: #5d8863;
+    border-color:#d8e9d9;
+    background:#edf6ed;
+    color:#5d8863;
 }
 
 .payment-summary-card:nth-child(3) .payment-summary-icon {
-    border-color: #f0dfc1;
-    background: #fff5e3;
-    color: #a37c43;
+    border-color:#f0dfc1;
+    background:#fff5e3;
+    color:#a37c43;
 }
 
 .payment-summary-card:nth-child(4) .payment-summary-icon {
-    border-color: #e7dced;
-    background: #f5eef8;
-    color: #896c9c;
+    border-color:#e7dced;
+    background:#f5eef8;
+    color:#896c9c;
 }
 
 .payment-summary-value {
-    position: relative;
-    z-index: 1;
-    margin: 0;
-    color: var(--pay-text);
-    font-size: clamp(24px, 2.2vw, 30px);
-    font-weight: 900;
-    letter-spacing: -.8px;
-    overflow-wrap: anywhere;
+    position:relative;
+    z-index:1;
+    margin:0;
+    color:var(--pay-text);
+    font-size:clamp(24px,2.2vw,30px);
+    font-weight:900;
+    letter-spacing:-.8px;
+    overflow-wrap:anywhere;
 }
 
-.payment-summary-card:nth-child(2) .payment-summary-value {
-    color: #56805d;
-}
-
-.payment-summary-card:nth-child(3) .payment-summary-value {
-    color: #a37a40;
-}
-
+.payment-summary-card:nth-child(2) .payment-summary-value { color:#56805d; }
+.payment-summary-card:nth-child(3) .payment-summary-value { color:#a37a40; }
 .payment-summary-card:nth-child(4) .payment-summary-value {
-    color: var(--pay-primary-dark);
-    font-size: clamp(18px, 1.8vw, 23px);
+    color:var(--pay-primary-dark);
+    font-size:clamp(18px,1.8vw,23px);
 }
 
 .payment-summary-foot {
-    position: relative;
-    z-index: 1;
-    margin: 10px 0 0;
-    color: #a18d87;
-    font-size: 11px;
-    line-height: 1.6;
+    position:relative;
+    z-index:1;
+    margin:10px 0 0;
+    color:#a18d87;
+    font-size:11px;
+    line-height:1.6;
 }
 
 /* PAYMENT BOX */
 .payment-box {
-    overflow: hidden;
-    border: 1px solid var(--pay-border);
-    border-radius: 22px;
-    background: #fffdfb;
-    box-shadow: var(--pay-shadow);
-    animation: paymentCardEnter .65s ease .2s both;
+    width:100%;
+    min-width:0;
+    overflow:hidden;
+    border:1px solid var(--pay-border);
+    border-radius:22px;
+    background:#fffdfb;
+    box-shadow:var(--pay-shadow);
+    animation:paymentCardEnter .65s ease .2s both;
 }
 
 .payment-box-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 18px;
-    padding: 28px 30px;
-    border-bottom: 1px solid var(--pay-border);
-    background: #fffdfb;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:18px;
+    padding:28px 30px;
+    border-bottom:1px solid var(--pay-border);
+    background:#fffdfb;
 }
 
 .payment-header-title {
-    display: flex;
-    align-items: center;
-    gap: 15px;
+    display:flex;
+    align-items:center;
+    gap:15px;
 }
 
 .payment-header-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 49px;
-    height: 49px;
-    flex-shrink: 0;
-    border: 1px solid #eedcdd;
-    border-radius: 15px;
-    background: var(--pay-primary-soft);
-    color: var(--pay-primary-dark);
-    font-size: 20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:49px;
+    height:49px;
+    flex-shrink:0;
+    border:1px solid #eedcdd;
+    border-radius:15px;
+    background:var(--pay-primary-soft);
+    color:var(--pay-primary-dark);
+    font-size:20px;
 }
 
 .payment-box-header h3 {
-    margin: 0 0 6px;
-    color: var(--pay-text);
-    font-size: 18px;
-    font-weight: 850;
+    margin:0 0 6px;
+    color:var(--pay-text);
+    font-size:18px;
+    font-weight:850;
 }
 
 .payment-box-header p {
-    margin: 0;
-    color: var(--pay-muted);
-    font-size: 12px;
-    line-height: 1.8;
+    margin:0;
+    color:var(--pay-muted);
+    font-size:12px;
+    line-height:1.8;
 }
 
 .payment-total-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 14px;
-    border: 1px solid #ead6d5;
-    border-radius: 11px;
-    background: #f5e7e6;
-    color: #94676c;
-    font-size: 12px;
-    font-weight: 800;
-    white-space: nowrap;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:10px 14px;
+    border:1px solid #ead6d5;
+    border-radius:11px;
+    background:#f5e7e6;
+    color:#94676c;
+    font-size:12px;
+    font-weight:800;
+    white-space:nowrap;
 }
 
 /* FILTER */
 .payment-filter-wrap {
-    padding: 24px 30px;
-    border-bottom: 1px solid var(--pay-border);
-    background: #fffaf7;
+    padding:24px 30px;
+    border-bottom:1px solid var(--pay-border);
+    background:#fffaf7;
 }
 
 .payment-filter-label {
-    display: block;
-    margin-bottom: 14px;
-    color: #78635e;
-    font-size: 11px;
-    font-weight: 900;
-    letter-spacing: .7px;
-    text-transform: uppercase;
+    display:block;
+    margin-bottom:14px;
+    color:#78635e;
+    font-size:11px;
+    font-weight:900;
+    letter-spacing:.7px;
+    text-transform:uppercase;
 }
 
 .payment-filter {
-    display: grid;
-    grid-template-columns: minmax(220px, 1.7fr) repeat(2, minmax(150px, .8fr)) auto auto;
-    gap: 12px;
+    display:grid;
+    grid-template-columns:minmax(220px,1.7fr) repeat(2,minmax(120px,.8fr)) auto auto;
+    gap:12px;
+    width:100%;
+    min-width:0;
 }
 
-.payment-input-wrap {
-    position: relative;
-    min-width: 0;
-}
+.payment-input-wrap { position:relative; min-width:0; }
 
 .payment-input-wrap > i {
-    position: absolute;
-    top: 50%;
-    left: 14px;
-    color: #ad8588;
-    font-size: 14px;
-    transform: translateY(-50%);
-    pointer-events: none;
+    position:absolute;
+    top:50%;
+    left:14px;
+    color:#ad8588;
+    font-size:14px;
+    transform:translateY(-50%);
+    pointer-events:none;
 }
 
 .payment-filter input,
 .payment-filter select {
-    width: 100%;
-    min-width: 0;
-    height: 46px;
-    padding: 11px 14px;
-    border: 1px solid #e8d9d2;
-    border-radius: 11px;
-    outline: none;
-    background: #fff;
-    color: var(--pay-text);
-    font-family: inherit;
-    font-size: 12px;
-    transition: border-color .2s, box-shadow .2s, background .2s;
+    width:100%;
+    min-width:0;
+    height:46px;
+    padding:11px 14px;
+    border:1px solid #e8d9d2;
+    border-radius:11px;
+    outline:none;
+    background:#fff;
+    color:var(--pay-text);
+    font-family:inherit;
+    font-size:12px;
+    transition:border-color .2s,box-shadow .2s,background .2s;
 }
 
-.payment-filter input {
-    padding-left: 40px;
-}
-
-.payment-filter input::placeholder {
-    color: #b3a29b;
-}
+.payment-filter input { padding-left:40px; }
+.payment-filter input::placeholder { color:#b3a29b; }
 
 .payment-filter input:hover,
-.payment-filter select:hover {
-    border-color: #d6b9b6;
-}
+.payment-filter select:hover { border-color:#d6b9b6; }
 
 .payment-filter input:focus,
 .payment-filter select:focus {
-    border-color: var(--pay-primary);
-    background: #fffdfd;
-    box-shadow: 0 0 0 4px rgba(184,137,141,.12);
+    border-color:var(--pay-primary);
+    background:#fffdfd;
+    box-shadow:0 0 0 4px rgba(184,137,141,.12);
 }
 
 .payment-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-height: 46px;
-    padding: 11px 18px;
-    border: 1px solid transparent;
-    border-radius: 11px;
-    background: linear-gradient(135deg, #b8898d, #a7737a);
-    color: #fff;
-    text-decoration: none;
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 800;
-    white-space: nowrap;
-    cursor: pointer;
-    transition: background .22s, transform .22s, box-shadow .22s;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    min-height:46px;
+    padding:11px 18px;
+    border:1px solid transparent;
+    border-radius:11px;
+    background:linear-gradient(135deg,#b8898d,#a7737a);
+    color:#fff;
+    text-decoration:none;
+    font-family:inherit;
+    font-size:12px;
+    font-weight:800;
+    white-space:nowrap;
+    cursor:pointer;
+    transition:background .22s,transform .22s,box-shadow .22s;
 }
 
 .payment-btn:hover {
-    background: linear-gradient(135deg, #a8757c, #91636b);
-    color: #fff;
-    transform: translateY(-2px);
-    box-shadow: 0 7px 16px rgba(145,100,107,.18);
+    background:linear-gradient(135deg,#a8757c,#91636b);
+    color:#fff;
+    transform:translateY(-2px);
+    box-shadow:0 7px 16px rgba(145,100,107,.18);
 }
 
 .payment-btn-reset {
-    border-color: #eadbd4;
-    background: #fff;
-    color: #7d6660;
+    border-color:#eadbd4;
+    background:#fff;
+    color:#7d6660;
 }
 
 .payment-btn-reset:hover {
-    border-color: #dec6c0;
-    background: #f8efeb;
-    color: #6c514b;
-    box-shadow: none;
+    border-color:#dec6c0;
+    background:#f8efeb;
+    color:#6c514b;
+    box-shadow:none;
 }
 
 /* TABLE */
 .payment-table-wrapper {
-    width: 100%;
-    overflow-x: auto;
-    scrollbar-width: thin;
-    scrollbar-color: #d8b8b6 #f8efeb;
+    display:block;
+    width:100%;
+    max-width:100%;
+    overflow-x:auto;
+    scrollbar-width:thin;
+    scrollbar-color:#d8b8b6 #f8efeb;
 }
 
-.payment-table-wrapper::-webkit-scrollbar {
-    height: 8px;
-}
-
-.payment-table-wrapper::-webkit-scrollbar-track {
-    background: #f8efeb;
-}
-
+.payment-table-wrapper::-webkit-scrollbar { height:8px; }
+.payment-table-wrapper::-webkit-scrollbar-track { background:#f8efeb; }
 .payment-table-wrapper::-webkit-scrollbar-thumb {
-    border-radius: 20px;
-    background: #d8b8b6;
+    border-radius:20px;
+    background:#d8b8b6;
 }
 
 .payment-table {
-    width: 100%;
-    min-width: 1150px;
-    border-collapse: separate;
-    border-spacing: 0;
+    width:100%;
+    min-width:1150px;
+    border-collapse:separate;
+    border-spacing:0;
 }
 
 .payment-table thead th {
-    padding: 17px 15px;
-    border-bottom: 1px solid #e9dbd5;
-    background: #f5e9e7;
-    color: #81666a;
-    text-align: left;
-    font-size: 10px;
-    font-weight: 900;
-    letter-spacing: .55px;
-    text-transform: uppercase;
-    white-space: nowrap;
+    padding:17px 15px;
+    border-bottom:1px solid #e9dbd5;
+    background:#f5e9e7;
+    color:#81666a;
+    text-align:left;
+    font-size:10px;
+    font-weight:900;
+    letter-spacing:.55px;
+    text-transform:uppercase;
+    white-space:nowrap;
 }
 
 .payment-table thead th:first-child,
-.payment-table tbody td:first-child {
-    padding-left: 30px;
-}
+.payment-table tbody td:first-child { padding-left:30px; }
 
 .payment-table tbody td {
-    padding: 19px 15px;
-    border-bottom: 1px solid #f0e6e0;
-    color: #67534e;
-    font-size: 12px;
-    vertical-align: middle;
+    padding:19px 15px;
+    border-bottom:1px solid #f0e6e0;
+    color:#67534e;
+    font-size:12px;
+    vertical-align:middle;
 }
 
-.payment-table tbody tr {
-    transition: background .2s ease;
-}
-
-.payment-table tbody tr:hover {
-    background: #fff6f3;
-}
-
-.payment-table tbody tr:last-child td {
-    border-bottom: none;
-}
+.payment-table tbody tr { transition:background .2s ease; }
+.payment-table tbody tr:hover { background:#fff6f3; }
+.payment-table tbody tr:last-child td { border-bottom:none; }
 
 .payment-number {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 32px;
-    height: 32px;
-    padding: 0 8px;
-    border: 1px solid #ead8d7;
-    border-radius: 9px;
-    background: #f5e7e6;
-    color: #986f71;
-    font-size: 11px;
-    font-weight: 900;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-width:32px;
+    height:32px;
+    padding:0 8px;
+    border:1px solid #ead8d7;
+    border-radius:9px;
+    background:#f5e7e6;
+    color:#986f71;
+    font-size:11px;
+    font-weight:900;
 }
 
 .payment-id {
-    color: #986a70;
-    font-weight: 900;
-    white-space: nowrap;
+    color:#986a70;
+    font-weight:900;
+    white-space:nowrap;
 }
 
 .payment-customer {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    min-width: 135px;
+    display:flex;
+    align-items:center;
+    gap:11px;
+    min-width:135px;
 }
 
 .payment-customer-avatar {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 38px;
-    height: 38px;
-    flex-shrink: 0;
-    border: 1px solid #ead8d7;
-    border-radius: 12px;
-    background: #f5e5e3;
-    color: #986a70;
-    font-size: 13px;
-    font-weight: 900;
-    text-transform: uppercase;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:38px;
+    height:38px;
+    flex-shrink:0;
+    border:1px solid #ead8d7;
+    border-radius:12px;
+    background:#f5e5e3;
+    color:#986a70;
+    font-size:13px;
+    font-weight:900;
+    text-transform:uppercase;
 }
 
 .payment-customer-name {
-    max-width: 160px;
-    overflow: hidden;
-    color: #55413d;
-    font-size: 12px;
-    font-weight: 800;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    max-width:160px;
+    overflow:hidden;
+    color:#55413d;
+    font-size:12px;
+    font-weight:800;
+    text-overflow:ellipsis;
+    white-space:nowrap;
 }
 
 .payment-amount {
-    color: #527b59;
-    font-size: 12px;
-    font-weight: 900;
-    white-space: nowrap;
+    color:#527b59;
+    font-size:12px;
+    font-weight:900;
+    white-space:nowrap;
 }
 
 .payment-date {
-    min-width: 105px;
-    color: #6d5b55;
-    line-height: 1.9;
-    white-space: nowrap;
+    min-width:105px;
+    color:#6d5b55;
+    line-height:1.9;
+    white-space:nowrap;
 }
 
-.payment-date i {
-    margin-right: 5px;
-    color: #b18c8b;
-}
+.payment-date i { margin-right:5px; color:#b18c8b; }
 
 .payment-method,
 .payment-type {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 8px 11px;
-    border: 1px solid #eadbd4;
-    border-radius: 9px;
-    background: #f8efeb;
-    color: #866c64;
-    font-size: 10px;
-    font-weight: 800;
-    white-space: nowrap;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:8px 11px;
+    border:1px solid #eadbd4;
+    border-radius:9px;
+    background:#f8efeb;
+    color:#866c64;
+    font-size:10px;
+    font-weight:800;
+    white-space:nowrap;
 }
 
 .payment-method i,
-.payment-type i {
-    font-size: 11px;
-}
+.payment-type i { font-size:11px; }
 
 .payment-transaction {
-    display: inline-block;
-    max-width: 145px;
-    overflow: hidden;
-    color: #8b7771;
-    font-family: monospace;
-    font-size: 11px;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    vertical-align: middle;
+    display:inline-block;
+    max-width:145px;
+    overflow:hidden;
+    color:#8b7771;
+    font-family:monospace;
+    font-size:11px;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+    vertical-align:middle;
 }
 
-.payment-muted {
-    color: #b3a39d;
-}
+.payment-muted { color:#b3a39d; }
 
 /* STATUS */
 .payment-status {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 8px 11px;
-    border: 1px solid transparent;
-    border-radius: 30px;
-    font-size: 10px;
-    font-weight: 900;
-    white-space: nowrap;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:8px 11px;
+    border:1px solid transparent;
+    border-radius:30px;
+    font-size:10px;
+    font-weight:900;
+    white-space:nowrap;
 }
 
-.payment-status i {
-    font-size: 10px;
-}
+.payment-status i { font-size:10px; }
 
 .payment-status-success {
-    border-color: #d8e9d9;
-    background: #edf6ed;
-    color: #4d7954;
+    border-color:#d8e9d9;
+    background:#edf6ed;
+    color:#4d7954;
 }
 
 .payment-status-pending {
-    border-color: #f0dfc1;
-    background: #fff5e3;
-    color: #9b753b;
+    border-color:#f0dfc1;
+    background:#fff5e3;
+    color:#9b753b;
 }
 
 .payment-status-failed {
-    border-color: #f0d5d5;
-    background: #fff0f0;
-    color: #a05459;
+    border-color:#f0d5d5;
+    background:#fff0f0;
+    color:#a05459;
+}
+
+.payment-status-refund {
+    border-color:#e8d9e4;
+    background:#f8eff6;
+    color:#916783;
 }
 
 .payment-status-other {
-    border-color: #e8d9e4;
-    background: #f8eff6;
-    color: #916783;
+    border-color:#e8d9e4;
+    background:#f8eff6;
+    color:#916783;
 }
 
 /* EMPTY STATE */
 .payment-empty {
-    padding: 65px 20px !important;
-    color: #9a8580 !important;
-    text-align: center;
+    padding:65px 20px !important;
+    color:#9a8580 !important;
+    text-align:center;
 }
 
 .payment-empty-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 70px;
-    height: 70px;
-    margin: 0 auto 17px;
-    border: 1px solid #ead8d7;
-    border-radius: 21px;
-    background: #f5e7e6;
-    color: #a8757c;
-    font-size: 27px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:70px;
+    height:70px;
+    margin:0 auto 17px;
+    border:1px solid #ead8d7;
+    border-radius:21px;
+    background:#f5e7e6;
+    color:#a8757c;
+    font-size:27px;
 }
 
 .payment-empty strong {
-    display: block;
-    margin-bottom: 8px;
-    color: #6f5752;
-    font-size: 15px;
-    font-weight: 850;
+    display:block;
+    margin-bottom:8px;
+    color:#6f5752;
+    font-size:15px;
+    font-weight:850;
 }
 
 .payment-empty p {
-    margin: 0;
-    font-size: 12px;
-    line-height: 1.9;
+    margin:0;
+    font-size:12px;
+    line-height:1.9;
 }
 
 /* PAGINATION */
 .payment-pagination {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    flex-wrap: wrap;
-    padding: 22px 30px;
-    border-top: 1px solid var(--pay-border);
-    color: var(--pay-muted);
-    font-size: 12px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:16px;
+    flex-wrap:wrap;
+    padding:22px 30px;
+    border-top:1px solid var(--pay-border);
+    color:var(--pay-muted);
+    font-size:12px;
 }
 
-.payment-pagination strong {
-    color: #6c514b;
-}
+.payment-pagination strong { color:#6c514b; }
 
 .payment-pagination-links {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    flex-wrap:wrap;
 }
 
 .payment-pagination-links a,
 .payment-pagination-links span {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 38px;
-    padding: 8px 13px;
-    border: 1px solid #eadbd4;
-    border-radius: 9px;
-    background: #fff;
-    color: #8f6268;
-    text-decoration: none;
-    font-size: 11px;
-    font-weight: 800;
-    transition: .2s ease;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:38px;
+    padding:8px 13px;
+    border:1px solid #eadbd4;
+    border-radius:9px;
+    background:#fff;
+    color:#8f6268;
+    text-decoration:none;
+    font-size:11px;
+    font-weight:800;
+    transition:.2s ease;
 }
 
 .payment-pagination-links a:hover {
-    border-color: #cba2a4;
-    background: #fbf0ed;
-    transform: translateY(-1px);
+    border-color:#cba2a4;
+    background:#fbf0ed;
+    transform:translateY(-1px);
 }
 
 .payment-pagination-links .current {
-    border-color: var(--pay-primary);
-    background: var(--pay-primary);
-    color: #fff;
+    border-color:var(--pay-primary);
+    background:var(--pay-primary);
+    color:#fff;
 }
 
 /* NOTE */
 .payment-note {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 19px 25px;
-    margin: 0;
-    border-top: 1px solid var(--pay-border);
-    background: #fbf4ee;
-    color: #806e69;
-    font-size: 11px;
-    line-height: 1.9;
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    padding:19px 25px;
+    margin:0;
+    border-top:1px solid var(--pay-border);
+    background:#fbf4ee;
+    color:#806e69;
+    font-size:11px;
+    line-height:1.9;
 }
 
-.payment-note i {
-    margin-top: 3px;
-    color: var(--pay-primary-dark);
-}
+.payment-note i { margin-top:3px; color:var(--pay-primary-dark); }
 
 /* RESPONSIVE */
-@media (max-width: 1200px) {
-    .payment-summary {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .payment-filter {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .payment-filter .payment-input-wrap:first-child {
-        grid-column: 1 / -1;
-    }
+@media (max-width:1400px) {
+    .payment-summary { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .payment-filter { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .payment-filter .payment-input-wrap:first-child { grid-column:1/-1; }
 }
 
-@media (max-width: 768px) {
-    .payment-page {
-        gap: 23px;
-        padding-top: 6px;
-    }
-
-    .payment-hero {
-        min-height: 160px;
-        padding: 26px 23px;
-        border-radius: 19px;
-    }
-
+@media (max-width:768px) {
+    .payment-page { gap:23px; padding-top:6px; }
+    .payment-hero { min-height:160px; padding:26px 23px; border-radius:19px; }
     .payment-hero-icon {
-        width: 67px;
-        height: 67px;
-        margin-right: 0;
-        border-radius: 18px;
-        font-size: 27px;
+        width:67px;
+        height:67px;
+        margin-right:0;
+        border-radius:18px;
+        font-size:27px;
     }
-
-    .payment-summary {
-        gap: 14px;
-    }
-
-    .payment-summary-card {
-        padding: 19px;
-        border-radius: 17px;
-    }
-
-    .payment-summary-top {
-        margin-bottom: 15px;
-    }
-
-    .payment-summary-icon {
-        width: 41px;
-        height: 41px;
-        border-radius: 12px;
-    }
-
-    .payment-box {
-        border-radius: 18px;
-    }
-
-    .payment-box-header {
-        align-items: flex-start;
-        padding: 21px 19px;
-    }
-
-    .payment-header-icon {
-        width: 42px;
-        height: 42px;
-    }
-
-    .payment-box-header h3 {
-        font-size: 16px;
-    }
-
-    .payment-total-badge {
-        display: none;
-    }
-
-    .payment-filter-wrap {
-        padding: 19px;
-    }
-
-    .payment-filter {
-        grid-template-columns: 1fr;
-    }
-
-    .payment-filter .payment-input-wrap:first-child {
-        grid-column: auto;
-    }
-
-    .payment-filter .payment-btn {
-        width: 100%;
-    }
-
-    .payment-table {
-        min-width: 1050px;
-    }
-
+    .payment-summary { gap:14px; }
+    .payment-summary-card { padding:19px; border-radius:17px; }
+    .payment-summary-top { margin-bottom:15px; }
+    .payment-summary-icon { width:41px; height:41px; border-radius:12px; }
+    .payment-box { border-radius:18px; }
+    .payment-box-header { align-items:flex-start; padding:21px 19px; }
+    .payment-header-icon { width:42px; height:42px; }
+    .payment-box-header h3 { font-size:16px; }
+    .payment-total-badge { display:none; }
+    .payment-filter-wrap { padding:19px; }
+    .payment-filter { grid-template-columns:1fr; }
+    .payment-filter .payment-input-wrap:first-child { grid-column:auto; }
+    .payment-filter .payment-btn { width:100%; }
+    .payment-table { min-width:1050px; }
     .payment-table thead th:first-child,
-    .payment-table tbody td:first-child {
-        padding-left: 19px;
-    }
-
-    .payment-pagination {
-        padding: 19px;
-    }
-
-    .payment-note {
-        padding: 16px 19px;
-    }
+    .payment-table tbody td:first-child { padding-left:19px; }
+    .payment-pagination { padding:19px; }
+    .payment-note { padding:16px 19px; }
 }
 
-@media (max-width: 560px) {
-    .payment-hero {
-        min-height: auto;
-        padding: 24px 20px;
-    }
-
-    .payment-hero-icon {
-        display: none;
-    }
-
-    .payment-hero h2 {
-        font-size: 1.5rem;
-    }
-
-    .payment-hero p {
-        font-size: .8rem;
-    }
-
-    .payment-summary {
-        grid-template-columns: 1fr;
-    }
-
-    .payment-summary-card {
-        padding: 18px;
-    }
-
-    .payment-summary-value {
-        font-size: 25px;
-    }
-
-    .payment-box-header {
-        padding: 19px 16px;
-    }
-
-    .payment-header-title {
-        gap: 11px;
-    }
-
-    .payment-filter-wrap {
-        padding: 17px 16px;
-    }
-
-    .payment-pagination {
-        align-items: flex-start;
-        flex-direction: column;
-        padding: 18px 16px;
-    }
-
-    .payment-pagination-links {
-        width: 100%;
-    }
-
-    .payment-note {
-        padding: 15px 16px;
-    }
+@media (max-width:560px) {
+    .payment-hero { min-height:auto; padding:24px 20px; }
+    .payment-hero-icon { display:none; }
+    .payment-hero h2 { font-size:1.5rem; }
+    .payment-hero p { font-size:.8rem; }
+    .payment-summary { grid-template-columns:1fr; }
+    .payment-summary-card { padding:18px; }
+    .payment-summary-value { font-size:25px; }
+    .payment-box-header { padding:19px 16px; }
+    .payment-header-title { gap:11px; }
+    .payment-filter-wrap { padding:17px 16px; }
+    .payment-pagination { align-items:flex-start; flex-direction:column; padding:18px 16px; }
+    .payment-pagination-links { width:100%; }
+    .payment-note { padding:15px 16px; }
 }
 
-@media (max-width: 380px) {
-    .payment-page {
-        gap: 19px;
-    }
-
-    .payment-hero {
-        padding: 21px 17px;
-    }
-
-    .payment-hero h2 {
-        font-size: 1.35rem;
-    }
-
-    .payment-summary-card {
-        padding: 16px;
-    }
-
-    .payment-box-header h3 {
-        font-size: 15px;
-    }
-
-    .payment-box-header p {
-        font-size: 11px;
-    }
-
+@media (max-width:380px) {
+    .payment-page { gap:19px; }
+    .payment-hero { padding:21px 17px; }
+    .payment-hero h2 { font-size:1.35rem; }
+    .payment-summary-card { padding:16px; }
+    .payment-box-header h3 { font-size:15px; }
+    .payment-box-header p { font-size:11px; }
     .payment-pagination-links a,
-    .payment-pagination-links span {
-        padding: 7px 9px;
-        font-size: 10px;
-    }
+    .payment-pagination-links span { padding:7px 9px; font-size:10px; }
 }
 
-/* ACCESSIBILITY */
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion:reduce) {
     .payment-page *,
     .payment-page *::before,
     .payment-page *::after {
-        animation: none !important;
-        transition: none !important;
-        scroll-behavior: auto !important;
-    }
-}
-/* =====================================
-   FIX LAYOUT: MENCEGAH KONTEN MELEBAR
-===================================== */
-
-.payment-page {
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-    overflow-x: clip;
-}
-
-.payment-hero,
-.payment-box,
-.payment-summary,
-.payment-alert {
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-}
-
-.payment-summary {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-.payment-summary-card {
-    min-width: 0;
-    width: 100%;
-}
-
-.payment-box {
-    min-width: 0;
-}
-
-.payment-box-header,
-.payment-filter-wrap {
-    min-width: 0;
-    max-width: 100%;
-}
-
-.payment-filter {
-    width: 100%;
-    min-width: 0;
-    grid-template-columns:
-        minmax(0, 1.7fr)
-        repeat(2, minmax(120px, .8fr))
-        auto auto;
-}
-
-.payment-input-wrap,
-.payment-filter select {
-    min-width: 0;
-}
-
-.payment-table-wrapper {
-    display: block;
-    width: 100%;
-    max-width: 100%;
-    overflow-x: auto;
-}
-
-/* Layar laptop dan tablet landscape */
-@media (max-width: 1400px) {
-    .payment-summary {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .payment-filter {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .payment-filter .payment-input-wrap:first-child {
-        grid-column: 1 / -1;
-    }
-}
-
-/* Tablet dan HP */
-@media (max-width: 768px) {
-    .payment-summary {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .payment-filter {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .payment-filter .payment-input-wrap:first-child {
-        grid-column: auto;
-    }
-}
-
-/* HP kecil */
-@media (max-width: 480px) {
-    .payment-summary {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .payment-hero {
-        width: 100%;
-    }
-
-    .payment-box-header {
-        flex-wrap: wrap;
+        animation:none !important;
+        transition:none !important;
+        scroll-behavior:auto !important;
     }
 }
 </style>
@@ -1207,7 +871,7 @@
 @section('content')
 <div class="payment-page">
 
-    {{-- Hero --}}
+    {{-- HERO --}}
     <section class="payment-hero">
         <div class="payment-hero-content">
             <div class="payment-eyebrow">
@@ -1218,8 +882,8 @@
             <h2>Manajemen Pembayaran</h2>
 
             <p>
-                Pantau transaksi, periksa status pembayaran, dan lihat ringkasan
-                dana yang diterima melalui satu halaman pengelolaan.
+                Pantau transaksi DP dan pelunasan pelanggan, periksa status
+                pembayaran, serta lihat jumlah dana yang berhasil diterima.
             </p>
         </div>
 
@@ -1228,7 +892,7 @@
         </div>
     </section>
 
-    {{-- Notifikasi --}}
+    {{-- NOTIFIKASI --}}
     @if (session('success'))
         <div class="payment-alert payment-alert-success">
             <i class="fas fa-circle-check"></i>
@@ -1257,8 +921,9 @@
         </div>
     @endif
 
-    {{-- Ringkasan transaksi --}}
+    {{-- RINGKASAN --}}
     <section class="payment-summary">
+
         <div class="payment-summary-card">
             <div class="payment-summary-top">
                 <p class="payment-summary-label">Total Transaksi</p>
@@ -1286,7 +951,7 @@
                 {{ number_format($totalBerhasil ?? 0, 0, ',', '.') }}
             </h3>
 
-            <p class="payment-summary-foot">Transaksi terkonfirmasi</p>
+            <p class="payment-summary-foot">Transaksi terkonfirmasi berhasil</p>
         </div>
 
         <div class="payment-summary-card">
@@ -1301,7 +966,7 @@
                 {{ number_format($totalMenunggu ?? 0, 0, ',', '.') }}
             </h3>
 
-            <p class="payment-summary-foot">Perlu pemantauan lebih lanjut</p>
+            <p class="payment-summary-foot">Transaksi masih berstatus Pending</p>
         </div>
 
         <div class="payment-summary-card">
@@ -1316,12 +981,14 @@
                 Rp {{ number_format((float) ($totalDanaDiterima ?? 0), 0, ',', '.') }}
             </h3>
 
-            <p class="payment-summary-foot">Total nominal pembayaran berhasil</p>
+            <p class="payment-summary-foot">Akumulasi transaksi berstatus Berhasil</p>
         </div>
+
     </section>
 
-    {{-- Daftar pembayaran --}}
+    {{-- DAFTAR TRANSAKSI --}}
     <section class="payment-box">
+
         <div class="payment-box-header">
             <div class="payment-header-title">
                 <div class="payment-header-icon">
@@ -1330,7 +997,7 @@
 
                 <div>
                     <h3>Daftar Transaksi</h3>
-                    <p>Informasi pembayaran pelanggan yang tersimpan di database.</p>
+                    <p>Riwayat pembayaran DP dan pelunasan pelanggan.</p>
                 </div>
             </div>
 
@@ -1340,7 +1007,7 @@
             </div>
         </div>
 
-        {{-- Pencarian dan filter --}}
+        {{-- FILTER --}}
         <div class="payment-filter-wrap">
             <label class="payment-filter-label">
                 <i class="fas fa-filter"></i>
@@ -1363,32 +1030,27 @@
                     >
                 </div>
 
-                <select name="status" aria-label="Filter status pembayaran">
+                <select name="status" aria-label="Filter status transaksi">
                     <option value="">Semua Status</option>
-                    @foreach ([
-                        'berhasil' => 'Berhasil',
-                        'lunas' => 'Lunas',
-                        'success' => 'Success',
-                        'settlement' => 'Settlement',
-                        'capture' => 'Capture',
-                        'pending' => 'Pending',
-                        'menunggu' => 'Menunggu',
-                        'gagal' => 'Gagal',
-                        'failed' => 'Failed',
-                        'expire' => 'Kedaluwarsa',
-                        'expired' => 'Expired',
-                        'cancel' => 'Dibatalkan',
-                        'deny' => 'Ditolak',
-                    ] as $value => $label)
-                        <option value="{{ $value }}" @selected(request('status') === $value)>
-                            {{ $label }}
-                        </option>
-                    @endforeach
+                    <option value="Berhasil" @selected(request('status') === 'Berhasil')>
+                        Berhasil
+                    </option>
+                    <option value="Pending" @selected(request('status') === 'Pending')>
+                        Pending
+                    </option>
+                    <option value="Gagal" @selected(request('status') === 'Gagal')>
+                        Gagal
+                    </option>
+                    <option value="Refund" @selected(request('status') === 'Refund')>
+                        Refund
+                    </option>
                 </select>
 
                 <select name="jenis" aria-label="Filter jenis pembayaran">
                     <option value="">Semua Jenis</option>
-                    <option value="DP" @selected(request('jenis') === 'DP')>DP</option>
+                    <option value="DP" @selected(request('jenis') === 'DP')>
+                        DP
+                    </option>
                     <option value="Pelunasan" @selected(request('jenis') === 'Pelunasan')>
                         Pelunasan
                     </option>
@@ -1399,14 +1061,17 @@
                     Terapkan
                 </button>
 
-                <a href="{{ route('admin.pembayaran.index') }}" class="payment-btn payment-btn-reset">
+                <a
+                    href="{{ route('admin.pembayaran.index') }}"
+                    class="payment-btn payment-btn-reset"
+                >
                     <i class="fas fa-rotate-left"></i>
                     Reset
                 </a>
             </form>
         </div>
 
-        {{-- Tabel pembayaran --}}
+        {{-- TABEL --}}
         <div class="payment-table-wrapper">
             <table class="payment-table">
                 <thead>
@@ -1429,19 +1094,29 @@
                         @php
                             $status = strtolower(trim((string) $item->status_pembayaran));
 
-                            $statusBerhasil = in_array($status, [
-                                'berhasil', 'lunas', 'success', 'settlement', 'capture',
-                            ], true);
-
-                            $statusGagal = in_array($status, [
-                                'gagal', 'failed', 'deny', 'expire', 'expired', 'cancel',
-                            ], true);
-
-                            $statusPending = in_array($status, [
-                                'pending', 'menunggu',
-                            ], true);
-
                             $namaPelanggan = $item->pesanan?->user?->nama ?? '-';
+
+                            if ($status === 'berhasil') {
+                                $statusClass = 'payment-status-success';
+                                $statusIcon = 'fa-circle-check';
+                                $statusLabel = 'Berhasil';
+                            } elseif ($status === 'pending') {
+                                $statusClass = 'payment-status-pending';
+                                $statusIcon = 'fa-clock';
+                                $statusLabel = 'Pending';
+                            } elseif ($status === 'gagal') {
+                                $statusClass = 'payment-status-failed';
+                                $statusIcon = 'fa-circle-xmark';
+                                $statusLabel = 'Gagal';
+                            } elseif ($status === 'refund') {
+                                $statusClass = 'payment-status-refund';
+                                $statusIcon = 'fa-rotate-left';
+                                $statusLabel = 'Refund';
+                            } else {
+                                $statusClass = 'payment-status-other';
+                                $statusIcon = 'fa-circle-info';
+                                $statusLabel = $item->status_pembayaran ?: 'Belum diketahui';
+                            }
                         @endphp
 
                         <tr>
@@ -1452,11 +1127,15 @@
                             </td>
 
                             <td>
-                                <span class="payment-id">#{{ $item->id_pembayaran }}</span>
+                                <span class="payment-id">
+                                    #{{ $item->id_pembayaran }}
+                                </span>
                             </td>
 
                             <td>
-                                <span class="payment-id">#{{ $item->id_pesanan }}</span>
+                                <span class="payment-id">
+                                    #{{ $item->id_pesanan }}
+                                </span>
                             </td>
 
                             <td>
@@ -1464,7 +1143,11 @@
                                     <div class="payment-customer-avatar">
                                         {{ $namaPelanggan !== '-' ? mb_substr($namaPelanggan, 0, 1) : '?' }}
                                     </div>
-                                    <span class="payment-customer-name" title="{{ $namaPelanggan }}">
+
+                                    <span
+                                        class="payment-customer-name"
+                                        title="{{ $namaPelanggan }}"
+                                    >
                                         {{ $namaPelanggan }}
                                     </span>
                                 </div>
@@ -1490,12 +1173,15 @@
                                             <i class="far fa-calendar"></i>
                                             {{ \Carbon\Carbon::parse($item->tanggal_pembayaran)->format('d-m-Y') }}
                                         </div>
+
                                         <div>
                                             <i class="far fa-clock"></i>
                                             {{ \Carbon\Carbon::parse($item->tanggal_pembayaran)->format('H:i') }}
                                         </div>
                                     @else
-                                        <span class="payment-muted">Belum tersedia</span>
+                                        <span class="payment-muted">
+                                            Belum tersedia
+                                        </span>
                                     @endif
                                 </div>
                             </td>
@@ -1509,7 +1195,10 @@
 
                             <td>
                                 @if ($item->transaksi_id)
-                                    <span class="payment-transaction" title="{{ $item->transaksi_id }}">
+                                    <span
+                                        class="payment-transaction"
+                                        title="{{ $item->transaksi_id }}"
+                                    >
                                         {{ $item->transaksi_id }}
                                     </span>
                                 @else
@@ -1518,27 +1207,10 @@
                             </td>
 
                             <td>
-                                @if ($statusBerhasil)
-                                    <span class="payment-status payment-status-success">
-                                        <i class="fas fa-circle-check"></i>
-                                        {{ $item->status_pembayaran }}
-                                    </span>
-                                @elseif ($statusGagal)
-                                    <span class="payment-status payment-status-failed">
-                                        <i class="fas fa-circle-xmark"></i>
-                                        {{ $item->status_pembayaran }}
-                                    </span>
-                                @elseif ($statusPending)
-                                    <span class="payment-status payment-status-pending">
-                                        <i class="fas fa-clock"></i>
-                                        {{ $item->status_pembayaran }}
-                                    </span>
-                                @else
-                                    <span class="payment-status payment-status-other">
-                                        <i class="fas fa-circle-info"></i>
-                                        {{ $item->status_pembayaran ?: 'Belum diketahui' }}
-                                    </span>
-                                @endif
+                                <span class="payment-status {{ $statusClass }}">
+                                    <i class="fas {{ $statusIcon }}"></i>
+                                    {{ $statusLabel }}
+                                </span>
                             </td>
                         </tr>
                     @empty
@@ -1547,7 +1219,9 @@
                                 <div class="payment-empty-icon">
                                     <i class="fas fa-receipt"></i>
                                 </div>
+
                                 <strong>Belum Ada Transaksi</strong>
+
                                 <p>
                                     Tidak ditemukan data pembayaran yang sesuai.<br>
                                     Coba ubah kata kunci atau gunakan filter lainnya.
@@ -1559,14 +1233,18 @@
             </table>
         </div>
 
-        {{-- Pagination --}}
+        {{-- PAGINATION --}}
         @if ($pembayaran->hasPages())
             <div class="payment-pagination">
                 <div>
                     Menampilkan
-                    <strong>{{ $pembayaran->firstItem() ?? 0 }}–{{ $pembayaran->lastItem() ?? 0 }}</strong>
+                    <strong>
+                        {{ $pembayaran->firstItem() ?? 0 }}–{{ $pembayaran->lastItem() ?? 0 }}
+                    </strong>
                     dari
-                    <strong>{{ number_format($pembayaran->total(), 0, ',', '.') }}</strong>
+                    <strong>
+                        {{ number_format($pembayaran->total(), 0, ',', '.') }}
+                    </strong>
                     transaksi
                 </div>
 
@@ -1602,13 +1280,17 @@
             </div>
         @endif
 
+        {{-- CATATAN --}}
         <div class="payment-note">
             <i class="fas fa-circle-info"></i>
             <span>
-                Status transaksi ditampilkan berdasarkan data yang tersimpan di database.
-                Pastikan pembayaran telah diverifikasi sebelum dinyatakan berhasil.
+                Status transaksi diperbarui berdasarkan notifikasi pembayaran Midtrans.
+                Transaksi DP dicatat ketika pelanggan membayar uang muka, sedangkan
+                pelunasan dilakukan setelah pakaian selesai dan sebelum pesanan diambil.
+                Pesanan hanya dapat dinyatakan Sudah Diambil apabila pembayaran telah Lunas.
             </span>
         </div>
+
     </section>
 </div>
 @endsection
